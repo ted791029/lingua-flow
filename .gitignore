@@ -1,0 +1,18 @@
+# 相依套件
+node_modules/
+
+# 環境變數
+.env
+.env.*
+!.env.example
+
+# 建置產物
+dist/
+build/
+*.tsbuildinfo
+
+# 測試報告
+test-results/
+playwright-report/
+blob-report/
+coverage/
