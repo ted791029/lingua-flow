@@ -2,13 +2,13 @@
  "version": 1,
  "owners": {
   "clarify-over-specs": {
-   "recorded_at": "2026-11-25T22:45:30+08:00",
+   "recorded_at": "2026-11-26T00:16:23+08:00",
    "result": "改了",
    "inputs": {}
   },
   "spec-by-example": {
-   "recorded_at": "2026-11-25T22:55:18+08:00",
-   "result": "改了",
+   "recorded_at": "2026-11-26T00:16:33+08:00",
+   "result": "不用改",
    "inputs": {
     "plan:spec.md＞FR-001": "1503f925304ef24a",
     "plan:spec.md＞FR-002": "adf2d1d46d24d762",
@@ -56,9 +56,9 @@
     "plan:spec.md＞FR-044": "8e7039f203b08382",
     "plan:spec.md＞FR-045": "1d76521b3cc40977",
     "plan:spec.md＞FR-046": "cf1f686e14a050f7",
-    "plan:spec.md＞FR-047": "689ea9e6203e1fe8",
+    "plan:spec.md＞FR-047": "6ec1fd511de8a530",
     "plan:spec.md＞FR-048": "05514f2cbad2428f",
-    "plan:spec.md＞FR-049": "7b8e9258613dc7f8",
+    "plan:spec.md＞FR-049": "3207cd0815b45558",
     "plan:spec.md＞FR-050": "5f9b8344915e90f8",
     "plan:spec.md＞FR-051": "58f738b2bc4022a0",
     "plan:spec.md＞FR-052": "782635605ceba1e8",
@@ -66,12 +66,13 @@
     "plan:spec.md＞FR-054": "cc1f8ef04f8eeb95",
     "plan:spec.md＞FR-055": "a7369d2d3e11f079",
     "plan:spec.md＞FR-056": "cba062b37791a10d",
-    "plan:spec.md＞FR-057": "76143f2792387ac8",
+    "plan:spec.md＞FR-057": "772585b2df6c90bd",
     "plan:spec.md＞FR-058": "6289163cb2f084fd",
     "plan:spec.md＞FR-059": "cc07844d005ca799",
     "plan:spec.md＞FR-060": "2fd39cd589f62919",
     "plan:spec.md＞FR-061": "d683d6bc324d54d8",
     "plan:spec.md＞FR-062": "8cc12def5ed47777",
+    "plan:spec.md＞FR-063": "0bad0e9f4bdcc3a2",
     "plan:spec.md＞NFR-001": "eb4f1a39d6d034c3",
     "plan:spec.md＞NFR-002": "d412aa1c38720f0f",
     "plan:spec.md＞NFR-003": "479a9a10ecdb83bc",
@@ -105,10 +106,10 @@
     "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 3": "879499a5e16976fb",
     "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 4": "cd877433a16ca01b",
     "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 5": "7b9c839653922661",
-    "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 6": "e4e737134d25a572",
+    "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 6": "d7b9c0257092f6f3",
     "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 7": "3c06172a7fcc90d1",
-    "plan:spec.md＞使用者情境與測試 （必填）＞邊界情況": "b3fa38b2519aaf69",
-    "plan:spec.md＞假設": "b9eaf92768d53aef",
+    "plan:spec.md＞使用者情境與測試 （必填）＞邊界情況": "18ff81670f5fcb7c",
+    "plan:spec.md＞假設": "d268877641b8f5b4",
     "plan:spec.md＞全域需求": "5f09d07be6906e4e",
     "plan:spec.md＞全域需求＞功能需求": "a60ea1eac7c98355",
     "plan:spec.md＞全域需求＞非功能性需求": "cee89831a0b8bee8",
@@ -120,7 +121,8 @@
     "plan:spec.md＞受影響的既有功能": "bb41e0d227ff3d0b",
     "plan:spec.md＞成功標準 （必填）": "9c9a4db2b2dfd12e",
     "plan:spec.md＞成功標準 （必填）＞可量測成果": "6e06389c31cf64f3",
-    "plan:spec.md＞關鍵實體": "82c7ede7e6766f17"
+    "plan:spec.md＞關鍵實體": "faeacebbd2a67120",
+    "plan:技術項.md＞AC-08 以片語「call it a day」示範「辭典沒有收錄」，但選用的英文辭典 ECDICT 有收錄它（收工），Demo 時看不到 AC-08 的結果，要換成辭典沒有的片語（例如「long story short」）": "da9dddada6517148"
    }
   },
   "dev-finding": {
@@ -129,7 +131,7 @@
    "inputs": {}
   },
   "technical-research": {
-   "recorded_at": "2026-11-25T23:24:50+08:00",
+   "recorded_at": "2026-11-26T00:16:34+08:00",
    "result": "改了",
    "inputs": {
     "plan:spec.md＞FR-001": "1503f925304ef24a",
@@ -178,9 +180,9 @@
     "plan:spec.md＞FR-044": "8e7039f203b08382",
     "plan:spec.md＞FR-045": "1d76521b3cc40977",
     "plan:spec.md＞FR-046": "cf1f686e14a050f7",
-    "plan:spec.md＞FR-047": "689ea9e6203e1fe8",
+    "plan:spec.md＞FR-047": "6ec1fd511de8a530",
     "plan:spec.md＞FR-048": "05514f2cbad2428f",
-    "plan:spec.md＞FR-049": "7b8e9258613dc7f8",
+    "plan:spec.md＞FR-049": "3207cd0815b45558",
     "plan:spec.md＞FR-050": "5f9b8344915e90f8",
     "plan:spec.md＞FR-051": "58f738b2bc4022a0",
     "plan:spec.md＞FR-052": "782635605ceba1e8",
@@ -188,12 +190,13 @@
     "plan:spec.md＞FR-054": "cc1f8ef04f8eeb95",
     "plan:spec.md＞FR-055": "a7369d2d3e11f079",
     "plan:spec.md＞FR-056": "cba062b37791a10d",
-    "plan:spec.md＞FR-057": "76143f2792387ac8",
+    "plan:spec.md＞FR-057": "772585b2df6c90bd",
     "plan:spec.md＞FR-058": "6289163cb2f084fd",
     "plan:spec.md＞FR-059": "cc07844d005ca799",
     "plan:spec.md＞FR-060": "2fd39cd589f62919",
     "plan:spec.md＞FR-061": "d683d6bc324d54d8",
     "plan:spec.md＞FR-062": "8cc12def5ed47777",
+    "plan:spec.md＞FR-063": "0bad0e9f4bdcc3a2",
     "plan:spec.md＞NFR-001": "eb4f1a39d6d034c3",
     "plan:spec.md＞NFR-002": "d412aa1c38720f0f",
     "plan:spec.md＞NFR-003": "479a9a10ecdb83bc",
@@ -227,10 +230,10 @@
     "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 3": "879499a5e16976fb",
     "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 4": "cd877433a16ca01b",
     "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 5": "7b9c839653922661",
-    "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 6": "e4e737134d25a572",
+    "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 6": "d7b9c0257092f6f3",
     "plan:spec.md＞使用者情境與測試 （必填）＞使用者故事 7": "3c06172a7fcc90d1",
-    "plan:spec.md＞使用者情境與測試 （必填）＞邊界情況": "b3fa38b2519aaf69",
-    "plan:spec.md＞假設": "b9eaf92768d53aef",
+    "plan:spec.md＞使用者情境與測試 （必填）＞邊界情況": "18ff81670f5fcb7c",
+    "plan:spec.md＞假設": "d268877641b8f5b4",
     "plan:spec.md＞全域需求": "5f09d07be6906e4e",
     "plan:spec.md＞全域需求＞功能需求": "a60ea1eac7c98355",
     "plan:spec.md＞全域需求＞非功能性需求": "cee89831a0b8bee8",
@@ -242,7 +245,7 @@
     "plan:spec.md＞受影響的既有功能": "bb41e0d227ff3d0b",
     "plan:spec.md＞成功標準 （必填）": "9c9a4db2b2dfd12e",
     "plan:spec.md＞成功標準 （必填）＞可量測成果": "6e06389c31cf64f3",
-    "plan:spec.md＞關鍵實體": "82c7ede7e6766f17"
+    "plan:spec.md＞關鍵實體": "faeacebbd2a67120"
    }
   }
  },
@@ -274,10 +277,50 @@
    "result": "改了",
    "was_pending": true,
    "changed_units": 111
+  },
+  {
+   "at": "2026-11-26T00:04:34+08:00",
+   "owner": "clarify-over-specs",
+   "result": "改了",
+   "was_pending": true,
+   "changed_units": 0
+  },
+  {
+   "at": "2026-11-26T00:06:24+08:00",
+   "owner": "spec-by-example",
+   "result": "改了",
+   "was_pending": true,
+   "changed_units": 9
+  },
+  {
+   "at": "2026-11-26T00:07:14+08:00",
+   "owner": "technical-research",
+   "result": "改了",
+   "was_pending": true,
+   "changed_units": 8
+  },
+  {
+   "at": "2026-11-26T00:16:23+08:00",
+   "owner": "clarify-over-specs",
+   "result": "改了",
+   "was_pending": true,
+   "changed_units": 0
+  },
+  {
+   "at": "2026-11-26T00:16:33+08:00",
+   "owner": "spec-by-example",
+   "result": "不用改",
+   "was_pending": true,
+   "changed_units": 1
+  },
+  {
+   "at": "2026-11-26T00:16:34+08:00",
+   "owner": "technical-research",
+   "result": "改了",
+   "was_pending": true,
+   "changed_units": 1
   }
  ],
- "started": {
-  "spec-by-example": "2026-11-25T23:40:43+08:00"
- },
+ "started": {},
  "plan": "001-youtube-language-learning"
 }

@@ -29,28 +29,29 @@ Feature: 查詢解釋
   Rule: 辭典沒有收錄時必須以標示過的機器翻譯代替，AI 失敗時必須能重試
 
     # 涵蓋：US3、FR-018、FR-022、FR-023、FR-024
-    Example: AC-08 選取辭典沒有收錄的片語 call it a day，AI 暫時無法使用時請 AI 解釋
+    Example: AC-08 選取辭典沒有收錄的片語 long story short，AI 暫時無法使用時請 AI 解釋
+      # 預設值：影片 "Morning Talk" 的英文字幕另有一句 "So long story short, we stayed home."
       Given AI 解釋暫時無法使用
-      When 影片播放到句子 "Let's call it a day."
+      When 影片播放到句子 "So long story short, we stayed home."
       And 滑鼠移到插件字幕上
-      And 選取片語 "call it a day"
-      # 預設值：片語 "call it a day" 單獨的機器翻譯是「稱它為一天」
+      And 選取片語 "long story short"
+      # 預設值：片語 "long story short" 單獨的機器翻譯是「長話短說」
       Then 解釋面板顯示下列內容：
-        | 項目       | 內容                 |
-        | 選取的內容 | call it a day        |
-        | 原句       | Let's call it a day. |
-        | 辭典解釋   | 辭典沒有收錄         |
-        | 機器翻譯   | 稱它為一天           |
-        | 翻譯的標示 | 機器翻譯，僅供參考   |
+        | 項目       | 內容                                 |
+        | 選取的內容 | long story short                     |
+        | 原句       | So long story short, we stayed home. |
+        | 辭典解釋   | 辭典沒有收錄                         |
+        | 機器翻譯   | 長話短說                             |
+        | 翻譯的標示 | 機器翻譯，僅供參考                   |
       And 解釋面板沒有 AI 解釋
       When 請 AI 解釋
       Then 解釋面板提示 "AI 解釋失敗"
-      And 解釋面板仍顯示機器翻譯 "稱它為一天"
+      And 解釋面板仍顯示機器翻譯 "長話短說"
       When AI 解釋恢復可用
       And 重試 AI 解釋
       Then 解釋面板顯示 AI 依原句寫的 "繁體中文" 解釋
 
-  Rule: 日文必須以有完整意思的詞查詢
+  Rule: 點選的單字必須以有完整意思的詞查詢，有詞形變化時必須顯示原形的解釋
 
     # 涵蓋：US3、FR-019、FR-020、FR-021
     Example: AC-09 在日文字幕點選動詞 行きました

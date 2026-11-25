@@ -8,13 +8,17 @@ Feature: 學習時間
   Rule: 符合計時條件的播放時間必須依語言計入統計
 
     # 涵蓋：US6、FR-047、FR-048、FR-050、FR-053
-    Example: AC-16 看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘，再看日文字幕 5 分鐘
+    Example: AC-16 英文原音的影片看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘、切換日文字幕看 5 分鐘，再看日文原音影片的日文字幕 5 分鐘
+      # 預設值：影片 "Morning Talk" 是英文原音
       Given 開啟影片 "Morning Talk"
       And 打開插件開關
       When 影片播放 10 分鐘
       And 滑鼠停在插件字幕上 2 分鐘
       And 滑鼠移開插件字幕
       And 把 YouTube 字幕切換為 "日文"
+      And 影片播放 5 分鐘
+      # 預設值：影片 "Tokyo Walk" 是日文原音，YouTube 字幕已打開並選擇日文
+      And 開啟影片 "Tokyo Walk"
       And 影片播放 5 分鐘
       And 開啟網站的統計頁
       Then 統計頁的 "每天" 顯示今天的學習時間：
@@ -49,6 +53,7 @@ Feature: 學習時間
 
     # 涵蓋：US6、FR-051、FR-060、NFR-017
     Example: AC-18 LinguaFlow 服務無法連線時看英文字幕 10 分鐘，之後恢復連線
+      # 預設值：影片 "Morning Talk" 是英文原音
       Given LinguaFlow 服務無法連線
       When 開啟影片 "Morning Talk"
       And 打開插件開關
