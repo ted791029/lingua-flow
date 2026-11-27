@@ -1,0 +1,17 @@
+type: object
+description: 目前的設定
+required:
+  - nativeLanguage
+  - learningLanguage
+properties:
+  nativeLanguage:
+    type:
+      - string
+      - 'null'
+    description: 母語的語言標籤；尚未設定時為 null
+  learningLanguage:
+    type:
+      - string
+      - 'null'
+    pattern: '^[a-z]{2,3}$'
+    description: 當前學習語言，BCP 47 的主語言子標籤；尚未選擇時為 null

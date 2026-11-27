@@ -1,7 +1,7 @@
 Feature: 查詢解釋
 
   Background:
-    # 預設值：母語是繁體中文，學習語言是英文與日文，單字庫與學習紀錄都是空的，插件開關已打開
+    # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
     # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
     Given 系統處於 "觀看英文影片"
 
@@ -65,3 +65,14 @@ Feature: 查詢解釋
         | 原句       | 映画を見に行きました。 |
         | 原形       | 行く                   |
         | 辭典解釋   | 去                     |
+
+  Rule: 換到另一部影片時解釋面板必須關閉
+
+    # 開發發現：ui-ux-plan；`spec.md` 的 FR-018 只寫面板顯示到使用者關閉或選取其他內容，沒有寫換到另一部影片時的結果；`research.md` 的 R-08 在換影片時重設狀態
+    @開發發現
+    Example: AC-22 開著 apple 的解釋面板時換到影片 Tokyo Walk
+      When 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 開啟影片 "Tokyo Walk"
+      Then 解釋面板已關閉

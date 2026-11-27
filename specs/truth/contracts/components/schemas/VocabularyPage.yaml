@@ -1,0 +1,26 @@
+type: object
+description: 當前學習語言的單字庫的一頁
+required:
+  - items
+  - total
+  - page
+  - pageSize
+properties:
+  items:
+    type: array
+    maxItems: 50
+    description: 這一頁的項目，最近加入或更新的在最前面；沒有符合的、尚未選擇學習語言或頁次超過最後一頁時為空陣列
+    items:
+      $ref: ./VocabularyEntryDetail.yaml
+  total:
+    type: integer
+    minimum: 0
+    description: 符合條件的總筆數
+  page:
+    type: integer
+    minimum: 1
+    description: 這次回應的頁次
+  pageSize:
+    type: integer
+    const: 50
+    description: 每頁的筆數

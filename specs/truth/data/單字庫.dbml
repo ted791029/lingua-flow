@@ -1,0 +1,54 @@
+Enum vocabulary_type {
+  word
+  phrase
+}
+
+Enum vocabulary_status {
+  memorizing
+  mastered
+}
+
+Table vocabulary_entries {
+  id bigint [pk, increment, note: '單字庫項目的識別']
+  language varchar(3) [not null, note: '歸類後的語言，主語言子標籤']
+  text mediumtext [not null, note: '第一次加入時畫面上的文字']
+  translation mediumtext [null, note: '單字或片語的翻譯；沒有翻譯時為空']
+  translation_language varchar(255) [null, note: '翻譯的完整語言標籤；沒有翻譯或不知道時為空']
+  type vocabulary_type [not null, note: '單字或片語']
+  status vocabulary_status [not null, note: '記憶中或已熟練']
+  match_key mediumtext [not null, note: '正規化後的文字，用於判定同一筆與搜尋']
+  match_key_hash binary(32) [not null, note: '比對鍵的 SHA-256']
+  created_at datetime(6) [not null, note: '第一次加入的時間']
+  updated_at datetime(6) [not null, note: '最近一次加入、再次加入或切換狀態的時間；修改翻譯不更新']
+
+  indexes {
+    (language, match_key_hash) [unique, name: 'uk_vocabulary_entries_language_key', note: '同一語言的比對鍵只有一筆，也供加入時找出既有的一筆']
+    (language, updated_at, id) [name: 'ix_vocabulary_entries_language_updated', note: '供一種語言的列表與搜尋由新到舊分頁']
+    (language, status, updated_at, id) [name: 'ix_vocabulary_entries_language_status', note: '供依語言與狀態篩選的分頁與詞彙量']
+  }
+
+  Note: '''
+    單字庫的每一個單字或片語與它的翻譯；不存放解釋。
+    match_key_hash 是由資料庫依 match_key 計算的儲存產生欄位，不由程式寫入。
+    CHECK ck_vocabulary_entries_no_translation：translation 為空時，translation_language 必須為空。
+  '''
+}
+
+Table example_sentences {
+  id bigint [pk, increment, note: '例句的識別，由小到大為加入順序']
+  entry_id bigint [not null, note: '所屬的單字庫項目']
+  original mediumtext [not null, note: '例句原文']
+  original_hash binary(32) [not null, note: '例句原文的 SHA-256']
+  created_at datetime(6) [not null, note: '加入時間']
+
+  indexes {
+    (entry_id, original_hash) [unique, name: 'uk_example_sentences_entry_original', note: '同一項目的例句原文不重複，也供取得項目的例句']
+  }
+
+  Note: '''
+    單字庫項目的來源句，只存原文。
+    original_hash 是由資料庫依 original 計算的儲存產生欄位，不由程式寫入。
+  '''
+}
+
+Ref fk_example_sentences_entry_id: example_sentences.entry_id > vocabulary_entries.id [delete: cascade]

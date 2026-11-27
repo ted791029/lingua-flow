@@ -1,0 +1,9 @@
+type: object
+description: AI 依原句寫的解釋
+required:
+  - explanation
+properties:
+  explanation:
+    type: string
+    minLength: 1
+    description: 以母語寫的解釋，純文字

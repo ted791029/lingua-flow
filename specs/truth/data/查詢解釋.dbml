@@ -1,0 +1,22 @@
+Table dictionary_entries {
+  id bigint [pk, increment, note: '解釋的識別，由小到大為辭典的順序']
+  language varchar(3) [not null, note: '詞的語言，主語言子標籤']
+  match_key varchar(512) [not null, note: '詞正規化後的文字，規則與單字庫的比對鍵相同']
+  phonetic varchar(512) [null, note: '詞的音標；辭典沒有標示時為空']
+  part_of_speech varchar(255) [null, note: '這一項解釋的詞性；辭典沒有標示時為空']
+  definition text [not null, note: '這一項解釋，臺灣繁體中文，不含詞性與音標']
+
+  indexes {
+    (language, match_key, id) [name: 'ix_dictionary_entries_lookup', note: '供查詢一個詞的解釋並依辭典的順序排列']
+  }
+
+  Note: '英文與日文辭典，一項解釋一列；位於 schema linguaflow_dict。'
+}
+
+Table dictionary_inflections {
+  language varchar(3) [pk, note: '詞的語言，主語言子標籤']
+  match_key varchar(512) [pk, note: '變化後的詞正規化後的文字，規則與單字庫的比對鍵相同']
+  lemma varchar(512) [not null, note: '原形']
+
+  Note: '辭典收錄的詞形變化與它的原形；位於 schema linguaflow_dict。'
+}

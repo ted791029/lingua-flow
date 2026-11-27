@@ -1,0 +1,7 @@
+type: string
+pattern: '^[a-z]{2,3}$'
+description: 歸類後的語言，BCP 47 的主語言子標籤
+examples:
+  - en
+  - ja
+  - zh

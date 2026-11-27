@@ -1,0 +1,38 @@
+type: object
+description: 所有操作共用的錯誤回應；message 為繁體中文，畫面的文案由呼叫方依 code 決定
+required:
+  - code
+  - message
+properties:
+  code:
+    type: string
+    enum:
+      - invalid_request
+      - blank_translation
+      - language_conflict
+      - not_learning_language
+      - entry_not_found
+      - ai_explanation_failed
+      - forbidden_origin
+      - internal_error
+    description: 錯誤的種類，供呼叫方分辨，不顯示在畫面
+  message:
+    type: string
+    description: 發生什麼事與可以怎麼做
+examples:
+  - code: invalid_request
+    message: 送出的內容不正確。請重新整理頁面後再試一次。
+  - code: blank_translation
+    message: 翻譯不能是空白。請輸入翻譯後再儲存。
+  - code: language_conflict
+    message: 學習語言不能與母語相同。請選擇其他語言。
+  - code: not_learning_language
+    message: 這個語言已不是學習語言。請重新整理頁面後再試一次。
+  - code: entry_not_found
+    message: 這筆內容已從單字庫刪除。請重新整理頁面。
+  - code: ai_explanation_failed
+    message: AI 解釋失敗。AI 沒有回應或暫時無法使用，請再試一次。
+  - code: forbidden_origin
+    message: 只能從這台電腦上的 LinguaFlow 網站或插件使用。
+  - code: internal_error
+    message: LinguaFlow 服務發生錯誤。請稍後再試一次。

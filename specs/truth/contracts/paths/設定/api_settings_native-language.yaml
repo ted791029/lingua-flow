@@ -1,0 +1,53 @@
+put:
+  tags:
+    - 設定
+  summary: 更改母語
+  operationId: setNativeLanguage
+  description: 更改母語並回傳更改後的設定。
+  x-inner-needs:
+    data:
+      - name: settings
+        access: write
+    files: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - nativeLanguage
+          properties:
+            nativeLanguage:
+              $ref: ../../components/schemas/LanguageTag.yaml
+  responses:
+    '200':
+      description: 更改後的設定
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Settings.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '409':
+      description: 與當前學習語言是同一種語言，母語未更改（code 為 language_conflict）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤，資料維持操作前的內容（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

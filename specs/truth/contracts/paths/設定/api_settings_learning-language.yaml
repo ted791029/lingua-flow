@@ -1,0 +1,54 @@
+put:
+  tags:
+    - 設定
+  summary: 選擇或切換當前學習語言
+  operationId: setLearningLanguage
+  description: 把當前學習語言設為指定的語言並回傳更改後的設定；已經是當前學習語言時設定不變，同樣回應成功。
+  x-inner-needs:
+    data:
+      - name: settings
+        access: write
+    files: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - learningLanguage
+          properties:
+            learningLanguage:
+              $ref: ../../components/schemas/LanguageTag.yaml
+              description: 要設為當前學習語言的語言；網站送出主語言子標籤，中文為 zh
+  responses:
+    '200':
+      description: 更改後的設定
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Settings.yaml
+    '400':
+      description: 送出的內容不合格，設定未更改（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '409':
+      description: 與母語是同一種語言，當前學習語言未更改（code 為 language_conflict）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤，資料維持操作前的內容（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

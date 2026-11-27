@@ -1,0 +1,10 @@
+type: object
+description: 當前學習語言的整份單字庫
+required:
+  - items
+properties:
+  items:
+    type: array
+    description: 當前學習語言的全部單字庫項目；沒有或尚未選擇學習語言時為空陣列
+    items:
+      $ref: ./VocabularyEntry.yaml

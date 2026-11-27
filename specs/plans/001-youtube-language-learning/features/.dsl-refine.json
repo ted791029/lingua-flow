@@ -1,0 +1,1164 @@
+{
+  "generated_at": "2026-11-27T13:55:54+00:00",
+  "acceptance": {
+    "AC-10": {
+      "hash": "e67acc2d293a557ff2c64544fc214aa4a13d7a1b977bf4b1a656bad3a46ef5aa",
+      "text": "    Example: AC-10 以記憶中加入 apple、切換為已熟練，再從另一句以記憶中再次加入 Apple\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      # 預設值：英文辭典中 \"apple\" 的第一個意思是「蘋果」\n      Then 解釋面板在加入的操作旁顯示將存的翻譯 \"蘋果\"\n      And 解釋面板不能修改將存的翻譯\n      When 以 \"記憶中\" 加入單字庫\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 記憶中 |\n      When 切換狀態為 \"已熟練\"\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 已熟練 |\n      When 關閉解釋面板\n      And 影片播放到句子 \"Apple pie is great.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"Apple\"\n      Then 解釋面板顯示單字庫中的狀態 \"已熟練\"\n      When 以 \"記憶中\" 再次加入\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | Apple | 記憶中 |\n      When 開啟網站的單字庫\n      # 預設值：例句依加入時間由舊到新，每句分行顯示；同一筆的第 2 句起，原文、翻譯與狀態欄留白\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n        |       |      |        | Apple pie is great.          |\n",
+      "groups": 6
+    },
+    "AC-11": {
+      "hash": "4ec492c3da4424dd834724459c1154b773fd159c6c63f3ebf50773c15ccb9405",
+      "text": "    Example: AC-11 以記憶中加入片語 call it a day，再以已熟練加入同一句的單字 day\n      When 影片播放到句子 \"Let's call it a day.\"\n      And 滑鼠移到插件字幕上\n      And 選取片語 \"call it a day\"\n      And 以 \"記憶中\" 加入單字庫\n      And 點選單字 \"day\"\n      And 以 \"已熟練\" 加入單字庫\n      Then 插件字幕標示下列內容：\n        | 文字          | 狀態   |\n        | call it a day | 記憶中 |\n        | day           | 已熟練 |\n      When 關閉解釋面板\n      And 重新整理影片頁\n      And 影片播放到句子 \"Let's call it a day.\"\n      Then 插件字幕標示下列內容：\n        | 文字          | 狀態   |\n        | call it a day | 記憶中 |\n        | day           | 已熟練 |\n",
+      "groups": 2
+    },
+    "AC-12": {
+      "hash": "2cf4ed53b6d9a10b1fa22273529bcac90dc873d388aaa5d2ad9681c4742507c8",
+      "text": "    Example: AC-12 在法文字幕點選單字，再把字幕切換為自動翻譯的英文點選單字\n      # 預設值：影片 \"Bonjour Paris\" 的 YouTube 字幕已打開並選擇法文，其中一句是 \"J'aime ce café.\"，自動翻譯成英文為 \"I like this coffee.\"；法文沒有辭典，\"café\" 的機器翻譯是「咖啡」\n      When 開啟影片 \"Bonjour Paris\"\n      And 影片播放到句子 \"J'aime ce café.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"café\"\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容               |\n        | 選取的內容 | café               |\n        | 原句       | J'aime ce café.    |\n        | 機器翻譯   | 咖啡               |\n        | 翻譯的標示 | 機器翻譯，僅供參考 |\n      And 解釋面板不能加入單字庫，並說明 \"法文不是學習語言\"\n      When 關閉解釋面板\n      And 把 YouTube 字幕切換為 \"英文（自動翻譯）\"\n      And 影片播放到句子 \"I like this coffee.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"like\"\n      Then 解釋面板不能加入單字庫，並說明 \"自動翻譯的字幕不能加入單字\"",
+      "groups": 2
+    },
+    "AC-16": {
+      "hash": "286bd2c2fa4cdbc06f256a821744c9d71f800ea3455a2238aabaaee526512773",
+      "text": "    Example: AC-16 英文原音的影片看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘、切換日文字幕看 5 分鐘，把當前學習語言切換為日文後看日文原音影片的日文字幕 5 分鐘\n      # 預設值：影片 \"Morning Talk\" 是英文原音\n      Given 開啟影片 \"Morning Talk\"\n      And 打開插件開關\n      When 影片播放 10 分鐘\n      And 滑鼠停在插件字幕上 2 分鐘\n      And 滑鼠移開插件字幕\n      And 把 YouTube 字幕切換為 \"日文\"\n      And 影片播放 5 分鐘\n      And 在網站選擇當前學習語言 \"日文\"\n      # 預設值：影片 \"Tokyo Walk\" 是日文原音，YouTube 字幕已打開並選擇日文\n      And 開啟影片 \"Tokyo Walk\"\n      And 影片播放 5 分鐘\n      And 開啟網站的統計頁\n      Then 統計頁的 \"每天\" 顯示今天的學習時間：\n        | 項目 | 時間   |\n        | 日文 | 5 分鐘 |\n      When 在網站選擇當前學習語言 \"英文\"\n      And 開啟網站的統計頁\n      Then 統計頁的 \"每天\" 顯示今天的學習時間：\n        | 項目 | 時間    |\n        | 英文 | 10 分鐘 |\n      When 把統計期間切換為 \"每週\"\n      Then 統計頁的 \"每週\" 顯示本週的學習時間：\n        | 項目 | 時間    |\n        | 英文 | 10 分鐘 |\n",
+      "groups": 3
+    },
+    "AC-17": {
+      "hash": "54e2aa1031431ba7940512947d7a380ddfc4227a9a236f01b37893c8d73db095",
+      "text": "    Example: AC-17 開關關閉、自動翻譯的字幕與非學習語言的字幕各播放 5 分鐘\n      Given 開啟影片 \"Morning Talk\"\n      When 影片播放 5 分鐘\n      And 把 YouTube 字幕切換為 \"英文（自動翻譯）\"\n      And 打開插件開關\n      And 影片播放 5 分鐘\n      # 預設值：影片 \"Bonjour Paris\" 的 YouTube 字幕已打開並選擇法文，法文不是學習語言\n      And 開啟影片 \"Bonjour Paris\"\n      And 影片播放 5 分鐘\n      And 開啟網站的統計頁\n      Then 統計頁的 \"每天\" 顯示今天的學習時間：\n        | 項目 | 時間   |\n        | 英文 | 0 分鐘 |\n      And 統計頁顯示 \"這段期間沒有學習紀錄\"\n",
+      "groups": 1
+    },
+    "AC-18": {
+      "hash": "48de144c336831171107ff76605e232fb46280b810802b6e7789495d9cb7c304",
+      "text": "    Example: AC-18 LinguaFlow 服務無法連線時看英文字幕 10 分鐘，之後恢復連線\n      # 預設值：影片 \"Morning Talk\" 是英文原音\n      Given LinguaFlow 服務無法連線\n      When 開啟影片 \"Morning Talk\"\n      And 打開插件開關\n      Then 畫面提示 \"LinguaFlow 服務未啟動\"\n      When 影片播放 10 分鐘\n      And 使用者暫停影片\n      And LinguaFlow 服務恢復連線\n      And 等待 1 分鐘\n      And 開啟網站的統計頁\n      Then 統計頁的 \"每天\" 顯示今天的學習時間：\n        | 項目 | 時間    |\n        | 英文 | 10 分鐘 |",
+      "groups": 2
+    },
+    "AC-07": {
+      "hash": "c91684c39d84d4da2c70622a4dbac8c8cddc2dc38ce842cd692c3ed93146ad40",
+      "text": "    Example: AC-07 點選英文單字 apple，請 AI 解釋後把滑鼠移到別處再關閉面板\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容                         |\n        | 選取的內容 | apple                        |\n        | 原句       | I ate an apple this morning. |\n        | 辭典解釋   | 蘋果                         |\n      And 解釋面板沒有 AI 解釋\n      When 請 AI 解釋\n      Then 解釋面板顯示 AI 依原句寫的 \"繁體中文\" 解釋\n      When 滑鼠移到插件字幕與解釋面板以外\n      Then 影片為 \"暫停中\"\n      And 解釋面板維持開啟\n      When 關閉解釋面板\n      Then 影片為 \"播放中\"\n",
+      "groups": 4
+    },
+    "AC-08": {
+      "hash": "1f0ce1d24dc0574c1d1e63212169ab6f9f33a7616acf99a6836166f90f4e4dd6",
+      "text": "    Example: AC-08 選取辭典沒有收錄的片語 long story short，AI 暫時無法使用時請 AI 解釋\n      # 預設值：影片 \"Morning Talk\" 的英文字幕另有一句 \"So long story short, we stayed home.\"\n      Given AI 解釋暫時無法使用\n      When 影片播放到句子 \"So long story short, we stayed home.\"\n      And 滑鼠移到插件字幕上\n      And 選取片語 \"long story short\"\n      # 預設值：片語 \"long story short\" 單獨的機器翻譯是「長話短說」\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容                                 |\n        | 選取的內容 | long story short                     |\n        | 原句       | So long story short, we stayed home. |\n        | 辭典解釋   | 辭典沒有收錄                         |\n        | 機器翻譯   | 長話短說                             |\n        | 翻譯的標示 | 機器翻譯，僅供參考                   |\n      And 解釋面板沒有 AI 解釋\n      When 請 AI 解釋\n      Then 解釋面板提示 \"AI 解釋失敗\"\n      And 解釋面板仍顯示機器翻譯 \"長話短說\"\n      When AI 解釋恢復可用\n      And 重試 AI 解釋\n      Then 解釋面板顯示 AI 依原句寫的 \"繁體中文\" 解釋\n",
+      "groups": 3
+    },
+    "AC-09": {
+      "hash": "12d82aad478a3dc571fc3761a420362c188313d18c56cda09071610310839bb3",
+      "text": "    Example: AC-09 在日文字幕點選動詞 行きました\n      When 把 YouTube 字幕切換為 \"日文\"\n      And 影片播放到句子 \"映画を見に行きました。\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"行きました\"\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容                   |\n        | 選取的內容 | 行きました             |\n        | 原句       | 映画を見に行きました。 |\n        | 原形       | 行く                   |\n        | 辭典解釋   | 去                     |\n",
+      "groups": 1
+    },
+    "AC-22": {
+      "hash": "7c665b6958436f188a1d23c141a84fe2cb1595bc4c38652100c0154567aedb26",
+      "text": "    Example: AC-22 開著 apple 的解釋面板時換到影片 Tokyo Walk\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 開啟影片 \"Tokyo Walk\"\n      Then 解釋面板已關閉",
+      "groups": 1
+    },
+    "AC-04": {
+      "hash": "668b3e6b6dcbe9150d132d59b8fb7a88cb584a9b550017cdf991222df6773af2",
+      "text": "    Example: AC-04 滑鼠移到字幕上再移開，第二次移到字幕上時關閉開關\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      Then 影片為 \"暫停中\"\n      And 插件字幕顯示下列內容：\n        | 原文                         | 翻譯                     |\n        | I ate an apple this morning. | 我今天早上吃了一顆蘋果。 |\n      When 滑鼠移開插件字幕\n      Then 影片為 \"播放中\"\n      When 滑鼠移到插件字幕上\n      And 關閉插件開關\n      Then 影片為 \"播放中\"\n      And 畫面只顯示 YouTube 原本的字幕\n",
+      "groups": 3
+    },
+    "AC-05": {
+      "hash": "b650ecd3430e24fa0df4dd52a16178e03b58d0c7f17c29a629a0f4988aad8848",
+      "text": "    Example: AC-05 使用者先暫停影片，再把滑鼠移到字幕上後移開\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 使用者暫停影片\n      And 滑鼠移到插件字幕上\n      Then 影片為 \"暫停中\"\n      When 滑鼠移開插件字幕\n      Then 影片為 \"暫停中\"\n",
+      "groups": 2
+    },
+    "AC-06": {
+      "hash": "f8d9229fed5be4cbf153a6f6414b7de8b00d912222b8c5846b38a04c184358ee",
+      "text": "    Example: AC-06 滑鼠停在字幕上時使用者手動播放，之後移開再移入\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 使用者播放影片\n      And 影片播放到句子 \"Apple pie is great.\"\n      Then 影片為 \"播放中\"\n      When 滑鼠移開插件字幕\n      And 滑鼠移到插件字幕上\n      Then 影片為 \"暫停中\"",
+      "groups": 2
+    },
+    "AC-13": {
+      "hash": "821bfd6b8b8a47e8be4bfc9645ac6528c0fa584660ec912b81b7afc9e4bd8d05",
+      "text": "    Example: AC-13 篩選記憶中並搜尋 app，把 apple 改為已熟練後回到影片\n      When 開啟網站的單字庫\n      And 篩選狀態 \"記憶中\"\n      Then 單字庫列出下列項目：\n        | 原文          | 翻譯         | 狀態   | 例句                         |\n        | apple         | 蘋果         | 記憶中 | I ate an apple this morning. |\n        | call it a day | 今天到此為止 | 記憶中 | Let's call it a day.         |\n      When 搜尋 \"app\"\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n      When 在單字庫把 \"apple\" 切換為 \"已熟練\"\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 已熟練 | I ate an apple this morning. |\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 已熟練 |\n",
+      "groups": 4
+    },
+    "AC-14": {
+      "hash": "c4b8784363fc0c34b4f25b55f6fe051f329269ade6feb717f3a926764f53a431",
+      "text": "    Example: AC-14 刪除 apple 時先取消，再次刪除並確認後回到影片\n      When 開啟網站的單字庫\n      And 搜尋 \"apple\"\n      And 刪除單字庫項目 \"apple\"\n      And 取消刪除\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n      When 刪除單字庫項目 \"apple\"\n      And 確認刪除\n      Then 單字庫顯示 \"沒有符合的單字\"\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕沒有標示 \"apple\"\n",
+      "groups": 3
+    },
+    "AC-15": {
+      "hash": "cec4341112480cc7fa10243db909a78da9cc80783c7370282111702759f93ef6",
+      "text": "    Example: AC-15 把 apple 的翻譯改為蘋果；蘋果樹後，查看 apple 的解釋並依例句請 AI 解釋\n      When 開啟網站的單字庫\n      And 把 \"apple\" 的翻譯改為 \"蘋果；蘋果樹\"\n      Then 單字庫項目 \"apple\" 顯示下列內容：\n        | 原文  | 翻譯         | 狀態   | 例句                         |\n        | apple | 蘋果；蘋果樹 | 記憶中 | I ate an apple this morning. |\n      When 在單字庫查看 \"apple\" 的解釋\n      Then 單字庫顯示辭典解釋 \"蘋果\"\n      When 在單字庫依例句 \"I ate an apple this morning.\" 請 AI 解釋\n      Then 單字庫顯示 AI 依例句寫的 \"繁體中文\" 解釋\n",
+      "groups": 3
+    },
+    "AC-21": {
+      "hash": "afc32eddb5abd2ec36d9edb08062baad2e58d60f515f89ff5b6fa8c93b0b269c",
+      "text": "    Example: AC-21 把 apple 的翻譯改成空白\n      When 開啟網站的單字庫\n      And 把 \"apple\" 的翻譯改為 \"\"\n      Then 單字庫顯示 \"翻譯不能是空白\"\n      And 單字庫項目 \"apple\" 顯示下列內容：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n",
+      "groups": 1
+    },
+    "AC-24": {
+      "hash": "12620bbbb9bb184a25357864909c3f841a406712f7084b1898fd926176d21b89",
+      "text": "    Example: AC-24 修改較早加入的 call it a day 的翻譯後，篩選記憶中\n      When 開啟網站的單字庫\n      And 把 \"call it a day\" 的翻譯改為 \"今天就做到這裡吧\"\n      And 篩選狀態 \"記憶中\"\n      Then 單字庫列出下列項目：\n        | 原文          | 翻譯             | 狀態   | 例句                         |\n        | apple         | 蘋果             | 記憶中 | I ate an apple this morning. |\n        | call it a day | 今天就做到這裡吧 | 記憶中 | Let's call it a day.         |",
+      "groups": 1
+    },
+    "AC-25": {
+      "hash": "9741375b1f876454ae736ffd4bd5eac6608331def1cea06e9d89148778579ec2",
+      "text": "    Example: AC-25 尚未選擇學習語言時點選 apple 並開啟單字庫與統計頁，再到設定先選中文、後選英文並加入 apple\n      # 預設值：母語是繁體中文，尚未選擇學習語言，單字庫與學習紀錄都是空的，插件開關已打開\n      # 預設值：正在播放影片 \"Morning Talk\"，YouTube 字幕已打開並選擇英文；英文依序為 \"I ate an apple this morning.\"、\"Apple pie is great.\"、\"Let's call it a day.\"，另有日文 \"映画を見に行きました。\"\n      Given 系統處於 \"尚未選擇學習語言\"\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容                         |\n        | 選取的內容 | apple                        |\n        | 原句       | I ate an apple this morning. |\n        | 辭典解釋   | 蘋果                         |\n      And 解釋面板不能加入單字庫，並說明 \"請先到網站選擇學習語言\"\n      When 關閉解釋面板\n      And 開啟網站的單字庫\n      Then 單字庫顯示 \"請先選擇學習語言\" 與前往設定的操作\n      When 開啟網站的統計頁\n      Then 統計頁的學習時間與詞彙量都顯示 \"請先選擇學習語言\" 與前往設定的操作\n      When 從 \"請先選擇學習語言\" 的提示前往設定\n      And 在網站選擇當前學習語言 \"中文\"\n      Then 設定頁顯示 \"學習語言不能與母語相同\"\n      And 設定頁仍未選擇當前學習語言\n      When 在網站選擇當前學習語言 \"英文\"\n      And 重新整理影片頁\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 以 \"記憶中\" 加入單字庫\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 記憶中 |\n",
+      "groups": 5
+    },
+    "AC-26": {
+      "hash": "4e847773d559653ac7d60f890e024f59a76023b3e017f547617e85cc6d3bf6bf",
+      "text": "    Example: AC-26 把當前學習語言切換為日文後開啟單字庫與英文影片，再切換回英文\n      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開\n      # 預設值：單字庫有英文 \"home\"（已熟練，翻譯「家」，例句 \"So long story short, we stayed home.\"）、英文片語 \"call it a day\"（記憶中，翻譯「今天到此為止」，例句 \"Let's call it a day.\"）、英文 \"apple\"（記憶中，翻譯「蘋果」，例句 \"I ate an apple this morning.\"）、日文 \"行きました\"（記憶中，翻譯「去」，例句 \"映画を見に行きました。\"）；英文依 \"home\"、\"call it a day\"、\"apple\" 的順序加入\n      # 預設值：影片 \"Morning Talk\" 的 YouTube 字幕已打開並選擇英文，其中一句是 \"I ate an apple this morning.\"\n      Given 系統處於 \"已有單字\"\n      When 在網站選擇當前學習語言 \"日文\"\n      And 開啟網站的單字庫\n      Then 單字庫列出下列項目：\n        | 原文       | 翻譯 | 狀態   | 例句                   |\n        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕沒有標示 \"apple\"\n      When 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      Then 解釋面板不能加入單字庫，並說明 \"英文不是學習語言\"\n      When 關閉解釋面板\n      And 在網站選擇當前學習語言 \"英文\"\n      And 重新整理影片頁\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 記憶中 |",
+      "groups": 4
+    },
+    "AC-19": {
+      "hash": "300c480550cddd689ef817702a02e701ad81898c8edc24467bc9d13fc1611fc9",
+      "text": "    Example: AC-19 查看英文的詞彙量，刪除 home 後再次查看\n      When 開啟網站的統計頁\n      Then 統計頁顯示下列詞彙量：\n        | 語言 | 總數 | 已熟練 | 記憶中 |\n        | 英文 | 3    | 1      | 2      |\n      When 開啟網站的單字庫\n      And 刪除單字庫項目 \"home\"\n      And 確認刪除\n      And 開啟網站的統計頁\n      Then 統計頁顯示下列詞彙量：\n        | 語言 | 總數 | 已熟練 | 記憶中 |\n        | 英文 | 2    | 0      | 2      |\n",
+      "groups": 2
+    },
+    "AC-20": {
+      "hash": "3907616e8f81e093e6184f5fca5e5d4709357ccf7f2b46a262344407b96d5d6d",
+      "text": "    Example: AC-20 把當前學習語言切換為法文後查看詞彙量，再切換回英文\n      When 在網站選擇當前學習語言 \"法文\"\n      And 開啟網站的統計頁\n      Then 統計頁顯示下列詞彙量：\n        | 語言 | 總數 | 已熟練 | 記憶中 |\n        | 法文 | 0    | 0      | 0      |\n      When 在網站選擇當前學習語言 \"英文\"\n      And 開啟網站的統計頁\n      Then 統計頁顯示下列詞彙量：\n        | 語言 | 總數 | 已熟練 | 記憶中 |\n        | 英文 | 3    | 1      | 2      |",
+      "groups": 2
+    },
+    "AC-01": {
+      "hash": "42d89949e75eae62b43144667c09884a578aa83003ed07a1e1acc20d2c8f1cba",
+      "text": "    Example: AC-01 第一次使用時依序打開開關、把字幕切換為日文、關閉開關\n      When 開啟影片 \"Morning Talk\"\n      Then 插件開關為 \"關閉\"\n      And 畫面只顯示 YouTube 原本的字幕\n      When 打開插件開關\n      # 預設值：這一句在 YouTube 分成 \"I ate an apple\" 與 \"this morning.\" 連續兩段\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕顯示下列內容：\n        | 原文                         | 翻譯                     |\n        | I ate an apple this morning. | 我今天早上吃了一顆蘋果。 |\n      And 畫面不顯示 YouTube 原本的字幕\n      When 把 YouTube 字幕切換為 \"日文\"\n      And 影片播放到句子 \"映画を見に行きました。\"\n      Then 插件字幕顯示下列內容：\n        | 原文                   | 翻譯           |\n        | 映画を見に行きました。 | 我去看電影了。 |\n      When 關閉插件開關\n      Then 畫面只顯示 YouTube 原本的字幕\n",
+      "groups": 4
+    },
+    "AC-02": {
+      "hash": "f4e7ba86d1bf56b80ffce52b991fe564f4a087447afd8d1cd68baa692e18a3f4",
+      "text": "    Example: AC-02 打開開關後重新開啟瀏覽器，再把母語改為韓文\n      Given 開啟影片 \"Morning Talk\"\n      And 打開插件開關\n      When 重新開啟瀏覽器\n      And 開啟影片 \"Morning Talk\"\n      Then 插件開關為 \"開啟\"\n      When 在網站把母語改為 \"韓文\"\n      And 重新整理影片頁\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕的翻譯語言為 \"韓文\"\n",
+      "groups": 2
+    },
+    "AC-03": {
+      "hash": "761ff35fe511219a2f05b13ed7161506733ca69c19bf375171e34f52cd2edab6",
+      "text": "    Example: AC-03 開關開啟時關閉再打開 YouTube 字幕，接著換到沒有字幕內容的影片\n      Given 開啟影片 \"Morning Talk\"\n      And 打開插件開關\n      When 關閉 YouTube 字幕\n      Then 畫面提示 \"請開啟 YouTube 字幕\"\n      And 影片為 \"播放中\"\n      When 打開 YouTube 字幕\n      And 影片播放到句子 \"Apple pie is great.\"\n      Then 插件字幕顯示下列內容：\n        | 原文                | 翻譯           |\n        | Apple pie is great. | 蘋果派很好吃。 |\n      # 預設值：影片 \"Silent Walk\" 的 YouTube 字幕已打開，但沒有字幕內容\n      When 開啟影片 \"Silent Walk\"\n      Then 畫面提示 \"這部影片目前沒有字幕內容\"\n      And 影片為 \"播放中\"",
+      "groups": 3
+    }
+  },
+  "coverage": [
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "使用者從未操作過時，插件開關必須為關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "開關開啟時，插件字幕必須同時顯示原文與母語翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "開關開啟時，YouTube 原本的字幕不能顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "開關的狀態必須在重新開啟瀏覽器後保留",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "雙語字幕.feature",
+      "rule": "插件取得的母語必須是網站上最新設定的母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "YouTube 字幕未打開時，必須提示開啟字幕",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "沒有字幕可讀取時，影片必須照常播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "字幕沒有內容時，必須提示影片沒有字幕內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "沒有字幕可讀取時，影片必須照常播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "滑鼠移到插件字幕上時，播放中的影片必須暫停",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "影片因滑鼠暫停時，插件字幕必須停留在該句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "滑鼠移開插件字幕時，由插件暫停的影片必須繼續播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "影片因滑鼠暫停時關閉開關，影片必須繼續播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "使用者暫停的影片，滑鼠移到字幕上時必須維持暫停",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "插件不能恢復由使用者暫停的影片",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "滑鼠停在字幕上時使用者手動播放後，插件不能再暫停影片",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "滑鼠離開後再次移入字幕時，影片必須再次暫停",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "解釋面板不能自動顯示 AI 解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "查詢有收錄的單字時，必須回傳母語的辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "請 AI 解釋時，必須回傳依原句以母語寫的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "解釋面板開啟時，影片必須維持暫停",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "滑鼠移開時，解釋面板不能關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "關閉解釋面板且滑鼠不在字幕上時，影片必須繼續播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "辭典沒有收錄時，解釋面板必須顯示沒有收錄與標示過的機器翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "解釋面板不能自動顯示 AI 解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "查詢辭典沒有收錄的內容時，必須回覆沒有收錄",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "AI 解釋失敗時，解釋面板必須提示失敗",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "AI 解釋失敗時，解釋面板必須保留已顯示的機器翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "AI 服務失敗時，請 AI 解釋必須回覆失敗",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "請 AI 解釋時，必須回傳依原句以母語寫的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "點選日文動詞時，選取的內容必須包含它的詞尾變化",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "點選有詞形變化的單字時，解釋面板必須顯示原形與原形的辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "查詢有詞形變化的單字時，必須回傳原形與原形的辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-22",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "換到另一部影片時，解釋面板必須關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入前，解釋面板必須在加入的操作旁顯示將存的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "解釋面板不能修改將存的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入前，查詢辭典必須回傳加入時將存的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入單字庫後，插件字幕必須立即依狀態標示該單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入的單字必須以選擇的狀態存進單字庫",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "在解釋面板切換狀態後，插件字幕必須立即改為新狀態的標示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "切換狀態後，單字庫項目必須改為新的狀態",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "選取的內容已在單字庫時，解釋面板必須顯示它的狀態",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "再次加入後，插件字幕必須改為再次加入時選擇的狀態",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "5",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "再次加入已存在的單字時，必須更新為選擇的狀態",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "再次加入時必須多存一句例句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入的單字必須以將存的翻譯存進單字庫",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "6",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "6",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "再次加入時必須多存一句例句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "6",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入的單字必須以將存的翻譯存進單字庫",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "片語與單字的標示重疊時，兩者必須同時看得到",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入的單字必須以選擇的狀態存進單字庫",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "重新整理影片頁後，插件字幕必須依單字庫標示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "插件取得的整份單字庫必須是目前的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "沒有辭典的語言，解釋面板必須顯示標示過的機器翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "字幕語言不是學習語言時，解釋面板必須說明不能加入的原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "查詢沒有辭典的語言時，必須回覆沒有可用的辭典",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "自動翻譯的字幕，解釋面板必須說明不能加入的原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "以狀態篩選時，必須只列出符合的項目",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "以狀態篩選時，必須只列出符合的項目",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "搜尋時必須列出含有該文字的項目",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "搜尋時必須列出含有該文字的項目",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "在網站切換狀態後，項目必須以新的狀態留在目前的列表",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "切換狀態後，單字庫項目必須改為新的狀態",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "在網站更改的狀態必須在開啟影片後反映到插件字幕",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "插件取得的整份單字庫必須是目前的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "取消刪除時，單字庫不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "確認刪除後，該項目必須從單字庫移除",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "確認刪除後，該項目必須從單字庫移除",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "刪除的單字在插件字幕上不能再標色",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "插件取得的整份單字庫必須是目前的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "修改後的翻譯必須取代單字原本的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "修改後的翻譯必須取代單字原本的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "在單字庫查看解釋時，必須顯示母語的辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "查詢有收錄的單字時，必須回傳母語的辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "請 AI 解釋時，必須回傳依原句以母語寫的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-21",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "單字的翻譯不能改成空白",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-21",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "單字的翻譯不能改成空白",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-24",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "修改單字的翻譯不能改變單字庫的排列順序",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-24",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "修改單字的翻譯不能改變單字庫的排列順序",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "詞彙量.feature",
+      "rule": "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "詞彙量.feature",
+      "rule": "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "詞彙量.feature",
+      "rule": "詞彙量必須反映單字庫目前的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "詞彙量.feature",
+      "rule": "詞彙量必須反映單字庫目前的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "詞彙量.feature",
+      "rule": "詞彙量必須只顯示當前學習語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "詞彙量.feature",
+      "rule": "詞彙量必須只顯示當前學習語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "詞彙量.feature",
+      "rule": "切換回原本的學習語言後，詞彙量必須計入該語言保留的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "詞彙量.feature",
+      "rule": "切換回原本的學習語言後，詞彙量必須計入該語言保留的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "學習時間.feature",
+      "rule": "符合計時條件的播放時間必須依字幕語言計入",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "學習時間.feature",
+      "rule": "學習時間必須只加總當前學習語言的時間",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "學習時間.feature",
+      "rule": "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "學習時間.feature",
+      "rule": "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "學習時間.feature",
+      "rule": "切換統計期間時，必須顯示該期間的學習時間",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "學習時間.feature",
+      "rule": "學習時間必須只加總當前學習語言的時間",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-17",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "學習時間.feature",
+      "rule": "不符合計時條件的播放不能計入學習時間",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-17",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "學習時間.feature",
+      "rule": "沒有學習紀錄的期間，統計頁必須說明沒有紀錄",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-17",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "學習時間.feature",
+      "rule": "沒有紀錄的期間，必須回覆時間為零且沒有紀錄",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "學習時間.feature",
+      "rule": "服務無法連線時，打開開關必須提示服務未啟動",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "學習時間.feature",
+      "rule": "服務無法連線時的學習時間必須在恢復後補記",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "學習時間.feature",
+      "rule": "補送的學習時間必須計入觀看當天",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "尚未選擇學習語言時，解釋面板必須說明不能加入的原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "尚未選擇學習語言時，查詢辭典必須照常回傳辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "尚未選擇學習語言時，單字庫必須沒有任何項目",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "尚未選擇學習語言時，統計頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "尚未選擇學習語言時，詞彙量必須回覆沒有當前學習語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "學習語言不能與母語相同",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "學習語言不能與母語相同",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-25",
+      "group": "5",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "選擇當前學習語言後，必須能加入該語言的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-26",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "切換當前學習語言後，單字庫必須只列出新的學習語言的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-26",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "切換當前學習語言後，單字庫必須只列出新的學習語言的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-26",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "切換當前學習語言後，其他語言的單字在插件字幕上不能標色",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-26",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "切換當前學習語言後，插件取得的單字庫必須只有新的學習語言的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-26",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "字幕語言不是學習語言時，解釋面板必須說明不能加入的原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-26",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-26",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "切換回原本的學習語言後，插件取得的單字庫必須恢復該語言保留的單字",
+      "change": "ADD"
+    }
+  ]
+}

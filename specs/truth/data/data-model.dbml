@@ -1,0 +1,26 @@
+Project linguaflow {
+  Note: '''
+    # 資料模型
+
+    資料模型依模組分成 設定.dbml、單字庫.dbml、學習時間.dbml、查詢解釋.dbml 四個檔，由本檔匯入。
+    設定、單字庫與學習時間的資料表是使用者資料，放在 schema linguaflow；查詢解釋的資料表是辭典，放在同一個 MySQL 的 schema linguaflow_dict，與使用者資料沒有關聯，可整批重新匯入。
+    所有資料表的字元集為 utf8mb4、定序為 utf8mb4_bin。時間一律為 UTC，日期一律為使用者的當地日期。
+
+    ## 交易邊界
+
+    | 交易 | 範圍 | 失敗處理 |
+    |---|---|---|
+    | 加入單字或片語 | 插入 vocabulary_entries（含 translation、translation_language）與 example_sentences | 整筆回滾；uk_vocabulary_entries_language_key 擋下同一語言的重複內容 |
+    | 再次加入 | 更新 vocabulary_entries（status、updated_at）；插入 example_sentences；超出句數上限時刪除該項目最舊的 example_sentences | 整筆回滾，狀態與例句都維持原內容；uk_example_sentences_entry_original 擋下重複的例句 |
+    | 切換狀態 | 更新 vocabulary_entries（status、updated_at） | 整筆回滾 |
+    | 刪除單字庫項目 | 刪除 vocabulary_entries 列與它的 example_sentences | 整筆回滾，項目與例句都保留 |
+    | 修改單字的翻譯 | 更新 vocabulary_entries（translation、translation_language） | 整筆回滾，翻譯維持原內容 |
+    | 收下一批學習時間紀錄 | 插入多筆 study_time_records | 整批回滾；主鍵擋下已收下的紀錄 |
+    | 匯入一種語言的辭典 | 刪除該語言的 dictionary_entries 與 dictionary_inflections，再插入匯入檔的內容 | 整批回滾，保留匯入前的辭典 |
+  '''
+}
+
+reuse * from './設定'
+reuse * from './單字庫'
+reuse * from './學習時間'
+reuse * from './查詢解釋'

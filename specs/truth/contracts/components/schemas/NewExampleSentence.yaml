@@ -1,0 +1,9 @@
+type: object
+description: 加入時附上的例句，只有原文
+required:
+  - original
+properties:
+  original:
+    type: string
+    minLength: 1
+    description: 選取內容所在的原句

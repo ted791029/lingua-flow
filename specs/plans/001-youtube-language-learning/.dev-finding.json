@@ -1,0 +1,19 @@
+{
+ "confirmed": {
+  "AC-21": {
+   "digest": "3bf66334e6cadb51",
+   "replaces": [],
+   "confirmed_at": "2026-11-27T11:08:34+00:00"
+  },
+  "AC-22": {
+   "digest": "bc54653d58a3b180",
+   "replaces": [],
+   "confirmed_at": "2026-11-27T11:08:34+00:00"
+  },
+  "AC-24": {
+   "digest": "a10545d1054904c9",
+   "replaces": [],
+   "confirmed_at": "2026-11-27T11:08:34+00:00"
+  }
+ }
+}

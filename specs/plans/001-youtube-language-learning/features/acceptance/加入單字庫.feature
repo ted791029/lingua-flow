@@ -1,7 +1,7 @@
 Feature: 加入單字庫
 
   Background:
-    # 預設值：母語是繁體中文，學習語言是英文與日文，單字庫與學習紀錄都是空的，插件開關已打開
+    # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
     # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
     Given 系統處於 "觀看英文影片"
 
@@ -12,7 +12,10 @@ Feature: 加入單字庫
       When 影片播放到句子 "I ate an apple this morning."
       And 滑鼠移到插件字幕上
       And 點選單字 "apple"
-      And 以 "記憶中" 加入單字庫
+      # 預設值：英文辭典中 "apple" 的第一個意思是「蘋果」
+      Then 解釋面板在加入的操作旁顯示將存的翻譯 "蘋果"
+      And 解釋面板不能修改將存的翻譯
+      When 以 "記憶中" 加入單字庫
       Then 插件字幕標示下列內容：
         | 文字  | 狀態   |
         | apple | 記憶中 |
@@ -30,13 +33,11 @@ Feature: 加入單字庫
         | 文字  | 狀態   |
         | Apple | 記憶中 |
       When 開啟網站的單字庫
+      # 預設值：例句依加入時間由舊到新，每句分行顯示；同一筆的第 2 句起，原文、翻譯與狀態欄留白
       Then 單字庫列出下列項目：
-        | 單字或片語 | 語言 | 狀態   |
-        | apple      | 英文 | 記憶中 |
-      And 單字庫項目 "apple" 有下列例句：
-        | 原文                         | 翻譯                     | 標示     |
-        | I ate an apple this morning. | 我今天早上吃了一顆蘋果。 | 機器翻譯 |
-        | Apple pie is great.          | 蘋果派很好吃。           | 機器翻譯 |
+        | 原文  | 翻譯 | 狀態   | 例句                         |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
+        |       |      |        | Apple pie is great.          |
 
   Rule: 片語與單字的標示重疊時必須同時看得到
 

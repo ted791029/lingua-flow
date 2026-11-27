@@ -1,0 +1,64 @@
+get:
+  tags:
+    - 查詢解釋
+  summary: 查詢辭典
+  operationId: lookUpDictionary
+  description: 查詢單字或片語的母語辭典解釋，並帶出加入單字庫時將存的翻譯；沒有收錄與沒有可用的辭典都回應 200，以 result 分辨。
+  x-inner-needs:
+    data:
+      - name: dictionary_entries
+        access: read
+      - name: dictionary_inflections
+        access: read
+    files: []
+  parameters:
+    - name: text
+      in: query
+      required: true
+      description: 畫面上的文字
+      schema:
+        type: string
+        minLength: 1
+    - name: type
+      in: query
+      required: true
+      description: 文字的類型
+      schema:
+        $ref: ../../components/schemas/VocabularyType.yaml
+    - name: language
+      in: query
+      required: true
+      description: 文字的語言
+      schema:
+        $ref: ../../components/schemas/LanguageTag.yaml
+    - name: nativeLanguage
+      in: query
+      required: true
+      description: 解釋的語言
+      schema:
+        $ref: ../../components/schemas/LanguageTag.yaml
+  responses:
+    '200':
+      description: 查詢結果
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/DictionaryLookup.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

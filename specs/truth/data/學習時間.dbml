@@ -1,0 +1,16 @@
+Table study_time_records {
+  id binary(16) [pk, note: '紀錄的識別碼（UUID），由插件產生，用於去重']
+  language varchar(3) [not null, note: '歸類後的語言，主語言子標籤']
+  local_date date [not null, note: '觀看當天的當地日期']
+  started_at datetime(6) [not null, note: '這一筆的開始時間']
+  duration_ms bigint [not null, note: '計入的長度，單位為毫秒']
+
+  indexes {
+    (language, local_date, duration_ms) [name: 'ix_study_time_records_language_date', note: '供依語言與期間加總']
+  }
+
+  Note: '''
+    每一段計入的觀看時間；不存放影片。
+    CHECK ck_study_time_records_duration：duration_ms 至少為 1。
+  '''
+}

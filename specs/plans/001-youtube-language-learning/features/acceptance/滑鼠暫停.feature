@@ -1,7 +1,7 @@
 Feature: 滑鼠暫停
 
   Background:
-    # 預設值：母語是繁體中文，學習語言是英文與日文，單字庫與學習紀錄都是空的，插件開關已打開
+    # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
     # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
     Given 系統處於 "觀看英文影片"
 

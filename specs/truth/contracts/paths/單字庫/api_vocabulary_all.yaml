@@ -1,0 +1,32 @@
+get:
+  tags:
+    - 單字庫
+  summary: 取得整份單字庫
+  operationId: getAllVocabulary
+  description: 一次取得當前學習語言的整份單字庫，不分頁、不含例句，供插件標色與判斷是否已加入；尚未選擇學習語言時沒有項目。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: read
+      - name: settings
+        access: read
+    files: []
+  responses:
+    '200':
+      description: 整份單字庫
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/VocabularyList.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
