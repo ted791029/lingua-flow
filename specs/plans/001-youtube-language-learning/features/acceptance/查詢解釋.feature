@@ -76,3 +76,60 @@ Feature: 查詢解釋
       And 點選單字 "apple"
       And 開啟影片 "Tokyo Walk"
       Then 解釋面板已關閉
+
+  Rule: 母語不是繁體中文時必須以標示過的機器翻譯代替辭典解釋
+
+    # 開發發現：domain-design；`domain/ooa-linguaflow.md` 的 Q3（S21 重跑 1，使用者 2026-12-04 回答每本辭典另記解釋語言，目前英文與日文辭典都只以繁體中文解釋）；`spec.md` 的 FR-021 只寫字幕語言沒有可用的母語辭典時顯示機器翻譯，沒有寫哪些母語有可用的辭典
+    @開發發現
+    Example: AC-27 把母語改為韓文後，點選英文單字 apple
+      When 在網站把母語改為 "韓文"
+      And 重新整理影片頁
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      # 預設值：英文辭典只以繁體中文解釋；"apple" 單獨的韓文機器翻譯是「사과」
+      Then 解釋面板顯示下列內容：
+        | 項目       | 內容                         |
+        | 選取的內容 | apple                        |
+        | 原句       | I ate an apple this morning. |
+        | 機器翻譯   | 사과                         |
+        | 翻譯的標示 | 機器翻譯，僅供參考           |
+      And 解釋面板沒有辭典解釋
+
+  Rule: 母語是簡體中文時不能顯示繁體中文的辭典解釋，必須以標示過的機器翻譯代替
+
+    # 開發發現：domain-design；`domain/ooa-linguaflow.md` 的 Q3（S21 重跑 1，使用者 2026-12-04 回答繁體中文與簡體中文分開，母語是簡體中文時視為沒有可用的母語辭典）；`spec.md` 的 FR-021 沒有寫，假設段只寫母語可區分繁體與簡體中文
+    @開發發現
+    Example: AC-28 把母語改為簡體中文後，點選英文單字 apple
+      When 在網站把母語改為 "簡體中文"
+      And 重新整理影片頁
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      # 預設值：英文辭典只以繁體中文解釋；"apple" 單獨的簡體中文機器翻譯是「苹果」
+      Then 解釋面板顯示下列內容：
+        | 項目       | 內容                         |
+        | 選取的內容 | apple                        |
+        | 原句       | I ate an apple this morning. |
+        | 機器翻譯   | 苹果                         |
+        | 翻譯的標示 | 機器翻譯，僅供參考           |
+      And 解釋面板沒有辭典解釋
+
+  Rule: 沒有可用的母語辭典又無法機器翻譯時，必須提示無法翻譯並能請 AI 解釋
+
+    # 開發發現：domain-design；`domain/ooa-linguaflow.md` 的 Q4（S22 重跑 1，使用者 2026-12-04 回答沒有可用的母語辭典而無法機器翻譯時也顯示「無法翻譯這個內容」並提供請 AI 解釋）；`spec.md` 的 FR-022 只在辭典沒有收錄時寫這個提示，FR-021 沒有寫無法機器翻譯時的結果
+    @開發發現
+    Example: AC-29 機器翻譯暫時無法使用時，在法文字幕點選單字 café
+      Given 機器翻譯暫時無法使用
+      # 預設值：影片 "Bonjour Paris" 的 YouTube 字幕已打開並選擇法文，其中一句是 "J'aime ce café."；法文沒有辭典
+      When 開啟影片 "Bonjour Paris"
+      And 影片播放到句子 "J'aime ce café."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "café"
+      Then 解釋面板顯示下列內容：
+        | 項目       | 內容            |
+        | 選取的內容 | café            |
+        | 原句       | J'aime ce café. |
+      And 解釋面板提示 "無法翻譯這個內容"
+      When 請 AI 解釋
+      Then 解釋面板顯示 AI 依原句寫的 "繁體中文" 解釋

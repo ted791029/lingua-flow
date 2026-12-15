@@ -14,7 +14,13 @@
 | 資料庫的執行方式 | Docker Compose | 隨 Docker 29 | 001/R-01 |
 | 瀏覽器 | Chrome | 138 以上 | 001/R-01 |
 | 後端套件管理 | Maven | 3.9.11 | 001/R-01 |
-| 前端套件管理 | npm workspaces | 11 | 001/R-01、001/R-18 |
+| 前端套件管理 | npm workspaces（`core`、`extension`、`website`、`e2e`） | 11 | 001/R-01、001/R-18、001/R-20 |
+
+## 前端共用
+
+| 項目 | 技術 | 類型 | 版本 | 研究紀錄 |
+|------|------|------|------|----------|
+| 插件與網站共用的領域型別與用例 | `core`（本專案的 workspace，不依賴框架與瀏覽器 API，外部服務以 port 定義） | 套件 | workspace:* | 001/R-18、001/R-20 |
 
 ## 插件
 
@@ -61,13 +67,17 @@
 | 資料存取 | `org.springframework.boot:spring-boot-starter-data-jpa` | 套件 | 3.4.1 | 001/R-02、001/R-03 |
 | 資料庫驅動 | `com.mysql:mysql-connector-j` | 套件 | 9.1.0 | 001/R-02 |
 | 資料庫遷移 | `org.flywaydb:flyway-mysql` | 套件 | 10.20.1 | 001/R-02、001/R-03 |
-| 交易 | Spring 宣告式交易 | 內建 | — | 001/R-03 |
+| 交易 | Spring 宣告式交易 | 內建 | — | 001/R-03、001/R-20 |
+| 領域物件與 JPA 實體的轉換 | 在 adapter 手寫的轉換 | 自行實作 | — | 001/R-20 |
+| 唯讀查詢 | 以 `JdbcTemplate` 直接查出畫面欄位的唯讀 port | 自行實作 | — | 001/R-20 |
 | 單字與例句的唯一判定 | 正規化比對鍵與原文雜湊的唯一索引 | 自行實作 | — | 001/R-04 |
 | 語言歸類 | 以 BCP 47 主語言子標籤歸類 | 自行實作 | — | 001/R-04 |
-| 辭典匯入 | 串流讀取 ECDICT 與中文維基詞典並批次寫入的一次性命令 | 自行實作 | — | 001/R-05 |
+| 辭典匯入 | 串流讀取 ECDICT 與中文維基詞典（日文含 `ruby` 的讀音）並批次寫入的一次性命令 | 自行實作 | — | 001/R-05 |
 | 簡體轉臺灣繁體 | `com.github.houbb:opencc4j` | 套件 | 1.14.0 | 001/R-02、001/R-05 |
 | 英文原形 | 依 ECDICT 的詞形變化欄位取得原形 | 自行實作 | — | 001/R-06 |
-| 日文原形 | `com.atilika.kuromoji:kuromoji-ipadic` | 套件 | 0.9.0 | 001/R-02、001/R-06 |
+| 日文原形與讀音 | `com.atilika.kuromoji:kuromoji-ipadic` | 套件 | 0.9.0 | 001/R-02、001/R-06、001/R-21 |
+| 原形的保存 | 加入單字庫時記下原形，網站以記下的原形查詢 | 自行實作 | — | 001/R-06 |
+| 單字庫的排列 | 加入時決定的排列鍵（日文為平假名讀音），以二進位定序排序，取不到讀音的排在最後 | 自行實作 | — | 001/R-21 |
 | 單字庫的翻譯 | 取辭典的第一項解釋並截到第一個逗號或分號，查詢辭典與加入單字共用 | 自行實作 | — | 001/R-19 |
 | AI 解釋 | `com.anthropic:anthropic-java`（Claude API） | 套件 | 3.14.0 | 001/R-02、001/R-07 |
 | 學習時間去重 | 以紀錄識別碼的唯一索引略過重送 | 自行實作 | — | 001/R-13 |
@@ -90,6 +100,8 @@
 | 測試套件入口 | `org.junit.platform:junit-platform-suite` | 套件 | 1.11.4 | 001/R-17 |
 | 後端測試支援 | `org.springframework.boot:spring-boot-starter-test` | 套件 | 3.4.1 | 001/R-17 |
 | 效能量測 | Playwright 量測腳本 | 自行實作 | — | 001/R-17 |
+| 後端架構測試 | `com.tngtech.archunit:archunit` | 套件 | 1.5.1 | 001/R-20 |
+| 前端架構測試 | `eslint` 內建的 `no-restricted-imports` 與 `no-restricted-globals` | 內建 | — | 001/R-20 |
 
 ## 開發工具
 
@@ -111,10 +123,11 @@
 | `backend` | parent | `org.springframework.boot:spring-boot-starter-parent@3.4.1` |
 | `backend` | compile | `org.springframework.boot:spring-boot-starter-web@3.4.1`、`org.springframework.boot:spring-boot-starter-validation@3.4.1`、`org.springframework.boot:spring-boot-starter-data-jpa@3.4.1`、`org.flywaydb:flyway-mysql@10.20.1`、`com.anthropic:anthropic-java@3.14.0`、`com.atilika.kuromoji:kuromoji-ipadic@0.9.0`、`com.github.houbb:opencc4j@1.14.0` |
 | `backend` | runtime | `com.mysql:mysql-connector-j@9.1.0` |
-| `backend` | test | `io.cucumber:cucumber-java@7.15.0`、`io.cucumber:cucumber-spring@7.15.0`、`io.cucumber:cucumber-junit-platform-engine@7.15.0`、`org.junit.platform:junit-platform-suite@1.11.4`、`org.springframework.boot:spring-boot-starter-test@3.4.1` |
-| `extension` | dependencies | `react@^19.3.1`、`react-dom@^19.3.1`、`@sglkc/kuromoji@^1.1.0` |
+| `backend` | test | `io.cucumber:cucumber-java@7.15.0`、`io.cucumber:cucumber-spring@7.15.0`、`io.cucumber:cucumber-junit-platform-engine@7.15.0`、`org.junit.platform:junit-platform-suite@1.11.4`、`org.springframework.boot:spring-boot-starter-test@3.4.1`、`com.tngtech.archunit:archunit@1.5.1` |
+| `core` | dependencies | — |
+| `extension` | dependencies | `core@workspace:*`、`react@^19.3.1`、`react-dom@^19.3.1`、`@sglkc/kuromoji@^1.1.0` |
 | `extension` | devDependencies | `wxt@^0.21.5`、`@wxt-dev/module-react@^1.2.2`、`@types/chrome@^0.3.8` |
-| `website` | dependencies | `react@^19.3.1`、`react-dom@^19.3.1`、`react-router@^8.5.3` |
+| `website` | dependencies | `core@workspace:*`、`react@^19.3.1`、`react-dom@^19.3.1`、`react-router@^8.5.3` |
 | `website` | devDependencies | `vite@^8.3.8`、`@vitejs/plugin-react@^6.3.0` |
 | `e2e` | devDependencies | `@playwright/test@1.65.1`、`playwright-bdd@^9.2.1`、`mysql2@^3.24.6` |
 | `.` | devDependencies | `typescript@~6.0.3`、`eslint@^10.15.0`、`typescript-eslint@^8.74.0`、`eslint-plugin-react-hooks@^7.1.1`、`prettier@^3.10.1`、`@types/react@^19.3.3`、`@types/react-dom@^19.3.0` |
