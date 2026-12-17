@@ -1,0 +1,110 @@
+.page {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: var(--space-6, 24px) var(--space-4, 16px);
+}
+
+.title {
+  margin: 0 0 var(--space-4, 16px);
+  font-family: var(--text-page-title-font-family);
+  font-size: var(--text-page-title-font-size);
+  font-weight: var(--text-page-title-font-weight);
+  line-height: var(--text-page-title-line-height);
+}
+
+.section {
+  margin-bottom: var(--space-6, 24px);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-2, 8px);
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+}
+
+.muted {
+  color: var(--color-ink-muted);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2, 8px);
+  align-items: center;
+  margin-top: var(--space-3, 12px);
+}
+
+.select {
+  height: var(--control-height, 40px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control, 3px);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.button {
+  height: var(--control-height, 40px);
+  padding: 0 var(--space-3, 12px);
+  border: 0;
+  border-radius: var(--radius-control, 3px);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid var(--color-border-control);
+  color: var(--color-ink);
+}
+
+.error {
+  margin-top: var(--space-3, 12px);
+  color: var(--color-danger);
+}
+
+.errorTitle {
+  font-family: var(--text-label-font-family);
+  font-weight: var(--text-label-font-weight);
+}
+
+.message {
+  margin-top: var(--space-3, 12px);
+  color: var(--color-mastered);
+}
+
+.item {
+  display: flex;
+  gap: var(--space-4, 16px);
+  align-items: baseline;
+  margin-top: var(--space-3, 12px);
+}
+
+.counter {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table {
+  border-collapse: collapse;
+  margin-top: var(--space-2, 8px);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-bottom: 1px solid var(--color-border-control);
+  text-align: left;
+}

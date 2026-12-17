@@ -1,0 +1,83 @@
+import { createServer, request as httpRequest, type Server } from 'node:http'
+import type { Socket } from 'node:net'
+
+/**
+ * 插件測試版的服務轉送器（R-17）：把請求轉送到後端，`stop()` 後拒絕連線以模擬服務無法連線，`start()` 恢復。
+ * 轉送時把 `Host` 改成後端的位址，其餘標頭（含 `Origin`）原樣轉送，讓後端的來源檢查照常運作。
+ */
+export class ServiceRelay {
+  private server: Server | undefined
+  private readonly sockets = new Set<Socket>()
+  private handled = 0
+
+  /** 轉送過的請求數，測試用它判斷插件是否已經呼叫過服務。 */
+  get requestCount(): number {
+    return this.handled
+  }
+
+  constructor(
+    private readonly port: number,
+    private readonly targetPort: number,
+  ) {}
+
+  get running(): boolean {
+    return this.server !== undefined
+  }
+
+  async start(): Promise<void> {
+    if (this.server !== undefined) {
+      return
+    }
+    const server = createServer((incoming, outgoing) => {
+      this.handled += 1
+      const upstream = httpRequest(
+        {
+          host: '127.0.0.1',
+          port: this.targetPort,
+          method: incoming.method,
+          path: incoming.url,
+          headers: {
+            ...incoming.headers,
+            host: `127.0.0.1:${this.targetPort}`,
+          },
+        },
+        (reply) => {
+          outgoing.writeHead(reply.statusCode ?? 502, reply.headers)
+          reply.pipe(outgoing)
+        },
+      )
+      upstream.on('error', () => {
+        // 回應已經開始（例如測試中途停止轉送器）時只能中斷連線
+        if (outgoing.headersSent) {
+          outgoing.destroy()
+          return
+        }
+        outgoing.writeHead(502)
+        outgoing.end()
+      })
+      outgoing.on('error', () => undefined)
+      incoming.pipe(upstream)
+    })
+    server.on('connection', (socket) => {
+      this.sockets.add(socket)
+      socket.on('close', () => this.sockets.delete(socket))
+    })
+    await new Promise<void>((resolve, reject) => {
+      server.once('error', reject)
+      server.listen(this.port, '127.0.0.1', resolve)
+    })
+    this.server = server
+  }
+
+  async stop(): Promise<void> {
+    const server = this.server
+    this.server = undefined
+    if (server === undefined) {
+      return
+    }
+    for (const socket of this.sockets) {
+      socket.destroy()
+    }
+    await new Promise<void>((resolve) => server.close(() => resolve()))
+  }
+}

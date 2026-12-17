@@ -1,0 +1,290 @@
+package linguaflow.backend.drivers.shared;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.sql.DataSource;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.boot.test.context.TestComponent;
+
+import io.cucumber.spring.ScenarioScope;
+import linguaflow.shared.domain.MatchKey;
+
+/** 以 JDBC 直接讀寫測試資料庫：建立起點、寫入測試辭典，以及用新的連線讀取權威狀態。 */
+@TestComponent
+@ScenarioScope
+public class TestDatabaseDriver {
+
+    private record Sense(String language, String headword, String reading, String definition) {
+    }
+
+    private record Inflection(String language, String inflected, String lemma) {
+    }
+
+    // 測試辭典的來源：specs/truth/features/backend/dsl.md 句型「系統處於 {前置狀態}」的「擬定」說明與各 feature 的
+    // `# 預設值：` 註解。每個詞只有一項解釋，解釋不含逗號與分號，讓將存的翻譯等於整項解釋；英文詞條都是小寫。
+    private static final List<Sense> SENSES = List.of(
+            new Sense("en", "apple", null, "蘋果"),
+            new Sense("en", "home", null, "家"),
+            new Sense("en", "call it a day", null, "今天到此為止"),
+            new Sense("en", "short", null, "短的"),
+            new Sense("en", "leave", null, "離開"),
+            new Sense("en", "left", null, "左邊的"),
+            new Sense("en", "go", null, "去"),
+            new Sense("ja", "行く", "いく", "去"),
+            new Sense("ja", "映画", "えいが", "電影"),
+            new Sense("ja", "明後日", "あさって", "後天"),
+            new Sense("ja", "生きる", "いきる", "活"));
+
+    private static final List<Inflection> INFLECTIONS = List.of(
+            new Inflection("en", "went", "go"),
+            new Inflection("en", "left", "leave"),
+            new Inflection("ja", "行きました", "行く"),
+            new Inflection("ja", "生きた", "生きる"));
+
+    private final JdbcTemplate jdbc;
+    private final DataSource dataSource;
+    private final String userSchema;
+    private final String dictSchema;
+
+    public TestDatabaseDriver(
+            JdbcTemplate jdbc,
+            DataSource dataSource,
+            @Value("${spring.flyway.placeholders.user_schema}") String userSchema,
+            @Value("${spring.flyway.placeholders.dict_schema}") String dictSchema) {
+        this.jdbc = jdbc;
+        this.dataSource = dataSource;
+        this.userSchema = userSchema;
+        this.dictSchema = dictSchema;
+    }
+
+    /** 清空單字庫與學習時間，並把設定唯一一列的母語與當前學習語言都改為空。 */
+    public void resetUserData() {
+        jdbc.update("DELETE FROM " + userSchema + ".example_sentences");
+        jdbc.update("DELETE FROM " + userSchema + ".vocabulary_entries");
+        jdbc.update("DELETE FROM " + userSchema + ".study_time_records");
+        jdbc.update("UPDATE " + userSchema + ".settings SET native_language = NULL, learning_language = NULL WHERE id = 1");
+    }
+
+    /** 在資料庫直接放一筆英文單字（探針）：用來確認尚未選擇學習語言時，列表為空是因為沒有學習語言，而不是單字庫本來就空。 */
+    public void insertEnglishProbe() {
+        jdbc.update("INSERT INTO " + userSchema + ".vocabulary_entries"
+                + " (language, text, type, status, match_key, sort_key) VALUES ('en', 'probe', 'word', 'memorizing', 'probe', 'probe')");
+    }
+
+    public void deleteEnglishProbe() {
+        jdbc.update("DELETE FROM " + userSchema + ".vocabulary_entries WHERE language = 'en' AND text = 'probe'");
+    }
+
+    /** 以測試辭典取代辭典資料表的內容。 */
+    public void seedDictionary() {
+        jdbc.update("DELETE FROM " + dictSchema + ".dictionary_inflections");
+        jdbc.update("DELETE FROM " + dictSchema + ".dictionary_entries");
+        for (Sense sense : SENSES) {
+            jdbc.update(
+                    "INSERT INTO " + dictSchema + ".dictionary_entries"
+                            + " (language, match_key, headword, reading, definition) VALUES (?, ?, ?, ?, ?)",
+                    sense.language(), MatchKey.of(sense.headword()).value(), sense.headword(), sense.reading(),
+                    sense.definition());
+        }
+        for (Inflection inflection : INFLECTIONS) {
+            jdbc.update(
+                    "INSERT INTO " + dictSchema + ".dictionary_inflections (language, match_key, lemma) VALUES (?, ?, ?)",
+                    inflection.language(), MatchKey.of(inflection.inflected()).value(), inflection.lemma());
+        }
+    }
+
+    /** 以新的資料庫連線讀 {@code settings} 唯一一列的母語；為空時回傳 null。 */
+    public String freshNativeLanguage() {
+        return freshSettingsColumn("native_language");
+    }
+
+    /** 以新的資料庫連線讀 {@code settings} 唯一一列的當前學習語言；為空時回傳 null。 */
+    public String freshLearningLanguage() {
+        return freshSettingsColumn("learning_language");
+    }
+
+    /** 資料庫中的一筆單字庫項目與它的例句（依 id 由小到大）。 */
+    public record StoredEntry(String text, String type, String translation, String status, String matchKey,
+            String sortKey, List<String> examples) {
+    }
+
+    /**
+     * 以新的資料庫連線讀 {@code vocabulary_entries} 中某語言的所有列，依 type（單字在前）、sort_key 由小到大
+     * （空值排最後）、match_key 排列。
+     */
+    public List<StoredEntry> freshEntries(String language) {
+        String entrySql = "SELECT id, text, type, translation, status, match_key, sort_key FROM " + userSchema
+                + ".vocabulary_entries WHERE language = ? ORDER BY FIELD(type, 'word', 'phrase'), sort_key IS NULL,"
+                + " sort_key, match_key";
+        String exampleSql = "SELECT original FROM " + userSchema + ".example_sentences WHERE entry_id = ? ORDER BY id";
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement entries = connection.prepareStatement(entrySql);
+                PreparedStatement examples = connection.prepareStatement(exampleSql)) {
+            entries.setString(1, language);
+            List<StoredEntry> result = new java.util.ArrayList<>();
+            try (ResultSet rows = entries.executeQuery()) {
+                while (rows.next()) {
+                    examples.setLong(1, rows.getLong("id"));
+                    List<String> originals = new java.util.ArrayList<>();
+                    try (ResultSet exampleRows = examples.executeQuery()) {
+                        while (exampleRows.next()) {
+                            originals.add(exampleRows.getString(1));
+                        }
+                    }
+                    result.add(new StoredEntry(rows.getString("text"), rows.getString("type"),
+                            rows.getString("translation"), rows.getString("status"), rows.getString("match_key"),
+                            rows.getString("sort_key"), originals));
+                }
+            }
+            return result;
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取 vocabulary_entries 失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線讀某語言某類型的 id，依 sort_key 由小到大（空值排最後）、match_key 排列。 */
+    public List<Long> freshEntryIds(String language, String type) {
+        String sql = "SELECT id FROM " + userSchema + ".vocabulary_entries WHERE language = ? AND type = ?"
+                + " ORDER BY sort_key IS NULL, sort_key, match_key";
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, language);
+            statement.setString(2, type);
+            List<Long> ids = new java.util.ArrayList<>();
+            try (ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    ids.add(rows.getLong(1));
+                }
+            }
+            return ids;
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取 vocabulary_entries 的 id 失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線讀某語言某類型的列數。 */
+    public long freshTypeCount(String language, String type) {
+        String sql = "SELECT COUNT(*) FROM " + userSchema + ".vocabulary_entries WHERE language = ? AND type = ?";
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, language);
+            statement.setString(2, type);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取列數失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線依 status 分組計算某語言的列數，回傳 {總數, 已熟練, 記憶中}。 */
+    public long[] freshStatusCounts(String language) {
+        String sql = "SELECT status, COUNT(*) FROM " + userSchema
+                + ".vocabulary_entries WHERE language = ? GROUP BY status";
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, language);
+            long mastered = 0;
+            long memorizing = 0;
+            try (ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    if ("mastered".equals(rows.getString(1))) {
+                        mastered = rows.getLong(2);
+                    } else {
+                        memorizing += rows.getLong(2);
+                    }
+                }
+            }
+            return new long[] {mastered + memorizing, mastered, memorizing};
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取詞彙量失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線讀 {@code vocabulary_entries} 中是否有某個 id。 */
+    public boolean freshEntryExists(long id) {
+        return freshCount("SELECT COUNT(*) FROM " + userSchema + ".vocabulary_entries WHERE id = ?", id) > 0;
+    }
+
+    /** 以新的資料庫連線讀 {@code example_sentences} 中屬於某個項目的例句數。 */
+    public long freshExampleCount(long entryId) {
+        return freshCount("SELECT COUNT(*) FROM " + userSchema + ".example_sentences WHERE entry_id = ?", entryId);
+    }
+
+    private long freshCount(String sql, long parameter) {
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, parameter);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取列數失敗", e);
+        }
+    }
+
+    private String freshSettingsColumn(String column) {
+        String sql = "SELECT " + column + " FROM " + userSchema + ".settings WHERE id = 1";
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet rows = statement.executeQuery()) {
+            if (!rows.next()) {
+                throw new IllegalStateException("settings 沒有唯一的一列（id = 1）");
+            }
+            return rows.getString(1);
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取 settings." + column + " 失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線加總某語言在起訖日期（含首尾）的 {@code duration_ms}。 */
+    public long freshStudyTimeMs(String language, java.time.LocalDate from, java.time.LocalDate to) {
+        return freshStudyTimeAggregate("COALESCE(SUM(duration_ms), 0)", language, from, to);
+    }
+
+    /** 以新的資料庫連線讀某語言在起訖日期（含首尾）的學習時間紀錄列數。 */
+    public long freshStudyTimeRows(String language, java.time.LocalDate from, java.time.LocalDate to) {
+        return freshStudyTimeAggregate("COUNT(*)", language, from, to);
+    }
+
+    /** 以新的資料庫連線讀 {@code study_time_records} 中識別碼為某個 UUID 的列數。 */
+    public long freshStudyRecordCount(java.util.UUID id) {
+        byte[] bytes = java.nio.ByteBuffer.allocate(16)
+                .putLong(id.getMostSignificantBits()).putLong(id.getLeastSignificantBits()).array();
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(
+                        "SELECT COUNT(*) FROM " + userSchema + ".study_time_records WHERE id = ?")) {
+            statement.setBytes(1, bytes);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取學習時間紀錄失敗", e);
+        }
+    }
+
+    private long freshStudyTimeAggregate(String expression, String language, java.time.LocalDate from, java.time.LocalDate to) {
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement("SELECT " + expression + " FROM " + userSchema
+                        + ".study_time_records WHERE language = ? AND local_date BETWEEN ? AND ?")) {
+            statement.setString(1, language);
+            statement.setObject(2, from);
+            statement.setObject(3, to);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取學習時間失敗", e);
+        }
+    }
+}

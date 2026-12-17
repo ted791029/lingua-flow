@@ -16,3 +16,29 @@ test-results/
 playwright-report/
 blob-report/
 coverage/
+
+# Node.js
+*.log
+
+# Java
+target/
+*.class
+*.jar
+.gradle/
+
+# ESLint
+*.min.js
+
+# 通用
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+.features-gen/
+
+# WXT 建置產物與產生的型別
+.output/
+.wxt/

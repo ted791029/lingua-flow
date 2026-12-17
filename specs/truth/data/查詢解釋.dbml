@@ -2,7 +2,9 @@ Table dictionary_entries {
   id bigint [pk, increment, note: '解釋的識別，由小到大為辭典的順序']
   language varchar(3) [not null, note: '詞的語言，主語言子標籤']
   match_key varchar(512) [not null, note: '詞正規化後的文字，規則與單字庫的比對鍵相同']
+  headword varchar(512) [not null, note: '詞條原本的寫法，大小寫照辭典']
   phonetic varchar(512) [null, note: '詞的音標；辭典沒有標示時為空']
+  reading varchar(512) [null, note: '日文詞條的平假名讀音；取不到讀音或不是日文時為空']
   part_of_speech varchar(255) [null, note: '這一項解釋的詞性；辭典沒有標示時為空']
   definition text [not null, note: '這一項解釋，臺灣繁體中文，不含詞性與音標']
 

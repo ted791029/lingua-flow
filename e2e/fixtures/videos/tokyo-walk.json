@@ -1,0 +1,36 @@
+{
+  "id": "tokyo-walk",
+  "videoId": "tokyo-walk",
+  "title": "Tokyo Walk",
+  "durationMs": 1800000,
+  "audioTrack": {
+    "id": "ja.4",
+    "languageCode": "ja",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "ja",
+      "name": "日本語"
+    }
+  ],
+  "captions": {
+    "ja": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "映画を見に行きました。"
+      },
+      {
+        "startMs": 4000,
+        "durationMs": 2000,
+        "text": "明後日また会いましょう。"
+      },
+      {
+        "startMs": 20000,
+        "durationMs": 1700000,
+        "text": "また明日。"
+      }
+    ]
+  }
+}

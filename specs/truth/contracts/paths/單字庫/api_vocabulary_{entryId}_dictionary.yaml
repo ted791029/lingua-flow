@@ -1,0 +1,52 @@
+get:
+  tags:
+    - 單字庫
+  summary: 查詢單字庫項目的辭典解釋
+  operationId: lookUpVocabularyEntry
+  description: 查詢一筆單字庫項目的母語辭典解釋；項目記有原形時查原形並回傳原形，否則只查項目的文字，不另外推算原形；沒有收錄與沒有可用的辭典都回應 200，以 result 分辨。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: read
+      - name: dictionary_entries
+        access: read
+    files: []
+  parameters:
+    - $ref: ../../components/parameters/entryId.yaml
+    - name: nativeLanguage
+      in: query
+      required: true
+      description: 解釋的語言
+      schema:
+        $ref: ../../components/schemas/LanguageTag.yaml
+  responses:
+    '200':
+      description: 查詢結果
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/DictionaryLookup.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '404':
+      description: 項目已不存在（code 為 entry_not_found）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

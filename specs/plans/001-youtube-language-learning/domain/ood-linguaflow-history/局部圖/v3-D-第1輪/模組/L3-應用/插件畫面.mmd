@@ -1,0 +1,41 @@
+classDiagram
+  %% Level 3 插件畫面（C-DREQ-01-6：呈現方式會變）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_3_插件畫面 {
+    class PluginUi {
+    }
+  }
+  class SubtitleScreen["«interface»<br>SubtitleScreen"]
+  class MarkScreen["«interface»<br>MarkScreen"]
+  class VocabularyActionDisplay["«interface»<br>VocabularyActionDisplay"]
+  class PanelDisplay["«interface»<br>PanelDisplay"]
+  class ExplanationDisplay["«interface»<br>ExplanationDisplay"]
+  class PluginSwitch
+  class BilingualSubtitle
+  class HoverPause
+  class ExplanationView
+  class VocabularyCollector
+  class VocabularyMarker
+  SubtitleScreen <|.. PluginUi
+  MarkScreen <|.. PluginUi
+  VocabularyActionDisplay <|.. PluginUi
+  PanelDisplay <|.. PluginUi
+  ExplanationDisplay <|.. PluginUi
+  PluginUi ..> PluginSwitch : 顯示、開啟或關閉開關
+  PluginUi ..> BilingualSubtitle : 轉達開關與播放事件
+  PluginUi ..> HoverPause : 轉達滑鼠與面板事件
+  PluginUi ..> ExplanationView : 查詢、關閉面板
+  PluginUi ..> VocabularyCollector : 加入與切換狀態
+  PluginUi ..> VocabularyMarker : 加入或切換後更新標示
+  style PluginUi fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SubtitleScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MarkScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VocabularyActionDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PanelDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ExplanationDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PluginSwitch fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style BilingualSubtitle fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style HoverPause fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExplanationView fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyCollector fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyMarker fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

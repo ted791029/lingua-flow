@@ -34,4 +34,4 @@ properties:
       - string
       - 'null'
     minLength: 1
-    description: 加入單字庫時將存的翻譯，有原形時取原形的解釋；沒有可用的辭典、沒有收錄或沒有可存的意思時為 null
+    description: 加入單字庫時將存的翻譯，有原形時取原形的解釋；沒有可用的辭典、沒有收錄、沒有可存的意思或查詢單字庫項目時為 null

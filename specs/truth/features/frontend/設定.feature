@@ -129,7 +129,7 @@ Feature: 設定
 
     Example: 把當前學習語言切換為日文後開啟單字庫
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       When 在網站選擇當前學習語言 "日文"
@@ -142,7 +142,7 @@ Feature: 設定
 
     Example: 切換為日文並開啟單字庫後開啟英文影片 Morning Talk
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 在網站選擇當前學習語言 "日文"
@@ -155,7 +155,7 @@ Feature: 設定
 
     Example: 切換為日文並在英文影片點選 apple 後，把當前學習語言切換回英文並重新整理影片頁
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 在網站選擇當前學習語言 "日文"
@@ -171,3 +171,40 @@ Feature: 設定
       Then 插件字幕標示下列內容：
         | 文字  | 狀態   |
         | apple | 記憶中 |
+
+  Rule: 尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語
+
+    Example: 尚未設定母語時點選英文單字 apple
+      # 預設值：尚未設定母語，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "尚未設定母語"
+      When 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      Then 解釋面板顯示下列內容：
+        | 項目       | 內容                         |
+        | 選取的內容 | apple                        |
+        | 原句       | I ate an apple this morning. |
+      And 解釋面板提示 "請到網站設定母語"
+
+  Rule: 尚未設定母語時不能查詢解釋
+
+    Example: 尚未設定母語時點選英文單字 apple
+      # 預設值：尚未設定母語，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "尚未設定母語"
+      When 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      Then 解釋面板沒有辭典解釋
+
+  Rule: 尚未設定母語時不能請 AI 解釋
+
+    Example: 尚未設定母語時點選英文單字 apple
+      # 預設值：尚未設定母語，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "尚未設定母語"
+      When 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      Then 解釋面板不能請 AI 解釋

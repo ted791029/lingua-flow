@@ -54,6 +54,16 @@ Feature: 查詢解釋
       And 重試 AI 解釋
       Then 解釋面板顯示 AI 依原句寫的 "繁體中文" 解釋
 
+    Example: 機器翻譯暫時無法使用時點選法文單字 café 後請 AI 解釋
+      Given 機器翻譯暫時無法使用
+      # 預設值：影片 "Bonjour Paris" 的 YouTube 字幕已打開並選擇法文，其中一句是 "J'aime ce café."；法文沒有辭典
+      And 開啟影片 "Bonjour Paris"
+      And 影片播放到句子 "J'aime ce café."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "café"
+      When 請 AI 解釋
+      Then 解釋面板顯示 AI 依原句寫的 "繁體中文" 解釋
+
   Rule: 解釋面板開啟時，影片必須維持暫停
 
     Example: 請 AI 解釋 apple 後滑鼠移到字幕與面板以外
@@ -166,3 +176,41 @@ Feature: 查詢解釋
       And 滑鼠移到插件字幕上
       And 點選單字 "apple"
       Then 解釋面板提示 "查詢失敗"
+
+  Rule: 母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋
+
+    Scenario Outline: 把母語改為<母語>後點選英文單字 apple
+      When 在網站把母語改為 "<母語>"
+      And 重新整理影片頁
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      # 預設值：英文辭典只以繁體中文解釋；"apple" 單獨的韓文機器翻譯是「사과」
+      # 預設值：英文辭典只以繁體中文解釋；"apple" 單獨的簡體中文機器翻譯是「苹果」
+      Then 解釋面板顯示下列內容：
+        | 項目       | 內容                         |
+        | 選取的內容 | apple                        |
+        | 原句       | I ate an apple this morning. |
+        | 機器翻譯   | <機器翻譯>                   |
+        | 翻譯的標示 | 機器翻譯，僅供參考           |
+      And 解釋面板沒有辭典解釋
+
+      Examples:
+        | 母語     | 機器翻譯 |
+        | 韓文     | 사과     |
+        | 簡體中文 | 苹果     |
+
+  Rule: 沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯
+
+    Example: 機器翻譯暫時無法使用時點選法文單字 café
+      Given 機器翻譯暫時無法使用
+      # 預設值：影片 "Bonjour Paris" 的 YouTube 字幕已打開並選擇法文，其中一句是 "J'aime ce café."；法文沒有辭典
+      When 開啟影片 "Bonjour Paris"
+      And 影片播放到句子 "J'aime ce café."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "café"
+      Then 解釋面板顯示下列內容：
+        | 項目       | 內容            |
+        | 選取的內容 | café            |
+        | 原句       | J'aime ce café. |
+      And 解釋面板提示 "無法翻譯這個內容"

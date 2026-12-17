@@ -13,7 +13,7 @@ properties:
     description: 單字庫項目的識別
   text:
     type: string
-    description: 單字或片語，第一次加入時畫面上的文字
+    description: 單字或片語，大小寫取第一次加入時辭典詞條的寫法，辭典查不到時保留當時畫面上的寫法
   type:
     $ref: ./VocabularyType.yaml
   language:

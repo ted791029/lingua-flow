@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T13:55:54+00:00",
+  "generated_at": "2026-12-18T01:09:04+00:00",
   "acceptance": {
     "AC-10": {
       "hash": "e67acc2d293a557ff2c64544fc214aa4a13d7a1b977bf4b1a656bad3a46ef5aa",
@@ -13,8 +13,18 @@
     },
     "AC-12": {
       "hash": "2cf4ed53b6d9a10b1fa22273529bcac90dc873d388aaa5d2ad9681c4742507c8",
-      "text": "    Example: AC-12 在法文字幕點選單字，再把字幕切換為自動翻譯的英文點選單字\n      # 預設值：影片 \"Bonjour Paris\" 的 YouTube 字幕已打開並選擇法文，其中一句是 \"J'aime ce café.\"，自動翻譯成英文為 \"I like this coffee.\"；法文沒有辭典，\"café\" 的機器翻譯是「咖啡」\n      When 開啟影片 \"Bonjour Paris\"\n      And 影片播放到句子 \"J'aime ce café.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"café\"\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容               |\n        | 選取的內容 | café               |\n        | 原句       | J'aime ce café.    |\n        | 機器翻譯   | 咖啡               |\n        | 翻譯的標示 | 機器翻譯，僅供參考 |\n      And 解釋面板不能加入單字庫，並說明 \"法文不是學習語言\"\n      When 關閉解釋面板\n      And 把 YouTube 字幕切換為 \"英文（自動翻譯）\"\n      And 影片播放到句子 \"I like this coffee.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"like\"\n      Then 解釋面板不能加入單字庫，並說明 \"自動翻譯的字幕不能加入單字\"",
+      "text": "    Example: AC-12 在法文字幕點選單字，再把字幕切換為自動翻譯的英文點選單字\n      # 預設值：影片 \"Bonjour Paris\" 的 YouTube 字幕已打開並選擇法文，其中一句是 \"J'aime ce café.\"，自動翻譯成英文為 \"I like this coffee.\"；法文沒有辭典，\"café\" 的機器翻譯是「咖啡」\n      When 開啟影片 \"Bonjour Paris\"\n      And 影片播放到句子 \"J'aime ce café.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"café\"\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容               |\n        | 選取的內容 | café               |\n        | 原句       | J'aime ce café.    |\n        | 機器翻譯   | 咖啡               |\n        | 翻譯的標示 | 機器翻譯，僅供參考 |\n      And 解釋面板不能加入單字庫，並說明 \"法文不是學習語言\"\n      When 關閉解釋面板\n      And 把 YouTube 字幕切換為 \"英文（自動翻譯）\"\n      And 影片播放到句子 \"I like this coffee.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"like\"\n      Then 解釋面板不能加入單字庫，並說明 \"自動翻譯的字幕不能加入單字\"\n",
       "groups": 2
+    },
+    "AC-31": {
+      "hash": "b08db80374c25e2ee68ed5c490fda1a9c7f5ce449873e1a8f6b159bf7b088169",
+      "text": "    Example: AC-31 在句首點選單字 Apple 並以記憶中加入\n      When 影片播放到句子 \"Apple pie is great.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"Apple\"\n      And 以 \"記憶中\" 加入單字庫\n      And 開啟網站的單字庫\n      # 預設值：英文辭典的詞條是小寫的 \"apple\"，第一個意思是「蘋果」\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                |\n        | apple | 蘋果 | 記憶中 | Apple pie is great. |\n",
+      "groups": 1
+    },
+    "AC-41": {
+      "hash": "80112b77e9d1b1a1fdd832cc30fd1fa35976129906fba3727c79e7b9ec83af19",
+      "text": "    Example: AC-41 先以已熟練加入片語 by day，再以記憶中加入同一句的片語 day by\n      # 預設值：影片 \"Daily Habits\" 的 YouTube 字幕已打開並選擇英文，其中一句是 \"She learns day by day.\"\n      When 開啟影片 \"Daily Habits\"\n      And 影片播放到句子 \"She learns day by day.\"\n      And 滑鼠移到插件字幕上\n      And 選取片語 \"by day\"\n      And 以 \"已熟練\" 加入單字庫\n      And 選取片語 \"day by\"\n      And 以 \"記憶中\" 加入單字庫\n      Then 插件字幕標示下列內容：\n        | 文字   | 狀態   |\n        | day by | 記憶中 |",
+      "groups": 1
     },
     "AC-16": {
       "hash": "286bd2c2fa4cdbc06f256a821744c9d71f800ea3455a2238aabaaee526512773",
@@ -48,8 +58,23 @@
     },
     "AC-22": {
       "hash": "7c665b6958436f188a1d23c141a84fe2cb1595bc4c38652100c0154567aedb26",
-      "text": "    Example: AC-22 開著 apple 的解釋面板時換到影片 Tokyo Walk\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 開啟影片 \"Tokyo Walk\"\n      Then 解釋面板已關閉",
+      "text": "    Example: AC-22 開著 apple 的解釋面板時換到影片 Tokyo Walk\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 開啟影片 \"Tokyo Walk\"\n      Then 解釋面板已關閉\n",
       "groups": 1
+    },
+    "AC-27": {
+      "hash": "ea2e87b26b15e1b6225cfa1a06748d638df820fcc8f5e06504eb9179334ecadf",
+      "text": "    Example: AC-27 把母語改為韓文後，點選英文單字 apple\n      When 在網站把母語改為 \"韓文\"\n      And 重新整理影片頁\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      # 預設值：英文辭典只以繁體中文解釋；\"apple\" 單獨的韓文機器翻譯是「사과」\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容                         |\n        | 選取的內容 | apple                        |\n        | 原句       | I ate an apple this morning. |\n        | 機器翻譯   | 사과                         |\n        | 翻譯的標示 | 機器翻譯，僅供參考           |\n      And 解釋面板沒有辭典解釋\n",
+      "groups": 1
+    },
+    "AC-28": {
+      "hash": "8d1642b0593eaccb92b3375c120afa8cf74ce572813198820f46da8733c1b862",
+      "text": "    Example: AC-28 把母語改為簡體中文後，點選英文單字 apple\n      When 在網站把母語改為 \"簡體中文\"\n      And 重新整理影片頁\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      # 預設值：英文辭典只以繁體中文解釋；\"apple\" 單獨的簡體中文機器翻譯是「苹果」\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容                         |\n        | 選取的內容 | apple                        |\n        | 原句       | I ate an apple this morning. |\n        | 機器翻譯   | 苹果                         |\n        | 翻譯的標示 | 機器翻譯，僅供參考           |\n      And 解釋面板沒有辭典解釋\n",
+      "groups": 1
+    },
+    "AC-29": {
+      "hash": "b6aa0dfcfb854393d7cbbdbeb7cfe0815165192d644a33dae06b50412f0c518f",
+      "text": "    Example: AC-29 機器翻譯暫時無法使用時，在法文字幕點選單字 café\n      Given 機器翻譯暫時無法使用\n      # 預設值：影片 \"Bonjour Paris\" 的 YouTube 字幕已打開並選擇法文，其中一句是 \"J'aime ce café.\"；法文沒有辭典\n      When 開啟影片 \"Bonjour Paris\"\n      And 影片播放到句子 \"J'aime ce café.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"café\"\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容            |\n        | 選取的內容 | café            |\n        | 原句       | J'aime ce café. |\n      And 解釋面板提示 \"無法翻譯這個內容\"\n      When 請 AI 解釋\n      Then 解釋面板顯示 AI 依原句寫的 \"繁體中文\" 解釋",
+      "groups": 2
     },
     "AC-04": {
       "hash": "668b3e6b6dcbe9150d132d59b8fb7a88cb584a9b550017cdf991222df6773af2",
@@ -67,8 +92,8 @@
       "groups": 2
     },
     "AC-13": {
-      "hash": "821bfd6b8b8a47e8be4bfc9645ac6528c0fa584660ec912b81b7afc9e4bd8d05",
-      "text": "    Example: AC-13 篩選記憶中並搜尋 app，把 apple 改為已熟練後回到影片\n      When 開啟網站的單字庫\n      And 篩選狀態 \"記憶中\"\n      Then 單字庫列出下列項目：\n        | 原文          | 翻譯         | 狀態   | 例句                         |\n        | apple         | 蘋果         | 記憶中 | I ate an apple this morning. |\n        | call it a day | 今天到此為止 | 記憶中 | Let's call it a day.         |\n      When 搜尋 \"app\"\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n      When 在單字庫把 \"apple\" 切換為 \"已熟練\"\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 已熟練 | I ate an apple this morning. |\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 已熟練 |\n",
+      "hash": "0fa54cfde7b8eff8965da1b1481af12001edb5880b14fb3ab45df88a5c47ef3a",
+      "text": "    Example: AC-13 篩選記憶中並搜尋 app，把 apple 改為已熟練後回到影片\n      When 開啟網站的單字庫\n      And 篩選狀態 \"記憶中\"\n      Then 單字庫的 \"單字\" 區塊列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n      And 單字庫的 \"片語\" 區塊列出下列項目：\n        | 原文          | 翻譯         | 狀態   | 例句                 |\n        | call it a day | 今天到此為止 | 記憶中 | Let's call it a day. |\n      When 搜尋 \"app\"\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n      When 在單字庫把 \"apple\" 切換為 \"已熟練\"\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 已熟練 | I ate an apple this morning. |\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 已熟練 |\n",
       "groups": 4
     },
     "AC-14": {
@@ -86,9 +111,49 @@
       "text": "    Example: AC-21 把 apple 的翻譯改成空白\n      When 開啟網站的單字庫\n      And 把 \"apple\" 的翻譯改為 \"\"\n      Then 單字庫顯示 \"翻譯不能是空白\"\n      And 單字庫項目 \"apple\" 顯示下列內容：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n",
       "groups": 1
     },
-    "AC-24": {
-      "hash": "12620bbbb9bb184a25357864909c3f841a406712f7084b1898fd926176d21b89",
-      "text": "    Example: AC-24 修改較早加入的 call it a day 的翻譯後，篩選記憶中\n      When 開啟網站的單字庫\n      And 把 \"call it a day\" 的翻譯改為 \"今天就做到這裡吧\"\n      And 篩選狀態 \"記憶中\"\n      Then 單字庫列出下列項目：\n        | 原文          | 翻譯             | 狀態   | 例句                         |\n        | apple         | 蘋果             | 記憶中 | I ate an apple this morning. |\n        | call it a day | 今天就做到這裡吧 | 記憶中 | Let's call it a day.         |",
+    "AC-32": {
+      "hash": "91e4cdf4d4f963913b07987549010bae720462b6d85b6f87c915bb9e9887febd",
+      "text": "    Example: AC-32 以已熟練加入 short 後，篩選已熟練\n      When 開啟影片 \"Morning Talk\"\n      # 預設值：影片 \"Morning Talk\" 的英文字幕另有一句 \"So long story short, we stayed home.\"\n      And 影片播放到句子 \"So long story short, we stayed home.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"short\"\n      And 以 \"已熟練\" 加入單字庫\n      And 開啟網站的單字庫\n      And 篩選狀態 \"已熟練\"\n      # 預設值：英文辭典中 \"short\" 的第一個意思是「短的」\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                                 |\n        | home  | 家   | 已熟練 | So long story short, we stayed home. |\n        | short | 短的 | 已熟練 | So long story short, we stayed home. |\n",
+      "groups": 1
+    },
+    "AC-33": {
+      "hash": "de83399b78a0c8fcb41336f587b00fbb1fe9dd0bb54cf63688471a094c2e7d4c",
+      "text": "    Example: AC-33 單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫\n      When 開啟網站的單字庫\n      Then 單字庫的 \"單字\" 區塊列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                                 |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning.         |\n        | home  | 家   | 已熟練 | So long story short, we stayed home. |\n      And 單字庫的 \"單字\" 區塊顯示共 2 筆、第 1 頁\n      And 單字庫的 \"片語\" 區塊列出下列項目：\n        | 原文          | 翻譯         | 狀態   | 例句                 |\n        | call it a day | 今天到此為止 | 記憶中 | Let's call it a day. |\n      And 單字庫的 \"片語\" 區塊顯示共 1 筆、第 1 頁\n",
+      "groups": 1
+    },
+    "AC-34": {
+      "hash": "8c94cc8eb2675b602e5c2ea1e07bd39b8475adb683b427f395e048a131c691be",
+      "text": "    Example: AC-34 把當前學習語言切換為日文後，以記憶中加入 映画\n      When 在網站選擇當前學習語言 \"日文\"\n      And 開啟影片 \"Morning Talk\"\n      And 把 YouTube 字幕切換為 \"日文\"\n      # 預設值：影片 \"Morning Talk\" 的日文字幕有一句 \"映画を見に行きました。\"\n      And 影片播放到句子 \"映画を見に行きました。\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"映画\"\n      And 以 \"記憶中\" 加入單字庫\n      And 開啟網站的單字庫\n      # 預設值：\"行きました\" 的讀音是「いきました」，\"映画\" 的讀音是「えいが」；日文辭典中 \"映画\" 的第一個意思是「電影」\n      Then 單字庫列出下列項目：\n        | 原文       | 翻譯 | 狀態   | 例句                   |\n        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |\n        | 映画       | 電影 | 記憶中 | 映画を見に行きました。 |\n",
+      "groups": 1
+    },
+    "AC-35": {
+      "hash": "03f7a51d70eb614812b2f789d015ab045ba7f896798301c4aa3662e9eb56f69e",
+      "text": "    Example: AC-35 把當前學習語言切換為日文後，以記憶中加入 明後日\n      When 在網站選擇當前學習語言 \"日文\"\n      And 開啟影片 \"Morning Talk\"\n      And 把 YouTube 字幕切換為 \"日文\"\n      # 預設值：影片 \"Morning Talk\" 的日文字幕另有一句 \"明後日また会いましょう。\"\n      And 影片播放到句子 \"明後日また会いましょう。\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"明後日\"\n      And 以 \"記憶中\" 加入單字庫\n      And 開啟網站的單字庫\n      # 預設值：日文辭典中 \"明後日\" 的讀音是「あさって」、第一個意思是「後天」，依字面推得的讀音是「みょうごにち」；\"行きました\" 的讀音是「いきました」\n      Then 單字庫列出下列項目：\n        | 原文       | 翻譯 | 狀態   | 例句                     |\n        | 明後日     | 後天 | 記憶中 | 明後日また会いましょう。 |\n        | 行きました | 去   | 記憶中 | 映画を見に行きました。   |\n",
+      "groups": 1
+    },
+    "AC-36": {
+      "hash": "19033d4cdfc3333634dfa894cf5d57309788740a35f1d0a73c90bcd90080c4b7",
+      "text": "    Example: AC-36 把當前學習語言切換為日文後，以記憶中加入 YouTube\n      When 在網站選擇當前學習語言 \"日文\"\n      And 開啟影片 \"Morning Talk\"\n      And 把 YouTube 字幕切換為 \"日文\"\n      # 預設值：影片 \"Morning Talk\" 的日文字幕另有一句 \"YouTubeを見ました。\"\n      And 影片播放到句子 \"YouTubeを見ました。\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"YouTube\"\n      And 以 \"記憶中\" 加入單字庫\n      And 開啟網站的單字庫\n      # 預設值：日文辭典沒有收錄 \"YouTube\"，也無法依字面推得它的讀音；\"行きました\" 的讀音是「いきました」\n      Then 單字庫列出下列項目：\n        | 原文       | 翻譯 | 狀態   | 例句                   |\n        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |\n        | YouTube    |      | 記憶中 | YouTubeを見ました。    |\n",
+      "groups": 1
+    },
+    "AC-37": {
+      "hash": "ab650bc191c9b76a11b719be74d46a538bde44a0822953ac858bb53b75d96e1c",
+      "text": "    Example: AC-37 把母語改為韓文、當前學習語言切換為日文後，以記憶中加入 明後日\n      When 在網站把母語改為 \"韓文\"\n      And 在網站選擇當前學習語言 \"日文\"\n      And 開啟影片 \"Morning Talk\"\n      And 把 YouTube 字幕切換為 \"日文\"\n      # 預設值：影片 \"Morning Talk\" 的日文字幕另有一句 \"明後日また会いましょう。\"\n      And 影片播放到句子 \"明後日また会いましょう。\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"明後日\"\n      And 以 \"記憶中\" 加入單字庫\n      And 開啟網站的單字庫\n      # 預設值：母語是韓文時沒有可用的辭典；\"明後日\" 依字面推得的讀音是「みょうごにち」，日文辭典的讀音是「あさって」；\"行きました\" 的讀音是「いきました」\n      Then 單字庫列出下列項目：\n        | 原文       | 翻譯 | 狀態   | 例句                     |\n        | 行きました | 去   | 記憶中 | 映画を見に行きました。   |\n        | 明後日     |      | 記憶中 | 明後日また会いましょう。 |\n",
+      "groups": 1
+    },
+    "AC-38": {
+      "hash": "7f216030fc454fe4946aab620dd79cf36f93ce8e8f0845cb00a8c72228b2e3d7",
+      "text": "    Example: AC-38 以記憶中加入句子 He left the room. 中的 left 後，在單字庫查看 left 的解釋\n      When 開啟影片 \"Morning Talk\"\n      # 預設值：影片 \"Morning Talk\" 的英文字幕另有一句 \"He left the room.\"，句中的 \"left\" 辨識為 \"leave\" 的過去式\n      And 影片播放到句子 \"He left the room.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"left\"\n      And 以 \"記憶中\" 加入單字庫\n      And 開啟網站的單字庫\n      And 在單字庫查看 \"left\" 的解釋\n      # 預設值：英文辭典中 \"leave\" 的第一個意思是「離開」；\"left\" 本身另有詞條，意思是「左邊的」\n      Then 單字庫顯示原形 \"leave\" 的辭典解釋 \"離開\"\n",
+      "groups": 1
+    },
+    "AC-39": {
+      "hash": "abf926ea8c817de8fbbf584eed275cea61380a2faec84156b737bf0425b8e210",
+      "text": "    Example: AC-39 查看 apple 的解釋並依例句請 AI 解釋後，查看 home 的解釋\n      When 開啟網站的單字庫\n      And 在單字庫查看 \"apple\" 的解釋\n      And 在單字庫依例句 \"I ate an apple this morning.\" 請 AI 解釋\n      And 在單字庫查看 \"home\" 的解釋\n      # 預設值：英文辭典中 \"home\" 的第一個意思是「家」\n      Then 單字庫顯示辭典解釋 \"家\"\n      And 單字庫沒有顯示 \"apple\" 的解釋\n      And 單字庫沒有 AI 解釋\n",
+      "groups": 1
+    },
+    "AC-40": {
+      "hash": "526fc9eac0c5a5c738d18ebcd1dcf30394530ec0f36b2f44eb94b9b0bca6929d",
+      "text": "    Example: AC-40 把當前學習語言切換為日文後，以記憶中加入 生きた\n      When 在網站選擇當前學習語言 \"日文\"\n      And 開啟影片 \"Morning Talk\"\n      And 把 YouTube 字幕切換為 \"日文\"\n      # 預設值：影片 \"Morning Talk\" 的日文字幕另有一句 \"彼は百歳まで生きた。\"，句中的 \"生きた\" 辨識為 \"生きる\" 的過去式\n      And 影片播放到句子 \"彼は百歳まで生きた。\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"生きた\"\n      And 以 \"記憶中\" 加入單字庫\n      And 開啟網站的單字庫\n      # 預設值：日文辭典沒有收錄 \"生きた\"，\"生きる\" 的讀音是「いきる」、第一個意思是「活」；\"生きた\" 依字面推得的讀音是「いきた」；\"行きました\" 的讀音是「いきました」\n      Then 單字庫列出下列項目：\n        | 原文       | 翻譯 | 狀態   | 例句                   |\n        | 生きた     | 活   | 記憶中 | 彼は百歳まで生きた。   |\n        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |",
       "groups": 1
     },
     "AC-25": {
@@ -97,9 +162,14 @@
       "groups": 5
     },
     "AC-26": {
-      "hash": "4e847773d559653ac7d60f890e024f59a76023b3e017f547617e85cc6d3bf6bf",
-      "text": "    Example: AC-26 把當前學習語言切換為日文後開啟單字庫與英文影片，再切換回英文\n      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開\n      # 預設值：單字庫有英文 \"home\"（已熟練，翻譯「家」，例句 \"So long story short, we stayed home.\"）、英文片語 \"call it a day\"（記憶中，翻譯「今天到此為止」，例句 \"Let's call it a day.\"）、英文 \"apple\"（記憶中，翻譯「蘋果」，例句 \"I ate an apple this morning.\"）、日文 \"行きました\"（記憶中，翻譯「去」，例句 \"映画を見に行きました。\"）；英文依 \"home\"、\"call it a day\"、\"apple\" 的順序加入\n      # 預設值：影片 \"Morning Talk\" 的 YouTube 字幕已打開並選擇英文，其中一句是 \"I ate an apple this morning.\"\n      Given 系統處於 \"已有單字\"\n      When 在網站選擇當前學習語言 \"日文\"\n      And 開啟網站的單字庫\n      Then 單字庫列出下列項目：\n        | 原文       | 翻譯 | 狀態   | 例句                   |\n        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕沒有標示 \"apple\"\n      When 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      Then 解釋面板不能加入單字庫，並說明 \"英文不是學習語言\"\n      When 關閉解釋面板\n      And 在網站選擇當前學習語言 \"英文\"\n      And 重新整理影片頁\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 記憶中 |",
+      "hash": "84c854038efab220c072b63cf0c301f414cb077286db227d96e3ca7540dd2e69",
+      "text": "    Example: AC-26 把當前學習語言切換為日文後開啟單字庫與英文影片，再切換回英文\n      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開\n      # 預設值：單字庫有英文 \"home\"（已熟練，翻譯「家」，例句 \"So long story short, we stayed home.\"）、英文片語 \"call it a day\"（記憶中，翻譯「今天到此為止」，例句 \"Let's call it a day.\"）、英文 \"apple\"（記憶中，翻譯「蘋果」，例句 \"I ate an apple this morning.\"）、日文 \"行きました\"（記憶中，翻譯「去」，例句 \"映画を見に行きました。\"）\n      # 預設值：影片 \"Morning Talk\" 的 YouTube 字幕已打開並選擇英文，其中一句是 \"I ate an apple this morning.\"\n      Given 系統處於 \"已有單字\"\n      When 在網站選擇當前學習語言 \"日文\"\n      And 開啟網站的單字庫\n      Then 單字庫列出下列項目：\n        | 原文       | 翻譯 | 狀態   | 例句                   |\n        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕沒有標示 \"apple\"\n      When 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      Then 解釋面板不能加入單字庫，並說明 \"英文不是學習語言\"\n      When 關閉解釋面板\n      And 在網站選擇當前學習語言 \"英文\"\n      And 重新整理影片頁\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 記憶中 |\n",
       "groups": 4
+    },
+    "AC-30": {
+      "hash": "3531b81749b976c16e7523603225ace2966f8b42eb7ed97c680274f8213bf972",
+      "text": "    Example: AC-30 尚未設定母語時點選英文單字 apple\n      # 預設值：尚未設定母語，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開\n      # 預設值：正在播放影片 \"Morning Talk\"，YouTube 字幕已打開並選擇英文，其中一句是 \"I ate an apple this morning.\"\n      Given 系統處於 \"尚未設定母語\"\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      Then 解釋面板顯示下列內容：\n        | 項目       | 內容                         |\n        | 選取的內容 | apple                        |\n        | 原句       | I ate an apple this morning. |\n      And 解釋面板提示 \"請到網站設定母語\"\n      And 解釋面板沒有辭典解釋",
+      "groups": 1
     },
     "AC-19": {
       "hash": "300c480550cddd689ef817702a02e701ad81898c8edc24467bc9d13fc1611fc9",
@@ -833,22 +903,6 @@
       "change": "ADD"
     },
     {
-      "ac": "AC-24",
-      "group": "1",
-      "endpoint": "frontend",
-      "feature": "管理單字庫.feature",
-      "rule": "修改單字的翻譯不能改變單字庫的排列順序",
-      "change": "ADD"
-    },
-    {
-      "ac": "AC-24",
-      "group": "1",
-      "endpoint": "backend",
-      "feature": "管理單字庫.feature",
-      "rule": "修改單字的翻譯不能改變單字庫的排列順序",
-      "change": "ADD"
-    },
-    {
       "ac": "AC-19",
       "group": "1",
       "endpoint": "frontend",
@@ -1158,6 +1212,262 @@
       "endpoint": "backend",
       "feature": "設定.feature",
       "rule": "切換回原本的學習語言後，插件取得的單字庫必須恢復該語言保留的單字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-27",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-27",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-28",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-28",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-29",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-29",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-29",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "查詢解釋.feature",
+      "rule": "請 AI 解釋時，必須回傳依原句以母語寫的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-30",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-30",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "尚未設定母語時不能查詢解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-30",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "尚未設定母語時，插件取得的設定必須沒有母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-31",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入的單字必須以辭典詞條的大小寫存入單字庫",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-31",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入的單字必須以辭典詞條的大小寫存入單字庫",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-32",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-32",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-33",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "單字庫必須把單字與片語分成兩個區塊列出",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-33",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "單字庫必須把單字與片語分成兩個區塊列出",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-33",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "兩個區塊必須各自顯示總筆數與目前頁次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-33",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "單字庫必須分頁列出",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-34",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "日文的單字庫項目必須依假名讀音的五十音排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-34",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "日文的單字庫項目必須依假名讀音的五十音排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-35",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "日文辭典有收錄的單字必須依辭典詞條的讀音排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-35",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "日文辭典有收錄的單字必須依辭典詞條的讀音排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-36",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "取不到讀音的日文單字必須排在所在區塊的最後",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-36",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "取不到讀音的日文單字必須排在所在區塊的最後",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-37",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-37",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-38",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "在單字庫查看解釋時必須使用加入時辨識出的原形",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-38",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "在單字庫查看解釋時必須使用加入時辨識出的原形",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-39",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "單字庫同一時間只能顯示一筆單字的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-40",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "管理單字庫.feature",
+      "rule": "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-40",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-41",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "長度相同的片語重疊時必須以句中先出現的片語標示",
       "change": "ADD"
     }
   ]

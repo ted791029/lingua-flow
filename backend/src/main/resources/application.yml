@@ -1,0 +1,29 @@
+spring:
+  config:
+    import: 'optional:file:../.env[.properties]'
+  datasource:
+    url: jdbc:mysql://127.0.0.1:${DB_PORT:3306}/?useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_catalog: ${spring.flyway.placeholders.user_schema}
+  flyway:
+    schemas:
+      - linguaflow
+      - linguaflow_dict
+    placeholders:
+      user_schema: linguaflow
+      dict_schema: linguaflow_dict
+
+server:
+  address: 127.0.0.1
+  port: 8080
+
+linguaflow:
+  website-dir: ../website/dist
+  # 插件的固定識別碼（由 extension/wxt.config.ts 的 key 產生，R-16）
+  extension-id: jcnbjdpaomgchkkejadgejdejkbpmmaf

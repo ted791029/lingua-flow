@@ -5,21 +5,23 @@ Feature: 管理單字庫
 
     Example: 篩選記憶中
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       When 開啟網站的單字庫
       And 篩選狀態 "記憶中"
-      Then 單字庫列出下列項目：
-        | 原文          | 翻譯         | 狀態   | 例句                         |
-        | apple         | 蘋果         | 記憶中 | I ate an apple this morning. |
-        | call it a day | 今天到此為止 | 記憶中 | Let's call it a day.         |
+      Then 單字庫的 "單字" 區塊列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句                         |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
+      And 單字庫的 "片語" 區塊列出下列項目：
+        | 原文          | 翻譯         | 狀態   | 例句                 |
+        | call it a day | 今天到此為止 | 記憶中 | Let's call it a day. |
 
   Rule: 搜尋時必須列出含有該文字的項目
 
     Example: 篩選記憶中後搜尋 app
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 開啟網站的單字庫
@@ -33,7 +35,7 @@ Feature: 管理單字庫
 
     Example: 篩選記憶中並搜尋 app 後把 apple 切換為已熟練
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 開啟網站的單字庫
@@ -48,7 +50,7 @@ Feature: 管理單字庫
 
     Example: 在網站把 apple 切換為已熟練後開啟影片 Morning Talk
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 開啟網站的單字庫
@@ -65,7 +67,7 @@ Feature: 管理單字庫
 
     Example: 搜尋 apple 後刪除 apple 時取消
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       When 開啟網站的單字庫
@@ -80,7 +82,7 @@ Feature: 管理單字庫
 
     Example: 取消一次後再次刪除 apple 並確認
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 開啟網站的單字庫
@@ -95,7 +97,7 @@ Feature: 管理單字庫
 
     Example: 在網站刪除 apple 後開啟影片 Morning Talk
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 開啟網站的單字庫
@@ -112,7 +114,7 @@ Feature: 管理單字庫
 
     Example: 把 apple 的翻譯改為 蘋果；蘋果樹
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       When 開啟網站的單字庫
@@ -125,7 +127,7 @@ Feature: 管理單字庫
 
     Example: 把 apple 的翻譯改為 蘋果；蘋果樹 後查看 apple 的解釋
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 開啟網站的單字庫
@@ -137,7 +139,7 @@ Feature: 管理單字庫
 
     Example: 查看 apple 的解釋後依例句 I ate an apple this morning. 請 AI 解釋
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 開啟網站的單字庫
@@ -150,7 +152,7 @@ Feature: 管理單字庫
 
     Example: 把 apple 的翻譯改成空白
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       When 開啟網站的單字庫
@@ -160,21 +162,6 @@ Feature: 管理單字庫
         | 原文  | 翻譯 | 狀態   | 例句                         |
         | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
 
-  Rule: 修改單字的翻譯不能改變單字庫的排列順序
-
-    Example: 修改較早加入的 call it a day 的翻譯後篩選記憶中
-      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）；英文依 "home"、"call it a day"、"apple" 的順序加入
-      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
-      Given 系統處於 "已有單字"
-      When 開啟網站的單字庫
-      And 把 "call it a day" 的翻譯改為 "今天就做到這裡吧"
-      And 篩選狀態 "記憶中"
-      Then 單字庫列出下列項目：
-        | 原文          | 翻譯             | 狀態   | 例句                         |
-        | apple         | 蘋果             | 記憶中 | I ate an apple this morning. |
-        | call it a day | 今天就做到這裡吧 | 記憶中 | Let's call it a day.         |
-
   Rule: 單字庫沒有內容時，必須顯示空狀態與加入單字的說明
 
     Example: 單字庫是空的時開啟網站的單字庫
@@ -183,3 +170,196 @@ Feature: 管理單字庫
       Given 系統處於 "設定完成"
       When 開啟網站的單字庫
       Then 單字庫顯示 "單字庫還沒有內容"
+
+  Rule: 單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列
+
+    Example: 以已熟練加入 short 後篩選已熟練
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟影片 "Morning Talk"
+      # 預設值：影片 "Morning Talk" 的英文字幕另有一句 "So long story short, we stayed home."
+      And 影片播放到句子 "So long story short, we stayed home."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "short"
+      And 以 "已熟練" 加入單字庫
+      And 開啟網站的單字庫
+      And 篩選狀態 "已熟練"
+      # 預設值：英文辭典中 "short" 的第一個意思是「短的」
+      Then 單字庫列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句                                 |
+        | home  | 家   | 已熟練 | So long story short, we stayed home. |
+        | short | 短的 | 已熟練 | So long story short, we stayed home. |
+
+  Rule: 單字庫必須把單字與片語分成兩個區塊列出
+
+    Example: 單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟網站的單字庫
+      Then 單字庫的 "單字" 區塊列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句                                 |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning.         |
+        | home  | 家   | 已熟練 | So long story short, we stayed home. |
+      And 單字庫的 "片語" 區塊列出下列項目：
+        | 原文          | 翻譯         | 狀態   | 例句                 |
+        | call it a day | 今天到此為止 | 記憶中 | Let's call it a day. |
+
+  Rule: 兩個區塊必須各自顯示總筆數與目前頁次
+
+    Example: 單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟網站的單字庫
+      Then 單字庫的 "單字" 區塊顯示共 2 筆、第 1 頁
+      And 單字庫的 "片語" 區塊顯示共 1 筆、第 1 頁
+
+  Rule: 日文的單字庫項目必須依假名讀音的五十音排列
+
+    Example: 切換為日文後以記憶中加入 映画
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 在網站選擇當前學習語言 "日文"
+      And 開啟影片 "Morning Talk"
+      And 把 YouTube 字幕切換為 "日文"
+      # 預設值：影片 "Morning Talk" 的日文字幕有一句 "映画を見に行きました。"
+      And 影片播放到句子 "映画を見に行きました。"
+      And 滑鼠移到插件字幕上
+      And 點選單字 "映画"
+      And 以 "記憶中" 加入單字庫
+      And 開啟網站的單字庫
+      # 預設值："行きました" 的讀音是「いきました」，"映画" 的讀音是「えいが」；日文辭典中 "映画" 的第一個意思是「電影」
+      Then 單字庫列出下列項目：
+        | 原文       | 翻譯 | 狀態   | 例句                   |
+        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |
+        | 映画       | 電影 | 記憶中 | 映画を見に行きました。 |
+
+  Rule: 日文辭典有收錄的單字必須依辭典詞條的讀音排列
+
+    Example: 切換為日文後以記憶中加入 明後日
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 在網站選擇當前學習語言 "日文"
+      And 開啟影片 "Morning Talk"
+      And 把 YouTube 字幕切換為 "日文"
+      # 預設值：影片 "Morning Talk" 的日文字幕另有一句 "明後日また会いましょう。"
+      And 影片播放到句子 "明後日また会いましょう。"
+      And 滑鼠移到插件字幕上
+      And 點選單字 "明後日"
+      And 以 "記憶中" 加入單字庫
+      And 開啟網站的單字庫
+      # 預設值：日文辭典中 "明後日" 的讀音是「あさって」、第一個意思是「後天」，依字面推得的讀音是「みょうごにち」；"行きました" 的讀音是「いきました」
+      Then 單字庫列出下列項目：
+        | 原文       | 翻譯 | 狀態   | 例句                     |
+        | 明後日     | 後天 | 記憶中 | 明後日また会いましょう。 |
+        | 行きました | 去   | 記憶中 | 映画を見に行きました。   |
+
+  Rule: 取不到讀音的日文單字必須排在所在區塊的最後
+
+    Example: 切換為日文後以記憶中加入 YouTube
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 在網站選擇當前學習語言 "日文"
+      And 開啟影片 "Morning Talk"
+      And 把 YouTube 字幕切換為 "日文"
+      # 預設值：影片 "Morning Talk" 的日文字幕另有一句 "YouTubeを見ました。"
+      And 影片播放到句子 "YouTubeを見ました。"
+      And 滑鼠移到插件字幕上
+      And 點選單字 "YouTube"
+      And 以 "記憶中" 加入單字庫
+      And 開啟網站的單字庫
+      # 預設值：日文辭典沒有收錄 "YouTube"，也無法依字面推得它的讀音；"行きました" 的讀音是「いきました」
+      Then 單字庫列出下列項目：
+        | 原文       | 翻譯 | 狀態   | 例句                   |
+        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |
+        | YouTube    |      | 記憶中 | YouTubeを見ました。    |
+
+  Rule: 母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列
+
+    Example: 母語改為韓文、切換為日文後以記憶中加入 明後日
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 在網站把母語改為 "韓文"
+      And 在網站選擇當前學習語言 "日文"
+      And 開啟影片 "Morning Talk"
+      And 把 YouTube 字幕切換為 "日文"
+      # 預設值：影片 "Morning Talk" 的日文字幕另有一句 "明後日また会いましょう。"
+      And 影片播放到句子 "明後日また会いましょう。"
+      And 滑鼠移到插件字幕上
+      And 點選單字 "明後日"
+      And 以 "記憶中" 加入單字庫
+      And 開啟網站的單字庫
+      # 預設值：母語是韓文時沒有可用的辭典；"明後日" 依字面推得的讀音是「みょうごにち」，日文辭典的讀音是「あさって」；"行きました" 的讀音是「いきました」
+      Then 單字庫列出下列項目：
+        | 原文       | 翻譯 | 狀態   | 例句                     |
+        | 行きました | 去   | 記憶中 | 映画を見に行きました。   |
+        | 明後日     |      | 記憶中 | 明後日また会いましょう。 |
+
+  Rule: 在單字庫查看解釋時必須使用加入時辨識出的原形
+
+    Example: 以記憶中加入 He left the room. 中的 left 後查看 left 的解釋
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟影片 "Morning Talk"
+      # 預設值：影片 "Morning Talk" 的英文字幕另有一句 "He left the room."，句中的 "left" 辨識為 "leave" 的過去式
+      And 影片播放到句子 "He left the room."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "left"
+      And 以 "記憶中" 加入單字庫
+      And 開啟網站的單字庫
+      And 在單字庫查看 "left" 的解釋
+      # 預設值：英文辭典中 "leave" 的第一個意思是「離開」；"left" 本身另有詞條，意思是「左邊的」
+      Then 單字庫顯示原形 "leave" 的辭典解釋 "離開"
+
+  Rule: 單字庫同一時間只能顯示一筆單字的解釋
+
+    Example: 查看 apple 的解釋並依例句請 AI 解釋後查看 home 的解釋
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟網站的單字庫
+      And 在單字庫查看 "apple" 的解釋
+      And 在單字庫依例句 "I ate an apple this morning." 請 AI 解釋
+      And 在單字庫查看 "home" 的解釋
+      # 預設值：英文辭典中 "home" 的第一個意思是「家」
+      Then 單字庫顯示辭典解釋 "家"
+      And 單字庫沒有顯示 "apple" 的解釋
+      And 單字庫沒有 AI 解釋
+
+  Rule: 日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列
+
+    Example: 切換為日文後以記憶中加入 生きた
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 在網站選擇當前學習語言 "日文"
+      And 開啟影片 "Morning Talk"
+      And 把 YouTube 字幕切換為 "日文"
+      # 預設值：影片 "Morning Talk" 的日文字幕另有一句 "彼は百歳まで生きた。"，句中的 "生きた" 辨識為 "生きる" 的過去式
+      And 影片播放到句子 "彼は百歳まで生きた。"
+      And 滑鼠移到插件字幕上
+      And 點選單字 "生きた"
+      And 以 "記憶中" 加入單字庫
+      And 開啟網站的單字庫
+      # 預設值：日文辭典沒有收錄 "生きた"，"生きる" 的讀音是「いきる」、第一個意思是「活」；"生きた" 依字面推得的讀音是「いきた」；"行きました" 的讀音是「いきました」
+      Then 單字庫列出下列項目：
+        | 原文       | 翻譯 | 狀態   | 例句                   |
+        | 生きた     | 活   | 記憶中 | 彼は百歳まで生きた。   |
+        | 行きました | 去   | 記憶中 | 映画を見に行きました。 |

@@ -1,0 +1,27 @@
+// 以別名 `#platform` 取用；建置模式 `test` 時換成 adapter/platform-test/index.ts（R-17、R-20）
+import type { Clock } from '../../application/port/Clock'
+import type { MediaSampler } from '../../application/port/MediaSampler'
+import type { ServiceEndpoint } from '../../application/port/ServiceEndpoint'
+import { FixedServiceEndpoint } from './serviceEndpoint'
+import { SystemClock } from './systemClock'
+import { VideoMediaSampler } from './videoMediaSampler'
+
+export function createClock(): Clock {
+  return new SystemClock()
+}
+
+export function createMediaSampler(
+  findVideo: () => HTMLVideoElement | null,
+): MediaSampler {
+  return new VideoMediaSampler(findVideo)
+}
+
+export function createServiceEndpoint(): ServiceEndpoint {
+  return new FixedServiceEndpoint()
+}
+
+/** 補送進行中的狀態通知（只有測試版使用）；正式版不做事。 */
+export function reportFlushing(busy: boolean): void {
+  void busy
+  // 正式版沒有觀察者
+}

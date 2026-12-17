@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T13:55:54+00:00",
+  "generated_at": "2026-12-18T01:09:04+00:00",
   "examples": {
     "backend/加入單字庫.feature::加入前，查詢辭典必須回傳加入時將存的翻譯::在英文句子點選單字 apple": {
       "file": "backend/加入單字庫.feature",
@@ -29,7 +29,7 @@
       "file": "backend/加入單字庫.feature",
       "rule": "切換狀態後，單字庫項目必須改為新的狀態",
       "title": "單字庫已有記憶中的 apple 時切換為已熟練",
-      "hash": "5a7bd6c9138a94c78dd4a2f7a11f862ec1de338df4cd94e8edf022c8e7114050"
+      "hash": "551ea9628b4d6395b18ac2518fde66b7b5ddd19a348b818848a90b3a42bf3480"
     },
     "backend/加入單字庫.feature::再次加入已存在的單字時，必須更新為選擇的狀態::apple 已熟練時從另一句以記憶中再次加入 Apple": {
       "file": "backend/加入單字庫.feature",
@@ -65,7 +65,7 @@
       "file": "backend/加入單字庫.feature",
       "rule": "再次加入時，單字的翻譯必須維持原本的內容",
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹 後從另一句再次加入 apple",
-      "hash": "24135f2b2c7526c44ead3d6b227ad210cea0c4e69ec05f749fa705e53d852faf"
+      "hash": "779d370e040d2071151d3dfaa86cfc386b3d6688029c2ddfdc7135a30a52dfa2"
     },
     "backend/加入單字庫.feature::插件取得的整份單字庫必須是目前的內容::加入片語 call it a day 與單字 day 後插件重新取得單字庫": {
       "file": "backend/加入單字庫.feature",
@@ -77,13 +77,13 @@
       "file": "backend/加入單字庫.feature",
       "rule": "插件取得的整份單字庫必須是目前的內容",
       "title": "在單字庫把 apple 切換為已熟練後插件重新取得單字庫",
-      "hash": "da4e2d6ca8d785d6e1fe06d32e00efe612facf52f309743e79fd31eb6c5c67d2"
+      "hash": "aa1369a4f1842c5a941e396e5326d3faf75d29952b2422c7f3a96c3c7dd29038"
     },
     "backend/加入單字庫.feature::插件取得的整份單字庫必須是目前的內容::確認刪除 apple 後插件重新取得單字庫": {
       "file": "backend/加入單字庫.feature",
       "rule": "插件取得的整份單字庫必須是目前的內容",
       "title": "確認刪除 apple 後插件重新取得單字庫",
-      "hash": "d6d8034cc37280794d35b8f5e3062c86a4fb001c507b0c31afc9290120959de0"
+      "hash": "efbbdcf5e1d4d6f71d41b7b6cb79cc8e07ca376cb774de8181ffce80bcfbc01b"
     },
     "backend/加入單字庫.feature::詞形不同的單字必須是不同的兩筆::加入 went 後再加入 go": {
       "file": "backend/加入單字庫.feature",
@@ -101,13 +101,19 @@
       "file": "backend/加入單字庫.feature",
       "rule": "例句達到上限後再存新例句，必須刪除最舊的一句",
       "title": "apple 已有 3 句例句時再從新的一句加入",
-      "hash": "2c91229ba08ded7e99e69c0b13f2859e4649f78a24a99cdd973280766913395a"
+      "hash": "01bc298abf6e91be0664087526b44f596024f467407f46006618aced0fea158b"
     },
     "backend/加入單字庫.feature::地區不同的同一語言必須歸入同一種語言::以美國英文加入 apple 後以英國英文加入 Apple": {
       "file": "backend/加入單字庫.feature",
       "rule": "地區不同的同一語言必須歸入同一種語言",
       "title": "以美國英文加入 apple 後以英國英文加入 Apple",
       "hash": "5388ef10176cdc4fc93346185dd55d2df577a073402757f0bd201bd135bd2ab4"
+    },
+    "backend/加入單字庫.feature::加入的單字必須以辭典詞條的大小寫存入單字庫::以記憶中加入句首的單字 Apple 後查看單字庫": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "加入的單字必須以辭典詞條的大小寫存入單字庫",
+      "title": "以記憶中加入句首的單字 Apple 後查看單字庫",
+      "hash": "34b8fd08c94073247e018f6366b5a7537eb39fecb76ac2fad8c37a84db6fcd43"
     },
     "backend/學習時間.feature::學習時間必須只加總當前學習語言的時間::插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文後查看每天的學習時間": {
       "file": "backend/學習時間.feature",
@@ -161,7 +167,7 @@
       "file": "backend/查詢解釋.feature",
       "rule": "查詢有收錄的單字時，必須回傳母語的辭典解釋",
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹 後在單字庫查看 apple 的解釋",
-      "hash": "2fa73f5840f14fc7fb5c45222f3b81533e6ce799ebfdcc1cc013c6049515f6eb"
+      "hash": "5e9928d1cf9efe98da56c9f9527acea0a63e1204d84f692bfd54980d552cfe6d"
     },
     "backend/查詢解釋.feature::請 AI 解釋時，必須回傳依原句以母語寫的解釋::點選 apple 後請 AI 解釋": {
       "file": "backend/查詢解釋.feature",
@@ -179,7 +185,7 @@
       "file": "backend/查詢解釋.feature",
       "rule": "請 AI 解釋時，必須回傳依原句以母語寫的解釋",
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹 並在單字庫查看 apple 的解釋後依例句請 AI 解釋",
-      "hash": "9f7ec1b481d3ef6d6a5789c8c265803d8bbf38da1db6d6931df11120af0a8efd"
+      "hash": "35b94f21d7b997579a71009aa774bdf10ba17a9d68fabc9bba7a84a57f5c211e"
     },
     "backend/查詢解釋.feature::查詢辭典沒有收錄的內容時，必須回覆沒有收錄::AI 解釋暫時無法使用時選取片語 long story short": {
       "file": "backend/查詢解釋.feature",
@@ -205,11 +211,17 @@
       "title": "在法文句子點選單字 café",
       "hash": "456cce89b1aaa6f279d9b7ddb69f9d4cec2a3f547d4d002740dba4c405dc2a28"
     },
+    "backend/查詢解釋.feature::母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典::母語改為<母語>後在英文句子點選單字 apple": {
+      "file": "backend/查詢解釋.feature",
+      "rule": "母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典",
+      "title": "母語改為<母語>後在英文句子點選單字 apple",
+      "hash": "4805ebf4c33dffa57caa01e403bfdff0ed995b6ec34d12c39018d75d42f78fcd"
+    },
     "backend/管理單字庫.feature::以狀態篩選時，必須只列出符合的項目::篩選記憶中": {
       "file": "backend/管理單字庫.feature",
       "rule": "以狀態篩選時，必須只列出符合的項目",
       "title": "篩選記憶中",
-      "hash": "c8434e423c735bcb1a4931c106de31430683d4770d80bb773bd5730b7ae11c8e"
+      "hash": "026c71e27d40909b21c863f767d0c5ab81ba86a2cb9dd4c56d94545ac8f907c7"
     },
     "backend/管理單字庫.feature::搜尋時必須列出含有該文字的項目::篩選記憶中後搜尋 app": {
       "file": "backend/管理單字庫.feature",
@@ -235,17 +247,65 @@
       "title": "把 apple 的翻譯改成空白",
       "hash": "8ccf98de3a3eb71c23f14f5126b9725f3719c97320716c4d5c3d73b2da3d8731"
     },
-    "backend/管理單字庫.feature::修改單字的翻譯不能改變單字庫的排列順序::修改較早加入的 call it a day 的翻譯後篩選記憶中": {
-      "file": "backend/管理單字庫.feature",
-      "rule": "修改單字的翻譯不能改變單字庫的排列順序",
-      "title": "修改較早加入的 call it a day 的翻譯後篩選記憶中",
-      "hash": "1506b3e888813c87d454e546d04f5baf092bd8ddecd058128c86cc60d425804c"
-    },
-    "backend/管理單字庫.feature::單字庫必須分頁列出::單字庫共 51 筆時查看第 <頁次> 頁": {
+    "backend/管理單字庫.feature::單字庫必須分頁列出::單字庫有 2 個英文單字與 1 個英文片語時查看單字庫": {
       "file": "backend/管理單字庫.feature",
       "rule": "單字庫必須分頁列出",
-      "title": "單字庫共 51 筆時查看第 <頁次> 頁",
-      "hash": "cab55e207c3481510b8acf2130655dd0f224a4521addbf92973cba51c2c56db8"
+      "title": "單字庫有 2 個英文單字與 1 個英文片語時查看單字庫",
+      "hash": "08b3dd78ad0fc8df384f12b1894cdfb568869058e666516fdb178a5e13c4687f"
+    },
+    "backend/管理單字庫.feature::單字庫必須分頁列出::單字庫有 51 個英文單字時查看單字區塊第 <頁次> 頁": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "單字庫必須分頁列出",
+      "title": "單字庫有 51 個英文單字時查看單字區塊第 <頁次> 頁",
+      "hash": "a0ef17af2016b21ad22794de6e76402d9d5fbe342ce599617e99fdedbffe7032"
+    },
+    "backend/管理單字庫.feature::單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列::以已熟練加入 short 後篩選已熟練": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列",
+      "title": "以已熟練加入 short 後篩選已熟練",
+      "hash": "f29fde0c2b589fa1836c33ecd3d33ceff62d5e27ea33ec9ea2d40cf3881ed70a"
+    },
+    "backend/管理單字庫.feature::單字庫必須把單字與片語分成兩個區塊列出::單字庫有 2 個英文單字與 1 個英文片語時查看單字庫": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "單字庫必須把單字與片語分成兩個區塊列出",
+      "title": "單字庫有 2 個英文單字與 1 個英文片語時查看單字庫",
+      "hash": "85a7791f60d4964eac2a55b75fc7e9dee4bf9a7cd44beba9c9c1ab9258bbece6"
+    },
+    "backend/管理單字庫.feature::日文的單字庫項目必須依假名讀音的五十音排列::把當前學習語言切換為日文後以記憶中加入 映画": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "日文的單字庫項目必須依假名讀音的五十音排列",
+      "title": "把當前學習語言切換為日文後以記憶中加入 映画",
+      "hash": "26dd7df6dbceda92c103fc48bd715ed7e5d5b5d47964f76f1f426d8d38d0d3be"
+    },
+    "backend/管理單字庫.feature::日文辭典有收錄的單字必須依辭典詞條的讀音排列::把當前學習語言切換為日文後以記憶中加入 明後日": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "日文辭典有收錄的單字必須依辭典詞條的讀音排列",
+      "title": "把當前學習語言切換為日文後以記憶中加入 明後日",
+      "hash": "3b27ae803de3eda149f35fc2039a33adf98875069c14694d270bb002b54c1917"
+    },
+    "backend/管理單字庫.feature::取不到讀音的日文單字必須排在所在區塊的最後::把當前學習語言切換為日文後以記憶中加入 YouTube": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "取不到讀音的日文單字必須排在所在區塊的最後",
+      "title": "把當前學習語言切換為日文後以記憶中加入 YouTube",
+      "hash": "262a056751fe204a3e71ff4a567938923844c69ed24f6d782faf1f6c99a44e10"
+    },
+    "backend/管理單字庫.feature::母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列::把母語改為韓文、當前學習語言切換為日文後以記憶中加入 明後日": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列",
+      "title": "把母語改為韓文、當前學習語言切換為日文後以記憶中加入 明後日",
+      "hash": "a8a86a6eeb5512b79aa9d40928487d871be6119d9798f62c19f04bcd31968647"
+    },
+    "backend/管理單字庫.feature::在單字庫查看解釋時必須使用加入時辨識出的原形::以記憶中加入句子 He left the room. 中的 left 後在單字庫查看 left 的解釋": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "在單字庫查看解釋時必須使用加入時辨識出的原形",
+      "title": "以記憶中加入句子 He left the room. 中的 left 後在單字庫查看 left 的解釋",
+      "hash": "dc7b4a9125404243c214f6444a83c14877f7929c7bdce97955eadaa8901a900c"
+    },
+    "backend/管理單字庫.feature::日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列::把當前學習語言切換為日文後以記憶中加入 生きた": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列",
+      "title": "把當前學習語言切換為日文後以記憶中加入 生きた",
+      "hash": "79550258a86e840f83febb355098685f9120769517248cea294398a8fba961f5"
     },
     "backend/設定.feature::尚未選擇學習語言時，查詢辭典必須照常回傳辭典解釋::尚未選擇學習語言時在英文句子點選單字 apple": {
       "file": "backend/設定.feature",
@@ -299,19 +359,25 @@
       "file": "backend/設定.feature",
       "rule": "切換當前學習語言後，單字庫必須只列出新的學習語言的單字",
       "title": "把當前學習語言切換為日文後查看單字庫",
-      "hash": "1e5f4c0f64f8afd2df58fd42aceee5df600f76f351423932bfe34132629f1882"
+      "hash": "238c5dede20d7298d3d41868bd376acad51cad2def062f24725e65b7327d3c1b"
     },
     "backend/設定.feature::切換當前學習語言後，插件取得的單字庫必須只有新的學習語言的單字::把當前學習語言切換為日文後插件重新取得單字庫": {
       "file": "backend/設定.feature",
       "rule": "切換當前學習語言後，插件取得的單字庫必須只有新的學習語言的單字",
       "title": "把當前學習語言切換為日文後插件重新取得單字庫",
-      "hash": "05ba1914891a680af947787b96fbd508ae0f9c9fe26b6f47df6c810418bf7705"
+      "hash": "a62ccacda6643630db6cc0fa35215ac8f9702f6495321327ce2fe9b93947ced1"
     },
     "backend/設定.feature::切換回原本的學習語言後，插件取得的單字庫必須恢復該語言保留的單字::把當前學習語言切換為日文再切換回英文後插件重新取得單字庫": {
       "file": "backend/設定.feature",
       "rule": "切換回原本的學習語言後，插件取得的單字庫必須恢復該語言保留的單字",
       "title": "把當前學習語言切換為日文再切換回英文後插件重新取得單字庫",
-      "hash": "7462411efc59c83a2875c25ab12a7840d149aaddee232cdf996dccf0505be4a5"
+      "hash": "741a95cc9cfc12c0301868c822bb40691f8fdc406b8964817644813aba17ef45"
+    },
+    "backend/設定.feature::尚未設定母語時，插件取得的設定必須沒有母語::尚未設定母語時插件重新取得設定": {
+      "file": "backend/設定.feature",
+      "rule": "尚未設定母語時，插件取得的設定必須沒有母語",
+      "title": "尚未設定母語時插件重新取得設定",
+      "hash": "3bac7a959537a75df7043a6aa086e5a3803186ff79bd8a98c1eee916106feb4c"
     },
     "backend/詞彙量.feature::詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數::查看英文的詞彙量": {
       "file": "backend/詞彙量.feature",
@@ -451,6 +517,18 @@
       "title": "把 Bonjour Paris 的字幕切換為自動翻譯的英文後點選 like",
       "hash": "7ec37b39eb1211b74c8d0fb4a53dd57a4dd56583a7bfdb8ca23406bce36cc0c7"
     },
+    "frontend/加入單字庫.feature::加入的單字必須以辭典詞條的大小寫存入單字庫::在句首點選 Apple 並以記憶中加入後開啟網站的單字庫": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "加入的單字必須以辭典詞條的大小寫存入單字庫",
+      "title": "在句首點選 Apple 並以記憶中加入後開啟網站的單字庫",
+      "hash": "43406461614ce6f07a884999b74a68d79e410e11169ee1e204c0e57e82f2439c"
+    },
+    "frontend/加入單字庫.feature::長度相同的片語重疊時必須以句中先出現的片語標示::先以已熟練加入 by day 再以記憶中加入同一句的 day by": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "長度相同的片語重疊時必須以句中先出現的片語標示",
+      "title": "先以已熟練加入 by day 再以記憶中加入同一句的 day by",
+      "hash": "9d27b922bdcef7469cf32e6ad7f43f063d82106c81363d56d30f1dd7e1cd8445"
+    },
     "frontend/學習時間.feature::符合計時條件的播放時間必須依字幕語言計入::英文原音的影片看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘、切換日文字幕看 5 分鐘，把當前學習語言切換為日文後看日文原音影片的日文字幕 5 分鐘": {
       "file": "frontend/學習時間.feature",
       "rule": "符合計時條件的播放時間必須依字幕語言計入",
@@ -523,6 +601,12 @@
       "title": "long story short 的 AI 解釋失敗後恢復可用再重試",
       "hash": "884e5bc8507c002918302505232438bb55d46089781860534aa31e5cfe565bf9"
     },
+    "frontend/查詢解釋.feature::請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋::機器翻譯暫時無法使用時點選法文單字 café 後請 AI 解釋": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋",
+      "title": "機器翻譯暫時無法使用時點選法文單字 café 後請 AI 解釋",
+      "hash": "d076c768554733b6df788ae4368911f7bb30ab671d5599a93cfdc813cee3ceb5"
+    },
     "frontend/查詢解釋.feature::解釋面板開啟時，影片必須維持暫停::請 AI 解釋 apple 後滑鼠移到字幕與面板以外": {
       "file": "frontend/查詢解釋.feature",
       "rule": "解釋面板開啟時，影片必須維持暫停",
@@ -583,6 +667,18 @@
       "title": "LinguaFlow 服務無法連線時點選英文單字 apple",
       "hash": "4e7358e5eec1e0ae770d76083e4fa9776227461d9bfaeb78fb479c4c4d4490d3"
     },
+    "frontend/查詢解釋.feature::母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋::把母語改為<母語>後點選英文單字 apple": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+      "title": "把母語改為<母語>後點選英文單字 apple",
+      "hash": "bcee0fb0868a2bda2250486334d73b01d68203794195ca0be5f9fb105f0d91f5"
+    },
+    "frontend/查詢解釋.feature::沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯::機器翻譯暫時無法使用時點選法文單字 café": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯",
+      "title": "機器翻譯暫時無法使用時點選法文單字 café",
+      "hash": "4f7c724dc0b31e54ad2e5240244e2dae3ae4f1f86b6e1402371209cf8c9d9836"
+    },
     "frontend/滑鼠暫停.feature::滑鼠移到插件字幕上時，播放中的影片必須暫停::播放到 I ate an apple this morning. 時滑鼠移到字幕上": {
       "file": "frontend/滑鼠暫停.feature",
       "rule": "滑鼠移到插件字幕上時，播放中的影片必須暫停",
@@ -635,79 +731,133 @@
       "file": "frontend/管理單字庫.feature",
       "rule": "以狀態篩選時，必須只列出符合的項目",
       "title": "篩選記憶中",
-      "hash": "364e9faf128b668a8f839935b012f986fc732447cc19c5483a72b189ef3bc58c"
+      "hash": "fcb391efee33c13cdaa21530a78944f8719a813cf0bbeb694a10c4138f829d27"
     },
     "frontend/管理單字庫.feature::搜尋時必須列出含有該文字的項目::篩選記憶中後搜尋 app": {
       "file": "frontend/管理單字庫.feature",
       "rule": "搜尋時必須列出含有該文字的項目",
       "title": "篩選記憶中後搜尋 app",
-      "hash": "8cff21802b9a0be5071282cdbfc6a92cd2787501ca3aefcdd4b6af753c386e30"
+      "hash": "71c50b3503aba9a37d160b61c34f2d372dcb447acd91fc754852f136f8831952"
     },
     "frontend/管理單字庫.feature::在網站切換狀態後，項目必須以新的狀態留在目前的列表::篩選記憶中並搜尋 app 後把 apple 切換為已熟練": {
       "file": "frontend/管理單字庫.feature",
       "rule": "在網站切換狀態後，項目必須以新的狀態留在目前的列表",
       "title": "篩選記憶中並搜尋 app 後把 apple 切換為已熟練",
-      "hash": "fbbbdc7369c06bbd881340b6c872b9dd97fbcbad55cd177a7ea42608b50739ed"
+      "hash": "a881a06dee99fe15af6394bb2f66fd290033ac6f651ce5f3512e1ab02f6934a4"
     },
     "frontend/管理單字庫.feature::在網站更改的狀態必須在開啟影片後反映到插件字幕::在網站把 apple 切換為已熟練後開啟影片 Morning Talk": {
       "file": "frontend/管理單字庫.feature",
       "rule": "在網站更改的狀態必須在開啟影片後反映到插件字幕",
       "title": "在網站把 apple 切換為已熟練後開啟影片 Morning Talk",
-      "hash": "f5aa0bb379f6d04ae9895b1805de1fc9d9b823fd94d7b84795c3078c19ee5d1e"
+      "hash": "9ed9cd99b6bfbc066458792b5e517ca22b731e722c54a061ca03328eaee88683"
     },
     "frontend/管理單字庫.feature::取消刪除時，單字庫不能改變::搜尋 apple 後刪除 apple 時取消": {
       "file": "frontend/管理單字庫.feature",
       "rule": "取消刪除時，單字庫不能改變",
       "title": "搜尋 apple 後刪除 apple 時取消",
-      "hash": "c2752d9c19cbc4c1916ca8eeaea114b0f04ca56fedc64ce48ff25633e5cdaa7c"
+      "hash": "9dff5ac49d351ca68bb456f454dc2eec2eb4c9d3d8cecfe2450ab19a34644c26"
     },
     "frontend/管理單字庫.feature::確認刪除後，該項目必須從單字庫移除::取消一次後再次刪除 apple 並確認": {
       "file": "frontend/管理單字庫.feature",
       "rule": "確認刪除後，該項目必須從單字庫移除",
       "title": "取消一次後再次刪除 apple 並確認",
-      "hash": "c9b43c8cb9044803662fe9d7434c1f7dc6efdd8a6cc8973f7529a011286b5780"
+      "hash": "06dd76af48c6a585e1fd7cb6a34e8656796298a3d8d9b6e9c11cbd620c5f31d6"
     },
     "frontend/管理單字庫.feature::刪除的單字在插件字幕上不能再標色::在網站刪除 apple 後開啟影片 Morning Talk": {
       "file": "frontend/管理單字庫.feature",
       "rule": "刪除的單字在插件字幕上不能再標色",
       "title": "在網站刪除 apple 後開啟影片 Morning Talk",
-      "hash": "525b0878b66a857762ef1a86634a889d683e3e12b8bc9a820b076e7c52a07f6d"
+      "hash": "7385115596ff5c8bc25d5b532720aab18aaaf6064cdc0cfeb50eea12ee071891"
     },
     "frontend/管理單字庫.feature::修改後的翻譯必須取代單字原本的翻譯::把 apple 的翻譯改為 蘋果；蘋果樹": {
       "file": "frontend/管理單字庫.feature",
       "rule": "修改後的翻譯必須取代單字原本的翻譯",
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹",
-      "hash": "ce4b44b915dc979641bf50f1b6e03073f71fc6039dbf3be4caa271b2e9ef198e"
+      "hash": "34abb18f68e3ef7b2f80bd116d7c4f2e97ef0c34b588aae19999371fc17ebf10"
     },
     "frontend/管理單字庫.feature::在單字庫查看解釋時，必須顯示母語的辭典解釋::把 apple 的翻譯改為 蘋果；蘋果樹 後查看 apple 的解釋": {
       "file": "frontend/管理單字庫.feature",
       "rule": "在單字庫查看解釋時，必須顯示母語的辭典解釋",
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹 後查看 apple 的解釋",
-      "hash": "207c35fbb76650bbfdf3f354c69c542658f241706ea76773a019bf79fcafcf42"
+      "hash": "887b358cea01a6afc7225ba76d5c9b9a081cac2ce16fe14882aed38025f317c8"
     },
     "frontend/管理單字庫.feature::在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋::查看 apple 的解釋後依例句 I ate an apple this morning. 請 AI 解釋": {
       "file": "frontend/管理單字庫.feature",
       "rule": "在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋",
       "title": "查看 apple 的解釋後依例句 I ate an apple this morning. 請 AI 解釋",
-      "hash": "a6929a34be188996c1898af2a45d6ba3ce3c084c6fdecd60a085958be9d4e710"
+      "hash": "caacae64967ae7a6697affc672800ca654af24c22e611aac1c409e2091b3b266"
     },
     "frontend/管理單字庫.feature::單字的翻譯不能改成空白::把 apple 的翻譯改成空白": {
       "file": "frontend/管理單字庫.feature",
       "rule": "單字的翻譯不能改成空白",
       "title": "把 apple 的翻譯改成空白",
-      "hash": "a366664705a1ec5212a646d14e71804576c5097bbe4b31c074ac89f815f54dd1"
-    },
-    "frontend/管理單字庫.feature::修改單字的翻譯不能改變單字庫的排列順序::修改較早加入的 call it a day 的翻譯後篩選記憶中": {
-      "file": "frontend/管理單字庫.feature",
-      "rule": "修改單字的翻譯不能改變單字庫的排列順序",
-      "title": "修改較早加入的 call it a day 的翻譯後篩選記憶中",
-      "hash": "d28bb4c44503f1a39445c0f9ae00801131949e1a840b2b06db28f714b7cee5e8"
+      "hash": "958539a81dbfee3e54b9422fa0000cfac4bd4633901c13271b0851c67640dc2e"
     },
     "frontend/管理單字庫.feature::單字庫沒有內容時，必須顯示空狀態與加入單字的說明::單字庫是空的時開啟網站的單字庫": {
       "file": "frontend/管理單字庫.feature",
       "rule": "單字庫沒有內容時，必須顯示空狀態與加入單字的說明",
       "title": "單字庫是空的時開啟網站的單字庫",
       "hash": "afa444a734f21ae002872f0337f69e1e58a2ebf8282850c02f1d3924ebd35126"
+    },
+    "frontend/管理單字庫.feature::單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列::以已熟練加入 short 後篩選已熟練": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列",
+      "title": "以已熟練加入 short 後篩選已熟練",
+      "hash": "3e463887f1a776ebed2f00b4dbc8d5195a85a6ee5c7a499f93f80305345587c0"
+    },
+    "frontend/管理單字庫.feature::單字庫必須把單字與片語分成兩個區塊列出::單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "單字庫必須把單字與片語分成兩個區塊列出",
+      "title": "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
+      "hash": "4e8630f836577de45c42139791ef85854f727bbbe7dc8a0f7c184b258eab2bb0"
+    },
+    "frontend/管理單字庫.feature::兩個區塊必須各自顯示總筆數與目前頁次::單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "兩個區塊必須各自顯示總筆數與目前頁次",
+      "title": "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
+      "hash": "5be508023826a4516928ca201a2f7fca89a42277866e99885d508d06232ed41f"
+    },
+    "frontend/管理單字庫.feature::日文的單字庫項目必須依假名讀音的五十音排列::切換為日文後以記憶中加入 映画": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "日文的單字庫項目必須依假名讀音的五十音排列",
+      "title": "切換為日文後以記憶中加入 映画",
+      "hash": "7c55745c92bcc1c08e0bb87ecb353a14a7bdd4e45dc9a701549f842a582bdd7d"
+    },
+    "frontend/管理單字庫.feature::日文辭典有收錄的單字必須依辭典詞條的讀音排列::切換為日文後以記憶中加入 明後日": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "日文辭典有收錄的單字必須依辭典詞條的讀音排列",
+      "title": "切換為日文後以記憶中加入 明後日",
+      "hash": "ad076591a51a07b9cd0f522b148c2f7fa1a561902885c5a566d6055ab11389ed"
+    },
+    "frontend/管理單字庫.feature::取不到讀音的日文單字必須排在所在區塊的最後::切換為日文後以記憶中加入 YouTube": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "取不到讀音的日文單字必須排在所在區塊的最後",
+      "title": "切換為日文後以記憶中加入 YouTube",
+      "hash": "96f08ebd5d8db4a04ae44efd20dfddacc2da5489032613b02741c89bf4c05903"
+    },
+    "frontend/管理單字庫.feature::母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列::母語改為韓文、切換為日文後以記憶中加入 明後日": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列",
+      "title": "母語改為韓文、切換為日文後以記憶中加入 明後日",
+      "hash": "2ef318a4e9b5eff587764d055047d554772bc90e1e2ca455a766e8be8ba33ca2"
+    },
+    "frontend/管理單字庫.feature::在單字庫查看解釋時必須使用加入時辨識出的原形::以記憶中加入 He left the room. 中的 left 後查看 left 的解釋": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "在單字庫查看解釋時必須使用加入時辨識出的原形",
+      "title": "以記憶中加入 He left the room. 中的 left 後查看 left 的解釋",
+      "hash": "30dd7c695cdb1b4c3cca31c7bf637e8d9474ef3ef36a15034df87053ac95fa7f"
+    },
+    "frontend/管理單字庫.feature::單字庫同一時間只能顯示一筆單字的解釋::查看 apple 的解釋並依例句請 AI 解釋後查看 home 的解釋": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "單字庫同一時間只能顯示一筆單字的解釋",
+      "title": "查看 apple 的解釋並依例句請 AI 解釋後查看 home 的解釋",
+      "hash": "6d4029ca077c599edb74eac1ec9f3fecf7fcac63b3c38be7ad10d85b87a82f15"
+    },
+    "frontend/管理單字庫.feature::日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列::切換為日文後以記憶中加入 生きた": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列",
+      "title": "切換為日文後以記憶中加入 生きた",
+      "hash": "db316a162d12cf58b17b9b90c99f027294604abd827a86be0e3e324c5cb398da"
     },
     "frontend/設定.feature::尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋::尚未選擇學習語言時點選 apple": {
       "file": "frontend/設定.feature",
@@ -767,19 +917,37 @@
       "file": "frontend/設定.feature",
       "rule": "切換當前學習語言後，單字庫必須只列出新的學習語言的單字",
       "title": "把當前學習語言切換為日文後開啟單字庫",
-      "hash": "3d0707fe001530034c771f9f912b507c22c4a39fd9a4915333bfcbf1cdeec175"
+      "hash": "f201130673565aefbc591d562c3ed22743d1a3bab0f7fbe1bbaf3a2d993c1a9e"
     },
     "frontend/設定.feature::切換當前學習語言後，其他語言的單字在插件字幕上不能標色::切換為日文並開啟單字庫後開啟英文影片 Morning Talk": {
       "file": "frontend/設定.feature",
       "rule": "切換當前學習語言後，其他語言的單字在插件字幕上不能標色",
       "title": "切換為日文並開啟單字庫後開啟英文影片 Morning Talk",
-      "hash": "85ff65b3826aadb527d9939118232991b9bf0b514175b1dc7068811b481289cd"
+      "hash": "8dd5ebedf1477426115e7602526815546ad8699f788af6423d2902972fcfa606"
     },
     "frontend/設定.feature::切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字::切換為日文並在英文影片點選 apple 後，把當前學習語言切換回英文並重新整理影片頁": {
       "file": "frontend/設定.feature",
       "rule": "切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字",
       "title": "切換為日文並在英文影片點選 apple 後，把當前學習語言切換回英文並重新整理影片頁",
-      "hash": "ee2e1718c2ce1addac07b97def12962d53839957b05cf78eb41eaaf301f93237"
+      "hash": "c73ace878aa37a1a829adeda8ea68965ef9ebae5fb1823a47807f2bedf9cc6bb"
+    },
+    "frontend/設定.feature::尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語::尚未設定母語時點選英文單字 apple": {
+      "file": "frontend/設定.feature",
+      "rule": "尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語",
+      "title": "尚未設定母語時點選英文單字 apple",
+      "hash": "5e14b9934e1c012ac821e42a25ed1d58e08c51f2bdce5ab4f480d0d40d1866f9"
+    },
+    "frontend/設定.feature::尚未設定母語時不能查詢解釋::尚未設定母語時點選英文單字 apple": {
+      "file": "frontend/設定.feature",
+      "rule": "尚未設定母語時不能查詢解釋",
+      "title": "尚未設定母語時點選英文單字 apple",
+      "hash": "db489bc73777c95811bb80230b3cbdb5f24c3cf8081081a7fffa9a4591872ea1"
+    },
+    "frontend/設定.feature::尚未設定母語時不能請 AI 解釋::尚未設定母語時點選英文單字 apple": {
+      "file": "frontend/設定.feature",
+      "rule": "尚未設定母語時不能請 AI 解釋",
+      "title": "尚未設定母語時點選英文單字 apple",
+      "hash": "a0e14ea43b7637958fc387959ac3896e53b90ff5acaff68cf0a622c6f169fb50"
     },
     "frontend/詞彙量.feature::詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數::查看英文的詞彙量": {
       "file": "frontend/詞彙量.feature",

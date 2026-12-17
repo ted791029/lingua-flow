@@ -1,0 +1,231 @@
+/* 插件畫面的樣式，放在 Shadow DOM 內，與 YouTube 的樣式互不影響（R-08）。 */
+
+/*
+ * Shadow host 疊在播放器所有控制層之上。WXT 會先放入 `:host{all:initial !important}` 的重置，
+ * 它的優先權高於 host 的 inline style，所以定位必須寫在這裡，同樣加上 !important 並排在重置之後；
+ * 否則 host 會是 static、z-index auto，被 YouTube 的 .ytp-chrome-top（z-index 58）等控制層蓋住而點不到開關。
+ */
+:host {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 2147483000 !important;
+}
+
+.lf-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: inline-size;
+  font-family: var(--text-body-font-family, sans-serif);
+}
+
+.lf-switch {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-control, #888);
+  border-radius: 999px;
+  background: var(--color-caption-scrim, rgba(30, 30, 30, 0.85));
+  color: var(--color-caption-text, #fff);
+  font-family: var(--text-label-font-family, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.lf-switch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-control, #888);
+}
+
+.lf-switch[aria-checked='true'] .lf-switch-dot {
+  background: var(--color-caption-mastered, #6c6);
+}
+
+.lf-notice {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: 320px;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--color-surface, #fff);
+  color: var(--color-primary, #222);
+  pointer-events: auto;
+}
+
+.lf-notice-title {
+  font-family: var(--text-label-font-family, monospace);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lf-notice-detail {
+  color: var(--color-ink-muted, #555);
+  font-size: 15px;
+}
+
+.lf-subtitle {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--color-caption-scrim, rgba(30, 30, 30, 0.85));
+  color: var(--color-caption-text, #fff);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.lf-original {
+  font-size: var(--text-caption-original-font-size, 24px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lf-translation {
+  margin-top: 8px;
+  color: var(--color-caption-translation, #ee9);
+  font-size: var(--text-caption-translation-font-size, 18px);
+  line-height: 1.4;
+}
+
+.lf-status {
+  margin-top: 8px;
+  color: var(--color-caption-translation, #ee9);
+  font-size: var(--text-caption-translation-font-size, 18px);
+}
+
+.lf-status-detail {
+  font-size: 14px;
+}
+
+.lf-original {
+  user-select: none;
+}
+
+.lf-word {
+  cursor: pointer;
+}
+
+.lf-word:hover {
+  text-decoration: underline;
+}
+
+.lf-panel {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  width: 320px;
+  max-height: 70%;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--color-surface, #fff);
+  color: var(--color-primary, #222);
+  font-size: 15px;
+  line-height: 1.4;
+  pointer-events: auto;
+}
+
+.lf-panel-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 32px;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.lf-panel-selected {
+  padding-right: 32px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lf-panel-sentence,
+.lf-panel-label,
+.lf-panel-phonetic,
+.lf-panel-pos {
+  color: var(--color-ink-muted, #555);
+  font-size: 13px;
+}
+
+.lf-panel-sentence {
+  margin: 4px 0 8px;
+}
+
+.lf-panel-notice-title {
+  font-weight: 700;
+}
+
+.lf-panel-button {
+  display: inline-block;
+  min-height: 32px;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-border-control, #888);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lf-word[data-status='memorizing'],
+.lf-phrase[data-status='memorizing'] {
+  color: var(--color-caption-memorizing);
+}
+.lf-word[data-status='mastered'],
+.lf-phrase[data-status='mastered'] {
+  color: var(--color-caption-mastered);
+}
+.lf-phrase {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.lf-panel-add {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.lf-panel-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.lf-panel-reason {
+  color: var(--color-ink-muted);
+}
+
+/* 服務未啟動的提示在左上角，字幕提示接在它下面 */
+.lf-service-notice + .lf-notice {
+  top: 132px;
+}

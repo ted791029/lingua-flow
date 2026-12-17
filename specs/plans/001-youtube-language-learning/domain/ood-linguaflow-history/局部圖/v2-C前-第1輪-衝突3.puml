@@ -1,0 +1,43 @@
+@startuml v2-C前-第1輪-衝突3
+!pragma layout smetana
+' 衝突圖：Ⓒ 前半第 1 輪的衝突 3，畫在主圖 v2 上。主圖：ood-linguaflow.puml；察覺紀錄：ood-linguaflow-forces.md 第 1 輪
+' 只畫這個衝突：衝突點所在的類別只列衝突的操作；衝突在結構上時畫出整個類別
+' Force 依模式關鍵句分組，同一組同色、放在衝突點的同一側；暖色＝尚未化解（同一輪內不同組不重複），綠色＝已化解
+allowmixing
+hide empty members
+hide circle
+hide <<force>> stereotype
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 70
+skinparam rectangle<<force>> {
+  BorderColor transparent
+  BackgroundColor transparent
+}
+skinparam class {
+  BackgroundColor #E8EAF6
+  BorderColor #1A237E
+  BorderThickness 2
+}
+title 衝突 3 機器翻譯服務（Ⓒ 前半第 1 輪）→ Strategy（已化解）
+
+legend top left
+  <color:#2E7D32>■</color> Strategy：行為變動性（原始型）＋擴充性（已化解）
+endlegend
+
+interface MachineTranslator #EAF5EA {
+  +translate(text: string, source: Language, target: Language): string
+  +canTranslate(source: Language, target: Language): bool
+}
+
+
+rectangle "<color:#2E7D32><b>Strategy｜行為變動性（原始型）</b>\n<color:#2E7D32>在〈機器翻譯 translate〉中可抽換多種行為之一，\n<color:#2E7D32>好比〈目前的翻譯服務〉,〈另一個翻譯服務〉…（不同種行為），\n<color:#2E7D32>且未來會持續擴充新的行為。\n<color:gray><size:10>出處：S1；設計需求 S88" <<force>> as F3a
+F3a -[#2E7D32,thickness=4]down-> MachineTranslator
+rectangle "<color:#2E7D32><b>Strategy｜擴充性</b>\n<color:#2E7D32>擴充新的〈翻譯服務〉時，不必修改既有的〈字幕與查詢解釋〉\n<color:gray><size:10>出處：設計需求 S88" <<force>> as F3b
+F3b -[#2E7D32,thickness=4]down-> MachineTranslator
+F3a -[hidden]right- F3b
+
+note "<b>Problem（衝突 3）</b>\n已由 Ⓑ 的 R4 化解" as P3 #FFF9C4
+P3 .. MachineTranslator
+@enduml

@@ -58,9 +58,9 @@
    "confirmed_at": "2026-12-04T15:28:27+00:00"
   },
   "AC-35": {
-   "digest": "b0e96d643b481ebd",
+   "digest": "e76f4ae2e816ed57",
    "replaces": [],
-   "confirmed_at": "2026-12-04T15:28:27+00:00"
+   "confirmed_at": "2026-12-18T00:55:47+00:00"
   },
   "AC-36": {
    "digest": "54d341d625909c78",
@@ -70,11 +70,11 @@
    "confirmed_at": "2026-12-04T15:28:27+00:00"
   },
   "AC-37": {
-   "digest": "bdd650414e7c9d91",
+   "digest": "fb06dd1225ebc1ef",
    "replaces": [
     "FR-039"
    ],
-   "confirmed_at": "2026-12-04T15:28:27+00:00"
+   "confirmed_at": "2026-12-18T00:55:47+00:00"
   },
   "AC-38": {
    "digest": "7e37439f7fe1596a",
@@ -85,6 +85,18 @@
    "digest": "f1b5ae1fb674d644",
    "replaces": [],
    "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-40": {
+   "digest": "11f78fcb753bfa67",
+   "replaces": [
+    "FR-039"
+   ],
+   "confirmed_at": "2026-12-18T00:55:47+00:00"
+  },
+  "AC-41": {
+   "digest": "b2ae6d86dd3cc440",
+   "replaces": [],
+   "confirmed_at": "2026-12-18T00:55:47+00:00"
   }
  }
 }

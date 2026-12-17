@@ -1,0 +1,26 @@
+classDiagram
+%% domain-design 標色：{"plan": "001-youtube-language-learning", "first": true}
+  %% Level 3 本機服務（C-DOM-01：邊界類別不留在 Level 0）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_3_本機服務 {
+    class LinguaFlowService {
+      +save(record: StudyTimeRecord) bool
+      +isReachable() bool
+    }
+  }
+  class StudyTimeStore["«interface»<br>StudyTimeStore"]
+  class ServiceStatus["«interface»<br>ServiceStatus"]
+  class Settings
+  class VocabularyBook
+  class StudyTimeRecord
+  StudyTimeStore <|.. LinguaFlowService
+  ServiceStatus <|.. LinguaFlowService
+  LinguaFlowService "1" --> "*" Settings
+  LinguaFlowService "1" --> "*" VocabularyBook
+  LinguaFlowService "1" --> "*" StudyTimeRecord
+  style LinguaFlowService fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimeStore fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ServiceStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Settings fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyBook fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimeRecord fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

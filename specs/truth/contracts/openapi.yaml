@@ -32,6 +32,8 @@ paths:
     $ref: paths/單字庫/api_vocabulary_{entryId}_status.yaml
   /api/vocabulary/{entryId}/translation:
     $ref: paths/單字庫/api_vocabulary_{entryId}_translation.yaml
+  /api/vocabulary/{entryId}/dictionary:
+    $ref: paths/單字庫/api_vocabulary_{entryId}_dictionary.yaml
   /api/dictionary:
     $ref: paths/查詢解釋/api_dictionary.yaml
   /api/explanations:

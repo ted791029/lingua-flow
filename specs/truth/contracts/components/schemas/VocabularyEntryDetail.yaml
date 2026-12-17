@@ -7,6 +7,7 @@ required:
   - language
   - translation
   - translationLanguage
+  - lemma
   - status
   - examples
 properties:
@@ -16,7 +17,7 @@ properties:
     description: 單字庫項目的識別
   text:
     type: string
-    description: 單字或片語，第一次加入時畫面上的文字
+    description: 單字或片語，大小寫取第一次加入時辭典詞條的寫法，辭典查不到時保留當時畫面上的寫法
   type:
     $ref: ./VocabularyType.yaml
   language:
@@ -32,6 +33,11 @@ properties:
       - string
       - 'null'
     description: 翻譯的語言標籤；沒有翻譯或不知道翻譯的語言時為 null
+  lemma:
+    type:
+      - string
+      - 'null'
+    description: 加入時記下的原形；沒有記原形時為 null
   status:
     $ref: ./VocabularyStatus.yaml
   examples:

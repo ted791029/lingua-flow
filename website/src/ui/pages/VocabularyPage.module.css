@@ -1,0 +1,127 @@
+.page {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: var(--space-6, 24px) var(--space-4, 16px);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-4, 16px);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--text-page-title-font-family);
+  font-size: var(--text-page-title-font-size);
+  font-weight: var(--text-page-title-font-weight);
+  line-height: var(--text-page-title-line-height);
+}
+
+.muted {
+  color: var(--color-ink-muted);
+}
+
+.section {
+  margin-bottom: var(--space-6, 24px);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3, 12px);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+}
+
+.list {
+  margin: var(--space-2, 8px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns {
+  display: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.examples {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status[data-status='memorizing'] {
+  color: var(--color-memorizing);
+}
+
+.status[data-status='mastered'] {
+  color: var(--color-mastered);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.button {
+  height: var(--control-height, 40px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control, 3px);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 720px) {
+  .columns,
+  .item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 8rem 2fr;
+    gap: var(--space-3, 12px);
+  }
+
+  .columns {
+    color: var(--color-ink-muted);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  margin-bottom: var(--space-4, 16px);
+}
+
+.control {
+  height: var(--control-height, 40px);
+  padding: 0 var(--space-2, 8px);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control, 3px);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+}

@@ -20,7 +20,7 @@
 
 | 項目 | 技術 | 類型 | 版本 | 研究紀錄 |
 |------|------|------|------|----------|
-| 插件與網站共用的領域型別與用例 | `core`（本專案的 workspace，不依賴框架與瀏覽器 API，外部服務以 port 定義） | 套件 | workspace:* | 001/R-18、001/R-20 |
+| 插件與網站共用的領域型別與用例 | `core`（本專案的 workspace，不依賴框架與瀏覽器 API，外部服務以 port 定義） | 套件 | * | 001/R-18、001/R-20 |
 
 ## 插件
 
@@ -125,9 +125,9 @@
 | `backend` | runtime | `com.mysql:mysql-connector-j@9.1.0` |
 | `backend` | test | `io.cucumber:cucumber-java@7.15.0`、`io.cucumber:cucumber-spring@7.15.0`、`io.cucumber:cucumber-junit-platform-engine@7.15.0`、`org.junit.platform:junit-platform-suite@1.11.4`、`org.springframework.boot:spring-boot-starter-test@3.4.1`、`com.tngtech.archunit:archunit@1.5.1` |
 | `core` | dependencies | — |
-| `extension` | dependencies | `core@workspace:*`、`react@^19.3.1`、`react-dom@^19.3.1`、`@sglkc/kuromoji@^1.1.0` |
+| `extension` | dependencies | `core@*`、`react@^19.3.1`、`react-dom@^19.3.1`、`@sglkc/kuromoji@^1.1.0` |
 | `extension` | devDependencies | `wxt@^0.21.5`、`@wxt-dev/module-react@^1.2.2`、`@types/chrome@^0.3.8` |
-| `website` | dependencies | `core@workspace:*`、`react@^19.3.1`、`react-dom@^19.3.1`、`react-router@^8.5.3` |
+| `website` | dependencies | `core@*`、`react@^19.3.1`、`react-dom@^19.3.1`、`react-router@^8.5.3` |
 | `website` | devDependencies | `vite@^8.3.8`、`@vitejs/plugin-react@^6.3.0` |
 | `e2e` | devDependencies | `@playwright/test@1.65.1`、`playwright-bdd@^9.2.1`、`mysql2@^3.24.6` |
 | `.` | devDependencies | `typescript@~6.0.3`、`eslint@^10.15.0`、`typescript-eslint@^8.74.0`、`eslint-plugin-react-hooks@^7.1.1`、`prettier@^3.10.1`、`@types/react@^19.3.3`、`@types/react-dom@^19.3.0` |

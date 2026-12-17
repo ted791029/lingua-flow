@@ -192,203 +192,984 @@ footer a { color: var(--color-primary); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-/* 單字庫頁 */
-.title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-8); }
-.title-row h1 { margin: 0; }
-.title-row p { margin: 0; color: var(--color-ink-muted); font-family: var(--text-label-font-family); font-size: var(--text-label-font-size); font-weight: var(--text-label-font-weight); }
-.title-row b { color: var(--color-ink); }
-#filters { margin-top: 0; }
-[data-testid="web-vocab-total"] { color: var(--color-ink-muted); font-size: var(--text-label-font-size); font-weight: var(--text-label-font-weight); font-variant-numeric: lining-nums tabular-nums; margin: var(--space-6) 0 var(--space-2); }
-.list-box { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-surface); padding: 0 var(--space-6); }
-[data-testid="web-vocab-list"] { margin: 0; }
-[aria-busy="true"] { opacity: .55; }
-/* 四欄：原文｜翻譯｜狀態｜例句；欄名列在列表頂端（DESIGN.md 的單字庫列表項目） */
-.cols, .item { display: grid; grid-template-columns: minmax(7rem, 1.1fr) minmax(8rem, 1.2fr) 5.5rem minmax(12rem, 2.6fr); gap: var(--space-2) var(--space-4); }
-.cols { padding: var(--space-3) 0 var(--space-2); border-bottom: 1px solid var(--color-line); color: var(--color-ink-muted); font-family: var(--text-label-font-family); font-size: var(--text-label-font-size); font-weight: var(--text-label-font-weight); }
-.item { border-top: 0; padding: var(--space-4) 0; align-items: start; justify-content: stretch; }
-.item + .item { border-top: 1px dashed var(--color-line); }
-.item h2 { margin: 0; overflow-wrap: anywhere; }
-.c-ex, .c-tr { min-width: 0; }
-.c-tr [data-testid="web-vocab-translation"] { display: block; overflow-wrap: anywhere; }
-.c-tr .row { margin: var(--space-2) 0 0; }
-.c-tr input { width: 100%; }
-.c-ex .exs { list-style: none; margin: 0; padding: 0; }
-.c-ex .exs li { display: block; border: 0; padding: 0 0 var(--space-1); max-width: 70ch; }
-.c-ex .exs li .row { margin: var(--space-1) 0 var(--space-2); }
-.c-ex .ops { margin: var(--space-2) 0 0; }
-.full { grid-column: 1 / -1; }
-.full .err, .full .explain { margin-top: 0; }
-/* 狀態標記：狀態色的文字＋同色底線，像用色筆畫線 */
-.st { display: inline-block; font-size: var(--text-label-font-size); font-weight: var(--text-label-font-weight); line-height: var(--text-label-line-height); padding: 0 0 var(--space-1); border-bottom: 2px solid currentColor; transition: color var(--duration-mark) var(--ease-out), border-color var(--duration-mark) var(--ease-out); }
-.st[data-status="memorizing"] { color: var(--color-memorizing); }
-.st[data-status="mastered"] { color: var(--color-mastered); }
-.explain { background: var(--color-paper); border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); max-width: 70ch; }
-.explain h3:first-child { margin-top: 0; }
-.center { text-align: center; padding: 48px var(--space-4); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-surface); margin-top: var(--space-6); }
-.center strong, .center [data-testid="web-vocab-no-match"] { display: block; font-size: var(--text-section-font-size); font-weight: var(--text-section-font-weight); color: var(--color-ink); font-family: var(--text-section-font-family); }
-.center p { color: var(--color-ink-muted); }
-.center a { color: var(--color-primary); font-family: var(--text-label-font-family); font-size: var(--text-label-font-size); font-weight: var(--text-label-font-weight); }
-[data-testid="web-vocab-loading"] { color: var(--color-ink-muted); margin-top: var(--space-6); }
-[data-testid="web-vocab-pagination"] { margin-top: var(--space-4); }
-[data-testid="web-vocab-page-current"] { color: var(--color-ink-muted); font-size: var(--text-label-font-size); font-weight: var(--text-label-font-weight); font-variant-numeric: lining-nums tabular-nums; }
-/* 確認視窗 */
-.veil { position: fixed; inset: 0; background: oklch(0.18 0.005 260 / 0.45); display: grid; place-items: center; padding: var(--space-4); animation: fade var(--duration-panel) var(--ease-out); }
-.dialog { background: var(--color-surface); color: var(--color-ink); border-radius: var(--radius-surface); box-shadow: var(--shadow-panel); padding: var(--space-6); max-width: 420px; width: 100%; }
-.dialog h2 { margin-bottom: var(--space-2); }
-.dialog .row { justify-content: flex-end; margin-bottom: 0; }
-@keyframes fade { from { opacity: 0; } }
-/* 720px 以下改為上下排：第一行原文、翻譯與狀態，例句與操作在下方 */
-@media (max-width: 720px) {
-  .list-box { padding: 0 var(--space-4); }
-  .cols { display: none; }
-  .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
-  .c-text { grid-column: 1; }
-  .c-tr { grid-column: 2; }
-  .c-st { grid-column: 3; }
-  .c-ex { grid-column: 1 / -1; }
-  #filters select { flex: 1 1 40%; }
-  #filters input { flex-basis: 100%; }
-}
-/* 標籤條紋：內容區塊與確認視窗頂端一道橘紅加黃的條紋（錄音帶標籤） */
-.card, .list-box, .dialog { background-image: linear-gradient(to bottom, var(--color-stripe-red) 0 var(--stripe-red), var(--color-stripe-yellow) var(--stripe-red) calc(var(--stripe-red) + var(--stripe-yellow)), transparent calc(var(--stripe-red) + var(--stripe-yellow))); background-repeat: no-repeat; }
-.card { padding-top: calc(var(--space-6) + calc(var(--stripe-red) + var(--stripe-yellow))); }
-.dialog { padding-top: calc(var(--space-6) + calc(var(--stripe-red) + var(--stripe-yellow))); }
-.list-box { padding-top: calc(var(--stripe-red) + var(--stripe-yellow)); }
-/* 文字角色的字型：標題、標籤、單字與數字用打字機字，內文用黑體（DESIGN.md 的字體） */
-h1 { font-family: var(--text-page-title-font-family); }
-h2, header strong { font-family: var(--text-section-font-family); }
-h3, button, nav a, .st, .tag, th, [data-testid="web-vocab-total"], [data-testid="web-vocab-page-current"] { font-family: var(--text-label-font-family); }
-</style>
-</head>
-<body>
-<header><strong>LinguaFlow</strong><nav aria-label="主要導覽"><a data-testid="web-nav-vocabulary" href="vocabulary.html" aria-current="page">單字庫</a><a data-testid="web-nav-stats" href="stats.html">統計</a><a data-testid="web-nav-settings" href="settings.html">設定</a></nav></header>
-<main data-testid="web-vocab-page">
-  <div class="title-row"><h1>單字庫</h1><p id="cur">學習語言：<b data-testid="web-vocab-current-language">英文</b></p></div>
-  <div class="row" id="filters">
-    <select id="f-status" data-testid="web-vocab-filter-status" aria-label="狀態"><option value="">全部狀態</option><option value="memorizing">記憶中</option><option value="mastered">已熟練</option></select>
-    <input id="f-q" type="search" data-testid="web-vocab-search" aria-label="搜尋單字或片語" placeholder="搜尋單字或片語">
-  </div>
-  <div id="app"></div><div id="modal"></div>
-  <p class="sr-only" role="status" id="live" data-testid="web-vocab-announcement"></p>
-</main>
-<footer><a href="states.html">狀態入口</a>（原型用，不是產品畫面）</footer>
-<script>
-const $ = id => document.getElementById(id), STATE = new URLSearchParams(location.search).get('state') || '';
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const L = { memorizing: '記憶中', mastered: '已熟練' }, CODE = { '英文': 'en', '日文': 'ja', '法文': 'fr' };
-const REASON = { offline: '無法連線到 LinguaFlow 服務。請確認這台電腦的 LinguaFlow 服務已啟動，再按「重試」。', error: 'LinguaFlow 服務發生錯誤。請稍後再按「重試」。', gone: '這筆內容已從單字庫刪除，請重新整理頁面。' };
-/* 假資料：只有當前學習語言（英文）的單字庫，最近加入或更新的在前；翻譯是辭典的第一個意思，查不到時為空 */
-let id = 0; const item = (text, tr, status, ...ex) => ({ id: ++id, text, tr, status, ex: ex.map(o => ({ id: ++id, o })) });
-let ALL = [
-  item('apple', '蘋果', 'memorizing', 'I ate an apple this morning.', 'Apple pie is great.'),
-  item('call it a day', '今天到此為止', 'memorizing', "Let's call it a day."),
-  item('home', '家', 'mastered', 'So long story short, we stayed home.'),
-  item('long story short', '', 'memorizing', 'So long story short, we stayed home.'),
-];
-const LANG = '英文';
-const DICT = { apple: ['蘋果', '蘋果樹'], home: ['家'], stayed: { lemma: 'stay', d: ['停留'] }, 'call it a day': ['收工'] }, MT = { 'long story short': '長話短說' };
-const D = { learning: LANG, load: 'ok', page: 1, rows: [], total: 0, busy: false, ui: {}, del: null, native: '繁體中文', force: {}, seq: 0 };
-const ui = i => D.ui[i] || (D.ui[i] = {});
-const cond = () => $('f-status').value || $('f-q').value.trim();
-function query() { const s = $('f-status').value, q = $('f-q').value.trim().toLowerCase(); return ALL.filter(v => (!s || v.status === s) && (!q || v.text.toLowerCase().includes(q))); }
-function take() { const m = query(); D.total = m.length; D.page = Math.max(1, Math.min(D.page, Math.ceil(m.length / 50) || 1)); D.rows = m.slice((D.page - 1) * 50, D.page * 50); }
-function reload(page) { if (page) D.page = page; const n = ++D.seq; D.busy = true; draw(); setTimeout(() => { if (n !== D.seq) return; D.busy = false; D.load = 'ok'; take(); draw(); }, 250); }
-const first = () => D.rows[0];
-const P = {
-  loading: () => { D.load = 'loading'; }, empty: () => { ALL = []; take(); }, 'no-match': () => { $('f-q').value = 'xyz'; take(); }, error: () => { D.load = 'offline'; }, 'service-error': () => { D.load = 'error'; }, busy: () => { D.busy = true; },
-  'no-learning': () => { D.learning = null; },
-  many: () => { for (let i = 1; i <= 116; i++) ALL.push(item('word ' + i, '單字 ' + i, i % 2 ? 'memorizing' : 'mastered', 'This is word ' + i + '.')); D.page = 3; take(); },
-  'toggle-loading': () => { ui(first().id).busy = 'toggle'; }, 'toggle-error': () => { D.force.toggle = 'offline'; toggle(first()); }, 'toggle-gone': () => { D.force.toggle = 'gone'; toggle(first()); },
-  'delete': () => { D.del = { v: first() }; }, deleting: () => { D.del = { v: first(), busy: true }; }, 'delete-error': () => { D.del = { v: first(), err: 'offline' }; },
-  edit: () => { ui(first().id).edit = first().tr; }, 'edit-fill': () => { const v = ALL.find(x => x.text === 'long story short'); ui(v.id).edit = ''; },
-  'edit-blank': () => { const u = ui(first().id); u.edit = ''; u.err = 'blank'; }, 'edit-saving': () => { const u = ui(first().id); u.edit = '蘋果；蘋果樹'; u.busy = true; }, 'edit-error': () => { const u = ui(first().id); u.edit = '蘋果；蘋果樹'; u.err = 'offline'; },
-  explain: () => explain(first()), 'explain-loading': () => { D.force.look = 'loading'; explain(first()); }, 'explain-error': () => { D.force.look = 'offline'; explain(first()); }, 'explain-missing': () => explain(D.rows[3]),
-  'explain-mt-loading': () => { D.force.mt = 'loading'; explain(D.rows[3]); }, 'explain-mt-error': () => { D.force.mt = 'error'; explain(D.rows[3]); }, 'explain-no-native': () => { D.native = null; explain(first()); },
-  'ai-loading': () => { explain(first()); D.force.ai = 'loading'; ai(first(), first().ex[0]); }, 'ai-error': () => { explain(first()); D.force.ai = 'error'; ai(first(), first().ex[0]); }, ai: () => { explain(first()); ai(first(), first().ex[0]); },
-};
-function toggle(v) { const u = ui(v.id), to = v.status === 'memorizing' ? 'mastered' : 'memorizing'; u.err = null; u.busy = 'toggle'; draw(); setTimeout(() => { u.busy = null; if (D.force.toggle) { u.err = D.force.toggle; D.force.toggle = null; } else { v.status = to; $('live').textContent = v.text + '已切換為' + L[to]; } draw(); }, 400); }
-function doDelete() { const d = D.del; d.err = null; d.busy = true; draw(); setTimeout(() => { ALL = ALL.filter(x => x !== d.v); D.rows = D.rows.filter(x => x !== d.v); D.total--; D.del = null; $('live').textContent = '已刪除' + d.v.text; if (!D.rows.length) { D.page = Math.max(1, D.page - 1); take(); } draw(); }, 400); }
-function cancelDelete() { const t = D.del.v.id; D.del = null; draw(); const b = document.querySelector(`[data-act="del"][data-id="${t}"]`); if (b) b.focus(); }
-function closeEdit(v) { D.ui[v.id] = Object.assign(ui(v.id), { edit: undefined, err: null, busy: false }); draw(); const b = document.querySelector(`[data-act="edit"][data-id="${v.id}"]`); if (b) b.focus(); }
-/* 修改翻譯：不能是空白；成功後該筆留在原位，排列順序不變（AC-24） */
-function saveTr(v) { const u = ui(v.id); u.err = null; const t = u.edit.trim(); if (!t) { u.err = 'blank'; draw(); return focusInput(v); } if (t === v.tr) return closeEdit(v); u.busy = true; draw(); setTimeout(() => { if (D.force.save) { u.busy = false; u.err = D.force.save; D.force.save = null; return draw(); } v.tr = t; $('live').textContent = '已儲存翻譯'; closeEdit(v); }, 400); }
-function focusInput(v) { const t = document.querySelector(`input[data-id="${v.id}"]`); if (t) t.focus(); }
-function explain(v) { const u = ui(v.id); u.open = true; u.mt = null; if (!D.native) { u.look = 'no-native'; return draw(); } u.look = 'loading'; draw(); if (D.force.look === 'loading') return;
-  setTimeout(() => { if (D.force.look) { u.look = 'error'; u.why = D.force.look; D.force.look = null; return draw(); } const e = DICT[v.text]; if (e) { u.look = 'found'; u.dict = e.d || e; u.lemma = e.lemma; return draw(); } u.look = 'missing'; u.mt = 'loading'; draw(); if (D.force.mt === 'loading') return; setTimeout(() => { u.mt = D.force.mt === 'error' ? 'error' : 'done'; draw(); }, 250); }, 300); }
-function ai(v, x) { const u = ui(v.id); u.ai = 'loading'; u.aiX = x; draw(); if (D.force.ai === 'loading') return; setTimeout(() => { if (u.aiX !== x) return; u.ai = D.force.ai === 'error' ? 'error' : 'done'; D.force.ai = null; draw(); }, 800); }
-const B = (t, act, label, o = {}) => `<button data-testid="${t}" data-act="${act}"${o.id ? ` data-id="${o.id}"` : ''}${o.x ? ` data-x="${o.x}"` : ''}${o.dis ? ' disabled' : ''}${o.name ? ` aria-label="${esc(o.name)}"` : ''}${o.more || ''}>${label}</button>`;
-function explainHtml(v) {
-  const u = ui(v.id); let h = `<div class="explain" data-testid="web-explain" role="region" aria-label="${esc(v.text)}的解釋">`;
-  if (u.look === 'loading') h += '<p role="status" data-testid="web-explain-loading">查詢中…</p>';
-  if (u.look === 'no-native') h += '<p><strong data-testid="web-explain-no-native">請先設定母語</strong></p><p>設定後就能查看解釋。</p><a data-testid="web-explain-open-settings" href="settings.html?state=empty-native">到設定頁</a>';
-  if (u.look === 'error') h += `<div class="err" role="alert"><strong data-testid="web-explain-lookup-error">查詢失敗</strong><span data-testid="web-explain-lookup-error-detail">${REASON[u.why]}</span></div>${B('web-explain-lookup-retry', 'look', '重試', { id: v.id, name: '重試查詢' })}`;
-  if (u.look === 'found') h += `<h3>辭典解釋</h3>${u.lemma ? `<p>原形：<b data-testid="web-explain-lemma">${u.lemma}</b></p>` : ''}${u.dict.map(d => `<p data-testid="web-explain-dictionary">${d}</p>`).join('')}`;
-  if (u.look === 'missing') h += '<h3>辭典解釋</h3><p data-testid="web-explain-dictionary-missing">辭典沒有收錄</p>';
-  if (u.mt === 'loading') h += '<p role="status" data-testid="web-explain-translation-loading">正在翻譯…</p>';
-  if (u.mt === 'done') h += `<p><span data-testid="web-explain-translation" lang="zh-Hant">${MT[v.text] || v.text}</span> <span class="tag" data-testid="web-explain-translation-label">機器翻譯，僅供參考</span></p>`;
-  if (u.mt === 'error') h += '<p role="alert"><strong data-testid="web-explain-translation-error">無法翻譯這個內容</strong></p><p>可以選一句例句請 AI 解釋。</p>';
-  if (u.ai) { h += `<h3>AI 解釋</h3><p>依例句：<span data-testid="web-explain-ai-sentence">${esc(u.aiX.o)}</span></p>`;
-    if (u.ai === 'loading') h += '<p role="status" data-testid="web-explain-ai-loading">AI 解釋中…</p>';
-    if (u.ai === 'done') h += `<p data-testid="web-explain-ai-result" lang="zh-Hant">在這句例句中，「${esc(v.text)}」的意思是……（AI 依例句的解釋）</p>`;
-    if (u.ai === 'error') h += `<div class="err" role="alert"><strong data-testid="web-explain-ai-error">AI 解釋失敗</strong><span data-testid="web-explain-ai-error-detail">AI 沒有回應或暫時無法使用，請按「重試」再試一次。</span></div>${B('web-explain-ai-retry', 'ai', '重試', { id: v.id, x: u.aiX.id, name: '重試 AI 解釋' })}`; }
-  return h + '</div>';
-}
-/* 翻譯欄：顯示目前的翻譯；修改中時翻譯仍顯示，下方是輸入框與「儲存」「取消」 */
-function trHtml(v) {
-  const u = ui(v.id); let h = `<span class="sr-only">翻譯：</span><span data-testid="web-vocab-translation" lang="zh-Hant">${esc(v.tr)}</span>`;
-  if (u.edit === undefined) return h + `<div class="row">${B('web-vocab-translation-edit', 'edit', v.tr ? '修改翻譯' : '填寫翻譯', { id: v.id, name: (v.tr ? '修改翻譯' : '填寫翻譯') + '（' + v.text + '）' })}</div>`;
-  const eid = 'tr-err-' + v.id;
-  h += `<div class="row"><input type="text" data-testid="web-vocab-translation-input" data-id="${v.id}" aria-label="${esc(v.text)}的翻譯" value="${esc(u.edit)}"${u.err ? ` aria-invalid="true" aria-describedby="${eid}"` : ''}${u.busy ? ' disabled' : ''}></div>`;
-  h += `<div class="row">${B('web-vocab-translation-save', 'save', u.busy ? '儲存中…' : '儲存', { id: v.id, name: u.busy ? '' : '儲存翻譯', dis: u.busy })}${B('web-vocab-translation-cancel', 'cancel', '取消', { id: v.id, name: '取消修改翻譯', dis: u.busy })}</div>`;
-  if (u.err) h += `<div class="err" role="alert" id="${eid}"><strong data-testid="web-vocab-translation-error">${u.err === 'blank' ? '翻譯不能是空白' : '儲存失敗'}</strong><span data-testid="web-vocab-translation-error-detail">${u.err === 'blank' ? '請輸入翻譯，或按「取消」。' : REASON[u.err]}</span>${u.err === 'blank' ? '' : `<div class="row">${B('web-vocab-translation-retry', 'save', '重試', { id: v.id, name: '重試儲存翻譯' })}</div>`}</div>`;
-  return h;
-}
-function itemHtml(v) {
-  const u = ui(v.id), o = v.status === 'memorizing' ? 'mastered' : 'memorizing', open = u.open && D.native;
-  const exs = v.ex.map(x => `<li data-testid="web-example-item"><span data-testid="web-example-original" lang="${CODE[LANG]}">${esc(x.o)}</span>${open ? `<div class="row">${B('web-explain-ai-request', 'ai', '依這句請 AI 解釋', { id: v.id, x: x.id, name: `依「${x.o}」請 AI 解釋`, dis: u.ai === 'loading' })}</div>` : ''}</li>`).join('');
-  return `<li class="item" data-testid="web-vocab-item">
-    <div class="c-text"><span class="sr-only">原文：</span><h2 data-testid="web-vocab-text" lang="${CODE[LANG]}">${esc(v.text)}</h2></div>
+      /* 單字庫頁 */
+      .title-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--space-2) var(--space-4);
+        margin: 0 0 var(--space-8);
+      }
+      .title-row h1 {
+        margin: 0;
+      }
+      .title-row p {
+        margin: 0;
+        color: var(--color-ink-muted);
+        font-family: var(--text-label-font-family);
+        font-size: var(--text-label-font-size);
+        font-weight: var(--text-label-font-weight);
+      }
+      .title-row b {
+        color: var(--color-ink);
+      }
+      #filters {
+        margin-top: 0;
+      }
+      [data-testid='web-vocab-total'] {
+        color: var(--color-ink-muted);
+        font-size: var(--text-label-font-size);
+        font-weight: var(--text-label-font-weight);
+        font-variant-numeric: lining-nums tabular-nums;
+        margin: var(--space-6) 0 var(--space-2);
+      }
+      .list-box {
+        background: var(--color-surface);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-surface);
+        padding: 0 var(--space-6);
+      }
+      [data-testid='web-vocab-list'] {
+        margin: 0;
+      }
+      [aria-busy='true'] {
+        opacity: 0.55;
+      }
+      /* 四欄：原文｜翻譯｜狀態｜例句；欄名列在列表頂端（DESIGN.md 的單字庫列表項目） */
+      .cols,
+      .item {
+        display: grid;
+        grid-template-columns: minmax(7rem, 1.1fr) minmax(
+            8rem,
+            1.2fr
+          ) 5.5rem minmax(12rem, 2.6fr);
+        gap: var(--space-2) var(--space-4);
+      }
+      .cols {
+        padding: var(--space-3) 0 var(--space-2);
+        border-bottom: 1px solid var(--color-line);
+        color: var(--color-ink-muted);
+        font-family: var(--text-label-font-family);
+        font-size: var(--text-label-font-size);
+        font-weight: var(--text-label-font-weight);
+      }
+      .item {
+        border-top: 0;
+        padding: var(--space-4) 0;
+        align-items: start;
+        justify-content: stretch;
+      }
+      .item + .item {
+        border-top: 1px dashed var(--color-line);
+      }
+      .item h3 {
+        color: var(--color-ink);
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-family: var(--text-section-font-family);
+        font-size: var(--text-section-font-size);
+        font-weight: var(--text-section-font-weight);
+        line-height: var(--text-section-line-height);
+      }
+      .block + .block {
+        margin-top: var(--space-6);
+      }
+      .block-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--space-2) var(--space-4);
+        margin: var(--space-4) 0 var(--space-2);
+      }
+      .block-head h2 {
+        margin: 0;
+      }
+      .block-head p {
+        margin: 0;
+        color: var(--color-ink-muted);
+      }
+      .list-box .none {
+        margin: 0;
+        padding: var(--space-4) 0;
+        color: var(--color-ink-muted);
+      }
+      .c-ex,
+      .c-tr {
+        min-width: 0;
+      }
+      .c-tr [data-testid='web-vocab-translation'] {
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      .c-tr .row {
+        margin: var(--space-2) 0 0;
+      }
+      .c-tr input {
+        width: 100%;
+      }
+      .c-ex .exs {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .c-ex .exs li {
+        display: block;
+        border: 0;
+        padding: 0 0 var(--space-1);
+        max-width: 70ch;
+      }
+      .c-ex .exs li .row {
+        margin: var(--space-1) 0 var(--space-2);
+      }
+      .c-ex .ops {
+        margin: var(--space-2) 0 0;
+      }
+      .full {
+        grid-column: 1 / -1;
+      }
+      .full .err,
+      .full .explain {
+        margin-top: 0;
+      }
+      /* 狀態標記：狀態色的文字＋同色底線，像用色筆畫線 */
+      .st {
+        display: inline-block;
+        font-size: var(--text-label-font-size);
+        font-weight: var(--text-label-font-weight);
+        line-height: var(--text-label-line-height);
+        padding: 0 0 var(--space-1);
+        border-bottom: 2px solid currentColor;
+        transition:
+          color var(--duration-mark) var(--ease-out),
+          border-color var(--duration-mark) var(--ease-out);
+      }
+      .st[data-status='memorizing'] {
+        color: var(--color-memorizing);
+      }
+      .st[data-status='mastered'] {
+        color: var(--color-mastered);
+      }
+      .explain {
+        background: var(--color-paper);
+        border-radius: var(--radius-control);
+        padding: var(--space-3) var(--space-4);
+        max-width: 70ch;
+      }
+      .explain h4:first-child {
+        margin-top: 0;
+      }
+      .center {
+        text-align: center;
+        padding: 48px var(--space-4);
+        background: var(--color-surface);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-surface);
+        margin-top: var(--space-6);
+      }
+      .center strong,
+      .center [data-testid='web-vocab-no-match'] {
+        display: block;
+        font-size: var(--text-section-font-size);
+        font-weight: var(--text-section-font-weight);
+        color: var(--color-ink);
+        font-family: var(--text-section-font-family);
+      }
+      .center p {
+        color: var(--color-ink-muted);
+      }
+      .center a {
+        color: var(--color-primary);
+        font-family: var(--text-label-font-family);
+        font-size: var(--text-label-font-size);
+        font-weight: var(--text-label-font-weight);
+      }
+      [data-testid='web-vocab-loading'] {
+        color: var(--color-ink-muted);
+        margin-top: var(--space-6);
+      }
+      [data-testid='web-vocab-pagination'] {
+        margin-top: var(--space-4);
+      }
+      [data-testid='web-vocab-page-current'] {
+        color: var(--color-ink-muted);
+        font-size: var(--text-label-font-size);
+        font-weight: var(--text-label-font-weight);
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      /* 確認視窗 */
+      .veil {
+        position: fixed;
+        inset: 0;
+        background: oklch(0.18 0.005 260 / 0.45);
+        display: grid;
+        place-items: center;
+        padding: var(--space-4);
+        animation: fade var(--duration-panel) var(--ease-out);
+      }
+      .dialog {
+        background: var(--color-surface);
+        color: var(--color-ink);
+        border-radius: var(--radius-surface);
+        box-shadow: var(--shadow-panel);
+        padding: var(--space-6);
+        max-width: 420px;
+        width: 100%;
+      }
+      .dialog h2 {
+        margin-bottom: var(--space-2);
+      }
+      .dialog .row {
+        justify-content: flex-end;
+        margin-bottom: 0;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      /* 720px 以下改為上下排：第一行原文、翻譯與狀態，例句與操作在下方 */
+      @media (max-width: 720px) {
+        .list-box {
+          padding: 0 var(--space-4);
+        }
+        .cols {
+          display: none;
+        }
+        .item {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        }
+        .c-text {
+          grid-column: 1;
+        }
+        .c-tr {
+          grid-column: 2;
+        }
+        .c-st {
+          grid-column: 3;
+        }
+        .c-ex {
+          grid-column: 1 / -1;
+        }
+        #filters select {
+          flex: 1 1 40%;
+        }
+        #filters input {
+          flex-basis: 100%;
+        }
+      }
+      /* 標籤條紋：內容區塊與確認視窗頂端一道橘紅加黃的條紋（錄音帶標籤） */
+      .card,
+      .list-box,
+      .dialog {
+        background-image: linear-gradient(
+          to bottom,
+          var(--color-stripe-red) 0 var(--stripe-red),
+          var(--color-stripe-yellow) var(--stripe-red)
+            calc(var(--stripe-red) + var(--stripe-yellow)),
+          transparent calc(var(--stripe-red) + var(--stripe-yellow))
+        );
+        background-repeat: no-repeat;
+      }
+      .card {
+        padding-top: calc(
+          var(--space-6) + calc(var(--stripe-red) + var(--stripe-yellow))
+        );
+      }
+      .dialog {
+        padding-top: calc(
+          var(--space-6) + calc(var(--stripe-red) + var(--stripe-yellow))
+        );
+      }
+      .list-box {
+        padding-top: calc(var(--stripe-red) + var(--stripe-yellow));
+      }
+      /* 文字角色的字型：標題、標籤、單字與數字用打字機字，內文用黑體（DESIGN.md 的字體） */
+      h1 {
+        font-family: var(--text-page-title-font-family);
+      }
+      h2,
+      header strong {
+        font-family: var(--text-section-font-family);
+      }
+      h3,
+      button,
+      nav a,
+      .st,
+      .tag,
+      th,
+      [data-testid='web-vocab-total'],
+      [data-testid='web-vocab-page-current'] {
+        font-family: var(--text-label-font-family);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>LinguaFlow</strong>
+      <nav aria-label="主要導覽">
+        <a
+          data-testid="web-nav-vocabulary"
+          href="vocabulary.html"
+          aria-current="page"
+          >單字庫</a
+        ><a data-testid="web-nav-stats" href="stats.html">統計</a
+        ><a data-testid="web-nav-settings" href="settings.html">設定</a>
+      </nav>
+    </header>
+    <main data-testid="web-vocab-page">
+      <div class="title-row">
+        <h1>單字庫</h1>
+        <p id="cur">
+          學習語言：<b data-testid="web-vocab-current-language">英文</b>
+        </p>
+      </div>
+      <div class="row" id="filters">
+        <select
+          id="f-status"
+          data-testid="web-vocab-filter-status"
+          aria-label="狀態"
+        >
+          <option value="">全部狀態</option>
+          <option value="memorizing">記憶中</option>
+          <option value="mastered">已熟練</option>
+        </select>
+        <input
+          id="f-q"
+          type="search"
+          data-testid="web-vocab-search"
+          aria-label="搜尋單字或片語"
+          placeholder="搜尋單字或片語"
+        />
+      </div>
+      <div id="app"></div>
+      <div id="modal"></div>
+      <p
+        class="sr-only"
+        role="status"
+        id="live"
+        data-testid="web-vocab-announcement"
+      ></p>
+    </main>
+    <footer><a href="states.html">狀態入口</a>（原型用，不是產品畫面）</footer>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        STATE = new URLSearchParams(location.search).get('state') || ''
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+        )
+      const L = { memorizing: '記憶中', mastered: '已熟練' },
+        CODE = { 英文: 'en', 日文: 'ja', 法文: 'fr' }
+      const REASON = {
+        offline:
+          '無法連線到 LinguaFlow 服務。請確認這台電腦的 LinguaFlow 服務已啟動，再按「重試」。',
+        error: 'LinguaFlow 服務發生錯誤。請稍後再按「重試」。',
+        gone: '這筆內容已從單字庫刪除，請重新整理頁面。',
+      }
+      /* 假資料：只有當前學習語言的單字庫；翻譯是辭典的第一個意思，查不到時為空。
+   單字與片語分成兩個區塊，各自依文字 A 到 Z 排列（不分大小寫）；日文依假名讀音，取不到讀音的排最後 */
+      let id = 0
+      const item = (text, tr, status, ...ex) => ({
+        id: ++id,
+        text,
+        tr,
+        status,
+        type: /\s/.test(text) ? 'phrase' : 'word',
+        ex: ex.map((o) => ({ id: ++id, o })),
+      })
+      let ALL = [
+        item('home', '家', 'mastered', 'So long story short, we stayed home.'),
+        item(
+          'call it a day',
+          '今天到此為止',
+          'memorizing',
+          "Let's call it a day.",
+        ),
+        item(
+          'apple',
+          '蘋果',
+          'memorizing',
+          'I ate an apple this morning.',
+          'Apple pie is great.',
+        ),
+        item(
+          'long story short',
+          '',
+          'memorizing',
+          'So long story short, we stayed home.',
+        ),
+      ]
+      const JA = () =>
+        [
+          ['行きました', '去', 'いきました', '映画を見に行きました。'],
+          ['YouTube', '', null, 'YouTubeを見ました。'],
+          ['映画', '電影', 'えいが', '映画を見に行きました。'],
+          ['明日', '明天', 'あした', '明日また会いましょう。'],
+        ].map(([t, tr, reading, ex]) =>
+          Object.assign(item(t, tr, 'memorizing', ex), { reading }),
+        )
+      const KINDS = ['word', 'phrase'],
+        NAME = { word: '單字', phrase: '片語' }
+      function order(a, b) {
+        if (D.learning !== '日文')
+          return a.text.toLowerCase().localeCompare(b.text.toLowerCase(), 'en')
+        if (!a.reading !== !b.reading) return a.reading ? -1 : 1
+        return (a.reading || a.text).localeCompare(b.reading || b.text, 'ja')
+      }
+      let LANG = '英文'
+      const DICT = {
+          apple: ['蘋果', '蘋果樹'],
+          home: ['家'],
+          stayed: { lemma: 'stay', d: ['停留'] },
+          'call it a day': ['收工'],
+          leave: ['離開'],
+        },
+        MT = { 'long story short': '長話短說' }
+      const D = {
+        learning: LANG,
+        load: 'ok',
+        page: { word: 1, phrase: 1 },
+        rows: { word: [], phrase: [] },
+        total: { word: 0, phrase: 0 },
+        busy: {},
+        fail: {},
+        ui: {},
+        del: null,
+        native: '繁體中文',
+        force: {},
+        seq: 0,
+      }
+      const ui = (i) => D.ui[i] || (D.ui[i] = {})
+      const cond = () => $('f-status').value || $('f-q').value.trim()
+      function query() {
+        const s = $('f-status').value,
+          q = $('f-q').value.trim().toLowerCase()
+        return ALL.filter(
+          (v) =>
+            (!s || v.status === s) && (!q || v.text.toLowerCase().includes(q)),
+        )
+      }
+      function take(kind) {
+        if (!kind) return KINDS.forEach(take)
+        const m = query()
+          .filter((v) => v.type === kind)
+          .sort(order)
+        D.total[kind] = m.length
+        D.page[kind] = Math.max(
+          1,
+          Math.min(D.page[kind], Math.ceil(m.length / 50) || 1),
+        )
+        D.rows[kind] = m.slice((D.page[kind] - 1) * 50, D.page[kind] * 50)
+      }
+      /* kind 省略時兩個區塊一起回到指定頁（篩選、搜尋、清除條件）；指定時只換該區塊的頁 */
+      const seq = { word: 0, phrase: 0 }
+      function reload(page, kind) {
+        const kinds = kind ? [kind] : KINDS,
+          n = {}
+        kinds.forEach((k) => {
+          D.page[k] = page
+          D.fail[k] = null
+          D.busy[k] = true
+          n[k] = ++seq[k]
+        })
+        draw()
+        setTimeout(() => {
+          kinds.forEach((k) => {
+            if (n[k] !== seq[k]) return
+            D.busy[k] = false
+            D.load = 'ok'
+            take(k)
+          })
+          draw()
+        }, 250)
+      }
+      const first = () => D.rows.word[0],
+        find = (t) => ALL.find((v) => v.text === t)
+      const P = {
+        loading: () => {
+          D.load = 'loading'
+        },
+        empty: () => {
+          ALL = []
+          take()
+        },
+        'no-match': () => {
+          $('f-q').value = 'xyz'
+          take()
+        },
+        error: () => {
+          D.load = 'offline'
+        },
+        'service-error': () => {
+          D.load = 'error'
+        },
+        busy: () => {
+          D.busy = { word: true, phrase: true }
+        },
+        'page-error': () => {
+          D.fail.word = 'offline'
+        },
+        'one-block-empty': () => {
+          ALL = ALL.filter((v) => v.type === 'word')
+          take()
+        },
+        japanese: () => {
+          LANG = D.learning = '日文'
+          ALL = JA()
+          take()
+        },
+        'explain-lemma': () => {
+          const v = Object.assign(
+            item('left', '離開', 'memorizing', 'He left the room.'),
+            { lemma: 'leave' },
+          )
+          ALL.push(v)
+          take()
+          explain(v)
+        },
+        'no-learning': () => {
+          D.learning = null
+        },
+        many: () => {
+          for (let i = 1; i <= 118; i++)
+            ALL.push(
+              Object.assign(
+                item(
+                  'word' + String(i).padStart(3, '0'),
+                  '單字 ' + i,
+                  i % 2 ? 'memorizing' : 'mastered',
+                  'This is word ' + i + '.',
+                ),
+              ),
+            )
+          ALL.push(
+            item('take your time', '慢慢來', 'memorizing', 'Take your time.'),
+          )
+          D.page.word = 3
+          take()
+        },
+        'toggle-loading': () => {
+          ui(first().id).busy = 'toggle'
+        },
+        'toggle-error': () => {
+          D.force.toggle = 'offline'
+          toggle(first())
+        },
+        'toggle-gone': () => {
+          D.force.toggle = 'gone'
+          toggle(first())
+        },
+        delete: () => {
+          D.del = { v: first() }
+        },
+        deleting: () => {
+          D.del = { v: first(), busy: true }
+        },
+        'delete-error': () => {
+          D.del = { v: first(), err: 'offline' }
+        },
+        edit: () => {
+          ui(first().id).edit = first().tr
+        },
+        'edit-fill': () => {
+          const v = ALL.find((x) => x.text === 'long story short')
+          ui(v.id).edit = ''
+        },
+        'edit-blank': () => {
+          const u = ui(first().id)
+          u.edit = ''
+          u.err = 'blank'
+        },
+        'edit-saving': () => {
+          const u = ui(first().id)
+          u.edit = '蘋果；蘋果樹'
+          u.busy = true
+        },
+        'edit-error': () => {
+          const u = ui(first().id)
+          u.edit = '蘋果；蘋果樹'
+          u.err = 'offline'
+        },
+        explain: () => explain(first()),
+        'explain-loading': () => {
+          D.force.look = 'loading'
+          explain(first())
+        },
+        'explain-error': () => {
+          D.force.look = 'offline'
+          explain(first())
+        },
+        'explain-missing': () => explain(find('long story short')),
+        'explain-mt-loading': () => {
+          D.force.mt = 'loading'
+          explain(find('long story short'))
+        },
+        'explain-mt-error': () => {
+          D.force.mt = 'error'
+          explain(find('long story short'))
+        },
+        'explain-no-native': () => {
+          D.native = null
+          explain(first())
+        },
+        'ai-loading': () => {
+          explain(first())
+          D.force.ai = 'loading'
+          ai(first(), first().ex[0])
+        },
+        'ai-error': () => {
+          explain(first())
+          D.force.ai = 'error'
+          ai(first(), first().ex[0])
+        },
+        ai: () => {
+          explain(first())
+          ai(first(), first().ex[0])
+        },
+      }
+      function toggle(v) {
+        const u = ui(v.id),
+          to = v.status === 'memorizing' ? 'mastered' : 'memorizing'
+        u.err = null
+        u.busy = 'toggle'
+        draw()
+        setTimeout(() => {
+          u.busy = null
+          if (D.force.toggle) {
+            u.err = D.force.toggle
+            D.force.toggle = null
+          } else {
+            v.status = to
+            $('live').textContent = v.text + '已切換為' + L[to]
+          }
+          draw()
+        }, 400)
+      }
+      function doDelete() {
+        const d = D.del,
+          k = d.v.type
+        d.err = null
+        d.busy = true
+        draw()
+        setTimeout(() => {
+          ALL = ALL.filter((x) => x !== d.v)
+          D.rows[k] = D.rows[k].filter((x) => x !== d.v)
+          D.total[k]--
+          D.del = null
+          $('live').textContent = '已刪除' + d.v.text
+          if (!D.rows[k].length) {
+            D.page[k] = Math.max(1, D.page[k] - 1)
+            take(k)
+          }
+          draw()
+        }, 400)
+      }
+      function cancelDelete() {
+        const t = D.del.v.id
+        D.del = null
+        draw()
+        const b = document.querySelector(`[data-act="del"][data-id="${t}"]`)
+        if (b) b.focus()
+      }
+      function closeEdit(v) {
+        D.ui[v.id] = Object.assign(ui(v.id), {
+          edit: undefined,
+          err: null,
+          busy: false,
+        })
+        draw()
+        const b = document.querySelector(`[data-act="edit"][data-id="${v.id}"]`)
+        if (b) b.focus()
+      }
+      /* 修改翻譯：不能是空白；成功後該筆留在原位，排列順序不變 */
+      function saveTr(v) {
+        const u = ui(v.id)
+        u.err = null
+        const t = u.edit.trim()
+        if (!t) {
+          u.err = 'blank'
+          draw()
+          return focusInput(v)
+        }
+        if (t === v.tr) return closeEdit(v)
+        u.busy = true
+        draw()
+        setTimeout(() => {
+          if (D.force.save) {
+            u.busy = false
+            u.err = D.force.save
+            D.force.save = null
+            return draw()
+          }
+          v.tr = t
+          $('live').textContent = '已儲存翻譯'
+          closeEdit(v)
+        }, 400)
+      }
+      function focusInput(v) {
+        const t = document.querySelector(`input[data-id="${v.id}"]`)
+        if (t) t.focus()
+      }
+      /* 整頁同一時間只展開一筆的解釋與最多一份 AI 解釋（AC-39）；有記下原形的以原形查詢（AC-38） */
+      function explain(v) {
+        Object.entries(D.ui).forEach(([k, o]) => {
+          if (+k !== v.id)
+            Object.assign(o, { open: false, ai: null, aiX: null })
+        })
+        const u = ui(v.id)
+        u.open = true
+        u.mt = null
+        if (!D.native) {
+          u.look = 'no-native'
+          return draw()
+        }
+        u.look = 'loading'
+        draw()
+        if (D.force.look === 'loading') return
+        setTimeout(() => {
+          if (D.force.look) {
+            u.look = 'error'
+            u.why = D.force.look
+            D.force.look = null
+            return draw()
+          }
+          const e = DICT[v.lemma || v.text]
+          if (e) {
+            u.look = 'found'
+            u.dict = e.d || e
+            u.lemma = v.lemma || e.lemma
+            return draw()
+          }
+          u.look = 'missing'
+          u.mt = 'loading'
+          draw()
+          if (D.force.mt === 'loading') return
+          setTimeout(() => {
+            u.mt = D.force.mt === 'error' ? 'error' : 'done'
+            draw()
+          }, 250)
+        }, 300)
+      }
+      function ai(v, x) {
+        Object.entries(D.ui).forEach(([k, o]) => {
+          if (+k !== v.id) o.ai = o.aiX = null
+        })
+        const u = ui(v.id)
+        u.ai = 'loading'
+        u.aiX = x
+        draw()
+        if (D.force.ai === 'loading') return
+        setTimeout(() => {
+          if (u.aiX !== x) return
+          u.ai = D.force.ai === 'error' ? 'error' : 'done'
+          D.force.ai = null
+          draw()
+        }, 800)
+      }
+      const B = (t, act, label, o = {}) =>
+        `<button data-testid="${t}" data-act="${act}"${o.id ? ` data-id="${o.id}"` : ''}${o.x ? ` data-x="${o.x}"` : ''}${o.dis ? ' disabled' : ''}${o.name ? ` aria-label="${esc(o.name)}"` : ''}${o.more || ''}>${label}</button>`
+      function explainHtml(v) {
+        const u = ui(v.id)
+        let h = `<div class="explain" data-testid="web-explain" role="region" aria-label="${esc(v.text)}的解釋">`
+        if (u.look === 'loading')
+          h += '<p role="status" data-testid="web-explain-loading">查詢中…</p>'
+        if (u.look === 'no-native')
+          h +=
+            '<p><strong data-testid="web-explain-no-native">請先設定母語</strong></p><p>設定後就能查看解釋。</p><a data-testid="web-explain-open-settings" href="settings.html?state=empty-native">到設定頁</a>'
+        if (u.look === 'error')
+          h += `<div class="err" role="alert"><strong data-testid="web-explain-lookup-error">查詢失敗</strong><span data-testid="web-explain-lookup-error-detail">${REASON[u.why]}</span></div>${B('web-explain-lookup-retry', 'look', '重試', { id: v.id, name: '重試查詢' })}`
+        if (u.look === 'found')
+          h += `<h4>辭典解釋</h4>${u.lemma ? `<p>原形：<b data-testid="web-explain-lemma">${u.lemma}</b></p>` : ''}${u.dict.map((d) => `<p data-testid="web-explain-dictionary">${d}</p>`).join('')}`
+        if (u.look === 'missing')
+          h +=
+            '<h4>辭典解釋</h4><p data-testid="web-explain-dictionary-missing">辭典沒有收錄</p>'
+        if (u.mt === 'loading')
+          h +=
+            '<p role="status" data-testid="web-explain-translation-loading">正在翻譯…</p>'
+        if (u.mt === 'done')
+          h += `<p><span data-testid="web-explain-translation" lang="zh-Hant">${MT[v.text] || v.text}</span> <span class="tag" data-testid="web-explain-translation-label">機器翻譯，僅供參考</span></p>`
+        if (u.mt === 'error')
+          h +=
+            '<p role="alert"><strong data-testid="web-explain-translation-error">無法翻譯這個內容</strong></p><p>可以選一句例句請 AI 解釋。</p>'
+        if (u.ai) {
+          h += `<h4>AI 解釋</h4><p>依例句：<span data-testid="web-explain-ai-sentence">${esc(u.aiX.o)}</span></p>`
+          if (u.ai === 'loading')
+            h +=
+              '<p role="status" data-testid="web-explain-ai-loading">AI 解釋中…</p>'
+          if (u.ai === 'done')
+            h += `<p data-testid="web-explain-ai-result" lang="zh-Hant">在這句例句中，「${esc(v.text)}」的意思是……（AI 依例句的解釋）</p>`
+          if (u.ai === 'error')
+            h += `<div class="err" role="alert"><strong data-testid="web-explain-ai-error">AI 解釋失敗</strong><span data-testid="web-explain-ai-error-detail">AI 沒有回應或暫時無法使用，請按「重試」再試一次。</span></div>${B('web-explain-ai-retry', 'ai', '重試', { id: v.id, x: u.aiX.id, name: '重試 AI 解釋' })}`
+        }
+        return h + '</div>'
+      }
+      /* 翻譯欄：顯示目前的翻譯；修改中時翻譯仍顯示，下方是輸入框與「儲存」「取消」 */
+      function trHtml(v) {
+        const u = ui(v.id)
+        let h = `<span class="sr-only">翻譯：</span><span data-testid="web-vocab-translation" lang="zh-Hant">${esc(v.tr)}</span>`
+        if (u.edit === undefined)
+          return (
+            h +
+            `<div class="row">${B('web-vocab-translation-edit', 'edit', v.tr ? '修改翻譯' : '填寫翻譯', { id: v.id, name: (v.tr ? '修改翻譯' : '填寫翻譯') + '（' + v.text + '）' })}</div>`
+          )
+        const eid = 'tr-err-' + v.id
+        h += `<div class="row"><input type="text" data-testid="web-vocab-translation-input" data-id="${v.id}" aria-label="${esc(v.text)}的翻譯" value="${esc(u.edit)}"${u.err ? ` aria-invalid="true" aria-describedby="${eid}"` : ''}${u.busy ? ' disabled' : ''}></div>`
+        h += `<div class="row">${B('web-vocab-translation-save', 'save', u.busy ? '儲存中…' : '儲存', { id: v.id, name: u.busy ? '' : '儲存翻譯', dis: u.busy })}${B('web-vocab-translation-cancel', 'cancel', '取消', { id: v.id, name: '取消修改翻譯', dis: u.busy })}</div>`
+        if (u.err)
+          h += `<div class="err" role="alert" id="${eid}"><strong data-testid="web-vocab-translation-error">${u.err === 'blank' ? '翻譯不能是空白' : '儲存失敗'}</strong><span data-testid="web-vocab-translation-error-detail">${u.err === 'blank' ? '請輸入翻譯，或按「取消」。' : REASON[u.err]}</span>${u.err === 'blank' ? '' : `<div class="row">${B('web-vocab-translation-retry', 'save', '重試', { id: v.id, name: '重試儲存翻譯' })}</div>`}</div>`
+        return h
+      }
+      function itemHtml(v) {
+        const u = ui(v.id),
+          o = v.status === 'memorizing' ? 'mastered' : 'memorizing',
+          open = u.open && D.native
+        const exs = v.ex
+          .map(
+            (x) =>
+              `<li data-testid="web-example-item"><span data-testid="web-example-original" lang="${CODE[LANG]}">${esc(x.o)}</span>${open ? `<div class="row">${B('web-explain-ai-request', 'ai', '依這句請 AI 解釋', { id: v.id, x: x.id, name: `依這句請 AI 解釋（${x.o}）`, dis: u.ai === 'loading' })}</div>` : ''}</li>`,
+          )
+          .join('')
+        return `<li class="item" data-testid="web-vocab-item">
+    <div class="c-text"><span class="sr-only">原文：</span><h3 data-testid="web-vocab-text" lang="${CODE[LANG]}">${esc(v.text)}</h3></div>
     <div class="c-tr">${trHtml(v)}</div>
     <div class="c-st"><span class="sr-only">狀態：</span><span class="st" data-testid="web-vocab-status" data-status="${v.status}">${L[v.status]}</span></div>
     <div class="c-ex"><span class="sr-only">例句：</span><ul class="exs">${exs}</ul><div class="row ops">${B('web-vocab-toggle-status', 'toggle', u.busy ? '儲存中…' : '切換為' + L[o], { id: v.id, dis: u.busy, name: u.busy ? '' : `把${v.text}切換為${L[o]}` })}${B('web-vocab-explain', 'explain', u.open ? '收起解釋' : '查看解釋', { id: v.id, more: ` aria-expanded="${!!u.open}"` })}${B('web-vocab-delete', 'del', '刪除', { id: v.id, dis: u.busy, name: '刪除' + v.text })}</div></div>
     ${u.err && u.err !== 'blank' && u.edit === undefined ? `<div class="full"><div class="err" role="alert"><strong data-testid="web-vocab-item-error">更新失敗</strong><span data-testid="web-vocab-item-error-detail">${REASON[u.err]}</span><div class="row">${B('web-vocab-item-retry', 'toggle', '重試', { id: v.id, name: '重試切換' })}</div></div></div>` : ''}
-    ${u.open ? `<div class="full">${explainHtml(v)}</div>` : ''}</li>`;
-}
-function draw() {
-  let h = '';
-  $('cur').hidden = !D.learning; $('filters').hidden = !D.learning;
-  if (D.load === 'loading') h = '<div class="state-block"><p role="status" data-testid="web-vocab-loading">載入中…</p></div>';
-  else if (D.load !== 'ok') h = `<div class="state-block"><div role="alert"><strong data-testid="web-vocab-load-error">無法載入單字庫</strong><span data-testid="web-vocab-load-error-detail">${REASON[D.load]}</span></div>${B('web-vocab-load-retry', 'reload', '重試', { name: '重試載入單字庫' })}</div>`;
-  else if (!D.learning) h = '<div class="center"><strong data-testid="web-vocab-no-learning">請先選擇學習語言</strong><p>單字庫只列出目前學習語言的單字。到設定頁選擇學習語言後，這裡就會列出它的單字。</p><a data-testid="web-vocab-open-settings" href="settings.html?state=empty-learning">到設定頁</a></div>';
-  else if (!D.rows.length && !cond()) h = '<div class="center"><strong data-testid="web-vocab-empty">單字庫還沒有內容</strong><p>在 YouTube 影片頁打開 LinguaFlow 插件，點字幕中的單字或選取片語，就能加入單字庫。</p></div>';
-  else if (!D.rows.length) h = `<div class="center"><p data-testid="web-vocab-no-match">沒有符合的單字</p>${B('web-vocab-clear', 'clear', '清除條件')}</div>`;
-  else {
-    const pages = Math.ceil(D.total / 50) || 1;
-    h = `<p data-testid="web-vocab-total">共 ${D.total} 筆</p><div class="list-box"><div class="cols" aria-hidden="true"><span>原文</span><span>翻譯</span><span>狀態</span><span>例句</span></div><ul data-testid="web-vocab-list" aria-label="單字庫列表" aria-busy="${D.busy}">` + D.rows.map(itemHtml).join('') + '</ul></div>';
-    h += `<nav class="row" data-testid="web-vocab-pagination" aria-label="單字庫分頁">${B('web-vocab-page-prev', 'prev', '上一頁', { dis: D.page === 1 })}<span data-testid="web-vocab-page-current">第 ${D.page} 頁，共 ${pages} 頁</span>${B('web-vocab-page-next', 'next', '下一頁', { dis: D.page === pages })}<select data-testid="web-vocab-page-select" aria-label="選擇頁次">${Array.from({ length: pages }, (_, i) => `<option${i + 1 === D.page ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></nav>`;
-  }
-  $('app').innerHTML = h;
-  const d = D.del, had = $('modal').firstChild;
-  $('modal').innerHTML = d ? `<div class="veil"><div class="dialog" data-testid="web-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="dt" aria-describedby="dd"><h2 id="dt">刪除${esc(d.v.text)}？</h2><p id="dd">這筆內容與它的翻譯、例句會一併刪除，無法復原。</p>${d.err ? `<div class="err" role="alert"><strong data-testid="web-delete-error">刪除失敗</strong><span data-testid="web-delete-error-detail">${REASON[d.err]}</span></div>` : ''}<div class="row">${B('web-delete-cancel', 'no', '取消', { dis: d.busy })}${d.err ? B('web-delete-retry', 'confirm', '重試', { name: '重試刪除' }) : B('web-delete-confirm', 'confirm', d.busy ? '刪除中…' : '確認刪除', { dis: d.busy })}</div></div></div>` : '';
-  if (d && !had) document.querySelector('[data-testid="web-delete-cancel"]').focus();
-}
-const V = b => ALL.find(v => v.id === +b.dataset.id), X = b => V(b).ex.find(x => x.id === +b.dataset.x);
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-  if (a === 'toggle') toggle(V(b)); if (a === 'del') { D.del = { v: V(b) }; draw(); } if (a === 'confirm') doDelete(); if (a === 'no') cancelDelete();
-  if (a === 'edit') { ui(V(b).id).edit = V(b).tr; draw(); focusInput(V(b)); } if (a === 'save') saveTr(V(b)); if (a === 'cancel') closeEdit(V(b));
-  if (a === 'explain') { const u = ui(V(b).id); if (u.open) { u.open = false; draw(); } else explain(V(b)); } if (a === 'look') explain(V(b)); if (a === 'ai') ai(V(b), X(b));
-  if (a === 'prev') reload(D.page - 1); if (a === 'next') reload(D.page + 1); if (a === 'reload') { D.load = 'loading'; reload(1); } if (a === 'clear') { $('f-status').value = $('f-q').value = ''; reload(1); }
-});
-let timer; $('f-q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => reload(1), 300); });
-$('f-q').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(timer); reload(1); } });
-document.addEventListener('input', e => { if (e.target.dataset.testid === 'web-vocab-translation-input') ui(+e.target.dataset.id).edit = e.target.value; });
-document.addEventListener('keydown', e => {
-  if (e.target.dataset && e.target.dataset.testid === 'web-vocab-translation-input') { const v = ALL.find(x => x.id === +e.target.dataset.id); if (e.key === 'Enter') saveTr(v); if (e.key === 'Escape') closeEdit(v); return; }
-  if (e.key === 'Escape' && D.del && !D.del.busy) cancelDelete();
-});
-document.addEventListener('change', e => { if (e.target.id === 'f-status') reload(1); if (e.target.dataset.testid === 'web-vocab-page-select') reload(+e.target.value); });
-take(); if (P[STATE]) P[STATE](); draw();
-</script>
-</body>
+    ${u.open ? `<div class="full">${explainHtml(v)}</div>` : ''}</li>`
+      }
+      function blockHtml(k) {
+        const n = NAME[k],
+          page = D.page[k],
+          pages = Math.ceil(D.total[k] / 50) || 1,
+          rows = D.rows[k]
+        let h = `<section class="block" data-testid="web-vocab-${k}s" aria-labelledby="h-${k}"><div class="block-head"><h2 id="h-${k}">${n}</h2><p data-testid="web-vocab-total">共 ${D.total[k]} 筆</p></div>`
+        if (D.fail[k])
+          return (
+            h +
+            `<div class="err" role="alert"><strong data-testid="web-vocab-load-error">無法載入單字庫</strong><span data-testid="web-vocab-load-error-detail">${REASON[D.fail[k]]}</span><div class="row">${B('web-vocab-load-retry', 'retry-block', '重試', { name: '重試載入單字庫', more: ` data-kind="${k}"` })}</div></div></section>`
+          )
+        if (!rows.length)
+          return (
+            h +
+            `<div class="list-box"><p class="none" data-testid="web-vocab-section-empty">這一區沒有${n}</p></div></section>`
+          )
+        h +=
+          `<div class="list-box"><div class="cols" aria-hidden="true"><span>原文</span><span>翻譯</span><span>狀態</span><span>例句</span></div><ul data-testid="web-vocab-list" aria-label="${n}列表" aria-busy="${!!D.busy[k]}">` +
+          rows.map(itemHtml).join('') +
+          '</ul></div>'
+        const m = ` data-kind="${k}"`
+        return (
+          h +
+          `<nav class="row" data-testid="web-vocab-pagination" aria-label="${n}分頁">${B('web-vocab-page-prev', 'prev', '上一頁', { dis: page === 1, name: n + '上一頁', more: m })}<span data-testid="web-vocab-page-current">第 ${page} 頁，共 ${pages} 頁</span>${B('web-vocab-page-next', 'next', '下一頁', { dis: page === pages, name: n + '下一頁', more: m })}<select data-testid="web-vocab-page-select"${m} aria-label="選擇${n}頁次">${Array.from({ length: pages }, (_, i) => `<option${i + 1 === page ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></nav></section>`
+        )
+      }
+      function draw() {
+        let h = ''
+        const none = !D.rows.word.length && !D.rows.phrase.length
+        if (D.learning) $('cur').querySelector('b').textContent = D.learning
+        $('cur').hidden = !D.learning
+        $('filters').hidden = !D.learning
+        if (D.load === 'loading')
+          h =
+            '<div class="state-block"><p role="status" data-testid="web-vocab-loading">載入中…</p></div>'
+        else if (D.load !== 'ok')
+          h = `<div class="state-block"><div role="alert"><strong data-testid="web-vocab-load-error">無法載入單字庫</strong><span data-testid="web-vocab-load-error-detail">${REASON[D.load]}</span></div>${B('web-vocab-load-retry', 'reload', '重試', { name: '重試載入單字庫' })}</div>`
+        else if (!D.learning)
+          h =
+            '<div class="center"><strong data-testid="web-vocab-no-learning">請先選擇學習語言</strong><p>單字庫只列出目前學習語言的單字。到設定頁選擇學習語言後，這裡就會列出它的單字。</p><a data-testid="web-vocab-open-settings" href="settings.html?state=empty-learning">到設定頁</a></div>'
+        else if (none && !cond())
+          h =
+            '<div class="center"><strong data-testid="web-vocab-empty">單字庫還沒有內容</strong><p>在 YouTube 影片頁打開 LinguaFlow 插件，點字幕中的單字或選取片語，就能加入單字庫。</p></div>'
+        else if (none)
+          h = `<div class="center"><p data-testid="web-vocab-no-match">沒有符合的單字</p>${B('web-vocab-clear', 'clear', '清除條件')}</div>`
+        else h = KINDS.map(blockHtml).join('')
+        $('app').innerHTML = h
+        const d = D.del,
+          had = $('modal').firstChild
+        $('modal').innerHTML = d
+          ? `<div class="veil"><div class="dialog" data-testid="web-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="dt" aria-describedby="dd"><h2 id="dt">刪除${esc(d.v.text)}？</h2><p id="dd">這筆內容與它的翻譯、例句會一併刪除，無法復原。</p>${d.err ? `<div class="err" role="alert"><strong data-testid="web-delete-error">刪除失敗</strong><span data-testid="web-delete-error-detail">${REASON[d.err]}</span></div>` : ''}<div class="row">${B('web-delete-cancel', 'no', '取消', { dis: d.busy })}${d.err ? B('web-delete-retry', 'confirm', '重試', { name: '重試刪除' }) : B('web-delete-confirm', 'confirm', d.busy ? '刪除中…' : '確認刪除', { dis: d.busy })}</div></div></div>`
+          : ''
+        if (d && !had)
+          document.querySelector('[data-testid="web-delete-cancel"]').focus()
+      }
+      const V = (b) => ALL.find((v) => v.id === +b.dataset.id),
+        X = (b) => V(b).ex.find((x) => x.id === +b.dataset.x)
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-act]')
+        if (!b) return
+        const a = b.dataset.act
+        if (a === 'toggle') toggle(V(b))
+        if (a === 'del') {
+          D.del = { v: V(b) }
+          draw()
+        }
+        if (a === 'confirm') doDelete()
+        if (a === 'no') cancelDelete()
+        if (a === 'edit') {
+          ui(V(b).id).edit = V(b).tr
+          draw()
+          focusInput(V(b))
+        }
+        if (a === 'save') saveTr(V(b))
+        if (a === 'cancel') closeEdit(V(b))
+        if (a === 'explain') {
+          const u = ui(V(b).id)
+          if (u.open) {
+            u.open = false
+            draw()
+          } else explain(V(b))
+        }
+        if (a === 'look') explain(V(b))
+        if (a === 'ai') ai(V(b), X(b))
+        const k = b.dataset.kind
+        if (a === 'prev') reload(D.page[k] - 1, k)
+        if (a === 'next') reload(D.page[k] + 1, k)
+        if (a === 'retry-block') reload(D.page[k], k)
+        if (a === 'reload') {
+          D.load = 'loading'
+          reload(1)
+        }
+        if (a === 'clear') {
+          $('f-status').value = $('f-q').value = ''
+          reload(1)
+        }
+      })
+      let timer
+      $('f-q').addEventListener('input', () => {
+        clearTimeout(timer)
+        timer = setTimeout(() => reload(1), 300)
+      })
+      $('f-q').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          clearTimeout(timer)
+          reload(1)
+        }
+      })
+      document.addEventListener('input', (e) => {
+        if (e.target.dataset.testid === 'web-vocab-translation-input')
+          ui(+e.target.dataset.id).edit = e.target.value
+      })
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.target.dataset &&
+          e.target.dataset.testid === 'web-vocab-translation-input'
+        ) {
+          const v = ALL.find((x) => x.id === +e.target.dataset.id)
+          if (e.key === 'Enter') saveTr(v)
+          if (e.key === 'Escape') closeEdit(v)
+          return
+        }
+        if (e.key === 'Escape' && D.del && !D.del.busy) cancelDelete()
+      })
+      document.addEventListener('change', (e) => {
+        if (e.target.id === 'f-status') reload(1)
+        if (e.target.dataset.testid === 'web-vocab-page-select')
+          reload(+e.target.value, e.target.dataset.kind)
+      })
+      take()
+      if (P[STATE]) P[STATE]()
+      draw()
+    </script>
+  </body>
 </html>

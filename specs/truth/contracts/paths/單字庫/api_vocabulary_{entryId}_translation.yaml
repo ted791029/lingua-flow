@@ -3,7 +3,7 @@ put:
     - 單字庫
   summary: 修改單字的翻譯
   operationId: setVocabularyTranslation
-  description: 修改或填寫一筆單字庫項目的翻譯，並回傳修改後的項目；翻譯照送出的內容去除前後空白後儲存。
+  description: 修改或填寫一筆單字庫項目的翻譯，並回傳修改後的項目；翻譯照送出的內容去除前後空白後儲存，翻譯的語言記為修改當時的母語（尚未設定母語時為 null）。
   x-inner-needs:
     data:
       - name: vocabulary_entries

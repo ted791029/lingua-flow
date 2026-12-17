@@ -1,0 +1,26 @@
+{
+  "id": "daily-habits",
+  "videoId": "daily-habits",
+  "title": "Daily Habits",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "She learns day by day."
+      }
+    ]
+  }
+}

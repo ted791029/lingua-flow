@@ -1,0 +1,35 @@
+{
+  "id": "bonjour-paris",
+  "videoId": "bonjour-paris",
+  "title": "Bonjour Paris",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "fr.4",
+    "languageCode": "fr",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "fr",
+      "name": "Français"
+    }
+  ],
+  "captions": {
+    "fr": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "J'aime ce café."
+      }
+    ]
+  },
+  "autoTranslations": {
+    "fr>en": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "I like this coffee."
+      }
+    ]
+  }
+}

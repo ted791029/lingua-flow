@@ -98,3 +98,20 @@ Feature: 加入單字庫
       Then 單字庫列出下列項目：
         | 原文  | 翻譯 | 狀態   | 例句                |
         | apple | 蘋果 | 記憶中 | Apple pie is great. |
+
+  Rule: 長度相同的片語重疊時必須以句中先出現的片語標示
+
+    # 開發發現：domain-design；`domain/ood-linguaflow-reference/ood-linguaflow-review.md` 的預設表 Q2（使用者 2026-12-17 回答照預設）；`spec.md` 的 FR-036 只寫多個片語重疊時以較長的片語標示，沒有寫長度相同時以哪一個標示
+    @開發發現
+    Example: AC-41 先以已熟練加入片語 by day，再以記憶中加入同一句的片語 day by
+      # 預設值：影片 "Daily Habits" 的 YouTube 字幕已打開並選擇英文，其中一句是 "She learns day by day."
+      When 開啟影片 "Daily Habits"
+      And 影片播放到句子 "She learns day by day."
+      And 滑鼠移到插件字幕上
+      And 選取片語 "by day"
+      And 以 "已熟練" 加入單字庫
+      And 選取片語 "day by"
+      And 以 "記憶中" 加入單字庫
+      Then 插件字幕標示下列內容：
+        | 文字   | 狀態   |
+        | day by | 記憶中 |

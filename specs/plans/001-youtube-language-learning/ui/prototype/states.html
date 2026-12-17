@@ -202,39 +202,177 @@ code { color: var(--color-ink-muted); font-size: var(--text-label-font-size); }
     <li><a href="settings.html?state=learning-save-error">錯誤：學習語言儲存失敗<code>?state=learning-save-error</code></a></li>
   </ul>
 
-  <h2>網站：單字庫頁（UI-06）</h2>
-  <ul>
-    <li><a href="vocabulary.html">成功<code>vocabulary.html</code></a></li>
-    <li><a href="vocabulary.html?state=many">成功：120 筆的第 3 頁<code>?state=many</code></a></li>
-    <li><a href="vocabulary.html?state=delete">成功：刪除確認<code>?state=delete</code></a></li>
-    <li><a href="vocabulary.html?state=edit">成功：修改單字的翻譯<code>?state=edit</code></a></li>
-    <li><a href="vocabulary.html?state=edit-fill">成功：填寫空白的翻譯<code>?state=edit-fill</code></a></li>
-    <li><a href="vocabulary.html?state=explain">成功：辭典解釋<code>?state=explain</code></a></li>
-    <li><a href="vocabulary.html?state=explain-missing">成功：辭典沒有收錄，機器翻譯<code>?state=explain-missing</code></a></li>
-    <li><a href="vocabulary.html?state=ai">成功：依例句的 AI 解釋<code>?state=ai</code></a></li>
-    <li><a href="vocabulary.html?state=loading">載入<code>?state=loading</code></a></li>
-    <li><a href="vocabulary.html?state=busy">載入：換條件或換頁<code>?state=busy</code></a></li>
-    <li><a href="vocabulary.html?state=toggle-loading">載入：切換狀態中<code>?state=toggle-loading</code></a></li>
-    <li><a href="vocabulary.html?state=deleting">載入：刪除中<code>?state=deleting</code></a></li>
-    <li><a href="vocabulary.html?state=edit-saving">載入：儲存翻譯中<code>?state=edit-saving</code></a></li>
-    <li><a href="vocabulary.html?state=explain-loading">載入：查詢中<code>?state=explain-loading</code></a></li>
-    <li><a href="vocabulary.html?state=explain-mt-loading">載入：正在翻譯<code>?state=explain-mt-loading</code></a></li>
-    <li><a href="vocabulary.html?state=ai-loading">載入：AI 解釋中<code>?state=ai-loading</code></a></li>
-    <li><a href="vocabulary.html?state=empty">空狀態：單字庫沒有內容<code>?state=empty</code></a></li>
-    <li><a href="vocabulary.html?state=no-match">空狀態：沒有符合的單字<code>?state=no-match</code></a></li>
-    <li><a href="vocabulary.html?state=no-learning">空狀態：尚未選擇學習語言<code>?state=no-learning</code></a></li>
-    <li><a href="vocabulary.html?state=error">錯誤：無法連線<code>?state=error</code></a></li>
-    <li><a href="vocabulary.html?state=service-error">錯誤：服務發生錯誤<code>?state=service-error</code></a></li>
-    <li><a href="vocabulary.html?state=toggle-error">錯誤：更新失敗<code>?state=toggle-error</code></a></li>
-    <li><a href="vocabulary.html?state=toggle-gone">錯誤：更新失敗，內容已不存在<code>?state=toggle-gone</code></a></li>
-    <li><a href="vocabulary.html?state=delete-error">錯誤：刪除失敗<code>?state=delete-error</code></a></li>
-    <li><a href="vocabulary.html?state=edit-blank">錯誤：翻譯不能是空白<code>?state=edit-blank</code></a></li>
-    <li><a href="vocabulary.html?state=edit-error">錯誤：翻譯儲存失敗<code>?state=edit-error</code></a></li>
-    <li><a href="vocabulary.html?state=explain-error">錯誤：查詢失敗<code>?state=explain-error</code></a></li>
-    <li><a href="vocabulary.html?state=explain-mt-error">錯誤：無法翻譯這個內容<code>?state=explain-mt-error</code></a></li>
-    <li><a href="vocabulary.html?state=explain-no-native">錯誤：尚未設定母語<code>?state=explain-no-native</code></a></li>
-    <li><a href="vocabulary.html?state=ai-error">錯誤：AI 解釋失敗<code>?state=ai-error</code></a></li>
-  </ul>
+      <h2>網站：單字庫頁（UI-06）</h2>
+      <ul>
+        <li>
+          <a href="vocabulary.html">成功<code>vocabulary.html</code></a>
+        </li>
+        <li>
+          <a href="vocabulary.html?state=many"
+            >成功：120 個單字的第 3 頁，片語在第 1 頁<code>?state=many</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=delete"
+            >成功：刪除確認<code>?state=delete</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=edit"
+            >成功：修改單字的翻譯<code>?state=edit</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=edit-fill"
+            >成功：填寫空白的翻譯<code>?state=edit-fill</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=explain"
+            >成功：辭典解釋<code>?state=explain</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=explain-lemma"
+            >成功：以記下的原形查看解釋<code>?state=explain-lemma</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=japanese"
+            >成功：日文依五十音排列<code>?state=japanese</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=one-block-empty"
+            >成功：只有單字區塊有內容<code>?state=one-block-empty</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=explain-missing"
+            >成功：辭典沒有收錄，機器翻譯<code>?state=explain-missing</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=ai"
+            >成功：依例句的 AI 解釋<code>?state=ai</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=loading"
+            >載入<code>?state=loading</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=busy"
+            >載入：換條件或換頁<code>?state=busy</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=toggle-loading"
+            >載入：切換狀態中<code>?state=toggle-loading</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=deleting"
+            >載入：刪除中<code>?state=deleting</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=edit-saving"
+            >載入：儲存翻譯中<code>?state=edit-saving</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=explain-loading"
+            >載入：查詢中<code>?state=explain-loading</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=explain-mt-loading"
+            >載入：正在翻譯<code>?state=explain-mt-loading</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=ai-loading"
+            >載入：AI 解釋中<code>?state=ai-loading</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=empty"
+            >空狀態：單字庫沒有內容<code>?state=empty</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=no-match"
+            >空狀態：沒有符合的單字<code>?state=no-match</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=no-learning"
+            >空狀態：尚未選擇學習語言<code>?state=no-learning</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=error"
+            >錯誤：無法連線<code>?state=error</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=page-error"
+            >錯誤：單字區塊換頁失敗<code>?state=page-error</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=service-error"
+            >錯誤：服務發生錯誤<code>?state=service-error</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=toggle-error"
+            >錯誤：更新失敗<code>?state=toggle-error</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=toggle-gone"
+            >錯誤：更新失敗，內容已不存在<code>?state=toggle-gone</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=delete-error"
+            >錯誤：刪除失敗<code>?state=delete-error</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=edit-blank"
+            >錯誤：翻譯不能是空白<code>?state=edit-blank</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=edit-error"
+            >錯誤：翻譯儲存失敗<code>?state=edit-error</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=explain-error"
+            >錯誤：查詢失敗<code>?state=explain-error</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=explain-mt-error"
+            >錯誤：無法翻譯這個內容<code>?state=explain-mt-error</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=explain-no-native"
+            >錯誤：尚未設定母語<code>?state=explain-no-native</code></a
+          >
+        </li>
+        <li>
+          <a href="vocabulary.html?state=ai-error"
+            >錯誤：AI 解釋失敗<code>?state=ai-error</code></a
+          >
+        </li>
+      </ul>
 
   <h2>網站：統計頁（UI-07）</h2>
   <ul>

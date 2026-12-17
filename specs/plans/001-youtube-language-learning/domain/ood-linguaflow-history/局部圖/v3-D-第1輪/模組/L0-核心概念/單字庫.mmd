@@ -1,0 +1,101 @@
+classDiagram
+  %% Level 0 核心概念模組：單字庫（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_單字庫 {
+    class VocabularyBook {
+      +add(candidate: VocabularyCandidate, masteryStatus: MasteryStatus, nativeLanguage: Language) bool
+      +addUnavailableReason(candidate: VocabularyCandidate, learningLanguage: Language) string
+      +find(text: string, language: Language) VocabularyEntry
+      +listEntries(language: Language, entryType: EntryType, masteryStatus: MasteryStatus, keyword: string, page: int) VocabularyEntry[]
+      +countEntries(language: Language, entryType: EntryType, masteryStatus: MasteryStatus, keyword: string) int
+      +markedEntries(language: Language) VocabularyEntry[]
+      +remove(entry: VocabularyEntry) bool
+      +size(language: Language) VocabularySize
+      +apply()
+    }
+    class VocabularyCollector {
+      +offer(candidate: VocabularyCandidate)
+      +add(masteryStatus: MasteryStatus) bool
+      +switchStatus(masteryStatus: MasteryStatus) bool
+    }
+    class VocabularyCandidate {
+      -text: string
+      -sentence: string
+      -language: Language
+      -autoTranslated: bool
+      -translation: string
+      -headword: string
+      -baseForm: string
+      -dictionaryReading: string
+      +isAutoTranslated() bool
+    }
+    class VocabularyEntry {
+      -masteryStatus: MasteryStatus
+      -translation: string
+      -text: string
+      -reading: string
+      -entryType: EntryType
+      -baseForm: string
+      +switchStatus(masteryStatus: MasteryStatus) bool
+      +editTranslation(translation: string, nativeLanguage: Language) bool
+      +addExample(text: string)
+    }
+    class ExampleSentence {
+      -text: string
+      -addedAt: date
+    }
+    class VocabularySize {
+      +total() int
+      +masteredCount() int
+      +learningCount() int
+    }
+    class MarkedWords["«interface»<br>MarkedWords"] {
+      +markedEntries(language: Language) VocabularyEntry[]
+      +apply()
+    }
+    class VocabularyActionDisplay["«interface»<br>VocabularyActionDisplay"] {
+      +showAddUnavailable(reason: string)
+      +showTranslationToSave(translation: string)
+      +showEntryStatus(masteryStatus: MasteryStatus)
+      +showSaveFailure(message: string)
+    }
+    class EntryType["«enumeration»<br>EntryType"] {
+      WORD
+      PHRASE
+    }
+    class MasteryStatus["«enumeration»<br>MasteryStatus"] {
+      MASTERED
+      LEARNING
+    }
+  }
+  class Language
+  class LanguagePreference["«interface»<br>LanguagePreference"]
+  class JapaneseTokenizer["«interface»<br>JapaneseTokenizer"]
+  MarkedWords <|.. VocabularyBook
+  VocabularyBook "1" --> "*" VocabularyEntry
+  VocabularyEntry "*" --> "1" Language
+  VocabularyEntry "*" --> "*" Language : 翻譯的語言
+  VocabularyEntry "1" *--> "0..3" ExampleSentence
+  VocabularyCollector "1" --> "0..1" VocabularyCandidate
+  VocabularyEntry "*" --> "1" MasteryStatus : masteryStatus
+  VocabularyEntry "*" --> "1" EntryType : entryType
+  VocabularyCollector ..> VocabularyBook : 加入、查詢是否已在單字庫
+  VocabularyCollector ..> VocabularyEntry : 切換狀態
+  VocabularyCollector ..> VocabularyActionDisplay : 顯示加入的操作與結果
+  VocabularyCollector ..> LanguagePreference : 母語與當前學習語言
+  VocabularyBook ..> VocabularyCandidate : 加入
+  VocabularyBook --> JapaneseTokenizer : 依字面推得讀音
+  VocabularyBook ..> VocabularySize : 算詞彙量
+  style VocabularyBook fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyCollector fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyCandidate fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyEntry fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExampleSentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularySize fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style MarkedWords fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VocabularyActionDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style EntryType fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style MasteryStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827

@@ -1,0 +1,62 @@
+import type { Page } from '@playwright/test'
+import {
+  launchBrowserWithExtension,
+  type ExtensionBrowser,
+} from '../../support/browser'
+import { FakeYoutube, type FakeVideo } from '../../support/fakeYoutube'
+import type { Settings } from './ApiClient'
+
+/** 一個情境（Example）的測試狀態：瀏覽器情境、分頁、最近開啟的影片，以及之後的查證斷言要用的快照。 */
+export class World {
+  private current: ExtensionBrowser | undefined
+  youtube = new FakeYoutube()
+  videoPage: Page | undefined
+  websitePage: Page | undefined
+  currentVideo: FakeVideo | undefined
+  /** 最近一次送出前取得的設定，給「設定頁顯示」類的查證斷言。 */
+  settingsBefore: Settings | undefined
+  /** 網站單字庫頁按下「刪除」後等待確認的單字或片語。 */
+  pendingDelete: string | undefined
+  /** 網站單字庫頁修改翻譯前，該筆畫面上的翻譯（沒有翻譯時為空字串）。 */
+  translationBefore: string | undefined
+  /** 網站單字庫頁目前展開解釋的單字或片語。 */
+  explained: string | undefined
+  /** 網站單字庫頁最近修改翻譯的那一筆的文字。 */
+  pendingTranslationText: string | undefined
+  /** 關閉 YouTube 字幕前的字幕軌，打開時恢復。 */
+  captionBeforeClose:
+    { language: string; translationLanguage: string | undefined } | undefined
+  /** 「機器翻譯暫時無法使用」之後，每次載入頁面都要再通知插件測試版的翻譯器。 */
+  translatorUnavailable = false
+  /** 最近一次點選或拖曳選取的內容與類型（單字或片語），給解釋面板的再讀確認。 */
+  selection: { text: string; type: 'word' | 'phrase' } | undefined
+  /** 最近一次滑鼠位置，用來確保「移入」時座標改變。 */
+  mouse: { x: number; y: number } | undefined
+
+  get browser(): ExtensionBrowser {
+    if (this.current === undefined) {
+      throw new Error('瀏覽器還沒啟動，要先有「系統處於」的起點')
+    }
+    return this.current
+  }
+
+  async launch(): Promise<void> {
+    this.current = await launchBrowserWithExtension()
+  }
+
+  /** 以同一個使用者資料夾重新啟動（插件儲存空間保留），原本的分頁都不再存在。 */
+  async relaunch(): Promise<void> {
+    const previous = this.browser
+    await previous.close(true)
+    this.current = await launchBrowserWithExtension(previous.userDataDir)
+    this.youtube = new FakeYoutube()
+    this.videoPage = undefined
+    this.websitePage = undefined
+    this.mouse = undefined
+  }
+
+  async dispose(): Promise<void> {
+    await this.current?.close()
+    this.current = undefined
+  }
+}

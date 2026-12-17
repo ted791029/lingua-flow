@@ -1,0 +1,23 @@
+{
+  "name": "extension",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "postinstall": "wxt prepare",
+    "build:test": "wxt build --mode test"
+  },
+  "dependencies": {
+    "@sglkc/kuromoji": "^1.1.0",
+    "core": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.8",
+    "@wxt-dev/module-react": "^1.2.2",
+    "wxt": "^0.21.5"
+  }
+}
