@@ -1,6 +1,6 @@
 # 前端 DSL
 
-執行方式：以 playwright-bdd 與 @playwright/test 啟動載入插件測試版的 Chrome 持久情境（插件測試版在建置時替換翻譯器、時鐘與媒體取樣、服務網址，依 001/UI 契約「共用約定」的測試替換）；YouTube 影片頁由 Playwright 路由提供的假 YouTube 頁面取代，影片、字幕軌、音軌與每句的時間取自 `e2e/fixtures`（依 feature 中影片的 `# 預設值：` 註解準備）；網站以同一個瀏覽器情境開啟 `http://127.0.0.1:8080` 的 `/vocabulary`、`/stats`、`/settings`。後端、MySQL、假 Claude API 與插件專用的服務轉送器都實際啟動。插件畫面在 open 模式的 Shadow DOM 中，以 `ext-` 開頭的 testid 定位；網站以 `web-` 開頭的 testid 定位（依 001/UI 契約）。測試直接呼叫 API 時，以契約允許的主機與來源送出。
+執行方式：以 playwright-bdd 與 @playwright/test 啟動載入插件測試版的 Chrome 持久情境（插件測試版在建置時替換翻譯器、時鐘與媒體取樣、服務網址，依 001/UI 契約「共用約定」的測試替換）；YouTube 影片頁由 Playwright 路由提供的假 YouTube 頁面取代，影片、字幕軌、音軌與每句的時間取自 `tests/e2e/fixtures`（依 feature 中影片的 `# 預設值：` 註解準備）；網站以同一個瀏覽器情境開啟 `http://127.0.0.1:8080` 的 `/vocabulary`、`/stats`、`/settings`。後端、MySQL、假 Claude API 與插件專用的服務轉送器都實際啟動。插件畫面在 open 模式的 Shadow DOM 中，以 `ext-` 開頭的 testid 定位；網站以 `web-` 開頭的 testid 定位（依 001/UI 契約）。測試直接呼叫 API 時，以契約允許的主機與來源送出。
 
 「影片分頁」指最近一次開啟影片的分頁；「網站分頁」指最近一次開啟網站的分頁。插件與網站的步驟各自在這兩個分頁執行，沒有該分頁時才開新分頁。
 
@@ -19,7 +19,7 @@
 
 | When 句型 | 範例 | 句型參數 | Data Table 參數 | 測試撰寫語意 |
 |---|---|---|---|---|
-| `開啟影片 {影片}` | 開啟影片 {"Morning Talk"}<br>開啟影片 {"Silent Walk"}<br>開啟影片 {"Tokyo Walk"}<br>開啟影片 {"Bonjour Paris"}<br>開啟影片 {"Daily Habits"} | ・**影片** `{影片}`（字串）：`e2e/fixtures` 中的影片名稱 | 不支援 | 動作：影片分頁還沒有開啟假 YouTube 頁面時，以該影片在 fixtures 的網址前往 `/watch`；已在假 YouTube 頁面時，以假頁面模擬的站內換頁切換到該影片，不重新載入頁面（擬定，模擬 YouTube 的換影片）。影片從頭開始播放<br>等待：影片分頁的 `ext-switch` 出現，假頁面顯示該影片 |
+| `開啟影片 {影片}` | 開啟影片 {"Morning Talk"}<br>開啟影片 {"Silent Walk"}<br>開啟影片 {"Tokyo Walk"}<br>開啟影片 {"Bonjour Paris"}<br>開啟影片 {"Daily Habits"} | ・**影片** `{影片}`（字串）：`tests/e2e/fixtures` 中的影片名稱 | 不支援 | 動作：影片分頁還沒有開啟假 YouTube 頁面時，以該影片在 fixtures 的網址前往 `/watch`；已在假 YouTube 頁面時，以假頁面模擬的站內換頁切換到該影片，不重新載入頁面（擬定，模擬 YouTube 的換影片）。影片從頭開始播放<br>等待：影片分頁的 `ext-switch` 出現，假頁面顯示該影片 |
 | `打開插件開關` | 打開插件開關 | （無） | 不支援 | 動作：在影片分頁點 `ext-switch`<br>等待：`ext-switch` 的 `aria-checked` 為 `true` |
 | `關閉插件開關` | 關閉插件開關 | （無） | 不支援 | 動作：在影片分頁點 `ext-switch`<br>等待：`ext-switch` 的 `aria-checked` 為 `false`，`ext-subtitle` 消失 |
 | `影片播放到句子 {句子}` | 影片播放到句子 {"I ate an apple this morning."}<br>影片播放到句子 {"映画を見に行きました。"}<br>影片播放到句子 {"Apple pie is great."}<br>影片播放到句子 {"So long story short, we stayed home."}<br>影片播放到句子 {"Let's call it a day."}<br>影片播放到句子 {"J'aime ce café."}<br>影片播放到句子 {"I like this coffee."}<br>影片播放到句子 {"She learns day by day."}<br>影片播放到句子 {"明後日また会いましょう。"}<br>影片播放到句子 {"YouTubeを見ました。"}<br>影片播放到句子 {"He left the room."}<br>影片播放到句子 {"彼は百歳まで生きた。"} | ・**句子** `{句子}`（字串）：目前字幕軌中的一句（合併斷句後的整句） | 不支援 | 動作：不移動滑鼠，在影片分頁把假頁面的影片位置設為 fixtures 中該句第一段的開始時間，維持原本的播放或暫停（擬定）<br>等待：開關開啟時 `ext-subtitle-original` 的文字等於該句；開關關閉時假頁面原本的字幕顯示該句的第一段 |
@@ -69,7 +69,7 @@
 | `插件開關為 {開關狀態}` | 插件開關為 {"關閉"}<br>插件開關為 {"開啟"} | ・**開關狀態** `{開關狀態}`（字串）：開啟或關閉 | 不支援 | 回應斷言：影片分頁的 `ext-switch` 的 `aria-checked` 為 `true`（開啟）或 `false`（關閉）<br>查證斷言：<br>・跨視角：動作：在同一個瀏覽器情境另開一個分頁開啟同一部影片，不算進這次操作；新分頁的 `ext-switch` 的 `aria-checked` 與預期相同（開關由所有分頁共用） |
 | `畫面只顯示 YouTube 原本的字幕` | 畫面只顯示 YouTube 原本的字幕 | （無） | 不支援 | 回應斷言：影片分頁的 Shadow DOM 中沒有 `ext-subtitle`，假頁面原本的字幕容器（與 YouTube 相同的 `.ytp-caption-window-container`（擬定））可見<br>查證斷言：<br>・跨視角：動作：重新整理影片分頁，不算進這次操作；載入完成並播放到原本的位置後，仍沒有 `ext-subtitle`，假頁面原本的字幕容器可見 |
 | `畫面不顯示 YouTube 原本的字幕` | 畫面不顯示 YouTube 原本的字幕 | （無） | 不支援 | 回應斷言：影片分頁假頁面原本的字幕容器（`.ytp-caption-window-container`（擬定））不可見，`ext-subtitle` 可見<br>查證斷言：<br>・跨視角：動作：重新整理影片分頁，不算進這次操作；`ext-subtitle` 再次出現後，假頁面原本的字幕容器仍不可見 |
-| `插件字幕顯示下列內容：` | 插件字幕顯示下列內容： | （無） | ・**原文**（字串，必填）：目前句的原文<br>・**翻譯**（字串，必填）：目前句的母語翻譯 | 回應斷言：影片分頁的 `ext-subtitle-original` 文字等於表格唯一一列的原文，`ext-subtitle-translation` 文字等於翻譯（翻譯由插件測試版的翻譯器依 `e2e/fixtures` 給出）<br>查證斷言：<br>・跨視角：動作：在同一個瀏覽器情境另開一個分頁開啟同一部影片、選同一個字幕軌並播放到該原文，不算進這次操作；新分頁的 `ext-subtitle-original` 與 `ext-subtitle-translation` 也與表格相同 |
+| `插件字幕顯示下列內容：` | 插件字幕顯示下列內容： | （無） | ・**原文**（字串，必填）：目前句的原文<br>・**翻譯**（字串，必填）：目前句的母語翻譯 | 回應斷言：影片分頁的 `ext-subtitle-original` 文字等於表格唯一一列的原文，`ext-subtitle-translation` 文字等於翻譯（翻譯由插件測試版的翻譯器依 `tests/e2e/fixtures` 給出）<br>查證斷言：<br>・跨視角：動作：在同一個瀏覽器情境另開一個分頁開啟同一部影片、選同一個字幕軌並播放到該原文，不算進這次操作；新分頁的 `ext-subtitle-original` 與 `ext-subtitle-translation` 也與表格相同 |
 | `插件字幕的翻譯語言為 {語言}` | 插件字幕的翻譯語言為 {"韓文"} | ・**語言** `{語言}`（字串）：預期的翻譯語言名稱 | 不支援 | 回應斷言：影片分頁的 `ext-subtitle-translation` 的 `lang` 是該語言的語言標籤（依用語表的技術說法對照），文字等於插件測試版翻譯器對目前原文翻成該語言的結果<br>查證斷言：<br>・再讀確認：`GET /api/settings` 的 `nativeLanguage` 為該語言的語言標籤 |
 | `畫面提示 {提示}` | 畫面提示 {"請開啟 YouTube 字幕"}<br>畫面提示 {"這部影片目前沒有字幕內容"}<br>畫面提示 {"LinguaFlow 服務未啟動"} | ・**提示** `{提示}`（字串）：提示的標題 | 不支援 | 回應斷言：影片分頁的 `ext-caption-notice-title` 或 `ext-service-notice-title` 之一可見且文字等於提示；需要等待時間才出現的提示，先以插件測試版的時鐘推進到 001/UI-02「空狀態」寫明的等待時間之後再讀<br>查證斷言：<br>・跨視角：動作：重新整理影片分頁，不算進這次操作（服務無法連線的情境維持轉送器停止）；載入完成並依同樣的等待時間推進時鐘後，同一個提示再次出現 |
 | `影片為 {播放狀態}` | 影片為 {"播放中"}<br>影片為 {"暫停中"} | ・**播放狀態** `{播放狀態}`（字串）：播放中或暫停中 | 不支援 | 回應斷言：影片分頁假頁面的主播放器 `video.html5-main-video`（擬定）的 `paused` 為 `false`（播放中）或 `true`（暫停中）；播放中另以插件測試版的時鐘推進 1 秒，影片位置前進<br>查證斷言：無，因為播放狀態只存在這個分頁的播放器，不會送到服務，重新整理或另開分頁都會重設播放狀態 |

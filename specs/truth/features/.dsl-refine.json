@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T01:09:04+00:00",
+  "generated_at": "2026-12-18T14:51:43+00:00",
   "examples": {
     "backend/加入單字庫.feature::加入前，查詢辭典必須回傳加入時將存的翻譯::在英文句子點選單字 apple": {
       "file": "backend/加入單字庫.feature",

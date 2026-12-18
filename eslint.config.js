@@ -36,7 +36,7 @@ export default tseslint.config(
 
   // extension 的 domain：不得引用外層，也不得引用框架
   {
-    files: ['extension/src/domain/**'],
+    files: ['apps/extension/src/domain/**'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -62,7 +62,7 @@ export default tseslint.config(
 
   // extension 的 application：不得引用 adapter、ui、entrypoints，也不得引用框架
   {
-    files: ['extension/src/application/**'],
+    files: ['apps/extension/src/application/**'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -86,7 +86,7 @@ export default tseslint.config(
 
   // core：不得引用框架、extension 與 website
   {
-    files: ['core/src/**'],
+    files: ['packages/core/src/**'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -95,9 +95,13 @@ export default tseslint.config(
             ...frameworkImports,
             'extension',
             'extension/*',
+            'apps/extension',
+            'apps/extension/*',
             '**/extension/**',
             'website',
             'website/*',
+            'apps/website',
+            'apps/website/*',
             '**/website/**',
           ],
           'core 不得依賴框架、extension 與 website',
@@ -110,7 +114,7 @@ export default tseslint.config(
 
   // core 的 domain：另外不得引用 application
   {
-    files: ['core/src/domain/**'],
+    files: ['packages/core/src/domain/**'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -121,9 +125,13 @@ export default tseslint.config(
             ...frameworkImports,
             'extension',
             'extension/*',
+            'apps/extension',
+            'apps/extension/*',
             '**/extension/**',
             'website',
             'website/*',
+            'apps/website',
+            'apps/website/*',
             '**/website/**',
           ],
           'core 的 domain 不得依賴 application、框架、extension 與 website',
@@ -134,7 +142,7 @@ export default tseslint.config(
 
   // website 不得有 domain、application
   {
-    files: ['website/src/domain/**', 'website/src/application/**'],
+    files: ['apps/website/src/domain/**', 'apps/website/src/application/**'],
     rules: {
       'no-restricted-syntax': [
         'error',

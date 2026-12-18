@@ -3,15 +3,15 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "core",
-    "extension",
-    "website",
-    "e2e"
+    "packages/core",
+    "apps/extension",
+    "apps/website",
+    "tests/e2e"
   ],
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",
-    "arch": "eslint --no-error-on-unmatched-pattern core/src extension/src website/src"
+    "arch": "eslint --no-error-on-unmatched-pattern packages/core/src apps/extension/src apps/website/src"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

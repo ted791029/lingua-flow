@@ -14,7 +14,7 @@
 | 資料庫的執行方式 | Docker Compose | 隨 Docker 29 | 001/R-01 |
 | 瀏覽器 | Chrome | 138 以上 | 001/R-01 |
 | 後端套件管理 | Maven | 3.9.11 | 001/R-01 |
-| 前端套件管理 | npm workspaces（`core`、`extension`、`website`、`e2e`） | 11 | 001/R-01、001/R-18、001/R-20 |
+| 前端套件管理 | npm workspaces（`packages/core`、`apps/extension`、`apps/website`、`tests/e2e`） | 11 | 001/R-01、001/R-18、001/R-20、002/R-01 |
 
 ## 前端共用
 
@@ -120,14 +120,14 @@
 
 | Workspace | 相依類型 | 套件與版本 |
 |-----------|----------|------------|
-| `backend` | parent | `org.springframework.boot:spring-boot-starter-parent@3.4.1` |
-| `backend` | compile | `org.springframework.boot:spring-boot-starter-web@3.4.1`、`org.springframework.boot:spring-boot-starter-validation@3.4.1`、`org.springframework.boot:spring-boot-starter-data-jpa@3.4.1`、`org.flywaydb:flyway-mysql@10.20.1`、`com.anthropic:anthropic-java@3.14.0`、`com.atilika.kuromoji:kuromoji-ipadic@0.9.0`、`com.github.houbb:opencc4j@1.14.0` |
-| `backend` | runtime | `com.mysql:mysql-connector-j@9.1.0` |
-| `backend` | test | `io.cucumber:cucumber-java@7.15.0`、`io.cucumber:cucumber-spring@7.15.0`、`io.cucumber:cucumber-junit-platform-engine@7.15.0`、`org.junit.platform:junit-platform-suite@1.11.4`、`org.springframework.boot:spring-boot-starter-test@3.4.1`、`com.tngtech.archunit:archunit@1.5.1` |
-| `core` | dependencies | — |
-| `extension` | dependencies | `core@*`、`react@^19.3.1`、`react-dom@^19.3.1`、`@sglkc/kuromoji@^1.1.0` |
-| `extension` | devDependencies | `wxt@^0.21.5`、`@wxt-dev/module-react@^1.2.2`、`@types/chrome@^0.3.8` |
-| `website` | dependencies | `core@*`、`react@^19.3.1`、`react-dom@^19.3.1`、`react-router@^8.5.3` |
-| `website` | devDependencies | `vite@^8.3.8`、`@vitejs/plugin-react@^6.3.0` |
-| `e2e` | devDependencies | `@playwright/test@1.65.1`、`playwright-bdd@^9.2.1`、`mysql2@^3.24.6` |
+| `apps/backend` | parent | `org.springframework.boot:spring-boot-starter-parent@3.4.1` |
+| `apps/backend` | compile | `org.springframework.boot:spring-boot-starter-web@3.4.1`、`org.springframework.boot:spring-boot-starter-validation@3.4.1`、`org.springframework.boot:spring-boot-starter-data-jpa@3.4.1`、`org.flywaydb:flyway-mysql@10.20.1`、`com.anthropic:anthropic-java@3.14.0`、`com.atilika.kuromoji:kuromoji-ipadic@0.9.0`、`com.github.houbb:opencc4j@1.14.0` |
+| `apps/backend` | runtime | `com.mysql:mysql-connector-j@9.1.0` |
+| `apps/backend` | test | `io.cucumber:cucumber-java@7.15.0`、`io.cucumber:cucumber-spring@7.15.0`、`io.cucumber:cucumber-junit-platform-engine@7.15.0`、`org.junit.platform:junit-platform-suite@1.11.4`、`org.springframework.boot:spring-boot-starter-test@3.4.1`、`com.tngtech.archunit:archunit@1.5.1` |
+| `packages/core` | dependencies | — |
+| `apps/extension` | dependencies | `core@*`、`react@^19.3.1`、`react-dom@^19.3.1`、`@sglkc/kuromoji@^1.1.0` |
+| `apps/extension` | devDependencies | `wxt@^0.21.5`、`@wxt-dev/module-react@^1.2.2`、`@types/chrome@^0.3.8` |
+| `apps/website` | dependencies | `core@*`、`react@^19.3.1`、`react-dom@^19.3.1`、`react-router@^8.5.3` |
+| `apps/website` | devDependencies | `vite@^8.3.8`、`@vitejs/plugin-react@^6.3.0` |
+| `tests/e2e` | devDependencies | `@playwright/test@1.65.1`、`playwright-bdd@^9.2.1`、`mysql2@^3.24.6` |
 | `.` | devDependencies | `typescript@~6.0.3`、`eslint@^10.15.0`、`typescript-eslint@^8.74.0`、`eslint-plugin-react-hooks@^7.1.1`、`prettier@^3.10.1`、`@types/react@^19.3.3`、`@types/react-dom@^19.3.0` |
