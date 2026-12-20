@@ -1,16 +1,18 @@
-import type {
-  AiExplainer,
-  AiExplanationRequest,
-  DictionaryLookup,
-  DictionaryLookupRequest,
-  DictionaryResult,
-  ServiceOutcome,
-  VocabularyItem,
-  VocabularyStatus,
+import {
+  Word,
+  type AiExplainer,
+  type AiExplanationRequest,
+  type DictionaryLookup,
+  type DictionaryLookupRequest,
+  type DictionaryResult,
+  type ServiceOutcome,
+  type VocabularyItem,
+  type VocabularyStatus,
 } from 'core'
 import type { JapaneseTokenizer } from '../../application/port/JapaneseTokenizer'
 import type {
   AddVocabularyRequest,
+  StatusExample,
   VocabularyService,
 } from '../../application/port/VocabularyService'
 import type { TextSegment } from '../../domain/textSegment'
@@ -19,6 +21,8 @@ import type { TextSegment } from '../../domain/textSegment'
 export const LOOKUP_MESSAGE = 'linguaflow:lookup'
 export const EXPLAIN_MESSAGE = 'linguaflow:explain'
 export const SEGMENT_MESSAGE = 'linguaflow:segment'
+export const TOKENIZE_MESSAGE = 'linguaflow:tokenize'
+export const READING_MESSAGE = 'linguaflow:reading'
 export const ADD_MESSAGE = 'linguaflow:add'
 export const SET_STATUS_MESSAGE = 'linguaflow:set-status'
 
@@ -50,7 +54,7 @@ export class BackgroundAiExplainer implements AiExplainer {
   }
 }
 
-/** 內容腳本端：經背景服務分詞；背景服務沒有回應時視為分詞失敗。 */
+/** 內容腳本端：經背景服務分詞與讀音；背景服務沒有回應時視為分詞失敗。 */
 export class BackgroundTokenizer implements JapaneseTokenizer {
   async segment(text: string): Promise<readonly TextSegment[]> {
     const segments = await ask<readonly TextSegment[] | null>(
@@ -61,6 +65,29 @@ export class BackgroundTokenizer implements JapaneseTokenizer {
       throw new Error('分詞失敗')
     }
     return segments
+  }
+
+  /** 詞與原形由背景服務的分詞器提供；沒有回應時視為分詞失敗。 */
+  async tokenize(text: string): Promise<readonly Word[]> {
+    const words = await ask<ReadonlyArray<{
+      readonly text: string
+      readonly baseForm: string
+    }> | null>({ type: TOKENIZE_MESSAGE, text }, null)
+    if (words === null) {
+      throw new Error('分詞失敗')
+    }
+    return words.map((word) => new Word(word.text, word.baseForm))
+  }
+
+  async readingOf(text: string): Promise<string> {
+    const reading = await ask<string | null>(
+      { type: READING_MESSAGE, text },
+      null,
+    )
+    if (reading === null) {
+      throw new Error('讀音讀取失敗')
+    }
+    return reading
   }
 }
 
@@ -73,9 +100,10 @@ export class BackgroundVocabularyService implements VocabularyService {
   setStatus(
     id: number,
     status: VocabularyStatus,
+    example: StatusExample,
   ): Promise<ServiceOutcome<VocabularyItem>> {
     return ask(
-      { type: SET_STATUS_MESSAGE, id, status },
+      { type: SET_STATUS_MESSAGE, id, status, example },
       { status: 'unreachable' },
     )
   }

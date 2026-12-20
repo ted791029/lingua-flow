@@ -1,31 +1,31 @@
 package linguaflow.vocabulary.application;
 
-import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import linguaflow.lookup.application.LookUpDictionary;
-import linguaflow.lookup.application.LookUpDictionary.DictionaryLookup;
-import linguaflow.lookup.application.LookUpDictionary.TextEntry;
-import linguaflow.lookup.application.ReadingOf;
+import linguaflow.lookup.application.ExplanationQuery;
+import linguaflow.lookup.application.ExplanationQuery.DictionaryLookup;
+import linguaflow.lookup.application.ExplanationQuery.TextEntry;
 import linguaflow.settings.application.GetLanguages;
 import linguaflow.settings.application.GetLanguages.Languages;
-import linguaflow.shared.domain.LanguageCode;
-import linguaflow.shared.domain.MatchKey;
-import linguaflow.vocabulary.domain.ExampleSentence;
+import linguaflow.shared.domain.Language;
+import linguaflow.vocabulary.domain.EntryType;
+import linguaflow.vocabulary.domain.MasteryStatus;
+import linguaflow.vocabulary.domain.VocabularyBook;
+import linguaflow.vocabulary.domain.VocabularyCandidate;
 import linguaflow.vocabulary.domain.VocabularyEntry;
-import linguaflow.vocabulary.domain.VocabularyEntryRepository;
-import linguaflow.vocabulary.domain.VocabularyStatus;
-import linguaflow.vocabulary.domain.VocabularyType;
 
-/** 加入單字或片語，也用於再次加入；翻譯與原形由服務依辭典與目前的母語決定（R-06、R-19）。 */
+/**
+ * 加入單字或片語；內容已在單字庫時不改變任何資料。翻譯與原形由服務依辭典與目前的母語決定（R-06、R-19），
+ * 怎麼建立項目由單字庫決定。
+ */
 @Service
 public class AddVocabularyEntry {
 
     /** 要加入的內容。 */
-    public record Command(String text, VocabularyType type, String language, VocabularyStatus status,
+    public record Command(String text, EntryType type, String language, MasteryStatus status,
             String exampleOriginal) {
     }
 
@@ -33,17 +33,14 @@ public class AddVocabularyEntry {
     public record Result(VocabularyEntry entry, boolean created) {
     }
 
-    private final VocabularyEntryRepository repository;
+    private final VocabularyBook book;
     private final GetLanguages getLanguages;
-    private final LookUpDictionary lookUpDictionary;
-    private final ReadingOf readingOf;
+    private final ExplanationQuery explanationQuery;
 
-    public AddVocabularyEntry(VocabularyEntryRepository repository, GetLanguages getLanguages,
-            LookUpDictionary lookUpDictionary, ReadingOf readingOf) {
-        this.repository = repository;
+    public AddVocabularyEntry(VocabularyBook book, GetLanguages getLanguages, ExplanationQuery explanationQuery) {
+        this.book = book;
         this.getLanguages = getLanguages;
-        this.lookUpDictionary = lookUpDictionary;
-        this.readingOf = readingOf;
+        this.explanationQuery = explanationQuery;
     }
 
     /**
@@ -56,50 +53,32 @@ public class AddVocabularyEntry {
                 || command.exampleOriginal().isBlank()) {
             throw new IllegalArgumentException("單字與例句不能是空白");
         }
-        LanguageCode language = LanguageCode.of(command.language());
         Languages languages = getLanguages.execute();
-        if (languages.learningLanguage().isEmpty() || !languages.learningLanguage().get().isSameAs(language)) {
-            throw new NotLearningLanguageException("語言不是當前學習語言：" + command.language());
+        Language nativeLanguage = languages.nativeLanguage().orElse(null);
+        VocabularyCandidate candidate = candidateOf(command, Language.of(command.language()), nativeLanguage);
+        String unavailable = book.addUnavailableReason(candidate, languages.learningLanguage().orElse(null));
+        if (unavailable != null) {
+            throw new NotLearningLanguageException(unavailable);
         }
+        VocabularyBook.Added added = book.add(candidate, command.status(), nativeLanguage);
+        return new Result(added.entry(), added.created());
+    }
+
+    /** 要加入的內容，連同辭典對它的翻譯、詞條寫法、原形與讀音。 */
+    private VocabularyCandidate candidateOf(Command command, Language language, Language nativeLanguage) {
+        String text = command.text();
         String primary = language.primary();
-        Optional<VocabularyEntry> existing = repository.findByLanguageAndMatchKey(primary,
-                MatchKey.of(command.text()).value());
-        if (existing.isPresent()) {
-            VocabularyEntry entry = existing.get();
-            entry.addAgain(command.status(), command.exampleOriginal());
-            return new Result(repository.save(entry), false);
+        String headword = explanationQuery.entryOf(text, primary).map(TextEntry::headword).orElse(null);
+        Optional<DictionaryLookup> found = Optional.empty();
+        String reading = null;
+        if (nativeLanguage != null) {
+            found = Optional.of(explanationQuery.lookUp(text, command.type().value(), primary, nativeLanguage.tag()))
+                    .filter(lookup -> "found".equals(lookup.result()));
+            reading = explanationQuery.entryOf(text, primary, nativeLanguage.tag()).map(TextEntry::reading)
+                    .orElse(null);
         }
-        return new Result(repository.save(newEntry(command, primary, languages)), true);
-    }
-
-    private VocabularyEntry newEntry(Command command, String primary, Languages languages) {
-        Optional<TextEntry> textEntry = lookUpDictionary.entryOf(command.text(), primary);
-        String text = textEntry.map(TextEntry::headword).orElse(command.text());
-        String translation = null;
-        String translationLanguage = null;
-        String lemma = null;
-        String nativeLanguageTag = languages.nativeLanguage().map(LanguageCode::tag).orElse(null);
-        String reading = readingOf.of(command.text(), primary, nativeLanguageTag).orElse(null);
-        if (languages.nativeLanguage().isPresent()) {
-            String nativeTag = languages.nativeLanguage().get().tag();
-            DictionaryLookup lookup = lookUpDictionary.lookUp(command.text(), command.type().value(), primary,
-                    nativeTag);
-            if ("found".equals(lookup.result())) {
-                translation = lookup.translationToSave();
-                translationLanguage = translation == null ? null : nativeTag;
-                lemma = lookup.lemma();
-            }
-        }
-        return new VocabularyEntry(null, primary, text, command.type(), command.status(), translation,
-                translationLanguage, lemma, sortKey(primary, command.text(), reading),
-                List.of(new ExampleSentence(null, command.exampleOriginal())));
-    }
-
-    /** 列表的排列鍵：日文為平假名讀音，取不到讀音時為空；其他語言同比對鍵。 */
-    private static String sortKey(String language, String text, String reading) {
-        if ("ja".equals(language)) {
-            return reading == null || reading.isBlank() ? null : reading;
-        }
-        return MatchKey.of(text).value();
+        return new VocabularyCandidate(text, command.type(), command.exampleOriginal(), language,
+                found.map(DictionaryLookup::translationToSave).orElse(null), headword,
+                found.map(DictionaryLookup::lemma).orElse(null), reading);
     }
 }

@@ -1,62 +1,31 @@
 import { execFileSync, spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { assertBackendPortFree } from './backendPort'
 import { startControlServer } from './control'
+import {
+  BACKEND_DIR,
+  ECDICT,
+  importDictionarySync,
+  JAPANESE,
+  JAR,
+  TEST_SCHEMA_ARGS,
+} from './dictionaryImport'
 import { BACKEND_URL, FAKE_CLAUDE_PORT, RELAY_PORT, ROOT_DIR } from './env'
 import { fakeClaude, relay, running } from './state'
+import {
+  BACKEND_PROBE_INTERVAL_MS,
+  BACKEND_PROBE_TIMEOUT_MS,
+  BACKEND_START_TIMEOUT_MS,
+  WARM_UP_TIMEOUT_MS,
+} from './timeouts'
 
-const BACKEND_DIR = join(ROOT_DIR, 'apps', 'backend')
-const JAR = join(BACKEND_DIR, 'target', 'backend-0.0.1-SNAPSHOT.jar')
-const ECDICT = join(
-  ROOT_DIR,
-  'tests',
-  'e2e',
-  'fixtures',
-  'dictionary',
-  'ecdict.csv',
-)
-const JAPANESE = join(
-  ROOT_DIR,
-  'tests',
-  'e2e',
-  'fixtures',
-  'dictionary',
-  'ja-wiktextract.jsonl',
-)
 const shell = process.platform === 'win32'
 
 function run(command: string, args: string[], cwd = ROOT_DIR): void {
   execFileSync(command, args, { cwd, stdio: 'inherit', shell })
 }
 
-/** 測試用的資料庫結構：測試設定檔在後端的測試資源中，不在可執行檔內，所以以命令列參數指定（clearUserData 清的就是這兩個結構）。 */
-const TEST_SCHEMA_ARGS = [
-  '--spring.flyway.schemas=linguaflow_test,linguaflow_dict_test',
-  '--spring.flyway.placeholders.user_schema=linguaflow_test',
-  '--spring.flyway.placeholders.dict_schema=linguaflow_dict_test',
-]
-
-function importDictionary(language: string, source: string): void {
-  if (!existsSync(source)) {
-    throw new Error(`找不到小型辭典檔 ${source}`)
-  }
-  // 後端的 application.yml 以相對於後端資料夾的路徑讀 ../../.env 與 ../website/dist，所以在後端資料夾執行
-  run(
-    'java',
-    [
-      '-jar',
-      JAR,
-      '--spring.profiles.active=test',
-      ...TEST_SCHEMA_ARGS,
-      `--import-dictionary=${language}`,
-      `--source=${source}`,
-    ],
-    BACKEND_DIR,
-  )
-}
-
-async function waitForBackend(timeoutMs: number): Promise<void> {
-  const deadline = Date.now() + timeoutMs
+async function waitForBackend(): Promise<void> {
+  const deadline = Date.now() + BACKEND_START_TIMEOUT_MS
   while (Date.now() < deadline) {
     if (
       running.backend?.exitCode !== null &&
@@ -65,24 +34,30 @@ async function waitForBackend(timeoutMs: number): Promise<void> {
       throw new Error(`後端啟動失敗，結束代碼 ${running.backend.exitCode}`)
     }
     try {
-      await fetch(BACKEND_URL, { signal: AbortSignal.timeout(1000) })
+      await fetch(BACKEND_URL, {
+        signal: AbortSignal.timeout(BACKEND_PROBE_TIMEOUT_MS),
+      })
       return
     } catch {
-      await new Promise((resolve) => setTimeout(resolve, 500))
+      await new Promise((resolve) =>
+        setTimeout(resolve, BACKEND_PROBE_INTERVAL_MS),
+      )
     }
   }
-  throw new Error(`後端在 ${timeoutMs / 1000} 秒內沒有啟動`)
+  throw new Error(`後端在 ${BACKEND_START_TIMEOUT_MS / 1000} 秒內沒有啟動`)
 }
 
 export default async function globalSetup(): Promise<void> {
+  await assertBackendPortFree(BACKEND_URL)
+
   // 插件測試版與網站（網站由後端的 linguaflow.website-dir 提供）
   run('npm', ['run', 'build:test', '-w', 'extension'])
   run('npm', ['run', 'build', '-w', 'website'])
   run('mvn', ['-q', '-f', 'apps/backend/pom.xml', 'package', '-DskipTests'])
 
   // 以小型辭典執行 T018 的匯入命令，寫入 linguaflow_dict_test
-  importDictionary('en', ECDICT)
-  importDictionary('ja', JAPANESE)
+  importDictionarySync('en', ECDICT)
+  importDictionarySync('ja', JAPANESE)
 
   await fakeClaude.start(FAKE_CLAUDE_PORT)
   await relay.start()
@@ -103,7 +78,7 @@ export default async function globalSetup(): Promise<void> {
       },
     },
   )
-  await waitForBackend(120_000)
+  await waitForBackend()
   await warmUpBackend()
 }
 
@@ -118,7 +93,7 @@ async function warmUpBackend(): Promise<void> {
       try {
         const started = Date.now()
         const response = await fetch(`${base}${path}`, {
-          signal: AbortSignal.timeout(30_000),
+          signal: AbortSignal.timeout(WARM_UP_TIMEOUT_MS),
         })
         console.log(
           `暖機 ${base}${path} → ${response.status}，${Date.now() - started} ms`,

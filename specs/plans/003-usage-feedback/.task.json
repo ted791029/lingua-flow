@@ -1,0 +1,3497 @@
+{
+ "generated_at": "2026-12-20T02:07:13+00:00",
+ "truth": {
+  "features": {
+   "backend/加入單字庫.feature": {
+    "preamble": "4b7f88edaf16|e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+    "rules": {
+     "加入前，查詢辭典必須回傳加入時將存的翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在英文句子點選單字 apple": "ca95eb31fdbc|3e3281a61d17|e3b0c44298fc"
+      }
+     },
+     "加入的單字必須以選擇的狀態存進單字庫": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入英文單字 apple": "070c2dd1389e|64df08eb5f04|e3b0c44298fc",
+       "以記憶中加入片語 call it a day 後以已熟練加入同一句的單字 day": "0f158f85aa69|64df08eb5f04|e3b0c44298fc"
+      }
+     },
+     "切換狀態後，單字庫項目必須改為新的狀態": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入 apple 後切換為已熟練": "fae5c4aab257|64df08eb5f04|e3b0c44298fc",
+       "單字庫已有記憶中的 apple 時切換為已熟練": "16d5d56ba1d3|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "加入已在單字庫的內容時，狀態與例句都不能改變": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "apple 已熟練時從另一句以記憶中加入 Apple": "7e779d566bab|64df08eb5f04|e3b0c44298fc"
+      }
+     },
+     "同一學習語言中文字相同（不分大小寫）的單字只能有一筆": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫": "e14dfa1f924e|ffd5b128c18b|e3b0c44298fc"
+      }
+     },
+     "已熟練切回記憶中時，必須多存一句這次的例句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫": "e14dfa1f924e|ffd5b128c18b|e3b0c44298fc"
+      }
+     },
+     "記憶中切換為已熟練時，不能多存例句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫": "e14dfa1f924e|ffd5b128c18b|e3b0c44298fc"
+      }
+     },
+     "自動翻譯的字幕上切換狀態時，不能多存例句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "apple 已熟練時在自動翻譯成英文的字幕上切換為記憶中": "7e7f5b7badc0|678e6b27bcb9|e3b0c44298fc"
+      }
+     },
+     "在網站切換狀態時，不能多存例句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "apple 已熟練時在單字庫切換為記憶中": "c8b244275363|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "加入時，不論選擇的狀態都必須存下這次的例句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以已熟練加入 store、以記憶中加入 practice 後查看單字庫": "f768517b25b0|9236c43857e2|e3b0c44298fc"
+      }
+     },
+     "加入的單字必須以將存的翻譯存進單字庫": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫": "e14dfa1f924e|fa15864f4d15|e3b0c44298fc"
+      }
+     },
+     "辭典沒有收錄的內容加入時，翻譯必須留空": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入辭典沒有收錄的片語 long story short": "c96de1d6a6a8|113d413e17d5|e3b0c44298fc"
+      }
+     },
+     "切換狀態時，單字的翻譯必須維持原本的內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把 apple 的翻譯改為 蘋果；蘋果樹 並切換為已熟練後，在解釋面板從另一句切換為記憶中": "15416919f9c2|3d3bc2b08905|e3b0c44298fc"
+      }
+     },
+     "插件取得的整份單字庫必須是目前的內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "加入片語 call it a day 與單字 day 後插件重新取得單字庫": "109a4cb9c68f|64df08eb5f04|e3b0c44298fc",
+       "在單字庫把 apple 切換為已熟練後插件重新取得單字庫": "6682b1823817|3895e4fbae1e|e3b0c44298fc",
+       "確認刪除 apple 後插件重新取得單字庫": "86a2a3c56dd7|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "詞形不同的單字必須是不同的兩筆": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "加入 went 後再加入 go": "f649054c5511|1afc88c9bcb9|e3b0c44298fc"
+      }
+     },
+     "原文完全相同的例句不能重複儲存": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以已熟練加入 apple 後在解釋面板從同一句切換為記憶中": "023463632a5f|64df08eb5f04|e3b0c44298fc"
+      }
+     },
+     "例句達到上限後再存新例句，必須刪除最舊的一句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "apple 已熟練且已有 3 句例句時在解釋面板從新的一句切換為記憶中": "eb0d8b0ccd4a|f79db84679a8|e3b0c44298fc"
+      }
+     },
+     "地區不同的同一語言必須歸入同一種語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以美國英文加入 apple 後以英國英文加入 Apple": "395686e68c29|64df08eb5f04|e3b0c44298fc"
+      }
+     },
+     "加入的單字必須以辭典詞條的大小寫存入單字庫": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入句首的單字 Apple 後查看單字庫": "d7aa6855b962|95860f3720dd|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/匯入辭典.feature": {
+    "preamble": "fdda140044a9|86fe4863fae3|cdf9fae4e711|e3b0c44298fc",
+    "rules": {
+     "辭典尚未匯入時，查詢辭典必須回覆沒有可用的辭典": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "辭典尚未匯入時在英文句子點選單字 apple": "5ab061e05db1|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "執行辭典匯入指令後，必須可以查到辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "辭典尚未匯入時執行辭典匯入指令後在英文句子點選單字 apple": "4104a754ccc2|066c34573097|e3b0c44298fc"
+      }
+     },
+     "辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "辭典尚未匯入時以記憶中加入 apple，執行辭典匯入指令後在單字庫查看 apple 的解釋": "1a64b802b585|a3ddd19fe5e6|e3b0c44298fc"
+      }
+     },
+     "再次匯入辭典時，必須以新的內容整批取代原本的辭典": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "已匯入辭典後以更新過 apple 解釋的辭典檔再次匯入，在英文句子點選單字 apple": "d708add3c830|9c8481421d1a|e3b0c44298fc",
+       "以沒有收錄 home 的更新過的辭典檔再次匯入後，在英文句子點選單字 home": "932cc99252a5|a1a142e27438|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/學習時間.feature": {
+    "preamble": "0aedcd04b4f9|86fe4863fae3|cdf9fae4e711|e3b0c44298fc",
+    "rules": {
+     "學習時間必須只加總當前學習語言的時間": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文後查看每天的學習時間": "130bac0fa20d|dfa3b443a429|e3b0c44298fc",
+       "插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文再切換回英文後查看每週的學習時間": "da2b4af15a7e|dfa3b443a429|e3b0c44298fc"
+      }
+     },
+     "切換回原本的學習語言後，必須顯示該語言保留的學習時間": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文再切換回英文後查看每天的學習時間": "923a7ad5868a|dfa3b443a429|e3b0c44298fc"
+      }
+     },
+     "沒有紀錄的期間，必須回覆時間為零且沒有紀錄": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "插件沒有送出任何紀錄時查看每天的學習時間": "ada6a73f19d6|795e8dde1745|e3b0c44298fc"
+      }
+     },
+     "補送的學習時間必須計入觀看當天": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "服務恢復連線後插件補送今天英文 10 分鐘的紀錄": "6c911fec934b|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "同一筆學習時間紀錄重送只能計入一次": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "插件重送今天英文 10 分鐘的紀錄一": "441757f792e0|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "總學習時數必須加總當前學習語言的所有學習紀錄": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "插件送出昨天英文 40 分鐘與今天英文 30 分鐘的紀錄後查看每天的學習時間": "8341e6276713|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "總學習時數不能隨查看的期間改變": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "插件送出今天英文 70 分鐘的紀錄，查看每天的學習時間後再查看前一個期間": "3cb5c8b46090|e5e0d0c13c42|e3b0c44298fc"
+      }
+     },
+     "總學習時數必須只計入當前學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "插件送出今天英文 70 分鐘的紀錄，把當前學習語言切換為日文後查看每天的學習時間": "770c9f263f98|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "總學習時數必須回覆沒有進位的加總時間": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "插件送出昨天英文 40 秒與今天英文 40 秒的紀錄後查看每天的學習時間": "bf175a56c013|03c87a5b5ae7|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/整體品質要求.feature": {
+    "preamble": "bb05fa5c163c|86fe4863fae3|cdf9fae4e711|e3b0c44298fc",
+    "rules": {
+     "其他裝置不能存取 LinguaFlow 服務": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "其他裝置連線讀取<資料>": "54337efce7a5|e3b0c44298fc|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/查詢解釋.feature": {
+    "preamble": "ad6d7b824c39|e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+    "rules": {
+     "查詢有收錄的單字時，必須回傳母語的辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在英文句子點選單字 apple": "03acb78f1424|64df08eb5f04|e3b0c44298fc",
+       "把 apple 的翻譯改為 蘋果；蘋果樹 後在單字庫查看 apple 的解釋": "0eb610c37800|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "請 AI 解釋時，必須回傳依原句以母語寫的解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 apple 後請 AI 解釋": "0fae672b1b6e|64df08eb5f04|e3b0c44298fc",
+       "AI 解釋恢復可用後重試片語 long story short 的 AI 解釋": "93a51f99f2db|0a595bfb017a|e3b0c44298fc",
+       "把 apple 的翻譯改為 蘋果；蘋果樹 並在單字庫查看 apple 的解釋後依例句請 AI 解釋": "0e3256b2a9f7|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "請 AI 解釋時，解釋必須參考原句前後的字幕句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 Store Story 中的 cheap 後附上前後的字幕句請 AI 解釋": "5ec701e0a330|9236c43857e2|e3b0c44298fc"
+      }
+     },
+     "查詢辭典沒有收錄的內容時，必須回覆沒有收錄": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "AI 解釋暫時無法使用時選取片語 long story short": "8f1c3a38d8c1|0a595bfb017a|e3b0c44298fc"
+      }
+     },
+     "AI 服務失敗時，請 AI 解釋必須回覆失敗": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "AI 解釋暫時無法使用時請 AI 解釋片語 long story short": "05ed3531c7a5|0a595bfb017a|e3b0c44298fc"
+      }
+     },
+     "查詢有詞形變化的單字時，必須回傳原形與原形的辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在日文句子點選動詞 行きました": "5c2f90ee1112|64df08eb5f04|e3b0c44298fc"
+      }
+     },
+     "查詢沒有辭典的語言時，必須回覆沒有可用的辭典": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在法文句子點選單字 café": "5a0e6eaa0fb1|77b1b46b6374|e3b0c44298fc"
+      }
+     },
+     "母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "母語改為<母語>後在英文句子點選單字 apple": "0d5f161b7b3d|4695fe439ceb|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/管理單字庫.feature": {
+    "preamble": "bf864be99dba|bacb9161fc44|3895e4fbae1e|e3b0c44298fc",
+    "rules": {
+     "以狀態篩選時，必須只列出符合的項目": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "篩選記憶中": "b7eccf0e2a09|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "搜尋時必須列出含有該文字的項目": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "篩選記憶中後搜尋 app": "e1cf0bd48c39|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "確認刪除後，該項目必須從單字庫移除": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "確認刪除 apple": "75b07e2704cb|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "修改後的翻譯必須取代單字原本的翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把 apple 的翻譯改為 蘋果；蘋果樹": "01ad5e895151|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "單字的翻譯不能改成空白": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把 apple 的翻譯改成空白": "4d4cee1ab4ff|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "單字庫必須分頁列出": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字庫有 2 個英文單字與 1 個英文片語時查看單字庫": "dbc924771303|e3b0c44298fc|e3b0c44298fc",
+       "單字庫有 51 個英文單字時查看單字分頁第 <頁次> 頁": "14e4d8c43b0e|1832d9b9e252|e3b0c44298fc"
+      }
+     },
+     "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以已熟練加入 short 後篩選已熟練": "693f1c092e24|f01b29266f66|e3b0c44298fc"
+      }
+     },
+     "單字庫必須以單字與片語兩個分頁分開列出": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字庫有 2 個英文單字與 1 個英文片語時查看單字庫": "48fbb6d081ba|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "每個分頁的筆數必須是符合目前條件的筆數": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字庫有 2 個英文單字與 1 個英文片語時查看單字庫": "8bcc58d3263b|e3b0c44298fc|e3b0c44298fc",
+       "篩選記憶中": "082eaf1b2a0d|e3b0c44298fc|e3b0c44298fc",
+       "搜尋 day": "e794c5f3a1bd|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "日文的單字庫項目必須依假名讀音的五十音排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為日文後以記憶中加入 映画": "d7677fed0847|d51a6336a803|e3b0c44298fc"
+      }
+     },
+     "日文辭典有收錄的單字必須依辭典詞條的讀音排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為日文後以記憶中加入 明後日": "22327b76d6f5|91b6efbd60d9|e3b0c44298fc"
+      }
+     },
+     "取不到讀音的日文單字必須排在所在分頁的最後": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為日文後以記憶中加入 YouTube": "3b69cc48f69d|90fd0b304f03|e3b0c44298fc"
+      }
+     },
+     "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把母語改為韓文、當前學習語言切換為日文後以記憶中加入 明後日": "276f13fe098f|cb0d035ee9e1|e3b0c44298fc"
+      }
+     },
+     "在單字庫查看解釋時必須使用加入時辨識出的原形": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入句子 He left the room. 中的 left 後在單字庫查看 left 的解釋": "16db8a9a8cf5|ad64aaf802c5|e3b0c44298fc"
+      }
+     },
+     "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為日文後以記憶中加入 生きた": "3e79676082c2|0da889b7c1a5|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/網站導覽.feature": {
+    "preamble": "bf67f43f80cd|e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+    "rules": {
+     "網站取得的設定必須有目前的當前學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時查看設定": "da51c03f969d|3895e4fbae1e|e3b0c44298fc",
+       "尚未選擇學習語言時查看設定": "06f566135531|accfff976231|e3b0c44298fc",
+       "尚未選擇學習語言時選擇英文後查看設定": "348133a862a9|accfff976231|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/設定.feature": {
+    "preamble": "8a71ca4bca9b|e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+    "rules": {
+     "尚未選擇學習語言時，查詢辭典必須照常回傳辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時在英文句子點選單字 apple": "a0a457c99ed8|accfff976231|e3b0c44298fc"
+      }
+     },
+     "尚未選擇學習語言時，單字庫必須沒有任何項目": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時查看單字庫": "721e7ab00101|accfff976231|e3b0c44298fc"
+      }
+     },
+     "尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時查看每天的學習時間": "657f055045fd|accfff976231|e3b0c44298fc"
+      }
+     },
+     "尚未選擇學習語言時，詞彙量必須回覆沒有當前學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時查看詞彙量": "b1fca92634e6|accfff976231|e3b0c44298fc"
+      }
+     },
+     "學習語言不能與母語相同": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "母語是繁體中文且尚未選擇學習語言時選擇當前學習語言中文": "bb383a3a9734|accfff976231|e3b0c44298fc",
+       "當前學習語言是英文時把母語改為英文": "6dda5f3bcc4b|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "選擇當前學習語言後，必須能加入該語言的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "選擇中文被拒絕後選擇英文，再以記憶中加入 apple": "9da3ace7c916|accfff976231|e3b0c44298fc"
+      }
+     },
+     "選擇當前學習語言後，不能改回沒有學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時改回沒有學習語言": "c6d7286be5cc|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "切換當前學習語言後，單字庫必須只列出新的學習語言的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為日文後查看單字庫": "96318095167d|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "切換當前學習語言後，插件取得的單字庫必須只有新的學習語言的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為日文後插件重新取得單字庫": "2f7018d15884|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "切換回原本的學習語言後，插件取得的單字庫必須恢復該語言保留的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為日文再切換回英文後插件重新取得單字庫": "3641b1898810|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "尚未設定母語時，插件取得的設定必須沒有母語": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未設定母語時插件重新取得設定": "822105fa39d4|66e8dad140c4|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/詞彙量.feature": {
+    "preamble": "4a87da1bf8ae|bacb9161fc44|3895e4fbae1e|e3b0c44298fc",
+    "rules": {
+     "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "查看英文的詞彙量": "b74d266f697e|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "詞彙量必須反映單字庫目前的內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "確認刪除 home 後查看詞彙量": "a5b517db0dc7|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "詞彙量必須只顯示當前學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為法文後查看詞彙量": "456a417d4cc3|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "切換回原本的學習語言後，詞彙量必須計入該語言保留的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為法文再切換回英文後查看詞彙量": "70805cab162e|e3b0c44298fc|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "backend/雙語字幕.feature": {
+    "preamble": "dff1b0087e55|86fe4863fae3|cdf9fae4e711|e3b0c44298fc",
+    "rules": {
+     "插件取得的母語必須是網站上最新設定的母語": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在網站把母語改為韓文後插件重新取得設定": "6ca997f4fb26|e3b0c44298fc|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/加入單字庫.feature": {
+    "preamble": "4b7f88edaf16|0a9e12f2bd04|64df08eb5f04|e3b0c44298fc",
+    "rules": {
+     "加入前，解釋面板必須在加入的操作旁顯示將存的翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 apple": "52abd2f5df16|c4d87284f602|e3b0c44298fc"
+      }
+     },
+     "解釋面板不能修改將存的翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 apple": "f3ce6a15af3b|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "加入單字庫後，插件字幕必須立即依狀態標示該單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入 apple": "3b4824c64a3d|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "在解釋面板切換狀態後，插件字幕必須立即改為新狀態的標示": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入 apple 後切換為已熟練": "38337f0f284a|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "選取的內容已在單字庫時，解釋面板必須顯示它的狀態": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "apple 已熟練時在另一句點選 Apple": "3c38d9f1009f|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "同一學習語言中文字相同（不分大小寫）的單字只能有一筆": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫": "9b52ca745031|18fc673a08f1|e3b0c44298fc"
+      }
+     },
+     "加入的單字必須以將存的翻譯存進單字庫": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫": "9b52ca745031|fda0c87e3b8e|e3b0c44298fc"
+      }
+     },
+     "片語與單字的標示重疊時，兩者必須同時看得到": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入片語 call it a day 後以已熟練加入同一句的 day": "3e16cdcd92ae|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "重新整理影片頁後，插件字幕必須依單字庫標示": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "加入 call it a day 與 day 後重新整理影片頁": "f9d4ea0c37ca|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "沒有辭典的語言，解釋面板必須顯示標示過的機器翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在法文影片 Bonjour Paris 點選 café": "de5c638f50a7|69357e62381b|e3b0c44298fc"
+      }
+     },
+     "字幕語言不是學習語言時，解釋面板必須說明不能加入的原因": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在法文影片 Bonjour Paris 點選 café": "4b535c787c7c|69357e62381b|e3b0c44298fc"
+      }
+     },
+     "自動翻譯的字幕，解釋面板必須說明不能加入的原因": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把 Bonjour Paris 的字幕切換為自動翻譯的英文後點選 like": "8ef0e1555434|69357e62381b|e3b0c44298fc"
+      }
+     },
+     "加入的單字必須以辭典詞條的大小寫存入單字庫": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在句首點選 Apple 並以記憶中加入後開啟網站的單字庫": "b88236cddcef|4c0f7375f572|e3b0c44298fc"
+      }
+     },
+     "長度相同的片語重疊時必須以句中先出現的片語標示": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "先以已熟練加入 by day 再以記憶中加入同一句的 day by": "8481e9124cb6|d74c310ef1bb|e3b0c44298fc"
+      }
+     },
+     "解釋面板的加入區只能有記憶中與已熟練兩個按鈕": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 apple": "be6f6432de83|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "選取的內容已在單字庫時，目前狀態的按鈕必須標示為目前的狀態且不能按": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 apple 後以記憶中加入": "d897e6fe1a61|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "已熟練切回記憶中時，必須多存一句這次的例句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫": "9b52ca745031|18fc673a08f1|e3b0c44298fc"
+      }
+     },
+     "記憶中切換為已熟練時，不能多存例句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫": "9b52ca745031|18fc673a08f1|e3b0c44298fc"
+      }
+     },
+     "存進單字庫的例句必須是單字所在的顯示句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "加入跨兩段字幕的句子中的 store 與長句第二條中的 practice 後開啟網站的單字庫": "119c6bdb4d00|940d81dd2b71|e3b0c44298fc"
+      }
+     },
+     "加入時才發現內容已在單字庫，必須維持並顯示它實際的狀態": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "解釋面板開啟後 apple 已在另一個瀏覽器以已熟練加入，再按記憶中": "eb46c2f61d4b|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板自動關閉時，已送出的加入或切換必須照常完成並更新標色": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "服務較慢回覆時以記憶中加入 apple 後把滑鼠移到字幕與面板以外": "ea4fa4c0c0f0|e3b0c44298fc|e3b0c44298fc",
+       "服務較慢回覆時把記憶中的 apple 切換為已熟練後把滑鼠移到字幕與面板以外": "ffcd7656d2a6|e3b0c44298fc|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/匯入辭典.feature": {
+    "preamble": "fdda140044a9|86fe4863fae3|cdf9fae4e711|e3b0c44298fc",
+    "rules": {
+     "辭典尚未匯入時，解釋面板必須以標示過的機器翻譯代替辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "辭典尚未匯入時點選 apple": "ec8f6a9e7183|5167118a0ae2|e3b0c44298fc"
+      }
+     },
+     "執行辭典匯入指令後，必須可以查到辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "辭典尚未匯入時點選過 apple，執行辭典匯入指令後再點選 apple": "fccfd8a206f6|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "辭典尚未匯入時以記憶中加入 apple，執行辭典匯入指令後在單字庫查看 apple 的解釋": "3f72cd2831e6|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "再次匯入辭典時，必須以新的內容整批取代原本的辭典": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "已匯入辭典後以內容更新過的辭典檔再執行一次辭典匯入指令並點選 apple": "3c114b05c171|a1734868d90e|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/學習時間.feature": {
+    "preamble": "0aedcd04b4f9|86fe4863fae3|cdf9fae4e711|e3b0c44298fc",
+    "rules": {
+     "符合計時條件的播放時間必須依字幕語言計入": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "英文原音的影片看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘、切換日文字幕看 5 分鐘，把當前學習語言切換為日文後看日文原音影片的日文字幕 5 分鐘": "a182c6d9efb7|2b7fb076f77f|e3b0c44298fc"
+      }
+     },
+     "切換回原本的學習語言後，必須顯示該語言保留的學習時間": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "看完英文與日文影片並把當前學習語言切換為日文後，再切換回英文": "c093d744395c|2b7fb076f77f|e3b0c44298fc"
+      }
+     },
+     "切換統計期間時，必須顯示該期間的學習時間": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "看完英文與日文影片並切換回英文後，把統計期間切換為每週": "8cc7636850aa|2b7fb076f77f|e3b0c44298fc"
+      }
+     },
+     "不符合計時條件的播放不能計入學習時間": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "開關關閉、自動翻譯的字幕與非學習語言的字幕各播放 5 分鐘": "e5169c7cd8e6|330f402f7811|e3b0c44298fc"
+      }
+     },
+     "沒有學習紀錄的期間，首頁必須說明沒有紀錄": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "開關關閉、自動翻譯的字幕與非學習語言的字幕各播放 5 分鐘": "54c4e52492c7|330f402f7811|e3b0c44298fc",
+       "今天看英文原音影片 70 分鐘後查看前一天": "fe5d7aa0a134|66199a056988|e3b0c44298fc"
+      }
+     },
+     "服務無法連線時，打開開關必須提示服務未啟動": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "LinguaFlow 服務無法連線時開啟影片 Morning Talk 並打開開關": "21ef0773ba4a|1e6ffb0521cb|e3b0c44298fc"
+      }
+     },
+     "服務恢復連線後，重新打開插件開關必須就能使用": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "LinguaFlow 服務無法連線時打開開關，恢復連線後關閉再打開開關並點選 apple": "e3b4686b4c3b|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "服務無法連線時的學習時間必須在恢復後補記": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "LinguaFlow 服務無法連線時看英文字幕 10 分鐘，之後恢復連線": "e92ec87ba470|1e6ffb0521cb|e3b0c44298fc"
+      }
+     },
+     "總學習時數必須加總當前學習語言的所有學習紀錄": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "看英文原音影片 70 分鐘後打開網站": "2ab33b68c02f|66199a056988|e3b0c44298fc"
+      }
+     },
+     "總學習時數不能隨查看的期間改變": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "今天看英文原音影片 70 分鐘後查看前一天": "694c8cb08437|66199a056988|e3b0c44298fc",
+       "8 天前與今天都有英文紀錄時把統計期間切換為每週": "b9683870805c|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "總學習時數必須只計入當前學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "看英文原音影片 70 分鐘後把當前學習語言切換為日文": "9d772bd59ce6|66199a056988|e3b0c44298fc"
+      }
+     },
+     "總學習時數必須以小時與分鐘顯示": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "今天有英文紀錄 <紀錄的時間> 時打開網站": "147b0d8502a7|e3b0c44298fc|e3b0c44298fc",
+       "沒有任何學習紀錄時打開網站": "cd4e8fada2ab|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "總學習時數必須先加總再四捨五入到分鐘": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "昨天與今天各有英文紀錄 40 秒時打開網站": "18b2c991ffc5|e3b0c44298fc|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/查詢解釋.feature": {
+    "preamble": "ad6d7b824c39|0a9e12f2bd04|64df08eb5f04|e3b0c44298fc",
+    "rules": {
+     "點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選英文單字 apple": "44847981d7da|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板不能自動顯示 AI 解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選英文單字 apple": "476d751abeb0|e3b0c44298fc|e3b0c44298fc",
+       "AI 暫時無法使用時選取辭典沒有收錄的片語 long story short": "db07bbdcb5e0|f271845f757e|e3b0c44298fc",
+       "滑鼠停在 apple 上開啟面板": "0b7eaf66ed7f|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 apple 後請 AI 解釋": "643f4fa19169|e3b0c44298fc|e3b0c44298fc",
+       "long story short 的 AI 解釋失敗後恢復可用再重試": "7f0b2d439fd3|f271845f757e|e3b0c44298fc",
+       "機器翻譯暫時無法使用時點選法文單字 café 後請 AI 解釋": "d4dcb7776bbc|2c17625ffa1a|e3b0c44298fc"
+      }
+     },
+     "解釋面板開啟時，影片必須維持暫停": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 apple 後把滑鼠往上移進解釋面板並停留": "db14135b9ecf|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "關閉解釋面板且滑鼠不在字幕上時，影片必須繼續播放": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠在解釋面板上時關閉 apple 的解釋面板": "788dad41a516|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "辭典沒有收錄時，解釋面板必須顯示沒有收錄與標示過的機器翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "AI 暫時無法使用時選取辭典沒有收錄的片語 long story short": "2968c7e186db|2ff1d046534f|e3b0c44298fc"
+      }
+     },
+     "AI 解釋失敗時，解釋面板必須提示失敗": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "AI 暫時無法使用時請 AI 解釋 long story short": "c4a2004ce3df|f271845f757e|e3b0c44298fc"
+      }
+     },
+     "AI 解釋失敗時，解釋面板必須保留已顯示的機器翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "AI 暫時無法使用時請 AI 解釋 long story short": "f98bb08ec78b|2ff1d046534f|e3b0c44298fc"
+      }
+     },
+     "點選日文動詞時，選取的內容必須包含它的詞尾變化": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在日文字幕點選動詞 行きました": "ac3f91d163a0|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "點選有詞形變化的單字時，解釋面板必須顯示原形與原形的辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在日文字幕點選動詞 行きました": "aa4098521ac7|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "換到另一部影片時，解釋面板必須關閉": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "開著 apple 的解釋面板時換到影片 Tokyo Walk": "1376e18c1126|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "服務無法連線而無法查詢辭典時，解釋面板必須提示查詢失敗": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "LinguaFlow 服務無法連線時點選英文單字 apple": "cf08639660c0|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把母語改為<母語>後點選英文單字 apple": "66de3d0c0879|8c13148ba431|e3b0c44298fc"
+      }
+     },
+     "沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "機器翻譯暫時無法使用時點選法文單字 café": "7d968d1f0154|2c17625ffa1a|e3b0c44298fc"
+      }
+     },
+     "拖曳選取時，插件字幕必須即時標示目前選到的詞": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "按住滑鼠從 call 拖曳到 it": "959db925e474|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "拖曳選取放開滑鼠前，解釋面板不能開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "按住滑鼠從 call 拖曳到 it": "cce9104b5fa5|e3b0c44298fc|e3b0c44298fc",
+       "按住滑鼠從 call 拖曳到 it 後停住不動": "91d5dba6392b|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "拖曳選取放開後，解釋面板必須以選到的片語開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從 call 拖曳到 day 後放開": "936a1bd8bf4c|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板必須出現在插件字幕框的上方，並左右對齊選取的內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從 call 拖曳到 day 後放開": "9720a5b911ec|e3b0c44298fc|e3b0c44298fc",
+       "滑鼠停在 apple 上開啟面板": "6dc8230711e5|e3b0c44298fc|e3b0c44298fc",
+       "點選兩行原文中第二行的 language": "66f5e528d0ed|f8a39240f48c|e3b0c44298fc"
+      }
+     },
+     "在字幕上拖曳選取不能選到字幕以外的頁面文字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從 call 拖曳到 day 後放開": "1f3b988d14a5|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "在字幕上拖曳選取不能改變影片的播放狀態": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從 call 拖曳到 day 後放開": "3952c6b248f3|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠離開選取的內容與解釋面板一段時間後，解釋面板必須自動關閉": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "選取 call it a day 後把滑鼠移到字幕與面板以外": "0dcc4243d9eb|e3b0c44298fc|e3b0c44298fc",
+       "請 AI 解釋 morning 後在解釋回來之前把滑鼠移到字幕與面板以外": "a4973d72a456|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "選取 call it a day 後把滑鼠移到字幕與面板以外": "13ae7b80b2c0|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠從選取的內容移進解釋面板時，面板必須維持開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "面板改以 morning 為對象後把滑鼠往上移進解釋面板": "8a256fe60da0|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠在自動關閉之前回到解釋面板時，面板不能關閉": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠移出 morning 的解釋面板 0.1 秒後再移進面板": "c8fb9c698738|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板自動關閉時，必須捨棄等待中的 AI 解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "morning 的解釋面板自動關閉後等到 AI 解釋回來的時間": "32a95d370a6a|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板的原句必須是選取內容所在的顯示句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選跨兩段字幕的句子中的 store": "8e973ab6e3bd|beea54ce978e|e3b0c44298fc",
+       "關閉 store 的解釋面板後點選下一句中的 cheap": "acc018cf5e7a|beea54ce978e|e3b0c44298fc"
+      }
+     },
+     "請 AI 解釋時，解釋必須參考原句前後的字幕句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 cheap 後請 AI 解釋": "8cf52e69cd23|beea54ce978e|e3b0c44298fc"
+      }
+     },
+     "請 AI 解釋時，送出的上下文只能有所屬的字幕句與前後各一句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 cheap 後請 AI 解釋": "1c54b135f9ff|2620f7a07bd4|e3b0c44298fc"
+      }
+     },
+     "顯示字幕翻譯關閉時，解釋面板仍必須顯示標示過的機器翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "關閉顯示字幕翻譯後選取辭典沒有收錄的片語 long story short": "3a991c248995|2ff1d046534f|e3b0c44298fc"
+      }
+     },
+     "由右往左拖曳時，必須選出兩個詞之間相連的片語": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從 day 往左拖曳到 call 後放開": "1ee0a1f6a39b|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "拖到字幕框外放開時，必須以拖曳中最後經過的詞為終點": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從 call 拖曳到 day 再拖到字幕框外放開": "eb0a30b4bfea|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "選取內容靠近播放器邊緣時，解釋面板必須往內移到播放器內": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放器寬 600 像素時點選最左邊的 So": "cfefe6c4c7d7|2620f7a07bd4|e3b0c44298fc"
+      }
+     },
+     "解釋面板自動關閉時滑鼠仍在字幕上，影片必須維持暫停": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選 apple 後把滑鼠移到字幕框內沒有單字的地方": "66c67d197dc1|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "拖曳經過的詞必須在時限內標示為選取中": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從 call 拖曳到 it 後繼續拖曳到 day": "43bc03886536|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠停在單字上不到開啟的時限時，解釋面板不能開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠停在 apple 上 0.1 秒": "2dc5710c3678|e3b0c44298fc|e3b0c44298fc",
+       "滑鼠停在 apple 上 0.1 秒後移到字幕以外": "7f670873c490|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠停在單字上達到開啟的時限時，解釋面板必須以該單字開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠停在 apple 上 0.1 秒後再停 0.3 秒": "3ba3035d08f8|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板開啟時滑鼠停在另一個單字上，面板必須改以該單字為對象": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "apple 的面板開啟後滑鼠停到 morning 上": "247deec60230|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板改以另一個單字為對象時，必須捨棄等待中的 AI 解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "apple 的 AI 解釋回來之前滑鼠停到 morning 上，再等到解釋回來的時間": "c42167673a64|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠停在選取片語中的單字上時，選取的內容不能改變": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "選取 call it a day 後滑鼠經過 it 再停在 day 上": "6076d2cfe026|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板關閉後滑鼠沒有離開該單字時，面板不能再次開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠一直停在 apple 上時關閉解釋面板": "f43a7116a716|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠離開單字後再停在該單字上，解釋面板必須再次開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "關閉 apple 的解釋面板後滑鼠離開 apple 再停回 apple 上": "111be93de408|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "字幕換句而滑鼠沒有移動時，解釋面板不能開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠移到 apple 上 0.1 秒後使用者播放影片，換句後滑鼠下面是 pie": "229d0d239550|6e7dda1a23cb|e3b0c44298fc"
+      }
+     },
+     "滑鼠移進解釋面板途中短暫經過別的單字時，面板必須維持原本的內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "點選兩行原文中第二行的 language 後往上經過第一行移進解釋面板": "279e22e53b4e|f8a39240f48c|e3b0c44298fc"
+      }
+     },
+     "滑鼠停在單字上時，解釋面板必須在時限內開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠停在 apple 上": "4ad532d377d9|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "解釋面板的內容放不下時，必須能在面板內捲動看到全部內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放器寬 640 像素時點選有 12 個意思的 great": "a443666e86d6|b421ef554799|e3b0c44298fc"
+      }
+     },
+     "解釋面板的內容放不下時，加入單字庫的按鈕必須不必捲動就能按到": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放器寬 640 像素時點選有 12 個意思的 great": "2bfccf527b99|b421ef554799|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/滑鼠暫停.feature": {
+    "preamble": "0ecae5594c0e|0a9e12f2bd04|64df08eb5f04|e3b0c44298fc",
+    "rules": {
+     "滑鼠移到插件字幕上時，播放中的影片必須暫停": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放到 I ate an apple this morning. 時滑鼠移到字幕上": "99a9d5913dfe|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "影片因滑鼠暫停時，插件字幕必須停留在該句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放到 I ate an apple this morning. 時滑鼠移到字幕上": "83befe26c922|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠移開插件字幕時，由插件暫停的影片必須繼續播放": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠移到 I ate an apple this morning. 上後移開": "334a03f5b375|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "影片因滑鼠暫停時關閉開關，影片必須繼續播放": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠第二次移到字幕上時關閉開關": "469d9959e8c0|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "使用者暫停的影片，滑鼠移到字幕上時必須維持暫停": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "使用者暫停影片後滑鼠移到字幕上": "0e0026d81f18|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "插件不能恢復由使用者暫停的影片": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "使用者暫停影片後滑鼠移到字幕上再移開": "40fd58062011|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠停在字幕上時使用者手動播放後，插件不能再暫停影片": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "滑鼠停在字幕上時使用者播放影片並播放到 Apple pie is great.": "44ff7e92c771|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "滑鼠離開後再次移入字幕時，影片必須再次暫停": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "使用者在字幕上播放影片後滑鼠移開再移入": "b38f1a697c3b|e3b0c44298fc|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/管理單字庫.feature": {
+    "preamble": "bf864be99dba|e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+    "rules": {
+     "以狀態篩選時，必須只列出符合的項目": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "篩選記憶中": "d8575264a845|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "搜尋時必須列出含有該文字的項目": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "篩選記憶中後搜尋 app": "037186e6ba8d|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "在網站切換狀態後，項目必須以新的狀態留在目前的列表": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "篩選記憶中並搜尋 app 後把 apple 切換為已熟練": "2bbe168f7220|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "在網站更改的狀態必須在開啟影片後反映到插件字幕": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在網站把 apple 切換為已熟練後開啟影片 Morning Talk": "ce85c4f50c14|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "取消刪除時，單字庫不能改變": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "搜尋 apple 後刪除 apple 時取消": "e10b852c72e7|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "確認刪除後，該項目必須從單字庫移除": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "取消一次後再次刪除 apple 並確認": "f367e01869a3|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "刪除的單字在插件字幕上不能再標色": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在網站刪除 apple 後開啟影片 Morning Talk": "c9268d6c0bbd|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "修改後的翻譯必須取代單字原本的翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把 apple 的翻譯改為 蘋果；蘋果樹": "84d49bbeb433|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "在單字庫查看解釋時，必須顯示母語的辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把 apple 的翻譯改為 蘋果；蘋果樹 後查看 apple 的解釋": "7f82b910ec31|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "查看 apple 的解釋後依例句 I ate an apple this morning. 請 AI 解釋": "cdac1b807979|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "單字的翻譯不能改成空白": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把 apple 的翻譯改成空白": "5f94e1bb0fdd|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "單字庫沒有內容時，必須顯示空狀態與加入單字的說明": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字庫是空的時開啟網站的單字庫": "aa91d4bab40a|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以已熟練加入 short 後篩選已熟練": "7eb35d12ab49|d83c6862f49e|e3b0c44298fc"
+      }
+     },
+     "單字庫必須以單字與片語兩個分頁分開列出": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫": "26e82b12f8d3|3895e4fbae1e|e3b0c44298fc",
+       "單字庫有 2 個英文單字與 1 個英文片語時切換到片語分頁": "eefc79e32f29|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "每個分頁必須各自顯示總筆數與目前頁次": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫": "abfddf86cdcd|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "日文的單字庫項目必須依假名讀音的五十音排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "切換為日文後以記憶中加入 映画": "fdcbded2318d|a50802af5ec8|e3b0c44298fc"
+      }
+     },
+     "日文辭典有收錄的單字必須依辭典詞條的讀音排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "切換為日文後以記憶中加入 明後日": "236ae39191ea|6c849ab524c2|e3b0c44298fc"
+      }
+     },
+     "取不到讀音的日文單字必須排在所在分頁的最後": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "切換為日文後以記憶中加入 YouTube": "1d5eee5e65d1|d191bfc0a132|e3b0c44298fc"
+      }
+     },
+     "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "母語改為韓文、切換為日文後以記憶中加入 明後日": "a1eaeb384c04|94c5428627b5|e3b0c44298fc"
+      }
+     },
+     "在單字庫查看解釋時必須使用加入時辨識出的原形": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "以記憶中加入 He left the room. 中的 left 後查看 left 的解釋": "23757bd74228|c33a408291bd|e3b0c44298fc"
+      }
+     },
+     "單字庫同一時間只能顯示一筆單字的解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "查看 apple 的解釋並依例句請 AI 解釋後查看 home 的解釋": "a3ec1cd05067|5965c8d69779|e3b0c44298fc"
+      }
+     },
+     "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "切換為日文後以記憶中加入 生きた": "c37acdca05df|a56cc808c4b3|e3b0c44298fc"
+      }
+     },
+     "打開單字庫時必須顯示單字分頁": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫": "65a444c589be|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "每個分頁的筆數必須是符合目前條件的筆數": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫": "593fce2c8a3e|3895e4fbae1e|e3b0c44298fc",
+       "在片語分頁篩選記憶中後切換回單字分頁": "ae42f188dc0b|3895e4fbae1e|e3b0c44298fc",
+       "搜尋 day": "a2cb5208bbb7|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "切換分頁時，篩選與搜尋條件必須保留": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在片語分頁篩選記憶中後切換回單字分頁": "267a23dfa9fb|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "目前的分頁沒有符合條件的內容時，必須提示沒有符合並提供清除條件的操作": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在單字分頁搜尋 day": "262ad57cdbe6|3895e4fbae1e|e3b0c44298fc",
+       "在片語分頁搜尋 apple": "66f358af9730|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "分頁沒有內容時，必須顯示該分頁的空狀態說明": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "搜尋 day 後在片語分頁刪除 call it a day 並清除搜尋條件": "a66427cf5fda|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "切換分頁時，每個分頁必須保留各自的頁次": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字分頁在第 2 頁時切換到片語分頁再切換回單字分頁": "f4e530b08ea2|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "篩選或搜尋條件改變時，兩個分頁都必須回到第 1 頁": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "兩個分頁都在第 2 頁時篩選記憶中": "1ca9090fe22c|ac7d205a49e6|e3b0c44298fc",
+       "兩個分頁都在第 2 頁時搜尋 test": "1d740f1c40e2|ac7d205a49e6|e3b0c44298fc"
+      }
+     },
+     "某頁的最後一筆刪除後，該分頁必須顯示前一頁": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "單字分頁的第 2 頁只有 testword49 時刪除它": "9626a13e7afb|e329bde3ea8a|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/網站導覽.feature": {
+    "preamble": "bf67f43f80cd|e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+    "rules": {
+     "打開網站時必須顯示首頁": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時打開網站": "b9a9685240d5|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "側邊選單必須標示目前所在的頁": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時打開網站": "8d24e7205816|3895e4fbae1e|e3b0c44298fc",
+       "從首頁點選側邊選單的單字庫": "26b14624f5f0|3895e4fbae1e|e3b0c44298fc",
+       "從單字庫點選側邊選單的設定": "b37d1bc25b0f|3895e4fbae1e|e3b0c44298fc",
+       "從設定點選側邊選單的首頁": "af4bf3bdb161|3895e4fbae1e|e3b0c44298fc",
+       "尚未選擇學習語言時從首頁的提示前往設定": "901a1a1f99fa|accfff976231|e3b0c44298fc"
+      }
+     },
+     "首頁的頁首必須顯示當前學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時打開網站": "20fcc0f21704|3895e4fbae1e|e3b0c44298fc",
+       "尚未選擇學習語言時打開網站中不存在的網址": "2293bf45ee62|accfff976231|e3b0c44298fc",
+       "從首頁的提示前往設定並選擇英文後回到首頁": "d634429bef1d|accfff976231|e3b0c44298fc"
+      }
+     },
+     "首頁必須以卡片顯示當前學習語言的學習時間與詞彙量": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時打開網站": "b99a8bc45f42|3895e4fbae1e|e3b0c44298fc",
+       "從首頁的提示前往設定並選擇英文後回到首頁": "b4e7caafa6cd|accfff976231|e3b0c44298fc"
+      }
+     },
+     "首頁的學習時間必須顯示在計數器窗裡": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時打開網站": "85d64a8c1a31|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "首頁的卡片頂端必須有標籤條紋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時打開網站": "9911b0039117|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "網站必須以設計系統的字型顯示標題與內文": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時打開網站": "608271fc97e4|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "點選側邊選單時必須切換到該頁": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "從首頁點選側邊選單的單字庫": "57678a8810f7|3895e4fbae1e|e3b0c44298fc",
+       "從單字庫點選側邊選單的設定": "574eb0a13947|3895e4fbae1e|e3b0c44298fc",
+       "從設定點選側邊選單的首頁": "e688e8db7ce5|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "網站中不存在的網址必須顯示首頁": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時打開網站中不存在的網址": "706b75e842a4|accfff976231|e3b0c44298fc"
+      }
+     },
+     "側邊選單必須能只用鍵盤操作": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "在首頁只用鍵盤選擇單字庫": "ff22d26a0dcd|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "視窗較窄時，側邊選單必須排在內容上方且不遮住內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "網站的視窗寬 720 像素時打開網站並點選側邊選單的單字庫": "bc82b7e85d52|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "首頁的卡片不能重複顯示學習語言的名稱": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "當前學習語言是英文時打開網站": "740d88599932|3895e4fbae1e|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/設定.feature": {
+    "preamble": "8a71ca4bca9b|e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+    "rules": {
+     "尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時點選 apple": "72b3bac50776|accfff976231|e3b0c44298fc"
+      }
+     },
+     "尚未選擇學習語言時，解釋面板必須說明不能加入的原因": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時點選 apple": "e01e40ef986c|accfff976231|e3b0c44298fc"
+      }
+     },
+     "尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時點選 apple 後關閉解釋面板並開啟單字庫": "52a301ff61d2|accfff976231|e3b0c44298fc"
+      }
+     },
+     "尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時看過單字庫後打開首頁": "ef5f969a6786|accfff976231|e3b0c44298fc",
+       "尚未選擇學習語言時打開網站中不存在的網址後從首頁的提示前往設定": "96a1bcdd64e2|accfff976231|e3b0c44298fc"
+      }
+     },
+     "學習語言不能與母語相同": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時從首頁的提示前往設定並選擇中文": "3b84d0ea3766|accfff976231|e3b0c44298fc",
+       "英文是學習語言時把母語改為英文": "2f19ded930c4|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "選擇中文被拒絕後選擇英文，重新整理影片頁並以記憶中加入 apple": "d226ca609b04|accfff976231|e3b0c44298fc"
+      }
+     },
+     "選擇當前學習語言後，不能改回沒有學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時在網站選擇英文": "f6fda21843c4|accfff976231|e3b0c44298fc"
+      }
+     },
+     "尚未選擇學習語言時，播放不能計入學習時間": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未選擇學習語言時播放 Morning Talk 10 分鐘後在網站選擇英文": "81555b682aa1|1c89dcb5a852|e3b0c44298fc"
+      }
+     },
+     "切換當前學習語言後，單字庫必須只列出新的學習語言的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為日文後開啟單字庫": "80dd5021b0ae|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "切換當前學習語言後，其他語言的單字在插件字幕上不能標色": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "切換為日文並開啟單字庫後開啟英文影片 Morning Talk": "0beed3cd5709|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "切換為日文並在英文影片點選 apple 後，把當前學習語言切換回英文並重新整理影片頁": "ac1a4d537841|3895e4fbae1e|e3b0c44298fc"
+      }
+     },
+     "尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未設定母語時點選英文單字 apple": "b76cf60e458b|66e8dad140c4|e3b0c44298fc"
+      }
+     },
+     "尚未設定母語時不能查詢解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未設定母語時點選英文單字 apple": "b2130c2667b7|66e8dad140c4|e3b0c44298fc"
+      }
+     },
+     "尚未設定母語時不能請 AI 解釋": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "尚未設定母語時點選英文單字 apple": "fd9627f26589|66e8dad140c4|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/詞彙量.feature": {
+    "preamble": "4a87da1bf8ae|bacb9161fc44|3895e4fbae1e|e3b0c44298fc",
+    "rules": {
+     "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "查看英文的詞彙量": "a316afe7b739|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "詞彙量必須反映單字庫目前的內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "查看詞彙量後刪除 home 再次查看": "27df1ca5cfe4|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "詞彙量必須只顯示當前學習語言": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "把當前學習語言切換為法文後查看詞彙量": "992f66dd032c|e3b0c44298fc|e3b0c44298fc"
+      }
+     },
+     "切換回原本的學習語言後，詞彙量必須計入該語言保留的單字": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "切換為法文並查看詞彙量後，把當前學習語言切換回英文再查看": "1eb839282270|e3b0c44298fc|e3b0c44298fc"
+      }
+     }
+    }
+   },
+   "frontend/雙語字幕.feature": {
+    "preamble": "dff1b0087e55|e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+    "rules": {
+     "使用者從未操作過時，插件開關必須為關閉": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "第一次使用時開啟影片 Morning Talk": "a5c9628b5b18|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "開關關閉時，畫面必須只顯示 YouTube 原本的字幕": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "第一次使用時開啟影片 Morning Talk": "e561d3a6d9ae|cdf9fae4e711|e3b0c44298fc",
+       "打開開關並把字幕切換為日文後關閉開關": "594d1b5c6847|18db9726522f|e3b0c44298fc",
+       "滑鼠第二次移到字幕上時關閉開關": "402ead9fb026|64df08eb5f04|e3b0c44298fc"
+      }
+     },
+     "開關開啟時，插件字幕必須同時顯示原文與母語翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "打開開關後播放到 I ate an apple this morning.": "341de15f2064|18db9726522f|e3b0c44298fc"
+      }
+     },
+     "開關開啟時，YouTube 原本的字幕不能顯示": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "打開開關後播放到 I ate an apple this morning.": "9a01a3587f9f|18db9726522f|e3b0c44298fc"
+      }
+     },
+     "切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "開關開啟時把字幕切換為日文並播放到 映画を見に行きました。": "4129036d3735|18db9726522f|e3b0c44298fc"
+      }
+     },
+     "開關的狀態必須在重新開啟瀏覽器後保留": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "打開開關後重新開啟瀏覽器並開啟影片 Morning Talk": "b2fe39f51262|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "重新開啟瀏覽器後把母語改為韓文並重新整理影片頁": "60704a477447|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "YouTube 字幕未打開時，必須提示開啟字幕": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "開關開啟時關閉 YouTube 字幕": "9b177dd307f6|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "沒有字幕可讀取時，影片必須照常播放": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "開關開啟時關閉 YouTube 字幕": "985701482de3|cdf9fae4e711|e3b0c44298fc",
+       "開關開啟時換到沒有字幕內容的影片 Silent Walk": "d17c0329e5d6|e255b0cf1b36|e3b0c44298fc"
+      }
+     },
+     "重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "關閉再打開 YouTube 字幕後播放到 Apple pie is great.": "a51a6ee2ff37|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "字幕沒有內容時，必須提示影片沒有字幕內容": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "開關開啟時換到沒有字幕內容的影片 Silent Walk": "3246e7c5c487|e255b0cf1b36|e3b0c44298fc"
+      }
+     },
+     "插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放 Store Story 到說出第一句的 Okay": "30dc57e9c623|7b87b5e4a36f|e3b0c44298fc",
+       "說過 Okay 後播放到說出第二句的 So": "7666a90f3d31|7b87b5e4a36f|e3b0c44298fc",
+       "說過第二句後播放到說出第三句的 They": "95c2ca4a3577|7b87b5e4a36f|e3b0c44298fc"
+      }
+     },
+     "超過兩行的句子必須切成多條依序顯示": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放 Store Story 到超過兩行的長句的第一條": "315ad79fb666|5076b8c3c885|e3b0c44298fc",
+       "播放 Store Story 到超過兩行的長句的第二條": "ca4a436e148c|5076b8c3c885|e3b0c44298fc",
+       "播放 <影片> 到超過兩行的<語言>長句的第一條": "aa3910f95c1e|1880506e1102|e3b0c44298fc"
+      }
+     },
+     "同一句切成多條時，翻譯列必須持續顯示整句的翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放 Store Story 到超過兩行的長句的第一條": "315ad79fb666|5076b8c3c885|e3b0c44298fc",
+       "播放 Store Story 到超過兩行的長句的第二條": "ca4a436e148c|5076b8c3c885|e3b0c44298fc"
+      }
+     },
+     "沒有標點的自動產生字幕必須依說話的停頓切句": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "看完 Store Story 的長句後播放 Daily English 到說出停頓前的 today": "c50ff3c85f5c|f032091581f0|e3b0c44298fc",
+       "播放 Daily English 到說出停頓後的 how": "b514c9c6b3c6|f032091581f0|e3b0c44298fc"
+      }
+     },
+     "縮寫與小數點不能視為句末": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放含有縮寫 Mr. 與小數 3.5 的一句": "fb3c8e85f17a|b74b509d4a83|e3b0c44298fc"
+      }
+     },
+     "插件開關與設定按鈕必須依序顯示在播放器控制列右側": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "開啟影片 Morning Talk 並把滑鼠移到播放器上": "c0cdcd83e084|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "使用者從未操作過時，顯示字幕翻譯必須為開啟": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "第一次打開插件開關並開啟插件的設定": "d2deb53f5c90|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "關閉顯示字幕翻譯後，插件字幕必須只顯示原文": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "關閉顯示字幕翻譯後播放到 I ate an apple this morning.": "2c58623c9031|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "顯示字幕翻譯的設定必須在重新開啟瀏覽器後保留": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "關閉顯示字幕翻譯後重新開啟瀏覽器並播放到 Apple pie is great.": "7410d5a6a1db|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "重新打開顯示字幕翻譯後，插件字幕必須立即顯示翻譯": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "重新開啟瀏覽器後在插件的設定打開顯示字幕翻譯": "19a248446f9d|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "關閉顯示字幕翻譯後按 Esc": "1f2ba0719f21|cdf9fae4e711|e3b0c44298fc",
+       "關閉顯示字幕翻譯後點設定面板以外的地方": "e718e4541b04|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "機器翻譯暫時無法使用且關閉顯示字幕翻譯時播放到 I ate an apple this morning.": "ff82eba61f9f|cdf9fae4e711|e3b0c44298fc"
+      }
+     },
+     "超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開": {
+      "head": "e3b0c44298fc|e3b0c44298fc|e3b0c44298fc",
+      "examples": {
+       "播放 Funny Animals 到長句的第一條": "ea0feccf8f8d|985e57970160|e3b0c44298fc",
+       "播放 Funny Animals 到長句的第二條": "792619501b07|985e57970160|e3b0c44298fc"
+      }
+     }
+    }
+   }
+  },
+  "patterns": {
+   "backend": {
+    "系統處於 {前置狀態}": "04388bedc240",
+    "AI 解釋暫時無法使用": "8ca31b1088ed",
+    "AI 解釋恢復可用": "31b99cc47808",
+    "{語言} 辭典另外收錄下列詞條：": "de3d06cbb3e2",
+    "辭典尚未匯入": "7081e3aacc52",
+    "執行辭典匯入指令": "7fff67b87c19",
+    "以更新過的辭典檔執行辭典匯入指令": "a51180b0c84d",
+    "插件送出下列學習時間紀錄：": "454913079c0a",
+    "在句子 {句子} 點選 {語言} 單字 {文字}": "0b84ee3c4e81",
+    "在句子 {句子} 選取 {語言} 片語 {文字}": "c6c36ad01e3f",
+    "在單字庫查看 {文字} 的解釋": "008e33210e38",
+    "請 AI 解釋": "ba21b4cb37e4",
+    "請 AI 解釋，附上前一句 {句子} 與後一句 {句子}": "a0bfbacde316",
+    "重試 AI 解釋": "a40c36b6c81e",
+    "在單字庫依例句 {句子} 請 AI 解釋": "28b7a1c691c2",
+    "以 {狀態} 加入 {語言} 單字 {文字}，例句 {句子}": "ff8506e3ec2a",
+    "以 {狀態} 加入 {語言} 片語 {文字}，例句 {句子}": "35bbf03ab6a3",
+    "以 {狀態} 另外加入 {數量} 個 {語言} 單字": "c01ca1be3a38",
+    "在單字庫把 {文字} 切換為 {狀態}": "757492c3580a",
+    "在解釋面板把 {文字} 切換為 {狀態}，例句 {句子}": "3923bf5741af",
+    "在自動翻譯字幕的解釋面板把 {文字} 切換為 {狀態}，例句 {句子}": "f831aa500c59",
+    "查看單字庫": "4af154016bac",
+    "篩選狀態 {狀態}": "106356a9ab1f",
+    "搜尋 {文字}": "17eb7cf1288f",
+    "查看單字庫 {分頁} 分頁第 {頁次} 頁": "abc57a1ad73f",
+    "確認刪除單字庫項目 {文字}": "198d1277e1d7",
+    "把 {文字} 的翻譯改為 {翻譯}": "321dd84b6707",
+    "在網站把母語改為 {語言}": "56dd52660488",
+    "在網站選擇當前學習語言 {語言}": "4dded9d356a1",
+    "在網站把當前學習語言改回沒有學習語言": "8c319daf08ec",
+    "查看設定": "fe60603d559e",
+    "插件重新取得設定與單字庫": "740fccc29e02",
+    "查看詞彙量": "80991cc1bc70",
+    "查看 {統計期間} 的學習時間": "8dfa63f5f2c8",
+    "查看前一個期間": "8ecd511ecfc4",
+    "插件重送紀錄 {紀錄}": "c16eb0184c33",
+    "從其他裝置連線讀取 {資料}": "7d75e991fea0",
+    "辭典解釋為 {解釋}": "e8d88b30e0aa",
+    "辭典解釋為原形 {原形} 的 {解釋}": "301f104d89b0",
+    "辭典回覆沒有收錄": "3162dda00412",
+    "辭典回覆沒有可用的辭典": "d83d9e803c7e",
+    "辭典回覆將存的翻譯為 {翻譯}": "48dbf718b023",
+    "回傳 AI 依原句寫的 {語言} 解釋": "1e6935905109",
+    "回傳 AI 依原句與前後句寫的 {語言} 解釋": "032dcb9e6aec",
+    "系統回覆 AI 解釋失敗": "97aedc345328",
+    "插件取得的母語為 {語言}": "0a0224504edf",
+    "插件取得的母語尚未設定": "abd858871b99",
+    "設定的當前學習語言為 {語言}": "cc76a9f761e6",
+    "設定的當前學習語言尚未選擇": "937fc44a5132",
+    "插件取得的單字庫有下列內容：": "8b9073faa2d4",
+    "插件取得的單字庫沒有 {文字}": "9a3af70ce46e",
+    "單字庫列出下列項目：": "85203b454922",
+    "單字庫的 {分頁} 分頁列出下列項目：": "6f71e237c464",
+    "單字庫回覆尚未選擇學習語言": "3ef03c54a668",
+    "單字庫沒有 {文字}": "4a4be8a90c2f",
+    "單字庫的 {分頁} 分頁共有 {數量} 筆，第 {頁次} 頁列出 {數量} 筆": "d774cb1d97a0",
+    "單字庫的 {分頁} 分頁顯示共 {筆數} 筆、第 {頁次} 頁": "e0a1af02ee36",
+    "單字庫兩個分頁的筆數如下：": "9633fa8900b4",
+    "系統拒絕這次操作，因為 {原因}": "09b686b4c5b5",
+    "詞彙量如下：": "e561a3fbb5bc",
+    "詞彙量回覆尚未選擇學習語言": "a22dba6c018c",
+    "{統計期間} 的學習時間為：": "890f6a996d11",
+    "期間內沒有學習紀錄": "780bf456ab97",
+    "學習時間回覆尚未選擇學習語言": "976dd0236247",
+    "總學習時數為 {時間}": "1a6ae2fdc28d",
+    "系統回覆已收下紀錄 {紀錄}，且只計入一次": "a77ab8c78d6e"
+   },
+   "database": {
+    "系統處於 {前置狀態}": "97ebf64bb0c9",
+    "已寫入 {語言} 單字庫項目 {文字}": "807df7628d1e",
+    "已寫入單字庫項目 {文字} 的例句 {例句}": "5e6abf96e4e6",
+    "再寫入 {語言} 單字庫項目 {文字}": "30fb4a12cf8a",
+    "再寫入單字庫項目 {文字} 的例句 {例句}": "7d068b276828",
+    "直接刪除單字庫項目 {文字}": "462d53d3b9f3",
+    "再寫入學習時間紀錄 {紀錄}": "af06c97883ea",
+    "資料庫拒絕這次寫入，因為 {原因}": "af8335925b02",
+    "單字庫項目 {文字} 的例句已一併刪除": "80eb4810771b"
+   },
+   "frontend": {
+    "系統處於 {前置狀態}": "50b6b2625c1f",
+    "AI 解釋暫時無法使用": "f3142babf561",
+    "AI 解釋要 {秒數} 秒才回來": "1fb58a13bee4",
+    "LinguaFlow 服務無法連線": "395349cebcd9",
+    "LinguaFlow 服務要 {秒數} 秒才回覆": "5b115759132f",
+    "機器翻譯暫時無法使用": "5b7d891af6f9",
+    "播放器寬 {寬度} 像素": "fa8be2171548",
+    "電腦沒有安裝字型 {字型}": "afab83305c9e",
+    "電腦沒有連上網路": "116934d01e99",
+    "以 {狀態} 另外加入 {數量} 個 {語言} 單字": "8b94d8e54929",
+    "以 {狀態} 另外加入 {數量} 個 {語言} 片語": "81ae488cdb83",
+    "在另一個瀏覽器以 {狀態} 把 {文字} 加入單字庫": "533efb56a120",
+    "已有下列學習時間紀錄：": "d093c545fbdd",
+    "網站的視窗寬 {寬度} 像素": "6e7e9e5aa0e6",
+    "辭典尚未匯入": "4c808e3bbcdc",
+    "開啟影片 {影片}": "9e1b217ecc2e",
+    "打開插件開關": "be38a2554456",
+    "關閉插件開關": "b4909c57309f",
+    "開啟插件的設定": "227484598e92",
+    "關閉插件設定的 {設定項目}": "4b7e85bbddcb",
+    "打開插件設定的 {設定項目}": "db8f6b028c21",
+    "按 Esc": "f83cddc7b250",
+    "點設定面板以外的地方": "cb5e497ba574",
+    "影片播放到句子 {句子}": "e77b16d20efa",
+    "影片播放到說出單字 {單字} 的時候": "7dbfdd5e0101",
+    "滑鼠移到播放器上": "b61f44b5c90a",
+    "影片播放 {分鐘} 分鐘": "204fe693fb3b",
+    "把 YouTube 字幕切換為 {字幕}": "9ef7327ca275",
+    "關閉 YouTube 字幕": "f923b57c7ab2",
+    "打開 YouTube 字幕": "5c41bbe1f016",
+    "重新開啟瀏覽器": "f74da473144a",
+    "重新整理影片頁": "af0a7627e430",
+    "使用者暫停影片": "459a5f85f4e4",
+    "使用者播放影片": "af7a6cc61f2d",
+    "滑鼠移到插件字幕上": "88d126d768a9",
+    "滑鼠移開插件字幕": "20d945432cd5",
+    "滑鼠移到插件字幕與解釋面板以外": "16e4935c322a",
+    "滑鼠停在插件字幕上 {分鐘} 分鐘": "0299280c9736",
+    "滑鼠移到單字 {文字} 上": "9b3f1d31532a",
+    "滑鼠移到插件字幕沒有單字的地方": "c91eb7f82ef8",
+    "滑鼠從 {文字} 往上移進解釋面板": "050b123ca47d",
+    "滑鼠移進解釋面板": "0ccc5c740e21",
+    "點選單字 {文字}": "3eb81c327307",
+    "選取片語 {文字}": "5dc7277a35dc",
+    "按住滑鼠左鍵從 {文字} 拖曳到 {文字}": "dff0484e0896",
+    "繼續拖曳到 {文字}": "0fdc8f006b24",
+    "繼續拖曳到字幕框外": "c51c2d8e3bb7",
+    "放開滑鼠左鍵": "d3d29f4f96ba",
+    "請 AI 解釋": "7c6f2abc7ae5",
+    "請 AI 解釋，不等解釋回來": "31a72167c899",
+    "重試 AI 解釋": "8c446a80fe6b",
+    "AI 解釋恢復可用": "d1ed19e25882",
+    "關閉解釋面板": "e5dd6af25d44",
+    "以 {狀態} 加入單字庫": "0ed2934d7c33",
+    "切換狀態為 {狀態}": "c5f5d015e787",
+    "在解釋面板按下 {狀態}": "c3c088e388c2",
+    "開啟網站的單字庫": "a1d32d23fe28",
+    "打開網站": "a37abb1f8db4",
+    "打開網站中不存在的網址": "7585b849da0a",
+    "點選側邊選單的 {頁面}": "4d14629fd079",
+    "依序點選側邊選單的下列頁面：": "66617aa0d453",
+    "只用鍵盤選擇側邊選單的 {頁面}": "a1aee57d505b",
+    "切換到單字庫的 {分頁} 分頁": "da1aa3b5c598",
+    "切換到單字庫的第 {頁次} 頁": "ba4831b1c56f",
+    "清除單字庫的搜尋條件": "aa77e00c0e82",
+    "篩選狀態 {狀態}": "119a58409d14",
+    "搜尋 {文字}": "854493d38ec7",
+    "在單字庫把 {文字} 切換為 {狀態}": "74e43d5b3c54",
+    "刪除單字庫項目 {文字}": "360220b8a213",
+    "取消刪除": "1a14493102b6",
+    "確認刪除": "1083eee1b834",
+    "把 {文字} 的翻譯改為 {翻譯}": "5f40ba0cb96d",
+    "在單字庫查看 {文字} 的解釋": "07d54a7e92bb",
+    "在單字庫依例句 {例句} 請 AI 解釋": "485eead1f58b",
+    "在網站把母語改為 {語言}": "982c8d943335",
+    "在網站選擇當前學習語言 {語言}": "ad07f34e0c3e",
+    "從 {提示} 的提示前往設定": "21579db01795",
+    "把統計期間切換為 {統計期間}": "263a9641f4fb",
+    "查看前一個期間": "77b73a90b5f2",
+    "LinguaFlow 服務恢復連線": "11a2fddbab39",
+    "等待 {分鐘} 分鐘": "e6312cedcfcf",
+    "等待 {秒數} 秒": "10edd3bb68e8",
+    "執行辭典匯入指令": "02d7e9a2ada4",
+    "以更新過的辭典檔執行辭典匯入指令": "7b98b5d41159",
+    "插件開關為 {開關狀態}": "878d25b59bb8",
+    "播放器控制列右側、YouTube 自己的按鈕左邊依序顯示插件開關與設定按鈕": "cf475e9e343b",
+    "插件設定的 {設定項目} 為 {開關狀態}": "1154af05dbd5",
+    "插件的設定面板已關閉": "aa4260db50ce",
+    "畫面只顯示 YouTube 原本的字幕": "9672af708a8d",
+    "畫面不顯示 YouTube 原本的字幕": "f62c775a0882",
+    "插件字幕顯示下列內容：": "57946cad297d",
+    "插件字幕的翻譯語言為 {語言}": "9e5b72a31f84",
+    "插件字幕只顯示原文 {句子}": "060b5beaba8c",
+    "插件字幕沒有翻譯相關的提示": "69552b85edff",
+    "插件字幕以選取中的底色標示 {文字}": "0c72395c2e83",
+    "插件字幕在滑鼠經過 {文字} 後 {毫秒} 毫秒內標示它": "124308dc9b2e",
+    "頁面上字幕以外的文字沒有被選取": "1bb364d2ee91",
+    "畫面提示 {提示}": "5632c238fb6c",
+    "影片為 {播放狀態}": "9089ef30ab4a",
+    "解釋面板顯示下列內容：": "84d7e2e0931c",
+    "解釋面板沒有辭典解釋": "5faa37851b79",
+    "解釋面板沒有 AI 解釋": "b1f21724ee78",
+    "解釋面板不能請 AI 解釋": "12ee23394ec0",
+    "解釋面板顯示 AI 依原句寫的 {語言} 解釋": "879a46419480",
+    "解釋面板顯示 AI 依原句與前後句寫的 {語言} 解釋": "ec292bd8a628",
+    "AI 收到的上下文只有下列字幕句：": "c8e9bba7b90d",
+    "解釋面板維持開啟": "3b5aafe00c5b",
+    "解釋面板尚未開啟": "1c9b5c3ffb5d",
+    "解釋面板出現在插件字幕框的上方，左右對齊 {文字}": "ea1696b3e88d",
+    "解釋面板完全在播放器內，並在插件字幕框的上方": "d047df8c1ae9",
+    "解釋面板在滑鼠停在 {文字} 上後 {毫秒} 毫秒內開啟": "0d47bffd4f2c",
+    "解釋面板的內容放不下，在面板內捲動後可以看到全部內容": "6c02fa1388ea",
+    "解釋面板的內容放不下，不必捲動就能按到 {按鈕}": "6530d365688c",
+    "解釋面板提示 {提示}": "55fcb2a4584a",
+    "解釋面板仍顯示機器翻譯 {機器翻譯}": "a99efb6eb928",
+    "解釋面板已關閉": "5f415139e273",
+    "插件字幕標示下列內容：": "0e53fbc724a2",
+    "插件字幕沒有標示 {文字}": "f3e84c4bc322",
+    "解釋面板顯示單字庫中的狀態 {狀態}": "6061eb7c60f4",
+    "解釋面板不能加入單字庫，並說明 {原因}": "fd097b33cc7f",
+    "解釋面板在加入的操作旁顯示將存的翻譯 {翻譯}": "6c526f2cdd59",
+    "解釋面板不能修改將存的翻譯": "de497c48ae4d",
+    "解釋面板的加入區只有 {按鈕} 兩個按鈕": "1e51ffce24ae",
+    "解釋面板的 {狀態} 標示為目前的狀態且不能按": "6d651b57bd1f",
+    "單字庫列出下列項目：": "11234f3e3f4f",
+    "單字庫的 {分頁} 分頁列出下列項目：": "7759c2219c02",
+    "單字庫的 {分頁} 分頁顯示共 {筆數} 筆、第 {頁次} 頁": "d59e1a269ab4",
+    "單字庫目前的分頁為 {分頁}": "d83124c4bd7c",
+    "單字庫的分頁標籤顯示下列筆數：": "b9f22be79252",
+    "單字庫項目 {文字} 顯示下列內容：": "132858958d2e",
+    "單字庫顯示 {提示}": "237ec509411f",
+    "單字庫顯示 {提示} 與清除條件的操作": "518db757da4d",
+    "單字庫顯示 {提示} 與前往設定的操作": "e730844222da",
+    "單字庫顯示辭典解釋 {解釋}": "6596ccaa9180",
+    "單字庫顯示原形 {原形} 的辭典解釋 {解釋}": "db8cfbf78ab2",
+    "單字庫沒有顯示 {文字} 的解釋": "14cf76b012f1",
+    "單字庫沒有 AI 解釋": "5a37adfaa8df",
+    "單字庫顯示 AI 依例句寫的 {語言} 解釋": "fc31e00d89d3",
+    "首頁的 {統計期間} 顯示今天的學習時間 {時間}": "db8dc3336819",
+    "首頁的 {統計期間} 顯示本週的學習時間 {時間}": "09db73fece37",
+    "首頁的總學習時數為 {時間}": "92d35b440b1b",
+    "首頁顯示 {提示}": "20b42d03b776",
+    "首頁的學習時間與詞彙量都顯示 {提示} 與前往設定的操作": "f4da81fb912b",
+    "首頁顯示下列詞彙量：": "23ecd3e351bb",
+    "首頁的學習時間與詞彙量卡片沒有重複顯示語言名稱": "2be288eea8a1",
+    "首頁的學習時間顯示在計數器窗裡": "a021b008c579",
+    "首頁的學習時間與詞彙量卡片頂端都有標籤條紋": "316bf4be7a59",
+    "網站的標題、標籤、按鈕與數字以打字機字顯示，內文以黑體顯示": "9963adc09143",
+    "網站顯示 {頁面}": "4f366f2d3ff1",
+    "側邊選單標示目前頁為 {頁面}": "e40bdae1d8b1",
+    "側邊選單排在內容上方，內容沒有被遮住": "a2cf2d93d8da",
+    "頁首顯示 {文案}": "5b2ecf4ddd27",
+    "設定頁顯示 {提示}": "005036caa9a7",
+    "設定頁仍未選擇當前學習語言": "81295b45afe6",
+    "設定頁不能把當前學習語言改回沒有學習語言": "c61c3a785587"
+   }
+  },
+  "values": {
+   "backend/dsl.md": {
+    "`{語言}`": {
+     "英文": "93d5e5878241",
+     "日文": "165f91b485ac",
+     "法文": "1600a69c2144",
+     "韓文": "3481c61e0345",
+     "中文": "2a6f225c8888",
+     "繁體中文": "0d228d5c2b3c",
+     "簡體中文": "947fbe344948",
+     "英文（美國）": "25e9684e8fc0",
+     "英文（英國）": "26802da40936"
+    }
+   },
+   "database/dsl.md": {},
+   "frontend/dsl.md": {},
+   "用語表.md": {
+    "`{狀態}`": {
+     "記憶中": "b37e55ee942c",
+     "已熟練": "6204d0908cb3"
+    },
+    "`{語言}`": {
+     "英文": "1ccb45137939",
+     "日文": "fa1a083008c2",
+     "法文": "42d3fbfa2614",
+     "韓文": "fe237c02b941",
+     "繁體中文": "06754e7545cd",
+     "簡體中文": "2d6726646c87",
+     "中文": "0967a4b8cb3e",
+     "英文（美國）": "068e869694c5",
+     "英文（英國）": "5dd2cd56804e"
+    },
+    "`{分頁}`": {
+     "單字": "e3964483606d",
+     "片語": "473fe97e9d95"
+    },
+    "`{統計期間}`": {
+     "每天": "509dd597f1d3",
+     "每週": "917a42104e0a"
+    }
+   }
+  }
+ },
+ "phases": {
+  "1": {
+   "title": "Setup",
+   "started": true,
+   "tasks": [
+    "T001"
+   ]
+  },
+  "2": {
+   "title": "Foundational",
+   "started": true,
+   "tasks": [
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008"
+   ]
+  },
+  "3": {
+   "title": "frontend/雙語字幕.feature",
+   "started": true,
+   "tasks": [
+    "T009",
+    "T010",
+    "T011"
+   ]
+  },
+  "4": {
+   "title": "backend/查詢解釋.feature",
+   "started": true,
+   "tasks": [
+    "T012",
+    "T013",
+    "T014"
+   ]
+  },
+  "5": {
+   "title": "frontend/查詢解釋.feature",
+   "started": true,
+   "tasks": [
+    "T015",
+    "T016",
+    "T017"
+   ]
+  },
+  "6": {
+   "title": "backend/管理單字庫.feature",
+   "started": true,
+   "tasks": [
+    "T018",
+    "T019",
+    "T020"
+   ]
+  },
+  "7": {
+   "title": "frontend/管理單字庫.feature",
+   "started": true,
+   "tasks": [
+    "T021",
+    "T022",
+    "T023"
+   ]
+  },
+  "8": {
+   "title": "backend/加入單字庫.feature",
+   "started": true,
+   "tasks": [
+    "T024",
+    "T025",
+    "T026"
+   ]
+  },
+  "9": {
+   "title": "frontend/加入單字庫.feature",
+   "started": true,
+   "tasks": [
+    "T027",
+    "T028",
+    "T029"
+   ]
+  },
+  "10": {
+   "title": "backend/網站導覽.feature",
+   "started": true,
+   "tasks": [
+    "T030",
+    "T031",
+    "T032"
+   ]
+  },
+  "11": {
+   "title": "frontend/網站導覽.feature",
+   "started": true,
+   "tasks": [
+    "T033",
+    "T034",
+    "T035"
+   ]
+  },
+  "12": {
+   "title": "backend/學習時間.feature",
+   "started": true,
+   "tasks": [
+    "T036",
+    "T037",
+    "T038"
+   ]
+  },
+  "13": {
+   "title": "frontend/學習時間.feature",
+   "started": true,
+   "tasks": [
+    "T039",
+    "T040",
+    "T041"
+   ]
+  },
+  "14": {
+   "title": "backend/設定.feature",
+   "started": true,
+   "tasks": [
+    "T042",
+    "T043",
+    "T044"
+   ]
+  },
+  "15": {
+   "title": "frontend/設定.feature",
+   "started": true,
+   "tasks": [
+    "T045",
+    "T046",
+    "T047"
+   ]
+  },
+  "16": {
+   "title": "frontend/詞彙量.feature",
+   "started": true,
+   "tasks": [
+    "T048",
+    "T049",
+    "T050"
+   ]
+  },
+  "17": {
+   "title": "backend/匯入辭典.feature",
+   "started": true,
+   "tasks": [
+    "T051",
+    "T052",
+    "T053"
+   ]
+  },
+  "18": {
+   "title": "frontend/匯入辭典.feature",
+   "started": true,
+   "tasks": [
+    "T054",
+    "T055",
+    "T056"
+   ]
+  },
+  "19": {
+   "title": "frontend/滑鼠暫停.feature",
+   "started": true,
+   "tasks": [
+    "T057",
+    "T058",
+    "T059"
+   ]
+  },
+  "20": {
+   "title": "重跑",
+   "started": true,
+   "tasks": [
+    "T060",
+    "T061",
+    "T062",
+    "T063",
+    "T064",
+    "T065",
+    "T066",
+    "T067",
+    "T068",
+    "T069",
+    "T070"
+   ]
+  },
+  "21": {
+   "title": "移除",
+   "started": true,
+   "tasks": [
+    "T071",
+    "T072",
+    "T073",
+    "T074"
+   ]
+  },
+  "22": {
+   "title": "技術項",
+   "started": false,
+   "tasks": []
+  },
+  "23": {
+   "title": "NFR 重構",
+   "started": true,
+   "tasks": [
+    "T075",
+    "T076",
+    "T077",
+    "T078",
+    "T079",
+    "T080"
+   ]
+  },
+  "24": {
+   "title": "Polish",
+   "started": true,
+   "tasks": [
+    "T081",
+    "T082",
+    "T083",
+    "T084"
+   ]
+  },
+  "25": {
+   "title": "技術項",
+   "started": true,
+   "tasks": [
+    "T085",
+    "T086",
+    "T087",
+    "T088",
+    "T089",
+    "T090",
+    "T091",
+    "T092",
+    "T093",
+    "T094",
+    "T095"
+   ]
+  },
+  "26": {
+   "title": "Verify",
+   "started": false,
+   "tasks": [
+    "T096"
+   ]
+  }
+ },
+ "tasks": {
+  "T009": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 3,
+   "key": "frontend/雙語字幕.feature",
+   "scope": "specs/truth/features/frontend/雙語字幕.feature ＞ Rule「開關關閉時，畫面必須只顯示 YouTube 原本的字幕」、Rule「開關開啟時，插件字幕必須同時顯示原文與母語翻譯」、Rule「開關開啟時，YouTube 原本的字幕不能顯示」、Rule「切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯」、Rule「在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕」、Rule「沒有字幕可讀取時，影片必須照常播放」、Rule「重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯」、Rule「字幕沒有內容時，必須提示影片沒有字幕內容」、Rule「插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現」、Rule「超過兩行的句子必須切成多條依序顯示」、Rule「同一句切成多條時，翻譯列必須持續顯示整句的翻譯」、Rule「沒有標點的自動產生字幕必須依說話的停頓切句」、Rule「縮寫與小數點不能視為句末」、Rule「插件開關與設定按鈕必須依序顯示在播放器控制列右側」、Rule「使用者從未操作過時，顯示字幕翻譯必須為開啟」、Rule「關閉顯示字幕翻譯後，插件字幕必須只顯示原文」、Rule「顯示字幕翻譯的設定必須在重新開啟瀏覽器後保留」、Rule「重新打開顯示字幕翻譯後，插件字幕必須立即顯示翻譯」、Rule「按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變」、Rule「顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示」、Rule「超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開」",
+   "hash": "0191e09846df",
+   "rules": [
+    "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
+    "開關開啟時，插件字幕必須同時顯示原文與母語翻譯",
+    "開關開啟時，YouTube 原本的字幕不能顯示",
+    "切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯",
+    "在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕",
+    "沒有字幕可讀取時，影片必須照常播放",
+    "重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯",
+    "字幕沒有內容時，必須提示影片沒有字幕內容",
+    "插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現",
+    "超過兩行的句子必須切成多條依序顯示",
+    "同一句切成多條時，翻譯列必須持續顯示整句的翻譯",
+    "沒有標點的自動產生字幕必須依說話的停頓切句",
+    "縮寫與小數點不能視為句末",
+    "插件開關與設定按鈕必須依序顯示在播放器控制列右側",
+    "使用者從未操作過時，顯示字幕翻譯必須為開啟",
+    "關閉顯示字幕翻譯後，插件字幕必須只顯示原文",
+    "顯示字幕翻譯的設定必須在重新開啟瀏覽器後保留",
+    "重新打開顯示字幕翻譯後，插件字幕必須立即顯示翻譯",
+    "按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變",
+    "顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示",
+    "超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開"
+   ]
+  },
+  "T010": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 3,
+   "key": "frontend/雙語字幕.feature",
+   "scope": "specs/truth/features/frontend/雙語字幕.feature ＞ Rule「開關關閉時，畫面必須只顯示 YouTube 原本的字幕」、Rule「開關開啟時，插件字幕必須同時顯示原文與母語翻譯」、Rule「開關開啟時，YouTube 原本的字幕不能顯示」、Rule「切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯」、Rule「在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕」、Rule「沒有字幕可讀取時，影片必須照常播放」、Rule「重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯」、Rule「字幕沒有內容時，必須提示影片沒有字幕內容」、Rule「插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現」、Rule「超過兩行的句子必須切成多條依序顯示」、Rule「同一句切成多條時，翻譯列必須持續顯示整句的翻譯」、Rule「沒有標點的自動產生字幕必須依說話的停頓切句」、Rule「縮寫與小數點不能視為句末」、Rule「插件開關與設定按鈕必須依序顯示在播放器控制列右側」、Rule「使用者從未操作過時，顯示字幕翻譯必須為開啟」、Rule「關閉顯示字幕翻譯後，插件字幕必須只顯示原文」、Rule「顯示字幕翻譯的設定必須在重新開啟瀏覽器後保留」、Rule「重新打開顯示字幕翻譯後，插件字幕必須立即顯示翻譯」、Rule「按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變」、Rule「顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示」、Rule「超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開」",
+   "hash": "6842e90de047",
+   "rules": [
+    "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
+    "開關開啟時，插件字幕必須同時顯示原文與母語翻譯",
+    "開關開啟時，YouTube 原本的字幕不能顯示",
+    "切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯",
+    "在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕",
+    "沒有字幕可讀取時，影片必須照常播放",
+    "重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯",
+    "字幕沒有內容時，必須提示影片沒有字幕內容",
+    "插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現",
+    "超過兩行的句子必須切成多條依序顯示",
+    "同一句切成多條時，翻譯列必須持續顯示整句的翻譯",
+    "沒有標點的自動產生字幕必須依說話的停頓切句",
+    "縮寫與小數點不能視為句末",
+    "插件開關與設定按鈕必須依序顯示在播放器控制列右側",
+    "使用者從未操作過時，顯示字幕翻譯必須為開啟",
+    "關閉顯示字幕翻譯後，插件字幕必須只顯示原文",
+    "顯示字幕翻譯的設定必須在重新開啟瀏覽器後保留",
+    "重新打開顯示字幕翻譯後，插件字幕必須立即顯示翻譯",
+    "按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變",
+    "顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示",
+    "超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開"
+   ]
+  },
+  "T011": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 3,
+   "key": "frontend/雙語字幕.feature",
+   "scope": "specs/truth/features/frontend/雙語字幕.feature ＞ Rule「開關關閉時，畫面必須只顯示 YouTube 原本的字幕」、Rule「開關開啟時，插件字幕必須同時顯示原文與母語翻譯」、Rule「開關開啟時，YouTube 原本的字幕不能顯示」、Rule「切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯」、Rule「在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕」、Rule「沒有字幕可讀取時，影片必須照常播放」、Rule「重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯」、Rule「字幕沒有內容時，必須提示影片沒有字幕內容」、Rule「插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現」、Rule「超過兩行的句子必須切成多條依序顯示」、Rule「同一句切成多條時，翻譯列必須持續顯示整句的翻譯」、Rule「沒有標點的自動產生字幕必須依說話的停頓切句」、Rule「縮寫與小數點不能視為句末」、Rule「插件開關與設定按鈕必須依序顯示在播放器控制列右側」、Rule「使用者從未操作過時，顯示字幕翻譯必須為開啟」、Rule「關閉顯示字幕翻譯後，插件字幕必須只顯示原文」、Rule「顯示字幕翻譯的設定必須在重新開啟瀏覽器後保留」、Rule「重新打開顯示字幕翻譯後，插件字幕必須立即顯示翻譯」、Rule「按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變」、Rule「顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示」、Rule「超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開」",
+   "hash": "98e3939f6e46",
+   "rules": [
+    "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
+    "開關開啟時，插件字幕必須同時顯示原文與母語翻譯",
+    "開關開啟時，YouTube 原本的字幕不能顯示",
+    "切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯",
+    "在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕",
+    "沒有字幕可讀取時，影片必須照常播放",
+    "重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯",
+    "字幕沒有內容時，必須提示影片沒有字幕內容",
+    "插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現",
+    "超過兩行的句子必須切成多條依序顯示",
+    "同一句切成多條時，翻譯列必須持續顯示整句的翻譯",
+    "沒有標點的自動產生字幕必須依說話的停頓切句",
+    "縮寫與小數點不能視為句末",
+    "插件開關與設定按鈕必須依序顯示在播放器控制列右側",
+    "使用者從未操作過時，顯示字幕翻譯必須為開啟",
+    "關閉顯示字幕翻譯後，插件字幕必須只顯示原文",
+    "顯示字幕翻譯的設定必須在重新開啟瀏覽器後保留",
+    "重新打開顯示字幕翻譯後，插件字幕必須立即顯示翻譯",
+    "按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變",
+    "顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示",
+    "超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開"
+   ]
+  },
+  "T012": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 4,
+   "key": "backend/查詢解釋.feature",
+   "scope": "specs/truth/features/backend/查詢解釋.feature ＞ Rule「請 AI 解釋時，解釋必須參考原句前後的字幕句」",
+   "hash": "e0ce14efbca7",
+   "rules": [
+    "請 AI 解釋時，解釋必須參考原句前後的字幕句"
+   ]
+  },
+  "T013": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 4,
+   "key": "backend/查詢解釋.feature",
+   "scope": "specs/truth/features/backend/查詢解釋.feature ＞ Rule「請 AI 解釋時，解釋必須參考原句前後的字幕句」",
+   "hash": "bd5d234ea251",
+   "rules": [
+    "請 AI 解釋時，解釋必須參考原句前後的字幕句"
+   ]
+  },
+  "T014": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 4,
+   "key": "backend/查詢解釋.feature",
+   "scope": "specs/truth/features/backend/查詢解釋.feature ＞ Rule「請 AI 解釋時，解釋必須參考原句前後的字幕句」",
+   "hash": "aefc9eb12ce8",
+   "rules": [
+    "請 AI 解釋時，解釋必須參考原句前後的字幕句"
+   ]
+  },
+  "T015": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 5,
+   "key": "frontend/查詢解釋.feature",
+   "scope": "specs/truth/features/frontend/查詢解釋.feature",
+   "hash": "80424f0b3afd",
+   "rules": [
+    "點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋",
+    "解釋面板不能自動顯示 AI 解釋",
+    "請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋",
+    "解釋面板開啟時，影片必須維持暫停",
+    "關閉解釋面板且滑鼠不在字幕上時，影片必須繼續播放",
+    "辭典沒有收錄時，解釋面板必須顯示沒有收錄與標示過的機器翻譯",
+    "AI 解釋失敗時，解釋面板必須提示失敗",
+    "AI 解釋失敗時，解釋面板必須保留已顯示的機器翻譯",
+    "點選日文動詞時，選取的內容必須包含它的詞尾變化",
+    "點選有詞形變化的單字時，解釋面板必須顯示原形與原形的辭典解釋",
+    "換到另一部影片時，解釋面板必須關閉",
+    "服務無法連線而無法查詢辭典時，解釋面板必須提示查詢失敗",
+    "母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+    "沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯",
+    "拖曳選取時，插件字幕必須即時標示目前選到的詞",
+    "拖曳選取放開滑鼠前，解釋面板不能開啟",
+    "拖曳選取放開後，解釋面板必須以選到的片語開啟",
+    "解釋面板必須出現在插件字幕框的上方，並左右對齊選取的內容",
+    "在字幕上拖曳選取不能選到字幕以外的頁面文字",
+    "在字幕上拖曳選取不能改變影片的播放狀態",
+    "滑鼠離開選取的內容與解釋面板一段時間後，解釋面板必須自動關閉",
+    "解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放",
+    "滑鼠從選取的內容移進解釋面板時，面板必須維持開啟",
+    "滑鼠在自動關閉之前回到解釋面板時，面板不能關閉",
+    "解釋面板自動關閉時，必須捨棄等待中的 AI 解釋",
+    "解釋面板的原句必須是選取內容所在的顯示句",
+    "請 AI 解釋時，解釋必須參考原句前後的字幕句",
+    "請 AI 解釋時，送出的上下文只能有所屬的字幕句與前後各一句",
+    "顯示字幕翻譯關閉時，解釋面板仍必須顯示標示過的機器翻譯",
+    "由右往左拖曳時，必須選出兩個詞之間相連的片語",
+    "拖到字幕框外放開時，必須以拖曳中最後經過的詞為終點",
+    "選取內容靠近播放器邊緣時，解釋面板必須往內移到播放器內",
+    "解釋面板自動關閉時滑鼠仍在字幕上，影片必須維持暫停",
+    "拖曳經過的詞必須在時限內標示為選取中",
+    "滑鼠停在單字上不到開啟的時限時，解釋面板不能開啟",
+    "滑鼠停在單字上達到開啟的時限時，解釋面板必須以該單字開啟",
+    "解釋面板開啟時滑鼠停在另一個單字上，面板必須改以該單字為對象",
+    "解釋面板改以另一個單字為對象時，必須捨棄等待中的 AI 解釋",
+    "滑鼠停在選取片語中的單字上時，選取的內容不能改變",
+    "解釋面板關閉後滑鼠沒有離開該單字時，面板不能再次開啟",
+    "滑鼠離開單字後再停在該單字上，解釋面板必須再次開啟",
+    "字幕換句而滑鼠沒有移動時，解釋面板不能開啟",
+    "滑鼠移進解釋面板途中短暫經過別的單字時，面板必須維持原本的內容",
+    "滑鼠停在單字上時，解釋面板必須在時限內開啟",
+    "解釋面板的內容放不下時，必須能在面板內捲動看到全部內容",
+    "解釋面板的內容放不下時，加入單字庫的按鈕必須不必捲動就能按到"
+   ]
+  },
+  "T016": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 5,
+   "key": "frontend/查詢解釋.feature",
+   "scope": "specs/truth/features/frontend/查詢解釋.feature",
+   "hash": "b07fd27cf14b",
+   "rules": [
+    "點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋",
+    "解釋面板不能自動顯示 AI 解釋",
+    "請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋",
+    "解釋面板開啟時，影片必須維持暫停",
+    "關閉解釋面板且滑鼠不在字幕上時，影片必須繼續播放",
+    "辭典沒有收錄時，解釋面板必須顯示沒有收錄與標示過的機器翻譯",
+    "AI 解釋失敗時，解釋面板必須提示失敗",
+    "AI 解釋失敗時，解釋面板必須保留已顯示的機器翻譯",
+    "點選日文動詞時，選取的內容必須包含它的詞尾變化",
+    "點選有詞形變化的單字時，解釋面板必須顯示原形與原形的辭典解釋",
+    "換到另一部影片時，解釋面板必須關閉",
+    "服務無法連線而無法查詢辭典時，解釋面板必須提示查詢失敗",
+    "母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+    "沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯",
+    "拖曳選取時，插件字幕必須即時標示目前選到的詞",
+    "拖曳選取放開滑鼠前，解釋面板不能開啟",
+    "拖曳選取放開後，解釋面板必須以選到的片語開啟",
+    "解釋面板必須出現在插件字幕框的上方，並左右對齊選取的內容",
+    "在字幕上拖曳選取不能選到字幕以外的頁面文字",
+    "在字幕上拖曳選取不能改變影片的播放狀態",
+    "滑鼠離開選取的內容與解釋面板一段時間後，解釋面板必須自動關閉",
+    "解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放",
+    "滑鼠從選取的內容移進解釋面板時，面板必須維持開啟",
+    "滑鼠在自動關閉之前回到解釋面板時，面板不能關閉",
+    "解釋面板自動關閉時，必須捨棄等待中的 AI 解釋",
+    "解釋面板的原句必須是選取內容所在的顯示句",
+    "請 AI 解釋時，解釋必須參考原句前後的字幕句",
+    "請 AI 解釋時，送出的上下文只能有所屬的字幕句與前後各一句",
+    "顯示字幕翻譯關閉時，解釋面板仍必須顯示標示過的機器翻譯",
+    "由右往左拖曳時，必須選出兩個詞之間相連的片語",
+    "拖到字幕框外放開時，必須以拖曳中最後經過的詞為終點",
+    "選取內容靠近播放器邊緣時，解釋面板必須往內移到播放器內",
+    "解釋面板自動關閉時滑鼠仍在字幕上，影片必須維持暫停",
+    "拖曳經過的詞必須在時限內標示為選取中",
+    "滑鼠停在單字上不到開啟的時限時，解釋面板不能開啟",
+    "滑鼠停在單字上達到開啟的時限時，解釋面板必須以該單字開啟",
+    "解釋面板開啟時滑鼠停在另一個單字上，面板必須改以該單字為對象",
+    "解釋面板改以另一個單字為對象時，必須捨棄等待中的 AI 解釋",
+    "滑鼠停在選取片語中的單字上時，選取的內容不能改變",
+    "解釋面板關閉後滑鼠沒有離開該單字時，面板不能再次開啟",
+    "滑鼠離開單字後再停在該單字上，解釋面板必須再次開啟",
+    "字幕換句而滑鼠沒有移動時，解釋面板不能開啟",
+    "滑鼠移進解釋面板途中短暫經過別的單字時，面板必須維持原本的內容",
+    "滑鼠停在單字上時，解釋面板必須在時限內開啟",
+    "解釋面板的內容放不下時，必須能在面板內捲動看到全部內容",
+    "解釋面板的內容放不下時，加入單字庫的按鈕必須不必捲動就能按到"
+   ]
+  },
+  "T017": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 5,
+   "key": "frontend/查詢解釋.feature",
+   "scope": "specs/truth/features/frontend/查詢解釋.feature",
+   "hash": "edd6dab17863",
+   "rules": [
+    "點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋",
+    "解釋面板不能自動顯示 AI 解釋",
+    "請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋",
+    "解釋面板開啟時，影片必須維持暫停",
+    "關閉解釋面板且滑鼠不在字幕上時，影片必須繼續播放",
+    "辭典沒有收錄時，解釋面板必須顯示沒有收錄與標示過的機器翻譯",
+    "AI 解釋失敗時，解釋面板必須提示失敗",
+    "AI 解釋失敗時，解釋面板必須保留已顯示的機器翻譯",
+    "點選日文動詞時，選取的內容必須包含它的詞尾變化",
+    "點選有詞形變化的單字時，解釋面板必須顯示原形與原形的辭典解釋",
+    "換到另一部影片時，解釋面板必須關閉",
+    "服務無法連線而無法查詢辭典時，解釋面板必須提示查詢失敗",
+    "母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+    "沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯",
+    "拖曳選取時，插件字幕必須即時標示目前選到的詞",
+    "拖曳選取放開滑鼠前，解釋面板不能開啟",
+    "拖曳選取放開後，解釋面板必須以選到的片語開啟",
+    "解釋面板必須出現在插件字幕框的上方，並左右對齊選取的內容",
+    "在字幕上拖曳選取不能選到字幕以外的頁面文字",
+    "在字幕上拖曳選取不能改變影片的播放狀態",
+    "滑鼠離開選取的內容與解釋面板一段時間後，解釋面板必須自動關閉",
+    "解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放",
+    "滑鼠從選取的內容移進解釋面板時，面板必須維持開啟",
+    "滑鼠在自動關閉之前回到解釋面板時，面板不能關閉",
+    "解釋面板自動關閉時，必須捨棄等待中的 AI 解釋",
+    "解釋面板的原句必須是選取內容所在的顯示句",
+    "請 AI 解釋時，解釋必須參考原句前後的字幕句",
+    "請 AI 解釋時，送出的上下文只能有所屬的字幕句與前後各一句",
+    "顯示字幕翻譯關閉時，解釋面板仍必須顯示標示過的機器翻譯",
+    "由右往左拖曳時，必須選出兩個詞之間相連的片語",
+    "拖到字幕框外放開時，必須以拖曳中最後經過的詞為終點",
+    "選取內容靠近播放器邊緣時，解釋面板必須往內移到播放器內",
+    "解釋面板自動關閉時滑鼠仍在字幕上，影片必須維持暫停",
+    "拖曳經過的詞必須在時限內標示為選取中",
+    "滑鼠停在單字上不到開啟的時限時，解釋面板不能開啟",
+    "滑鼠停在單字上達到開啟的時限時，解釋面板必須以該單字開啟",
+    "解釋面板開啟時滑鼠停在另一個單字上，面板必須改以該單字為對象",
+    "解釋面板改以另一個單字為對象時，必須捨棄等待中的 AI 解釋",
+    "滑鼠停在選取片語中的單字上時，選取的內容不能改變",
+    "解釋面板關閉後滑鼠沒有離開該單字時，面板不能再次開啟",
+    "滑鼠離開單字後再停在該單字上，解釋面板必須再次開啟",
+    "字幕換句而滑鼠沒有移動時，解釋面板不能開啟",
+    "滑鼠移進解釋面板途中短暫經過別的單字時，面板必須維持原本的內容",
+    "滑鼠停在單字上時，解釋面板必須在時限內開啟",
+    "解釋面板的內容放不下時，必須能在面板內捲動看到全部內容",
+    "解釋面板的內容放不下時，加入單字庫的按鈕必須不必捲動就能按到"
+   ]
+  },
+  "T018": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 6,
+   "key": "backend/管理單字庫.feature",
+   "scope": "specs/truth/features/backend/管理單字庫.feature ＞ Rule「以狀態篩選時，必須只列出符合的項目」、Rule「單字庫必須分頁列出」、Rule「單字庫必須以單字與片語兩個分頁分開列出」、Rule「每個分頁的筆數必須是符合目前條件的筆數」、Rule「取不到讀音的日文單字必須排在所在分頁的最後」",
+   "hash": "469af2995fd0",
+   "rules": [
+    "以狀態篩選時，必須只列出符合的項目",
+    "單字庫必須分頁列出",
+    "單字庫必須以單字與片語兩個分頁分開列出",
+    "每個分頁的筆數必須是符合目前條件的筆數",
+    "取不到讀音的日文單字必須排在所在分頁的最後"
+   ]
+  },
+  "T019": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 6,
+   "key": "backend/管理單字庫.feature",
+   "scope": "specs/truth/features/backend/管理單字庫.feature ＞ Rule「以狀態篩選時，必須只列出符合的項目」、Rule「單字庫必須分頁列出」、Rule「單字庫必須以單字與片語兩個分頁分開列出」、Rule「每個分頁的筆數必須是符合目前條件的筆數」、Rule「取不到讀音的日文單字必須排在所在分頁的最後」",
+   "hash": "330fbb020190",
+   "rules": [
+    "以狀態篩選時，必須只列出符合的項目",
+    "單字庫必須分頁列出",
+    "單字庫必須以單字與片語兩個分頁分開列出",
+    "每個分頁的筆數必須是符合目前條件的筆數",
+    "取不到讀音的日文單字必須排在所在分頁的最後"
+   ]
+  },
+  "T020": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 6,
+   "key": "backend/管理單字庫.feature",
+   "scope": "specs/truth/features/backend/管理單字庫.feature ＞ Rule「以狀態篩選時，必須只列出符合的項目」、Rule「單字庫必須分頁列出」、Rule「單字庫必須以單字與片語兩個分頁分開列出」、Rule「每個分頁的筆數必須是符合目前條件的筆數」、Rule「取不到讀音的日文單字必須排在所在分頁的最後」",
+   "hash": "165d9a09bca9",
+   "rules": [
+    "以狀態篩選時，必須只列出符合的項目",
+    "單字庫必須分頁列出",
+    "單字庫必須以單字與片語兩個分頁分開列出",
+    "每個分頁的筆數必須是符合目前條件的筆數",
+    "取不到讀音的日文單字必須排在所在分頁的最後"
+   ]
+  },
+  "T021": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 7,
+   "key": "frontend/管理單字庫.feature",
+   "scope": "specs/truth/features/frontend/管理單字庫.feature",
+   "hash": "00e53db218bf",
+   "rules": [
+    "以狀態篩選時，必須只列出符合的項目",
+    "搜尋時必須列出含有該文字的項目",
+    "在網站切換狀態後，項目必須以新的狀態留在目前的列表",
+    "在網站更改的狀態必須在開啟影片後反映到插件字幕",
+    "取消刪除時，單字庫不能改變",
+    "確認刪除後，該項目必須從單字庫移除",
+    "刪除的單字在插件字幕上不能再標色",
+    "修改後的翻譯必須取代單字原本的翻譯",
+    "在單字庫查看解釋時，必須顯示母語的辭典解釋",
+    "在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋",
+    "單字的翻譯不能改成空白",
+    "單字庫沒有內容時，必須顯示空狀態與加入單字的說明",
+    "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列",
+    "單字庫必須以單字與片語兩個分頁分開列出",
+    "每個分頁必須各自顯示總筆數與目前頁次",
+    "日文的單字庫項目必須依假名讀音的五十音排列",
+    "日文辭典有收錄的單字必須依辭典詞條的讀音排列",
+    "取不到讀音的日文單字必須排在所在分頁的最後",
+    "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列",
+    "在單字庫查看解釋時必須使用加入時辨識出的原形",
+    "單字庫同一時間只能顯示一筆單字的解釋",
+    "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列",
+    "打開單字庫時必須顯示單字分頁",
+    "每個分頁的筆數必須是符合目前條件的筆數",
+    "切換分頁時，篩選與搜尋條件必須保留",
+    "目前的分頁沒有符合條件的內容時，必須提示沒有符合並提供清除條件的操作",
+    "分頁沒有內容時，必須顯示該分頁的空狀態說明",
+    "切換分頁時，每個分頁必須保留各自的頁次",
+    "篩選或搜尋條件改變時，兩個分頁都必須回到第 1 頁",
+    "某頁的最後一筆刪除後，該分頁必須顯示前一頁"
+   ]
+  },
+  "T022": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 7,
+   "key": "frontend/管理單字庫.feature",
+   "scope": "specs/truth/features/frontend/管理單字庫.feature",
+   "hash": "2417940a3a33",
+   "rules": [
+    "以狀態篩選時，必須只列出符合的項目",
+    "搜尋時必須列出含有該文字的項目",
+    "在網站切換狀態後，項目必須以新的狀態留在目前的列表",
+    "在網站更改的狀態必須在開啟影片後反映到插件字幕",
+    "取消刪除時，單字庫不能改變",
+    "確認刪除後，該項目必須從單字庫移除",
+    "刪除的單字在插件字幕上不能再標色",
+    "修改後的翻譯必須取代單字原本的翻譯",
+    "在單字庫查看解釋時，必須顯示母語的辭典解釋",
+    "在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋",
+    "單字的翻譯不能改成空白",
+    "單字庫沒有內容時，必須顯示空狀態與加入單字的說明",
+    "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列",
+    "單字庫必須以單字與片語兩個分頁分開列出",
+    "每個分頁必須各自顯示總筆數與目前頁次",
+    "日文的單字庫項目必須依假名讀音的五十音排列",
+    "日文辭典有收錄的單字必須依辭典詞條的讀音排列",
+    "取不到讀音的日文單字必須排在所在分頁的最後",
+    "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列",
+    "在單字庫查看解釋時必須使用加入時辨識出的原形",
+    "單字庫同一時間只能顯示一筆單字的解釋",
+    "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列",
+    "打開單字庫時必須顯示單字分頁",
+    "每個分頁的筆數必須是符合目前條件的筆數",
+    "切換分頁時，篩選與搜尋條件必須保留",
+    "目前的分頁沒有符合條件的內容時，必須提示沒有符合並提供清除條件的操作",
+    "分頁沒有內容時，必須顯示該分頁的空狀態說明",
+    "切換分頁時，每個分頁必須保留各自的頁次",
+    "篩選或搜尋條件改變時，兩個分頁都必須回到第 1 頁",
+    "某頁的最後一筆刪除後，該分頁必須顯示前一頁"
+   ]
+  },
+  "T023": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 7,
+   "key": "frontend/管理單字庫.feature",
+   "scope": "specs/truth/features/frontend/管理單字庫.feature",
+   "hash": "a2431597adaf",
+   "rules": [
+    "以狀態篩選時，必須只列出符合的項目",
+    "搜尋時必須列出含有該文字的項目",
+    "在網站切換狀態後，項目必須以新的狀態留在目前的列表",
+    "在網站更改的狀態必須在開啟影片後反映到插件字幕",
+    "取消刪除時，單字庫不能改變",
+    "確認刪除後，該項目必須從單字庫移除",
+    "刪除的單字在插件字幕上不能再標色",
+    "修改後的翻譯必須取代單字原本的翻譯",
+    "在單字庫查看解釋時，必須顯示母語的辭典解釋",
+    "在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋",
+    "單字的翻譯不能改成空白",
+    "單字庫沒有內容時，必須顯示空狀態與加入單字的說明",
+    "單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列",
+    "單字庫必須以單字與片語兩個分頁分開列出",
+    "每個分頁必須各自顯示總筆數與目前頁次",
+    "日文的單字庫項目必須依假名讀音的五十音排列",
+    "日文辭典有收錄的單字必須依辭典詞條的讀音排列",
+    "取不到讀音的日文單字必須排在所在分頁的最後",
+    "母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列",
+    "在單字庫查看解釋時必須使用加入時辨識出的原形",
+    "單字庫同一時間只能顯示一筆單字的解釋",
+    "日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列",
+    "打開單字庫時必須顯示單字分頁",
+    "每個分頁的筆數必須是符合目前條件的筆數",
+    "切換分頁時，篩選與搜尋條件必須保留",
+    "目前的分頁沒有符合條件的內容時，必須提示沒有符合並提供清除條件的操作",
+    "分頁沒有內容時，必須顯示該分頁的空狀態說明",
+    "切換分頁時，每個分頁必須保留各自的頁次",
+    "篩選或搜尋條件改變時，兩個分頁都必須回到第 1 頁",
+    "某頁的最後一筆刪除後，該分頁必須顯示前一頁"
+   ]
+  },
+  "T024": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 8,
+   "key": "backend/加入單字庫.feature",
+   "scope": "specs/truth/features/backend/加入單字庫.feature ＞ Rule「加入已在單字庫的內容時，狀態與例句都不能改變」、Rule「同一學習語言中文字相同（不分大小寫）的單字只能有一筆」、Rule「已熟練切回記憶中時，必須多存一句這次的例句」、Rule「記憶中切換為已熟練時，不能多存例句」、Rule「自動翻譯的字幕上切換狀態時，不能多存例句」、Rule「在網站切換狀態時，不能多存例句」、Rule「加入時，不論選擇的狀態都必須存下這次的例句」、Rule「加入的單字必須以將存的翻譯存進單字庫」、Rule「切換狀態時，單字的翻譯必須維持原本的內容」、Rule「原文完全相同的例句不能重複儲存」、Rule「例句達到上限後再存新例句，必須刪除最舊的一句」、Rule「地區不同的同一語言必須歸入同一種語言」",
+   "hash": "c3b39d62cd0b",
+   "rules": [
+    "加入已在單字庫的內容時，狀態與例句都不能改變",
+    "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
+    "已熟練切回記憶中時，必須多存一句這次的例句",
+    "記憶中切換為已熟練時，不能多存例句",
+    "自動翻譯的字幕上切換狀態時，不能多存例句",
+    "在網站切換狀態時，不能多存例句",
+    "加入時，不論選擇的狀態都必須存下這次的例句",
+    "加入的單字必須以將存的翻譯存進單字庫",
+    "切換狀態時，單字的翻譯必須維持原本的內容",
+    "原文完全相同的例句不能重複儲存",
+    "例句達到上限後再存新例句，必須刪除最舊的一句",
+    "地區不同的同一語言必須歸入同一種語言"
+   ]
+  },
+  "T025": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 8,
+   "key": "backend/加入單字庫.feature",
+   "scope": "specs/truth/features/backend/加入單字庫.feature ＞ Rule「加入已在單字庫的內容時，狀態與例句都不能改變」、Rule「同一學習語言中文字相同（不分大小寫）的單字只能有一筆」、Rule「已熟練切回記憶中時，必須多存一句這次的例句」、Rule「記憶中切換為已熟練時，不能多存例句」、Rule「自動翻譯的字幕上切換狀態時，不能多存例句」、Rule「在網站切換狀態時，不能多存例句」、Rule「加入時，不論選擇的狀態都必須存下這次的例句」、Rule「加入的單字必須以將存的翻譯存進單字庫」、Rule「切換狀態時，單字的翻譯必須維持原本的內容」、Rule「原文完全相同的例句不能重複儲存」、Rule「例句達到上限後再存新例句，必須刪除最舊的一句」、Rule「地區不同的同一語言必須歸入同一種語言」",
+   "hash": "1baa02f89b0b",
+   "rules": [
+    "加入已在單字庫的內容時，狀態與例句都不能改變",
+    "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
+    "已熟練切回記憶中時，必須多存一句這次的例句",
+    "記憶中切換為已熟練時，不能多存例句",
+    "自動翻譯的字幕上切換狀態時，不能多存例句",
+    "在網站切換狀態時，不能多存例句",
+    "加入時，不論選擇的狀態都必須存下這次的例句",
+    "加入的單字必須以將存的翻譯存進單字庫",
+    "切換狀態時，單字的翻譯必須維持原本的內容",
+    "原文完全相同的例句不能重複儲存",
+    "例句達到上限後再存新例句，必須刪除最舊的一句",
+    "地區不同的同一語言必須歸入同一種語言"
+   ]
+  },
+  "T026": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 8,
+   "key": "backend/加入單字庫.feature",
+   "scope": "specs/truth/features/backend/加入單字庫.feature ＞ Rule「加入已在單字庫的內容時，狀態與例句都不能改變」、Rule「同一學習語言中文字相同（不分大小寫）的單字只能有一筆」、Rule「已熟練切回記憶中時，必須多存一句這次的例句」、Rule「記憶中切換為已熟練時，不能多存例句」、Rule「自動翻譯的字幕上切換狀態時，不能多存例句」、Rule「在網站切換狀態時，不能多存例句」、Rule「加入時，不論選擇的狀態都必須存下這次的例句」、Rule「加入的單字必須以將存的翻譯存進單字庫」、Rule「切換狀態時，單字的翻譯必須維持原本的內容」、Rule「原文完全相同的例句不能重複儲存」、Rule「例句達到上限後再存新例句，必須刪除最舊的一句」、Rule「地區不同的同一語言必須歸入同一種語言」",
+   "hash": "a3c3df7f618e",
+   "rules": [
+    "加入已在單字庫的內容時，狀態與例句都不能改變",
+    "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
+    "已熟練切回記憶中時，必須多存一句這次的例句",
+    "記憶中切換為已熟練時，不能多存例句",
+    "自動翻譯的字幕上切換狀態時，不能多存例句",
+    "在網站切換狀態時，不能多存例句",
+    "加入時，不論選擇的狀態都必須存下這次的例句",
+    "加入的單字必須以將存的翻譯存進單字庫",
+    "切換狀態時，單字的翻譯必須維持原本的內容",
+    "原文完全相同的例句不能重複儲存",
+    "例句達到上限後再存新例句，必須刪除最舊的一句",
+    "地區不同的同一語言必須歸入同一種語言"
+   ]
+  },
+  "T027": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 9,
+   "key": "frontend/加入單字庫.feature",
+   "scope": "specs/truth/features/frontend/加入單字庫.feature",
+   "hash": "4e60e98cc693",
+   "rules": [
+    "加入前，解釋面板必須在加入的操作旁顯示將存的翻譯",
+    "解釋面板不能修改將存的翻譯",
+    "加入單字庫後，插件字幕必須立即依狀態標示該單字",
+    "在解釋面板切換狀態後，插件字幕必須立即改為新狀態的標示",
+    "選取的內容已在單字庫時，解釋面板必須顯示它的狀態",
+    "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
+    "加入的單字必須以將存的翻譯存進單字庫",
+    "片語與單字的標示重疊時，兩者必須同時看得到",
+    "重新整理影片頁後，插件字幕必須依單字庫標示",
+    "沒有辭典的語言，解釋面板必須顯示標示過的機器翻譯",
+    "字幕語言不是學習語言時，解釋面板必須說明不能加入的原因",
+    "自動翻譯的字幕，解釋面板必須說明不能加入的原因",
+    "加入的單字必須以辭典詞條的大小寫存入單字庫",
+    "長度相同的片語重疊時必須以句中先出現的片語標示",
+    "解釋面板的加入區只能有記憶中與已熟練兩個按鈕",
+    "選取的內容已在單字庫時，目前狀態的按鈕必須標示為目前的狀態且不能按",
+    "已熟練切回記憶中時，必須多存一句這次的例句",
+    "記憶中切換為已熟練時，不能多存例句",
+    "存進單字庫的例句必須是單字所在的顯示句",
+    "加入時才發現內容已在單字庫，必須維持並顯示它實際的狀態",
+    "解釋面板自動關閉時，已送出的加入或切換必須照常完成並更新標色"
+   ]
+  },
+  "T028": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 9,
+   "key": "frontend/加入單字庫.feature",
+   "scope": "specs/truth/features/frontend/加入單字庫.feature",
+   "hash": "5df6fd4a00cd",
+   "rules": [
+    "加入前，解釋面板必須在加入的操作旁顯示將存的翻譯",
+    "解釋面板不能修改將存的翻譯",
+    "加入單字庫後，插件字幕必須立即依狀態標示該單字",
+    "在解釋面板切換狀態後，插件字幕必須立即改為新狀態的標示",
+    "選取的內容已在單字庫時，解釋面板必須顯示它的狀態",
+    "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
+    "加入的單字必須以將存的翻譯存進單字庫",
+    "片語與單字的標示重疊時，兩者必須同時看得到",
+    "重新整理影片頁後，插件字幕必須依單字庫標示",
+    "沒有辭典的語言，解釋面板必須顯示標示過的機器翻譯",
+    "字幕語言不是學習語言時，解釋面板必須說明不能加入的原因",
+    "自動翻譯的字幕，解釋面板必須說明不能加入的原因",
+    "加入的單字必須以辭典詞條的大小寫存入單字庫",
+    "長度相同的片語重疊時必須以句中先出現的片語標示",
+    "解釋面板的加入區只能有記憶中與已熟練兩個按鈕",
+    "選取的內容已在單字庫時，目前狀態的按鈕必須標示為目前的狀態且不能按",
+    "已熟練切回記憶中時，必須多存一句這次的例句",
+    "記憶中切換為已熟練時，不能多存例句",
+    "存進單字庫的例句必須是單字所在的顯示句",
+    "加入時才發現內容已在單字庫，必須維持並顯示它實際的狀態",
+    "解釋面板自動關閉時，已送出的加入或切換必須照常完成並更新標色"
+   ]
+  },
+  "T029": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 9,
+   "key": "frontend/加入單字庫.feature",
+   "scope": "specs/truth/features/frontend/加入單字庫.feature",
+   "hash": "cc9058375cc9",
+   "rules": [
+    "加入前，解釋面板必須在加入的操作旁顯示將存的翻譯",
+    "解釋面板不能修改將存的翻譯",
+    "加入單字庫後，插件字幕必須立即依狀態標示該單字",
+    "在解釋面板切換狀態後，插件字幕必須立即改為新狀態的標示",
+    "選取的內容已在單字庫時，解釋面板必須顯示它的狀態",
+    "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
+    "加入的單字必須以將存的翻譯存進單字庫",
+    "片語與單字的標示重疊時，兩者必須同時看得到",
+    "重新整理影片頁後，插件字幕必須依單字庫標示",
+    "沒有辭典的語言，解釋面板必須顯示標示過的機器翻譯",
+    "字幕語言不是學習語言時，解釋面板必須說明不能加入的原因",
+    "自動翻譯的字幕，解釋面板必須說明不能加入的原因",
+    "加入的單字必須以辭典詞條的大小寫存入單字庫",
+    "長度相同的片語重疊時必須以句中先出現的片語標示",
+    "解釋面板的加入區只能有記憶中與已熟練兩個按鈕",
+    "選取的內容已在單字庫時，目前狀態的按鈕必須標示為目前的狀態且不能按",
+    "已熟練切回記憶中時，必須多存一句這次的例句",
+    "記憶中切換為已熟練時，不能多存例句",
+    "存進單字庫的例句必須是單字所在的顯示句",
+    "加入時才發現內容已在單字庫，必須維持並顯示它實際的狀態",
+    "解釋面板自動關閉時，已送出的加入或切換必須照常完成並更新標色"
+   ]
+  },
+  "T030": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 10,
+   "key": "backend/網站導覽.feature",
+   "scope": "specs/truth/features/backend/網站導覽.feature",
+   "hash": "6e7a3a298ad4",
+   "rules": [
+    "網站取得的設定必須有目前的當前學習語言"
+   ]
+  },
+  "T031": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 10,
+   "key": "backend/網站導覽.feature",
+   "scope": "specs/truth/features/backend/網站導覽.feature",
+   "hash": "3aaf2d5a6aae",
+   "rules": [
+    "網站取得的設定必須有目前的當前學習語言"
+   ]
+  },
+  "T032": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 10,
+   "key": "backend/網站導覽.feature",
+   "scope": "specs/truth/features/backend/網站導覽.feature",
+   "hash": "0961084a0561",
+   "rules": [
+    "網站取得的設定必須有目前的當前學習語言"
+   ]
+  },
+  "T033": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 11,
+   "key": "frontend/網站導覽.feature",
+   "scope": "specs/truth/features/frontend/網站導覽.feature",
+   "hash": "13b606bba23c",
+   "rules": [
+    "打開網站時必須顯示首頁",
+    "側邊選單必須標示目前所在的頁",
+    "首頁的頁首必須顯示當前學習語言",
+    "首頁必須以卡片顯示當前學習語言的學習時間與詞彙量",
+    "首頁的學習時間必須顯示在計數器窗裡",
+    "首頁的卡片頂端必須有標籤條紋",
+    "網站必須以設計系統的字型顯示標題與內文",
+    "點選側邊選單時必須切換到該頁",
+    "網站中不存在的網址必須顯示首頁",
+    "側邊選單必須能只用鍵盤操作",
+    "視窗較窄時，側邊選單必須排在內容上方且不遮住內容",
+    "首頁的卡片不能重複顯示學習語言的名稱"
+   ]
+  },
+  "T034": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 11,
+   "key": "frontend/網站導覽.feature",
+   "scope": "specs/truth/features/frontend/網站導覽.feature",
+   "hash": "543e5ac2167f",
+   "rules": [
+    "打開網站時必須顯示首頁",
+    "側邊選單必須標示目前所在的頁",
+    "首頁的頁首必須顯示當前學習語言",
+    "首頁必須以卡片顯示當前學習語言的學習時間與詞彙量",
+    "首頁的學習時間必須顯示在計數器窗裡",
+    "首頁的卡片頂端必須有標籤條紋",
+    "網站必須以設計系統的字型顯示標題與內文",
+    "點選側邊選單時必須切換到該頁",
+    "網站中不存在的網址必須顯示首頁",
+    "側邊選單必須能只用鍵盤操作",
+    "視窗較窄時，側邊選單必須排在內容上方且不遮住內容",
+    "首頁的卡片不能重複顯示學習語言的名稱"
+   ]
+  },
+  "T035": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 11,
+   "key": "frontend/網站導覽.feature",
+   "scope": "specs/truth/features/frontend/網站導覽.feature",
+   "hash": "38b981a352ae",
+   "rules": [
+    "打開網站時必須顯示首頁",
+    "側邊選單必須標示目前所在的頁",
+    "首頁的頁首必須顯示當前學習語言",
+    "首頁必須以卡片顯示當前學習語言的學習時間與詞彙量",
+    "首頁的學習時間必須顯示在計數器窗裡",
+    "首頁的卡片頂端必須有標籤條紋",
+    "網站必須以設計系統的字型顯示標題與內文",
+    "點選側邊選單時必須切換到該頁",
+    "網站中不存在的網址必須顯示首頁",
+    "側邊選單必須能只用鍵盤操作",
+    "視窗較窄時，側邊選單必須排在內容上方且不遮住內容",
+    "首頁的卡片不能重複顯示學習語言的名稱"
+   ]
+  },
+  "T036": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 12,
+   "key": "backend/學習時間.feature",
+   "scope": "specs/truth/features/backend/學習時間.feature ＞ Rule「學習時間必須只加總當前學習語言的時間」、Rule「切換回原本的學習語言後，必須顯示該語言保留的學習時間」、Rule「補送的學習時間必須計入觀看當天」、Rule「同一筆學習時間紀錄重送只能計入一次」、Rule「總學習時數必須加總當前學習語言的所有學習紀錄」、Rule「總學習時數不能隨查看的期間改變」、Rule「總學習時數必須只計入當前學習語言」、Rule「總學習時數必須回覆沒有進位的加總時間」",
+   "hash": "061e33116c61",
+   "rules": [
+    "學習時間必須只加總當前學習語言的時間",
+    "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
+    "補送的學習時間必須計入觀看當天",
+    "同一筆學習時間紀錄重送只能計入一次",
+    "總學習時數必須加總當前學習語言的所有學習紀錄",
+    "總學習時數不能隨查看的期間改變",
+    "總學習時數必須只計入當前學習語言",
+    "總學習時數必須回覆沒有進位的加總時間"
+   ]
+  },
+  "T037": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 12,
+   "key": "backend/學習時間.feature",
+   "scope": "specs/truth/features/backend/學習時間.feature ＞ Rule「學習時間必須只加總當前學習語言的時間」、Rule「切換回原本的學習語言後，必須顯示該語言保留的學習時間」、Rule「補送的學習時間必須計入觀看當天」、Rule「同一筆學習時間紀錄重送只能計入一次」、Rule「總學習時數必須加總當前學習語言的所有學習紀錄」、Rule「總學習時數不能隨查看的期間改變」、Rule「總學習時數必須只計入當前學習語言」、Rule「總學習時數必須回覆沒有進位的加總時間」",
+   "hash": "d889df910377",
+   "rules": [
+    "學習時間必須只加總當前學習語言的時間",
+    "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
+    "補送的學習時間必須計入觀看當天",
+    "同一筆學習時間紀錄重送只能計入一次",
+    "總學習時數必須加總當前學習語言的所有學習紀錄",
+    "總學習時數不能隨查看的期間改變",
+    "總學習時數必須只計入當前學習語言",
+    "總學習時數必須回覆沒有進位的加總時間"
+   ]
+  },
+  "T038": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 12,
+   "key": "backend/學習時間.feature",
+   "scope": "specs/truth/features/backend/學習時間.feature ＞ Rule「學習時間必須只加總當前學習語言的時間」、Rule「切換回原本的學習語言後，必須顯示該語言保留的學習時間」、Rule「補送的學習時間必須計入觀看當天」、Rule「同一筆學習時間紀錄重送只能計入一次」、Rule「總學習時數必須加總當前學習語言的所有學習紀錄」、Rule「總學習時數不能隨查看的期間改變」、Rule「總學習時數必須只計入當前學習語言」、Rule「總學習時數必須回覆沒有進位的加總時間」",
+   "hash": "170a203fdafb",
+   "rules": [
+    "學習時間必須只加總當前學習語言的時間",
+    "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
+    "補送的學習時間必須計入觀看當天",
+    "同一筆學習時間紀錄重送只能計入一次",
+    "總學習時數必須加總當前學習語言的所有學習紀錄",
+    "總學習時數不能隨查看的期間改變",
+    "總學習時數必須只計入當前學習語言",
+    "總學習時數必須回覆沒有進位的加總時間"
+   ]
+  },
+  "T039": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 13,
+   "key": "frontend/學習時間.feature",
+   "scope": "specs/truth/features/frontend/學習時間.feature ＞ Rule「符合計時條件的播放時間必須依字幕語言計入」、Rule「切換回原本的學習語言後，必須顯示該語言保留的學習時間」、Rule「切換統計期間時，必須顯示該期間的學習時間」、Rule「不符合計時條件的播放不能計入學習時間」、Rule「沒有學習紀錄的期間，首頁必須說明沒有紀錄」、Rule「服務恢復連線後，重新打開插件開關必須就能使用」、Rule「服務無法連線時的學習時間必須在恢復後補記」、Rule「總學習時數必須加總當前學習語言的所有學習紀錄」、Rule「總學習時數不能隨查看的期間改變」、Rule「總學習時數必須只計入當前學習語言」、Rule「總學習時數必須以小時與分鐘顯示」、Rule「總學習時數必須先加總再四捨五入到分鐘」",
+   "hash": "361b6e50a631",
+   "rules": [
+    "符合計時條件的播放時間必須依字幕語言計入",
+    "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
+    "切換統計期間時，必須顯示該期間的學習時間",
+    "不符合計時條件的播放不能計入學習時間",
+    "沒有學習紀錄的期間，首頁必須說明沒有紀錄",
+    "服務恢復連線後，重新打開插件開關必須就能使用",
+    "服務無法連線時的學習時間必須在恢復後補記",
+    "總學習時數必須加總當前學習語言的所有學習紀錄",
+    "總學習時數不能隨查看的期間改變",
+    "總學習時數必須只計入當前學習語言",
+    "總學習時數必須以小時與分鐘顯示",
+    "總學習時數必須先加總再四捨五入到分鐘"
+   ]
+  },
+  "T040": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 13,
+   "key": "frontend/學習時間.feature",
+   "scope": "specs/truth/features/frontend/學習時間.feature ＞ Rule「符合計時條件的播放時間必須依字幕語言計入」、Rule「切換回原本的學習語言後，必須顯示該語言保留的學習時間」、Rule「切換統計期間時，必須顯示該期間的學習時間」、Rule「不符合計時條件的播放不能計入學習時間」、Rule「沒有學習紀錄的期間，首頁必須說明沒有紀錄」、Rule「服務恢復連線後，重新打開插件開關必須就能使用」、Rule「服務無法連線時的學習時間必須在恢復後補記」、Rule「總學習時數必須加總當前學習語言的所有學習紀錄」、Rule「總學習時數不能隨查看的期間改變」、Rule「總學習時數必須只計入當前學習語言」、Rule「總學習時數必須以小時與分鐘顯示」、Rule「總學習時數必須先加總再四捨五入到分鐘」",
+   "hash": "8f550b402f15",
+   "rules": [
+    "符合計時條件的播放時間必須依字幕語言計入",
+    "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
+    "切換統計期間時，必須顯示該期間的學習時間",
+    "不符合計時條件的播放不能計入學習時間",
+    "沒有學習紀錄的期間，首頁必須說明沒有紀錄",
+    "服務恢復連線後，重新打開插件開關必須就能使用",
+    "服務無法連線時的學習時間必須在恢復後補記",
+    "總學習時數必須加總當前學習語言的所有學習紀錄",
+    "總學習時數不能隨查看的期間改變",
+    "總學習時數必須只計入當前學習語言",
+    "總學習時數必須以小時與分鐘顯示",
+    "總學習時數必須先加總再四捨五入到分鐘"
+   ]
+  },
+  "T041": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 13,
+   "key": "frontend/學習時間.feature",
+   "scope": "specs/truth/features/frontend/學習時間.feature ＞ Rule「符合計時條件的播放時間必須依字幕語言計入」、Rule「切換回原本的學習語言後，必須顯示該語言保留的學習時間」、Rule「切換統計期間時，必須顯示該期間的學習時間」、Rule「不符合計時條件的播放不能計入學習時間」、Rule「沒有學習紀錄的期間，首頁必須說明沒有紀錄」、Rule「服務恢復連線後，重新打開插件開關必須就能使用」、Rule「服務無法連線時的學習時間必須在恢復後補記」、Rule「總學習時數必須加總當前學習語言的所有學習紀錄」、Rule「總學習時數不能隨查看的期間改變」、Rule「總學習時數必須只計入當前學習語言」、Rule「總學習時數必須以小時與分鐘顯示」、Rule「總學習時數必須先加總再四捨五入到分鐘」",
+   "hash": "d9595454debb",
+   "rules": [
+    "符合計時條件的播放時間必須依字幕語言計入",
+    "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
+    "切換統計期間時，必須顯示該期間的學習時間",
+    "不符合計時條件的播放不能計入學習時間",
+    "沒有學習紀錄的期間，首頁必須說明沒有紀錄",
+    "服務恢復連線後，重新打開插件開關必須就能使用",
+    "服務無法連線時的學習時間必須在恢復後補記",
+    "總學習時數必須加總當前學習語言的所有學習紀錄",
+    "總學習時數不能隨查看的期間改變",
+    "總學習時數必須只計入當前學習語言",
+    "總學習時數必須以小時與分鐘顯示",
+    "總學習時數必須先加總再四捨五入到分鐘"
+   ]
+  },
+  "T042": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 14,
+   "key": "backend/設定.feature",
+   "scope": "specs/truth/features/backend/設定.feature ＞ Rule「尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言」",
+   "hash": "4a5e1acc4526",
+   "rules": [
+    "尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言"
+   ]
+  },
+  "T043": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 14,
+   "key": "backend/設定.feature",
+   "scope": "specs/truth/features/backend/設定.feature ＞ Rule「尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言」",
+   "hash": "9f4d532e54d7",
+   "rules": [
+    "尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言"
+   ]
+  },
+  "T044": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 14,
+   "key": "backend/設定.feature",
+   "scope": "specs/truth/features/backend/設定.feature ＞ Rule「尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言」",
+   "hash": "5aa3cd87c101",
+   "rules": [
+    "尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言"
+   ]
+  },
+  "T045": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 15,
+   "key": "frontend/設定.feature",
+   "scope": "specs/truth/features/frontend/設定.feature ＞ Rule「尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋」、Rule「尚未選擇學習語言時，解釋面板必須說明不能加入的原因」、Rule「尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作」、Rule「尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作」、Rule「學習語言不能與母語相同」、Rule「選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字」、Rule「尚未選擇學習語言時，播放不能計入學習時間」、Rule「切換當前學習語言後，單字庫必須只列出新的學習語言的單字」、Rule「切換當前學習語言後，其他語言的單字在插件字幕上不能標色」、Rule「切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字」、Rule「尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語」、Rule「尚未設定母語時不能查詢解釋」、Rule「尚未設定母語時不能請 AI 解釋」",
+   "hash": "f59f18cee74f",
+   "rules": [
+    "尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋",
+    "尚未選擇學習語言時，解釋面板必須說明不能加入的原因",
+    "尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作",
+    "尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作",
+    "學習語言不能與母語相同",
+    "選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字",
+    "尚未選擇學習語言時，播放不能計入學習時間",
+    "切換當前學習語言後，單字庫必須只列出新的學習語言的單字",
+    "切換當前學習語言後，其他語言的單字在插件字幕上不能標色",
+    "切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字",
+    "尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語",
+    "尚未設定母語時不能查詢解釋",
+    "尚未設定母語時不能請 AI 解釋"
+   ]
+  },
+  "T046": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 15,
+   "key": "frontend/設定.feature",
+   "scope": "specs/truth/features/frontend/設定.feature ＞ Rule「尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋」、Rule「尚未選擇學習語言時，解釋面板必須說明不能加入的原因」、Rule「尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作」、Rule「尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作」、Rule「學習語言不能與母語相同」、Rule「選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字」、Rule「尚未選擇學習語言時，播放不能計入學習時間」、Rule「切換當前學習語言後，單字庫必須只列出新的學習語言的單字」、Rule「切換當前學習語言後，其他語言的單字在插件字幕上不能標色」、Rule「切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字」、Rule「尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語」、Rule「尚未設定母語時不能查詢解釋」、Rule「尚未設定母語時不能請 AI 解釋」",
+   "hash": "b0ccffa6c3b9",
+   "rules": [
+    "尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋",
+    "尚未選擇學習語言時，解釋面板必須說明不能加入的原因",
+    "尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作",
+    "尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作",
+    "學習語言不能與母語相同",
+    "選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字",
+    "尚未選擇學習語言時，播放不能計入學習時間",
+    "切換當前學習語言後，單字庫必須只列出新的學習語言的單字",
+    "切換當前學習語言後，其他語言的單字在插件字幕上不能標色",
+    "切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字",
+    "尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語",
+    "尚未設定母語時不能查詢解釋",
+    "尚未設定母語時不能請 AI 解釋"
+   ]
+  },
+  "T047": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 15,
+   "key": "frontend/設定.feature",
+   "scope": "specs/truth/features/frontend/設定.feature ＞ Rule「尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋」、Rule「尚未選擇學習語言時，解釋面板必須說明不能加入的原因」、Rule「尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作」、Rule「尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作」、Rule「學習語言不能與母語相同」、Rule「選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字」、Rule「尚未選擇學習語言時，播放不能計入學習時間」、Rule「切換當前學習語言後，單字庫必須只列出新的學習語言的單字」、Rule「切換當前學習語言後，其他語言的單字在插件字幕上不能標色」、Rule「切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字」、Rule「尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語」、Rule「尚未設定母語時不能查詢解釋」、Rule「尚未設定母語時不能請 AI 解釋」",
+   "hash": "074a57eac93d",
+   "rules": [
+    "尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋",
+    "尚未選擇學習語言時，解釋面板必須說明不能加入的原因",
+    "尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作",
+    "尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作",
+    "學習語言不能與母語相同",
+    "選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字",
+    "尚未選擇學習語言時，播放不能計入學習時間",
+    "切換當前學習語言後，單字庫必須只列出新的學習語言的單字",
+    "切換當前學習語言後，其他語言的單字在插件字幕上不能標色",
+    "切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字",
+    "尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語",
+    "尚未設定母語時不能查詢解釋",
+    "尚未設定母語時不能請 AI 解釋"
+   ]
+  },
+  "T048": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 16,
+   "key": "frontend/詞彙量.feature",
+   "scope": "specs/truth/features/frontend/詞彙量.feature",
+   "hash": "9fa278f46f1f",
+   "rules": [
+    "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數",
+    "詞彙量必須反映單字庫目前的內容",
+    "詞彙量必須只顯示當前學習語言",
+    "切換回原本的學習語言後，詞彙量必須計入該語言保留的單字"
+   ]
+  },
+  "T049": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 16,
+   "key": "frontend/詞彙量.feature",
+   "scope": "specs/truth/features/frontend/詞彙量.feature",
+   "hash": "3236c6755c4d",
+   "rules": [
+    "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數",
+    "詞彙量必須反映單字庫目前的內容",
+    "詞彙量必須只顯示當前學習語言",
+    "切換回原本的學習語言後，詞彙量必須計入該語言保留的單字"
+   ]
+  },
+  "T050": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 16,
+   "key": "frontend/詞彙量.feature",
+   "scope": "specs/truth/features/frontend/詞彙量.feature",
+   "hash": "e6f2036083b5",
+   "rules": [
+    "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數",
+    "詞彙量必須反映單字庫目前的內容",
+    "詞彙量必須只顯示當前學習語言",
+    "切換回原本的學習語言後，詞彙量必須計入該語言保留的單字"
+   ]
+  },
+  "T051": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 17,
+   "key": "backend/匯入辭典.feature",
+   "scope": "specs/truth/features/backend/匯入辭典.feature",
+   "hash": "7503822c007f",
+   "rules": [
+    "辭典尚未匯入時，查詢辭典必須回覆沒有可用的辭典",
+    "執行辭典匯入指令後，必須可以查到辭典解釋",
+    "辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋",
+    "再次匯入辭典時，必須以新的內容整批取代原本的辭典"
+   ]
+  },
+  "T052": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 17,
+   "key": "backend/匯入辭典.feature",
+   "scope": "specs/truth/features/backend/匯入辭典.feature",
+   "hash": "179077c5d6d6",
+   "rules": [
+    "辭典尚未匯入時，查詢辭典必須回覆沒有可用的辭典",
+    "執行辭典匯入指令後，必須可以查到辭典解釋",
+    "辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋",
+    "再次匯入辭典時，必須以新的內容整批取代原本的辭典"
+   ]
+  },
+  "T053": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 17,
+   "key": "backend/匯入辭典.feature",
+   "scope": "specs/truth/features/backend/匯入辭典.feature",
+   "hash": "395401c5dd24",
+   "rules": [
+    "辭典尚未匯入時，查詢辭典必須回覆沒有可用的辭典",
+    "執行辭典匯入指令後，必須可以查到辭典解釋",
+    "辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋",
+    "再次匯入辭典時，必須以新的內容整批取代原本的辭典"
+   ]
+  },
+  "T054": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 18,
+   "key": "frontend/匯入辭典.feature",
+   "scope": "specs/truth/features/frontend/匯入辭典.feature",
+   "hash": "1e83d60d6386",
+   "rules": [
+    "辭典尚未匯入時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+    "執行辭典匯入指令後，必須可以查到辭典解釋",
+    "辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋",
+    "再次匯入辭典時，必須以新的內容整批取代原本的辭典"
+   ]
+  },
+  "T055": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 18,
+   "key": "frontend/匯入辭典.feature",
+   "scope": "specs/truth/features/frontend/匯入辭典.feature",
+   "hash": "bb07ad1f2f80",
+   "rules": [
+    "辭典尚未匯入時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+    "執行辭典匯入指令後，必須可以查到辭典解釋",
+    "辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋",
+    "再次匯入辭典時，必須以新的內容整批取代原本的辭典"
+   ]
+  },
+  "T056": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 18,
+   "key": "frontend/匯入辭典.feature",
+   "scope": "specs/truth/features/frontend/匯入辭典.feature",
+   "hash": "f8575dfe2355",
+   "rules": [
+    "辭典尚未匯入時，解釋面板必須以標示過的機器翻譯代替辭典解釋",
+    "執行辭典匯入指令後，必須可以查到辭典解釋",
+    "辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋",
+    "再次匯入辭典時，必須以新的內容整批取代原本的辭典"
+   ]
+  },
+  "T057": {
+   "stage": "紅燈",
+   "checked": true,
+   "phase": 19,
+   "key": "frontend/滑鼠暫停.feature",
+   "scope": "specs/truth/features/frontend/滑鼠暫停.feature",
+   "hash": "26f703f83bd0",
+   "rules": [
+    "滑鼠移到插件字幕上時，播放中的影片必須暫停",
+    "影片因滑鼠暫停時，插件字幕必須停留在該句",
+    "滑鼠移開插件字幕時，由插件暫停的影片必須繼續播放",
+    "影片因滑鼠暫停時關閉開關，影片必須繼續播放",
+    "使用者暫停的影片，滑鼠移到字幕上時必須維持暫停",
+    "插件不能恢復由使用者暫停的影片",
+    "滑鼠停在字幕上時使用者手動播放後，插件不能再暫停影片",
+    "滑鼠離開後再次移入字幕時，影片必須再次暫停"
+   ]
+  },
+  "T058": {
+   "stage": "綠燈",
+   "checked": true,
+   "phase": 19,
+   "key": "frontend/滑鼠暫停.feature",
+   "scope": "specs/truth/features/frontend/滑鼠暫停.feature",
+   "hash": "0b533982a8b8",
+   "rules": [
+    "滑鼠移到插件字幕上時，播放中的影片必須暫停",
+    "影片因滑鼠暫停時，插件字幕必須停留在該句",
+    "滑鼠移開插件字幕時，由插件暫停的影片必須繼續播放",
+    "影片因滑鼠暫停時關閉開關，影片必須繼續播放",
+    "使用者暫停的影片，滑鼠移到字幕上時必須維持暫停",
+    "插件不能恢復由使用者暫停的影片",
+    "滑鼠停在字幕上時使用者手動播放後，插件不能再暫停影片",
+    "滑鼠離開後再次移入字幕時，影片必須再次暫停"
+   ]
+  },
+  "T059": {
+   "stage": "重構",
+   "checked": true,
+   "phase": 19,
+   "key": "frontend/滑鼠暫停.feature",
+   "scope": "specs/truth/features/frontend/滑鼠暫停.feature",
+   "hash": "60fea7a46746",
+   "rules": [
+    "滑鼠移到插件字幕上時，播放中的影片必須暫停",
+    "影片因滑鼠暫停時，插件字幕必須停留在該句",
+    "滑鼠移開插件字幕時，由插件暫停的影片必須繼續播放",
+    "影片因滑鼠暫停時關閉開關，影片必須繼續播放",
+    "使用者暫停的影片，滑鼠移到字幕上時必須維持暫停",
+    "插件不能恢復由使用者暫停的影片",
+    "滑鼠停在字幕上時使用者手動播放後，插件不能再暫停影片",
+    "滑鼠離開後再次移入字幕時，影片必須再次暫停"
+   ]
+  },
+  "T060": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "backend/加入單字庫.feature",
+   "scope": "specs/truth/features/backend/加入單字庫.feature ＞ Rule「加入前，查詢辭典必須回傳加入時將存的翻譯」、Rule「加入的單字必須以選擇的狀態存進單字庫」、Rule「切換狀態後，單字庫項目必須改為新的狀態」、Rule「辭典沒有收錄的內容加入時，翻譯必須留空」、Rule「插件取得的整份單字庫必須是目前的內容」、Rule「詞形不同的單字必須是不同的兩筆」、Rule「加入的單字必須以辭典詞條的大小寫存入單字庫」",
+   "hash": "b4892da3668d"
+  },
+  "T061": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "backend/學習時間.feature",
+   "scope": "specs/truth/features/backend/學習時間.feature ＞ Rule「沒有紀錄的期間，必須回覆時間為零且沒有紀錄」",
+   "hash": "e1bfede1d50d"
+  },
+  "T062": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "backend/整體品質要求.feature",
+   "scope": "specs/truth/features/backend/整體品質要求.feature",
+   "hash": "8a8571621eeb"
+  },
+  "T063": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "backend/查詢解釋.feature",
+   "scope": "specs/truth/features/backend/查詢解釋.feature ＞ Rule「查詢有收錄的單字時，必須回傳母語的辭典解釋」、Rule「請 AI 解釋時，必須回傳依原句以母語寫的解釋」、Rule「查詢辭典沒有收錄的內容時，必須回覆沒有收錄」、Rule「AI 服務失敗時，請 AI 解釋必須回覆失敗」、Rule「查詢有詞形變化的單字時，必須回傳原形與原形的辭典解釋」、Rule「查詢沒有辭典的語言時，必須回覆沒有可用的辭典」、Rule「母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典」",
+   "hash": "bb4ec14ce75c"
+  },
+  "T064": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "backend/管理單字庫.feature",
+   "scope": "specs/truth/features/backend/管理單字庫.feature ＞ Rule「搜尋時必須列出含有該文字的項目」、Rule「確認刪除後，該項目必須從單字庫移除」、Rule「修改後的翻譯必須取代單字原本的翻譯」、Rule「單字的翻譯不能改成空白」、Rule「單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列」、Rule「日文的單字庫項目必須依假名讀音的五十音排列」、Rule「日文辭典有收錄的單字必須依辭典詞條的讀音排列」、Rule「母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列」、Rule「在單字庫查看解釋時必須使用加入時辨識出的原形」、Rule「日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列」",
+   "hash": "465c8918fa0f"
+  },
+  "T065": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "backend/設定.feature",
+   "scope": "specs/truth/features/backend/設定.feature ＞ Rule「尚未選擇學習語言時，查詢辭典必須照常回傳辭典解釋」、Rule「尚未選擇學習語言時，單字庫必須沒有任何項目」、Rule「尚未選擇學習語言時，詞彙量必須回覆沒有當前學習語言」、Rule「學習語言不能與母語相同」、Rule「選擇當前學習語言後，必須能加入該語言的單字」、Rule「選擇當前學習語言後，不能改回沒有學習語言」、Rule「切換當前學習語言後，單字庫必須只列出新的學習語言的單字」、Rule「切換當前學習語言後，插件取得的單字庫必須只有新的學習語言的單字」、Rule「切換回原本的學習語言後，插件取得的單字庫必須恢復該語言保留的單字」、Rule「尚未設定母語時，插件取得的設定必須沒有母語」",
+   "hash": "c34a31208ea9"
+  },
+  "T066": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "backend/詞彙量.feature",
+   "scope": "specs/truth/features/backend/詞彙量.feature",
+   "hash": "bd02087531c1"
+  },
+  "T067": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "backend/雙語字幕.feature",
+   "scope": "specs/truth/features/backend/雙語字幕.feature",
+   "hash": "a5a13da7f18c"
+  },
+  "T068": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "frontend/學習時間.feature",
+   "scope": "specs/truth/features/frontend/學習時間.feature ＞ Rule「服務無法連線時，打開開關必須提示服務未啟動」",
+   "hash": "0945d9c5f6fb"
+  },
+  "T069": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "frontend/設定.feature",
+   "scope": "specs/truth/features/frontend/設定.feature ＞ Rule「選擇當前學習語言後，不能改回沒有學習語言」",
+   "hash": "1ebe827bc940"
+  },
+  "T070": {
+   "stage": "重跑",
+   "checked": true,
+   "phase": 20,
+   "key": "frontend/雙語字幕.feature",
+   "scope": "specs/truth/features/frontend/雙語字幕.feature ＞ Rule「使用者從未操作過時，插件開關必須為關閉」、Rule「開關的狀態必須在重新開啟瀏覽器後保留」、Rule「YouTube 字幕未打開時，必須提示開啟字幕」",
+   "hash": "6ef5a1d74db4"
+  }
+ },
+ "lines": {
+  "T001": "e3e80be5de85",
+  "T002": "fe0edba8d3fb",
+  "T003": "a3423c11efa0",
+  "T004": "ae73e325e382",
+  "T005": "a729f449eff4",
+  "T006": "99675c459596",
+  "T007": "1960233b3c88",
+  "T008": "67530f5101b4",
+  "T009": "0191e09846df",
+  "T010": "6842e90de047",
+  "T011": "98e3939f6e46",
+  "T012": "e0ce14efbca7",
+  "T013": "bd5d234ea251",
+  "T014": "aefc9eb12ce8",
+  "T015": "80424f0b3afd",
+  "T016": "b07fd27cf14b",
+  "T017": "edd6dab17863",
+  "T018": "469af2995fd0",
+  "T019": "330fbb020190",
+  "T020": "165d9a09bca9",
+  "T021": "00e53db218bf",
+  "T022": "2417940a3a33",
+  "T023": "a2431597adaf",
+  "T024": "c3b39d62cd0b",
+  "T025": "1baa02f89b0b",
+  "T026": "a3c3df7f618e",
+  "T027": "4e60e98cc693",
+  "T028": "5df6fd4a00cd",
+  "T029": "cc9058375cc9",
+  "T030": "6e7a3a298ad4",
+  "T031": "3aaf2d5a6aae",
+  "T032": "0961084a0561",
+  "T033": "13b606bba23c",
+  "T034": "543e5ac2167f",
+  "T035": "38b981a352ae",
+  "T036": "061e33116c61",
+  "T037": "d889df910377",
+  "T038": "170a203fdafb",
+  "T039": "361b6e50a631",
+  "T040": "8f550b402f15",
+  "T041": "d9595454debb",
+  "T042": "4a5e1acc4526",
+  "T043": "9f4d532e54d7",
+  "T044": "5aa3cd87c101",
+  "T045": "f59f18cee74f",
+  "T046": "b0ccffa6c3b9",
+  "T047": "074a57eac93d",
+  "T048": "9fa278f46f1f",
+  "T049": "3236c6755c4d",
+  "T050": "e6f2036083b5",
+  "T051": "7503822c007f",
+  "T052": "179077c5d6d6",
+  "T053": "395401c5dd24",
+  "T054": "1e83d60d6386",
+  "T055": "bb07ad1f2f80",
+  "T056": "f8575dfe2355",
+  "T057": "26f703f83bd0",
+  "T058": "0b533982a8b8",
+  "T059": "60fea7a46746",
+  "T060": "b4892da3668d",
+  "T061": "e1bfede1d50d",
+  "T062": "8a8571621eeb",
+  "T063": "bb4ec14ce75c",
+  "T064": "465c8918fa0f",
+  "T065": "c34a31208ea9",
+  "T066": "bd02087531c1",
+  "T067": "a5a13da7f18c",
+  "T068": "0945d9c5f6fb",
+  "T069": "1ebe827bc940",
+  "T070": "6ef5a1d74db4",
+  "T071": "0996d7587d97",
+  "T072": "18b81b9bc09c",
+  "T073": "242234dac7e4",
+  "T074": "6820708cf8a1",
+  "T075": "892def243eff",
+  "T076": "d8b206b40b60",
+  "T077": "f034d2e4c8ff",
+  "T078": "d74a493cbf4a",
+  "T079": "5726ee113d9f",
+  "T080": "9301af98a7c9",
+  "T081": "3bc0835ff054",
+  "T082": "b7228c926969",
+  "T083": "ab5482878ca4",
+  "T084": "daf39bfea363",
+  "T085": "c4f25a9a7dcd",
+  "T086": "c994b136d557",
+  "T087": "f6909cc7d800",
+  "T088": "387b25498e0a",
+  "T089": "d908bf551a7f",
+  "T090": "3ae1dcab9141",
+  "T091": "c2f54d930765",
+  "T092": "ea9f33651cd5",
+  "T093": "27b28c703511",
+  "T094": "6b71565e8d31",
+  "T095": "d94f1eb6dbe3",
+  "T096": "2344b583edb7"
+ }
+}

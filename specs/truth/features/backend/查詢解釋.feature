@@ -51,6 +51,17 @@ Feature: 查詢解釋
       When 在單字庫依例句 "I ate an apple this morning." 請 AI 解釋
       Then 回傳 AI 依原句寫的 "繁體中文" 解釋
 
+  Rule: 請 AI 解釋時，解釋必須參考原句前後的字幕句
+
+    Example: 點選 Store Story 中的 cheap 後附上前後的字幕句請 AI 解釋
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      # 預設值：影片 "Store Story" 有英文人工字幕，YouTube 字幕已打開並選擇英文；前兩段字幕為 "Okay. So I went to the store, and I bought" 與 "some apples. They were cheap."，第三段是一整句 "So what I'm trying to say is that if you really want to learn a language, you have to practice every single day."
+      And 在句子 "They were cheap." 點選 "英文" 單字 "cheap"
+      When 請 AI 解釋，附上前一句 "So I went to the store, and I bought some apples." 與後一句 "So what I'm trying to say is that if you really want to learn a language, you have to practice every single day."
+      Then 回傳 AI 依原句與前後句寫的 "繁體中文" 解釋
+
   Rule: 查詢辭典沒有收錄的內容時，必須回覆沒有收錄
 
     Example: AI 解釋暫時無法使用時選取片語 long story short

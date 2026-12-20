@@ -10,10 +10,10 @@ Feature: 管理單字庫
       Given 系統處於 "已有單字"
       When 開啟網站的單字庫
       And 篩選狀態 "記憶中"
-      Then 單字庫的 "單字" 區塊列出下列項目：
+      Then 單字庫的 "單字" 分頁列出下列項目：
         | 原文  | 翻譯 | 狀態   | 例句                         |
         | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
-      And 單字庫的 "片語" 區塊列出下列項目：
+      And 單字庫的 "片語" 分頁列出下列項目：
         | 原文          | 翻譯         | 狀態   | 例句                 |
         | call it a day | 今天到此為止 | 記憶中 | Let's call it a day. |
 
@@ -165,7 +165,7 @@ Feature: 管理單字庫
   Rule: 單字庫沒有內容時，必須顯示空狀態與加入單字的說明
 
     Example: 單字庫是空的時開啟網站的單字庫
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關從未操作過
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關與插件設定的「顯示字幕翻譯」都從未操作過
       # 預設值：影片 "Morning Talk" 有英文與日文字幕，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，日文為 "映画を見に行きました。"
       Given 系統處於 "設定完成"
       When 開啟網站的單字庫
@@ -192,7 +192,7 @@ Feature: 管理單字庫
         | home  | 家   | 已熟練 | So long story short, we stayed home. |
         | short | 短的 | 已熟練 | So long story short, we stayed home. |
 
-  Rule: 單字庫必須把單字與片語分成兩個區塊列出
+  Rule: 單字庫必須以單字與片語兩個分頁分開列出
 
     Example: 單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
@@ -200,15 +200,23 @@ Feature: 管理單字庫
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       When 開啟網站的單字庫
-      Then 單字庫的 "單字" 區塊列出下列項目：
+      Then 單字庫列出下列項目：
         | 原文  | 翻譯 | 狀態   | 例句                                 |
         | apple | 蘋果 | 記憶中 | I ate an apple this morning.         |
         | home  | 家   | 已熟練 | So long story short, we stayed home. |
-      And 單字庫的 "片語" 區塊列出下列項目：
+
+    Example: 單字庫有 2 個英文單字與 1 個英文片語時切換到片語分頁
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 開啟網站的單字庫
+      When 切換到單字庫的 "片語" 分頁
+      Then 單字庫列出下列項目：
         | 原文          | 翻譯         | 狀態   | 例句                 |
         | call it a day | 今天到此為止 | 記憶中 | Let's call it a day. |
 
-  Rule: 兩個區塊必須各自顯示總筆數與目前頁次
+  Rule: 每個分頁必須各自顯示總筆數與目前頁次
 
     Example: 單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
@@ -216,8 +224,8 @@ Feature: 管理單字庫
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       When 開啟網站的單字庫
-      Then 單字庫的 "單字" 區塊顯示共 2 筆、第 1 頁
-      And 單字庫的 "片語" 區塊顯示共 1 筆、第 1 頁
+      Then 單字庫的 "單字" 分頁顯示共 2 筆、第 1 頁
+      And 單字庫的 "片語" 分頁顯示共 1 筆、第 1 頁
 
   Rule: 日文的單字庫項目必須依假名讀音的五十音排列
 
@@ -263,7 +271,7 @@ Feature: 管理單字庫
         | 明後日     | 後天 | 記憶中 | 明後日また会いましょう。 |
         | 行きました | 去   | 記憶中 | 映画を見に行きました。   |
 
-  Rule: 取不到讀音的日文單字必須排在所在區塊的最後
+  Rule: 取不到讀音的日文單字必須排在所在分頁的最後
 
     Example: 切換為日文後以記憶中加入 YouTube
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
@@ -363,3 +371,167 @@ Feature: 管理單字庫
         | 原文       | 翻譯 | 狀態   | 例句                   |
         | 生きた     | 活   | 記憶中 | 彼は百歳まで生きた。   |
         | 行きました | 去   | 記憶中 | 映画を見に行きました。 |
+
+  Rule: 打開單字庫時必須顯示單字分頁
+
+    Example: 單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟網站的單字庫
+      Then 單字庫目前的分頁為 "單字"
+
+  Rule: 每個分頁的筆數必須是符合目前條件的筆數
+
+    Example: 單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟網站的單字庫
+      Then 單字庫的分頁標籤顯示下列筆數：
+        | 分頁 | 筆數 |
+        | 單字 | 2    |
+        | 片語 | 1    |
+
+    Example: 在片語分頁篩選記憶中後切換回單字分頁
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 開啟網站的單字庫
+      And 切換到單字庫的 "片語" 分頁
+      When 篩選狀態 "記憶中"
+      And 切換到單字庫的 "單字" 分頁
+      Then 單字庫的分頁標籤顯示下列筆數：
+        | 分頁 | 筆數 |
+        | 單字 | 1    |
+        | 片語 | 1    |
+
+    Example: 搜尋 day
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟網站的單字庫
+      And 搜尋 "day"
+      Then 單字庫的分頁標籤顯示下列筆數：
+        | 分頁 | 筆數 |
+        | 單字 | 0    |
+        | 片語 | 1    |
+
+  Rule: 切換分頁時，篩選與搜尋條件必須保留
+
+    Example: 在片語分頁篩選記憶中後切換回單字分頁
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 開啟網站的單字庫
+      And 切換到單字庫的 "片語" 分頁
+      When 篩選狀態 "記憶中"
+      And 切換到單字庫的 "單字" 分頁
+      Then 單字庫列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句                         |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
+
+  Rule: 目前的分頁沒有符合條件的內容時，必須提示沒有符合並提供清除條件的操作
+
+    Example: 在單字分頁搜尋 day
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟網站的單字庫
+      And 搜尋 "day"
+      Then 單字庫顯示 "沒有符合的單字" 與清除條件的操作
+
+    Example: 在片語分頁搜尋 apple
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 開啟網站的單字庫
+      And 切換到單字庫的 "片語" 分頁
+      And 搜尋 "apple"
+      Then 單字庫顯示 "沒有符合的片語" 與清除條件的操作
+
+  Rule: 分頁沒有內容時，必須顯示該分頁的空狀態說明
+
+    Example: 搜尋 day 後在片語分頁刪除 call it a day 並清除搜尋條件
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 開啟網站的單字庫
+      And 搜尋 "day"
+      When 切換到單字庫的 "片語" 分頁
+      And 刪除單字庫項目 "call it a day"
+      And 確認刪除
+      And 清除單字庫的搜尋條件
+      Then 單字庫顯示 "在字幕上拖曳選取相連的詞，就能加入片語"
+
+  Rule: 切換分頁時，每個分頁必須保留各自的頁次
+
+    Example: 單字分頁在第 2 頁時切換到片語分頁再切換回單字分頁
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 以 "記憶中" 另外加入 50 個 "英文" 單字
+      And 開啟網站的單字庫
+      And 切換到單字庫的第 2 頁
+      When 切換到單字庫的 "片語" 分頁
+      And 切換到單字庫的 "單字" 分頁
+      Then 單字庫的 "單字" 分頁顯示共 52 筆、第 2 頁
+      And 單字庫的 "片語" 分頁顯示共 1 筆、第 1 頁
+
+  Rule: 篩選或搜尋條件改變時，兩個分頁都必須回到第 1 頁
+
+    Example: 兩個分頁都在第 2 頁時篩選記憶中
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      # 預設值：另外加入的單字與片語的文字都含有 "test"
+      And 以 "記憶中" 另外加入 51 個 "英文" 單字
+      And 以 "記憶中" 另外加入 51 個 "英文" 片語
+      And 開啟網站的單字庫
+      And 切換到單字庫的第 2 頁
+      And 切換到單字庫的 "片語" 分頁
+      And 切換到單字庫的第 2 頁
+      When 篩選狀態 "記憶中"
+      Then 單字庫的 "片語" 分頁顯示共 52 筆、第 1 頁
+      And 單字庫的 "單字" 分頁顯示共 52 筆、第 1 頁
+
+    Example: 兩個分頁都在第 2 頁時搜尋 test
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      # 預設值：另外加入的單字與片語的文字都含有 "test"
+      And 以 "記憶中" 另外加入 51 個 "英文" 單字
+      And 以 "記憶中" 另外加入 51 個 "英文" 片語
+      And 開啟網站的單字庫
+      And 切換到單字庫的第 2 頁
+      And 切換到單字庫的 "片語" 分頁
+      And 切換到單字庫的第 2 頁
+      When 搜尋 "test"
+      Then 單字庫的 "片語" 分頁顯示共 51 筆、第 1 頁
+      And 單字庫的 "單字" 分頁顯示共 51 筆、第 1 頁
+
+  Rule: 某頁的最後一筆刪除後，該分頁必須顯示前一頁
+
+    Example: 單字分頁的第 2 頁只有 testword49 時刪除它
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      # 預設值：另外加入的單字依序為 testword01 到 testword49，排在 apple 與 home 之後，每頁 50 筆
+      And 以 "記憶中" 另外加入 49 個 "英文" 單字
+      And 開啟網站的單字庫
+      And 切換到單字庫的第 2 頁
+      When 刪除單字庫項目 "testword49"
+      And 確認刪除
+      Then 單字庫的 "單字" 分頁顯示共 50 筆、第 1 頁

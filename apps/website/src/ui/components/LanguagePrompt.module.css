@@ -1,0 +1,26 @@
+.title {
+  color: var(--color-ink);
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+}
+
+.detail {
+  color: var(--color-ink-muted);
+}
+
+/* 首頁卡片中：靠左 */
+.card {
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.card .detail {
+  max-width: 60ch;
+}
+
+/* 佔住整頁的內容區：置中在區塊內 */
+.page {
+  margin-top: var(--space-6);
+  padding: 48px var(--space-4);
+  text-align: center;
+}

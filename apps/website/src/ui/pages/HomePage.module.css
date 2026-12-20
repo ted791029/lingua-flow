@@ -1,0 +1,261 @@
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-8);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--text-page-title-font-family);
+  font-size: var(--text-page-title-font-size);
+  font-weight: var(--text-page-title-font-weight);
+  line-height: var(--text-page-title-line-height);
+}
+
+.subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.language {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  white-space: nowrap;
+}
+
+.languageNone {
+  color: var(--color-ink-muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .head {
+    flex-direction: column;
+  }
+}
+
+/* 標籤條紋：卡片頂端一道橘紅加黃的條紋，上內距另加條紋的高度 */
+.section {
+  min-width: 0;
+  padding: calc(var(--space-6) + var(--stripe-red) + var(--stripe-yellow))
+    var(--space-6) var(--space-6);
+  border-radius: var(--radius-surface);
+  background-color: var(--color-surface);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-stripe-red) 0 var(--stripe-red),
+    var(--color-stripe-yellow) var(--stripe-red)
+      calc(var(--stripe-red) + var(--stripe-yellow)),
+    transparent calc(var(--stripe-red) + var(--stripe-yellow))
+  );
+  background-repeat: no-repeat;
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-4);
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+  line-height: var(--text-section-line-height);
+}
+
+.muted {
+  color: var(--color-ink-muted);
+}
+
+.select {
+  height: var(--control-height, 40px);
+  padding: 0 var(--space-3, 12px);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control, 3px);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.button {
+  height: var(--control-height, 40px);
+  padding: 0 var(--space-3, 12px);
+  border: 0;
+  border-radius: var(--radius-control, 3px);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid var(--color-border-control);
+  color: var(--color-ink);
+}
+
+/* 分段按鈕：每天、每週、每月相連，相鄰邊框重疊，只有兩端有圓角（DESIGN.md「分段按鈕」） */
+.segmented {
+  display: flex;
+}
+
+.segmented .button {
+  margin-left: -1px;
+  border-radius: 0;
+}
+
+.segmented .button:first-child {
+  margin-left: 0;
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+}
+
+.segmented .button:last-child {
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+.segmented .button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* 焦點框不被相鄰的按鈕蓋住 */
+.segmented .button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+/* 上一期與下一期夾著置中的期間文字，兩個按鈕固定在兩端 */
+.period {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-3);
+}
+
+/* 期間的載入中與載入失敗：與上方的期間列留出間距 */
+.periodState {
+  margin-top: var(--space-3);
+}
+
+.iconButton {
+  width: var(--control-height);
+  padding: 0;
+}
+
+.periodLabel {
+  font-family: var(--text-label-font-family);
+  font-weight: var(--text-label-font-weight);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  margin-top: var(--space-3, 12px);
+  color: var(--color-mastered);
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.value {
+  margin: 0;
+  font-family: var(--text-stat-font-family);
+  font-size: var(--text-stat-font-size);
+  font-weight: var(--text-stat-font-weight);
+  line-height: var(--text-stat-line-height);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 計數器：當前學習語言的時間數字放在黑色小窗裡，單位留在窗外 */
+.counter {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-surface);
+  background: var(--color-counter-bg);
+  color: var(--color-counter-digit);
+  font-family: var(--text-stat-font-family);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.unit {
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+}
+
+/* 總學習時數：學習時間卡片最上方一列，不放計數器窗，下方一條標籤虛線 */
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.total dt {
+  color: var(--color-ink-muted);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+}
+
+.total dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--text-stat-font-family);
+  font-size: var(--text-stat-font-size);
+  font-weight: var(--text-stat-font-weight);
+  line-height: var(--text-stat-line-height);
+  font-variant-numeric: lining-nums tabular-nums;
+}

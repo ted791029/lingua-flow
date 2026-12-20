@@ -46,6 +46,26 @@ export class ChromeTranslator implements MachineTranslator {
     }
   }
 
+  /** 這組語言在這個瀏覽器是否可以翻譯：只查可用狀態，不建立翻譯器（不觸發語言模型下載）。 */
+  async canTranslate(
+    sourceLanguage: string,
+    targetLanguage: string,
+  ): Promise<boolean> {
+    const factory = (globalThis as { Translator?: BrowserTranslatorFactory })
+      .Translator
+    if (factory === undefined) {
+      return false
+    }
+    try {
+      return (
+        (await factory.availability({ sourceLanguage, targetLanguage })) !==
+        'unavailable'
+      )
+    } catch {
+      return false
+    }
+  }
+
   private translatorFor(
     sourceLanguage: string,
     targetLanguage: string,

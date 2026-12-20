@@ -9,10 +9,20 @@ export class ServiceRelay {
   private server: Server | undefined
   private readonly sockets = new Set<Socket>()
   private handled = 0
+  private inFlight = 0
+  private delayMs = 0
 
   /** 轉送過的請求數，測試用它判斷插件是否已經呼叫過服務。 */
   get requestCount(): number {
     return this.handled
+  }
+
+  /** 之後收到的每個請求先等這麼久（真實時間）才轉送；先等進行中的轉送都結束，避免延遲到前面步驟的請求。 */
+  async setDelay(ms: number): Promise<void> {
+    while (this.inFlight > 0) {
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    }
+    this.delayMs = ms
   }
 
   constructor(
@@ -30,33 +40,44 @@ export class ServiceRelay {
     }
     const server = createServer((incoming, outgoing) => {
       this.handled += 1
-      const upstream = httpRequest(
-        {
-          host: '127.0.0.1',
-          port: this.targetPort,
-          method: incoming.method,
-          path: incoming.url,
-          headers: {
-            ...incoming.headers,
-            host: `127.0.0.1:${this.targetPort}`,
-          },
-        },
-        (reply) => {
-          outgoing.writeHead(reply.statusCode ?? 502, reply.headers)
-          reply.pipe(outgoing)
-        },
-      )
-      upstream.on('error', () => {
-        // 回應已經開始（例如測試中途停止轉送器）時只能中斷連線
-        if (outgoing.headersSent) {
-          outgoing.destroy()
-          return
-        }
-        outgoing.writeHead(502)
-        outgoing.end()
+      this.inFlight += 1
+      outgoing.on('close', () => {
+        this.inFlight -= 1
       })
-      outgoing.on('error', () => undefined)
-      incoming.pipe(upstream)
+      const forward = () => {
+        const upstream = httpRequest(
+          {
+            host: '127.0.0.1',
+            port: this.targetPort,
+            method: incoming.method,
+            path: incoming.url,
+            headers: {
+              ...incoming.headers,
+              host: `127.0.0.1:${this.targetPort}`,
+            },
+          },
+          (reply) => {
+            outgoing.writeHead(reply.statusCode ?? 502, reply.headers)
+            reply.pipe(outgoing)
+          },
+        )
+        upstream.on('error', () => {
+          // 回應已經開始（例如測試中途停止轉送器）時只能中斷連線
+          if (outgoing.headersSent) {
+            outgoing.destroy()
+            return
+          }
+          outgoing.writeHead(502)
+          outgoing.end()
+        })
+        outgoing.on('error', () => undefined)
+        incoming.pipe(upstream)
+      }
+      if (this.delayMs > 0) {
+        setTimeout(forward, this.delayMs)
+      } else {
+        forward()
+      }
     })
     server.on('connection', (socket) => {
       this.sockets.add(socket)

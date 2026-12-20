@@ -1,15 +1,18 @@
-/** 字幕的一段（YouTube 的一個字幕事件）。 */
-export interface CaptionSegment {
+import { Language } from 'core'
+import { CaptionSourceType } from './CaptionSourceType'
+
+/** 自動產生字幕一個字的開始時間：相對於所屬字幕段的開始（`tOffsetMs`），文字可含前導空白（R-01）。 */
+export interface WordTimingData {
+  readonly text: string
+  readonly offsetMs: number
+}
+
+/** 字幕的一段（YouTube 的一個字幕事件）；自動產生的字幕帶每個字的時間。 */
+export interface CaptionSegmentData {
   readonly startMs: number
   readonly durationMs: number
   readonly text: string
-}
-
-/** 合併斷句後的字幕句：在第一段開始到最後一段結束之間持續顯示。 */
-export interface CaptionSentence {
-  readonly startMs: number
-  readonly endMs: number
-  readonly text: string
+  readonly words?: readonly WordTimingData[]
 }
 
 /** YouTube 播放器目前選擇的字幕軌。 */
@@ -32,32 +35,35 @@ export function displayLanguageOf(track: CaptionTrackRef): string {
 
 /** 語言標籤的主語言子標籤（小寫）；`en-US`、`en-GB` 為 `en`，`zh-Hant` 為 `zh`（R-04）。 */
 export function primaryLanguage(tag: string): string {
-  return tag.split(/[-_]/)[0].toLowerCase()
+  return new Language(tag).getCode()
 }
 
 export function isSameLanguage(a: string, b: string): boolean {
-  return primaryLanguage(a) === primaryLanguage(b)
+  return new Language(a).isSameAs(new Language(b))
 }
 
 /** 不以空白分隔單字的語言：日文、中文、泰文、寮文、高棉文、緬甸文。 */
-const UNSPACED_LANGUAGES: ReadonlySet<string> = new Set([
-  'ja',
-  'zh',
-  'th',
-  'lo',
-  'km',
-  'my',
-])
-
 export function isSpaceSeparated(language: string): boolean {
-  return !UNSPACED_LANGUAGES.has(primaryLanguage(language))
+  return new Language(language).isSpaceSeparated()
+}
+
+/** 字幕軌的來源：自動翻譯的字幕、YouTube 自動產生的字幕（`asr`），或人工字幕。 */
+export function sourceTypeOf(track: CaptionTrackRef): CaptionSourceType {
+  if (track.translationLanguage !== undefined) {
+    return CaptionSourceType.AUTO_TRANSLATED
+  }
+  return track.kind === 'asr'
+    ? CaptionSourceType.AUTO_GENERATED
+    : CaptionSourceType.MANUAL
 }
 
 /** 位置（毫秒）所在的句子；兩句時間重疊時取較晚開始的一句，不在任何句子內時回傳 undefined。 */
-export function sentenceAt(
-  sentences: readonly CaptionSentence[],
+export function sentenceAt<
+  T extends { readonly startMs: number; readonly endMs: number },
+>(
+  sentences: readonly T[],
   positionMs: number,
-): { readonly index: number; readonly sentence: CaptionSentence } | undefined {
+): { readonly index: number; readonly sentence: T } | undefined {
   let low = 0
   let high = sentences.length - 1
   let last = -1

@@ -28,6 +28,24 @@ public class 統計 {
         studyTime.view(統計期間);
     }
 
+    @When("查看前一個期間")
+    public void 查看前一個期間() {
+        studyTime.viewPrevious();
+    }
+
+    @Then("總學習時數為 {string}")
+    public void 總學習時數為(String 時間) {
+        long expected = StudyTimeDriver.durationMs(時間);
+        ApiResponse response = studyTime.last();
+        // 回應斷言：不得先四捨五入再比較
+        assertThat(response.status()).as("回應狀態（本文：%s）", response.body()).isEqualTo(200);
+        assertThat(response.json().path("totalDurationMs").asLong(-1)).as("totalDurationMs").isEqualTo(expected);
+        // 查證斷言：開新的資料庫連線加總當前學習語言的全部紀錄
+        String language = database.freshLearningLanguage();
+        long stored = language == null ? 0 : database.freshStudyTimeTotalMs(language);
+        assertThat(stored).as("資料庫 %s 的全部 duration_ms 加總", language).isEqualTo(expected);
+    }
+
     @Then("{string} 的學習時間為：")
     public void 的學習時間為(String 統計期間, DataTable table) {
         List<Map<String, String>> rows = table.asMaps();
@@ -71,6 +89,7 @@ public class 統計 {
         assertThat(body.path("language").isNull()).as("language 為 null").isTrue();
         assertThat(body.path("hasRecords").asBoolean(true)).as("hasRecords").isFalse();
         assertThat(body.path("durationMs").asLong(-1)).as("durationMs").isZero();
+        assertThat(body.path("totalDurationMs").asLong(-1)).as("totalDurationMs").isZero();
         assertThat(database.freshLearningLanguage()).as("資料庫 settings 的學習語言").isNull();
     }
 

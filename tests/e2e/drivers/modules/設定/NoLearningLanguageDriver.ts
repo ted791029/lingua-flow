@@ -4,13 +4,13 @@ import { UI_TIMEOUT_MS } from '../../shared/VideoDriver'
 import { websitePageOf } from '../../shared/WebsiteDriver'
 import type { World } from '../../shared/World'
 
-/** 從尚未選擇學習語言的提示前往設定：統計頁固定點學習時間區的連結。 */
+/** 從尚未選擇學習語言的提示前往設定：首頁固定點學習時間卡片的連結。 */
 export async function goToSettingsFromPrompt(
   world: World,
   提示: string,
 ): Promise<void> {
   const page = await websitePageOf(world)
-  const onStats = page.url().includes('/stats')
+  const onStats = new URL(page.url()).pathname === '/'
   const title = page.getByTestId(
     onStats ? 'web-time-no-learning' : 'web-vocab-no-learning',
   )
@@ -57,8 +57,8 @@ export async function assertVocabularyNoLearning(
   }
 }
 
-/** 統計頁的學習時間與詞彙量都顯示尚未選擇學習語言的提示與前往設定的操作。 */
-export async function assertStatsNoLearning(
+/** 首頁的學習時間與詞彙量都顯示尚未選擇學習語言的提示與前往設定的操作。 */
+export async function assertHomeNoLearning(
   world: World,
   提示: string,
 ): Promise<void> {
@@ -70,8 +70,9 @@ export async function assertStatsNoLearning(
   await expect(page.getByTestId('web-time-open-settings')).toBeVisible()
   await expect(page.getByTestId('web-count-open-settings')).toBeVisible()
   for (const testId of [
+    'web-time-total',
     'web-time-item',
-    'web-count-table',
+    'web-count-summary',
     'web-period-day',
     'web-period-week',
     'web-period-month',

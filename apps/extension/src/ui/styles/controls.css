@@ -1,0 +1,99 @@
+/* 播放器控制列上的開關與設定按鈕（003/UI-01），逐條移植自原型 extension-video.html；放在自己的 Shadow DOM 內。 */
+.lf-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--text-panel-label-font-family, monospace);
+}
+
+/* 找不到控制列而疊在播放器右上角時，以字幕底色襯托 */
+:host([data-fallback='true']) .lf-controls {
+  padding: 4px;
+  border-radius: var(--radius-control, 3px);
+  background: var(--color-caption-scrim, rgb(30 30 30 / 0.85));
+}
+
+.lf-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1.5px solid var(--color-caption-text, #fff);
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--color-caption-text, #fff);
+  font-family: var(--text-panel-label-font-family, monospace);
+  font-size: var(--text-panel-label-font-size, 13px);
+  font-weight: var(--text-panel-label-font-weight, 700);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color var(--duration-feedback, 120ms) var(--ease-out, ease-out),
+    border-color var(--duration-feedback, 120ms) var(--ease-out, ease-out),
+    color var(--duration-feedback, 120ms) var(--ease-out, ease-out);
+}
+
+.lf-switch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+.lf-switch[aria-checked='true'] {
+  background: oklch(0.9 0.03 85);
+  border-color: oklch(0.9 0.03 85);
+  color: oklch(0.25 0.01 260);
+}
+
+.lf-switch[aria-checked='true'] .lf-switch-dot {
+  background: currentColor;
+}
+
+.lf-switch:hover {
+  background: oklch(0.98 0 0 / 0.16);
+}
+
+.lf-switch[aria-checked='true']:hover {
+  background: color-mix(in oklch, oklch(0.9 0.03 85), white 12%);
+}
+
+.lf-switch:focus-visible,
+.lf-settings-button:focus-visible {
+  outline: 2px solid var(--color-caption-text, #fff);
+  outline-offset: 2px;
+}
+
+.lf-settings-button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control, 3px);
+  background: transparent;
+  color: var(--color-caption-text, #fff);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color var(--duration-feedback, 120ms)
+    var(--ease-out, ease-out);
+}
+
+.lf-settings-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lf-settings-button:hover,
+.lf-settings-button[aria-expanded='true'] {
+  background: oklch(0.98 0 0 / 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-switch,
+  .lf-settings-button {
+    transition: none;
+  }
+}

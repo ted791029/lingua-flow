@@ -68,7 +68,7 @@ post:
   summary: 加入單字或片語
   operationId: addVocabularyEntry
   description: >-
-    加入一個單字或片語與它的例句原文，也用於再次加入；同一內容重送不會重複新增。
+    加入一個單字或片語與它的例句原文；內容已在單字庫時不新增也不更改，回傳既有的項目，重送不會重複新增。
     翻譯不由請求帶入，新增時由服務依辭典與目前的母語決定，與查詢辭典回應的將存的翻譯相同；原形與日文讀音也在新增時由服務決定。
     新增時 text 的大小寫由服務決定：辭典有這個文字本身的詞條時取詞條的寫法（一般單字小寫、專有名詞保留大寫），查不到時保留請求的寫法；回應的 text 可能與請求不同。
   x-inner-needs:
@@ -76,7 +76,7 @@ post:
       - name: vocabulary_entries
         access: write
       - name: example_sentences
-        access: delete
+        access: write
       - name: settings
         access: read
       - name: dictionary_entries
@@ -92,7 +92,7 @@ post:
           $ref: ../../components/schemas/VocabularyAddRequest.yaml
   responses:
     '200':
-      description: 已在單字庫，回傳更新後的項目
+      description: 已在單字庫，未更改，回傳既有的項目
       content:
         application/json:
           schema:

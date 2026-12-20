@@ -1,5 +1,6 @@
 package linguaflow.backend.drivers.modules.查詢解釋;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -18,8 +19,16 @@ import linguaflow.support.FakeClaudeApi;
 @ScenarioScope
 public class AiExplanationDriver {
 
-    /** 一次請 AI 解釋送出的內容。 */
-    public record Request(String text, String sentence, String language, String nativeLanguage) {
+    /** 請 AI 解釋時附上的上下文：所屬字幕句與前後各一個字幕句（沒有時為 null）。 */
+    public record Context(String previousSentence, String subtitleSentence, String nextSentence) {
+    }
+
+    /** 一次請 AI 解釋送出的內容；網站單字庫依例句解釋時不帶上下文（context 為 null）。 */
+    public record Request(String text, String sentence, String language, String nativeLanguage, Context context) {
+
+        public Request(String text, String sentence, String language, String nativeLanguage) {
+            this(text, sentence, language, nativeLanguage, null);
+        }
     }
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -56,9 +65,23 @@ public class AiExplanationDriver {
     public ApiResponse request(Request request) {
         callsBeforeLastRequest = fakeClaude.calls().size();
         lastRequest = request;
-        lastResponse = api.post("/api/explanations", Map.of(
-                "text", request.text(), "sentence", request.sentence(),
-                "language", request.language(), "nativeLanguage", request.nativeLanguage()));
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("text", request.text());
+        body.put("sentence", request.sentence());
+        body.put("language", request.language());
+        body.put("nativeLanguage", request.nativeLanguage());
+        if (request.context() != null) {
+            Map<String, Object> context = new LinkedHashMap<>();
+            if (request.context().previousSentence() != null) {
+                context.put("previousSentence", request.context().previousSentence());
+            }
+            context.put("subtitleSentence", request.context().subtitleSentence());
+            if (request.context().nextSentence() != null) {
+                context.put("nextSentence", request.context().nextSentence());
+            }
+            body.put("context", context);
+        }
+        lastResponse = api.post("/api/explanations", body);
         int expected = available ? 200 : 502;
         if (lastResponse.status() != expected) {
             throw new IllegalStateException("請 AI 解釋應回應 " + expected + "，實際 " + lastResponse.status()

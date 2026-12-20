@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { DeleteDialog, type DeleteState } from '../components/DeleteDialog'
+import type { VocabularyType } from 'core'
+import { DeleteDialog } from '../components/DeleteDialog'
 import { LanguagePrompt } from '../components/LanguagePrompt'
 import { VocabularySection } from '../components/VocabularySection'
+import { VocabularyTabs } from '../components/VocabularyTabs'
 import {
   vocabularyApi,
   type ListConditions,
@@ -9,14 +11,22 @@ import {
   type VocabularyPage as Page,
 } from '../../adapter/api/vocabularyApi'
 import type { Settings } from '../../adapter/api/settingsApi'
+import { useEntryExplanation } from '../hooks/useEntryExplanation'
 import { languageName } from '../languages'
 import { vocabularyStrings as text } from '../strings'
+import { useWebsite, useWebsiteView } from '../Website'
+import { readUrl, writeUrl } from './vocabularyUrl'
+import shared from '../styles/shared.module.css'
 import styles from './VocabularyPage.module.css'
-
-type Type = 'word' | 'phrase'
 
 interface SectionState {
   readonly page: Page
+  /** 目前的內容是否依篩選或搜尋取得；取得新的內容前沿用原本的。 */
+  readonly filtered: boolean
+  /** 內容是否已依目前的條件取得；條件改變時只有沒有選取的分頁改為還沒取得。 */
+  readonly loaded: boolean
+  /** 最近一次要列出的頁次，失敗時以它重試。 */
+  readonly requestedPage: number
   readonly busy: boolean
   readonly error: string | null
 }
@@ -24,11 +34,29 @@ interface SectionState {
 const EMPTY_PAGE: Page = { items: [], total: 0, page: 1, pageSize: 50 }
 const EMPTY_SECTION: SectionState = {
   page: EMPTY_PAGE,
+  filtered: false,
+  loaded: false,
+  requestedPage: 1,
   busy: false,
   error: null,
 }
 const NO_CONDITIONS: ListConditions = { status: '', search: '' }
 const SEARCH_DEBOUNCE_MS = 300
+
+function hasConditions(conditions: ListConditions): boolean {
+  return conditions.status !== '' || conditions.search !== ''
+}
+
+function loadedSection(page: Page, using: ListConditions): SectionState {
+  return {
+    page,
+    filtered: hasConditions(using),
+    loaded: true,
+    requestedPage: page.page,
+    busy: false,
+    error: null,
+  }
+}
 
 type Phase =
   | { readonly kind: 'loading' }
@@ -38,20 +66,45 @@ type Phase =
 export function VocabularyPage() {
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' })
   const [attempt, setAttempt] = useState(0)
-  const [sections, setSections] = useState<Record<Type, SectionState>>({
+  const [sections, setSections] = useState<
+    Record<VocabularyType, SectionState>
+  >({
     word: EMPTY_SECTION,
     phrase: EMPTY_SECTION,
   })
-  const [conditions, setConditions] = useState<ListConditions>(NO_CONDITIONS)
-  const [searchText, setSearchText] = useState('')
+  const initial = useRef(readUrl()).current
+  const website = useWebsite(initial.tab)
+  const { tab, explanation, confirmation } = useWebsiteView(website)
+  const [conditions, setConditions] = useState<ListConditions>(
+    initial.conditions,
+  )
+  const [searchText, setSearchText] = useState(initial.conditions.search)
   const [explainId, setExplainId] = useState<number | null>(null)
   const [announcement, setAnnouncement] = useState('')
-  const conditionsRef = useRef<ListConditions>(NO_CONDITIONS)
-  const sequence = useRef<Record<Type, number>>({ word: 0, phrase: 0 })
+  const conditionsRef = useRef<ListConditions>(initial.conditions)
+  /** 第一次載入要列出的頁次；載入完成前改變條件時回到第 1 頁。 */
+  const firstPages = useRef<Record<VocabularyType, number>>(initial.pages)
+  const loaded = useRef(false)
+  const sequence = useRef<Record<VocabularyType, number>>({
+    word: 0,
+    phrase: 0,
+  })
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
+  const settings = phase.kind === 'ready' ? phase.settings : null
+  const entryExplanation = useEntryExplanation(
+    website,
+    settings?.nativeLanguage ?? null,
+  )
+
+  /** 收起展開中的解釋。 */
+  const collapse = () => {
+    setExplainId(null)
+    entryExplanation.close()
+  }
+
   function patchSection(
-    type: Type,
+    type: VocabularyType,
     change: (current: SectionState) => SectionState,
   ) {
     setSections((current) => ({ ...current, [type]: change(current[type]) }))
@@ -59,13 +112,20 @@ export function VocabularyPage() {
 
   /** 重新列出某個區塊的一頁；較早送出的要求較晚回來時捨棄，該頁沒有項目且不是第一頁時退到前一頁。 */
   async function fetchSection(
-    type: Type,
+    type: VocabularyType,
     pageNumber: number,
     using: ListConditions,
   ): Promise<void> {
     sequence.current[type] += 1
     const mine = sequence.current[type]
-    patchSection(type, (current) => ({ ...current, busy: true, error: null }))
+    patchSection(type, (current) => ({
+      ...current,
+      // 失敗後重新取得時顯示載入中，不留舊的列表
+      loaded: current.loaded && current.error === null,
+      requestedPage: pageNumber,
+      busy: true,
+      error: null,
+    }))
     const reply = await vocabularyApi.page(type, pageNumber, using)
     if (mine !== sequence.current[type]) {
       return
@@ -82,8 +142,15 @@ export function VocabularyPage() {
       await fetchSection(type, pageNumber - 1, using)
       return
     }
-    patchSection(type, () => ({ page: reply.value, busy: false, error: null }))
+    patchSection(type, () => loadedSection(reply.value, using))
   }
+
+  useEffect(() => {
+    writeUrl(tab, conditions, {
+      word: sections.word.page.page,
+      phrase: sections.phrase.page.page,
+    })
+  }, [tab, conditions, sections.word.page.page, sections.phrase.page.page])
 
   useEffect(() => {
     let active = true
@@ -97,9 +164,10 @@ export function VocabularyPage() {
         return
       }
       if (settings.value.learningLanguage !== null) {
+        const using = conditionsRef.current
         const [words, phrases] = await Promise.all([
-          vocabularyApi.page('word', 1, NO_CONDITIONS),
-          vocabularyApi.page('phrase', 1, NO_CONDITIONS),
+          vocabularyApi.page('word', firstPages.current.word, using),
+          vocabularyApi.page('phrase', firstPages.current.phrase, using),
         ])
         if (!active) {
           return
@@ -113,10 +181,11 @@ export function VocabularyPage() {
           return
         }
         setSections({
-          word: { page: words.value, busy: false, error: null },
-          phrase: { page: phrases.value, busy: false, error: null },
+          word: loadedSection(words.value, using),
+          phrase: loadedSection(phrases.value, using),
         })
       }
+      loaded.current = true
       setPhase({ kind: 'ready', settings: settings.value })
     })()
     return () => {
@@ -132,6 +201,15 @@ export function VocabularyPage() {
   const applyConditions = (next: ListConditions) => {
     conditionsRef.current = next
     setConditions(next)
+    // 還沒載入完成（載入中或載入失敗）：用新的條件重新載入，較早的載入結果捨棄
+    if (!loaded.current) {
+      firstPages.current = { word: 1, phrase: 1 }
+      retry()
+      return
+    }
+    // 停止輸入後才執行的搜尋要看當下選取的分頁
+    const other = website.view().tab === 'word' ? 'phrase' : 'word'
+    patchSection(other, (current) => ({ ...current, loaded: false }))
     void fetchSection('word', 1, next)
     void fetchSection('phrase', 1, next)
   }
@@ -176,97 +254,77 @@ export function VocabularyPage() {
     }))
   }
 
+  /** 切換分頁：展開中的解釋收起，各分頁保留自己的頁次；用方向鍵切換時焦點跟著移到新的標籤。 */
+  const selectTab = (next: VocabularyType, focus: boolean) => {
+    website.showTab(next)
+    collapse()
+    if (focus) {
+      document.getElementById(`web-vocab-tab-${next}`)?.focus()
+    }
+  }
+
   const toggleExplain = (entry: VocabularyEntry) => {
-    setExplainId((current) => (current === entry.id ? null : entry.id))
-  }
-
-  const [pending, setPending] = useState<{
-    readonly entry: VocabularyEntry
-    readonly opener: HTMLButtonElement
-  } | null>(null)
-  const [deleteState, setDeleteState] = useState<DeleteState>({ kind: 'idle' })
-
-  const askDelete = (entry: VocabularyEntry, opener: HTMLButtonElement) => {
-    setDeleteState({ kind: 'idle' })
-    setPending({ entry, opener })
-  }
-
-  const cancelDelete = () => {
-    pending?.opener.focus()
-    setPending(null)
-  }
-
-  const confirmDelete = async () => {
-    if (pending === null) {
-      return
+    if (explainId === entry.id) {
+      collapse()
+    } else {
+      setExplainId(entry.id)
+      entryExplanation.open(entry)
     }
-    const { entry } = pending
-    setDeleteState({ kind: 'busy' })
-    const removed = await vocabularyApi.remove(entry.id)
-    if (removed.status !== 'ok') {
-      setDeleteState({ kind: 'failed', reason: removed.reason })
-      return
-    }
-    setPending(null)
-    setExplainId((current) => (current === entry.id ? null : current))
-    setAnnouncement(text.deleted(entry.text))
-    // 重新列出所在區塊目前的頁次：該筆與它的翻譯、例句已刪除，另一個區塊不動
-    await fetchSection(
-      entry.type,
-      sections[entry.type].page.page,
-      conditionsRef.current,
-    )
   }
 
-  const settings = phase.kind === 'ready' ? phase.settings : null
+  /** 刪除：使用者確認後才刪除；失敗時視窗維持開啟，按「重試」再刪除一次。 */
+  const removeEntry = async (
+    entry: VocabularyEntry,
+    opener: HTMLButtonElement,
+  ) => {
+    let confirmed = await website.askToConfirm(entry)
+    while (confirmed) {
+      const removed = await vocabularyApi.remove(entry.id)
+      if (removed.status === 'ok') {
+        website.closeConfirmation()
+        if (explainId === entry.id) {
+          collapse()
+        }
+        setAnnouncement(text.deleted(entry.text))
+        // 重新列出所在區塊目前的頁次：該筆與它的翻譯、例句已刪除，另一個區塊不動
+        await fetchSection(
+          entry.type,
+          sections[entry.type].page.page,
+          conditionsRef.current,
+        )
+        return
+      }
+      confirmed = await website.showDeleteFailure(entry, removed.reason)
+    }
+    opener.focus()
+  }
+
   const learning = settings?.learningLanguage ?? null
   const total = sections.word.page.total + sections.phrase.page.total
-  const filtered = conditions.status !== '' || conditions.search !== ''
+  // 沒有任何單字與片語：兩個分頁都不是依條件取得、都沒有項目，也沒有取得失敗
+  const libraryEmpty =
+    total === 0 &&
+    [sections.word, sections.phrase].every(
+      (section) => !section.filtered && section.error === null,
+    )
   return (
     <main className={styles.page} data-testid="web-vocab-page">
       <div className={styles.header}>
-        <h1 className={styles.title}>{text.pageTitle}</h1>
+        <h1 className={styles.title} data-testid="web-page-title">
+          {text.pageTitle}
+        </h1>
         {learning !== null && (
-          <span className={styles.muted}>
+          <p className={styles.language} data-testid="web-header-language">
             {text.learningLanguage}
             <span data-testid="web-vocab-current-language">
               {languageName(learning)}
             </span>
-          </span>
+          </p>
         )}
       </div>
-      {phase.kind === 'loading' && (
-        <p data-testid="web-vocab-loading">{text.loading}</p>
-      )}
-      {phase.kind === 'failed' && (
-        <div className={styles.error}>
-          <div data-testid="web-vocab-load-error">{text.loadErrorTitle}</div>
-          <div data-testid="web-vocab-load-error-detail">{phase.reason}</div>
-          <button
-            type="button"
-            className={styles.button}
-            data-testid="web-vocab-load-retry"
-            aria-label={text.loadRetryName}
-            onClick={retry}
-          >
-            {text.loadRetry}
-          </button>
-        </div>
-      )}
-      {phase.kind === 'ready' && learning === null && (
-        <LanguagePrompt
-          title={text.noLearningTitle}
-          detail={text.noLearningDetail}
-          linkLabel={text.openSettings}
-          titleTestId="web-vocab-no-learning"
-          linkTestId="web-vocab-open-settings"
-          mutedClassName={styles.muted}
-        />
-      )}
-      {phase.kind === 'ready' && learning !== null && (
-        <div className={styles.controls}>
+      {(phase.kind !== 'ready' || learning !== null) && (
+        <div className={`${shared.row} ${styles.controls}`}>
           <select
-            className={styles.control}
             data-testid="web-vocab-filter-status"
             aria-label={text.filterName}
             value={conditions.status}
@@ -283,7 +341,6 @@ export function VocabularyPage() {
           </select>
           <input
             type="search"
-            className={styles.control}
             data-testid="web-vocab-search"
             aria-label={text.searchName}
             placeholder={text.searchName}
@@ -297,67 +354,113 @@ export function VocabularyPage() {
           />
         </div>
       )}
-      {phase.kind === 'ready' &&
-        learning !== null &&
-        total === 0 &&
-        !filtered && (
-          <div>
-            <div data-testid="web-vocab-empty">{text.emptyTitle}</div>
-            <p className={styles.muted}>{text.emptyDetail}</p>
-          </div>
-        )}
-      {phase.kind === 'ready' &&
-        learning !== null &&
-        total === 0 &&
-        filtered && (
-          <div>
-            <div data-testid="web-vocab-no-match">{text.noMatch}</div>
-            <button
-              type="button"
-              className={styles.button}
-              data-testid="web-vocab-clear"
-              onClick={clearConditions}
+      {phase.kind === 'loading' && (
+        <div className={`${shared.box} ${shared.state} ${styles.block}`}>
+          <p role="status" data-testid="web-vocab-loading">
+            {text.loading}
+          </p>
+        </div>
+      )}
+      {phase.kind === 'failed' && (
+        <div
+          className={`${shared.box} ${shared.state} ${styles.block} ${styles.failed}`}
+        >
+          <div role="alert">
+            <div
+              className={shared.stateTitle}
+              data-testid="web-vocab-load-error"
             >
-              {text.clear}
-            </button>
+              {text.loadErrorTitle}
+            </div>
+            <span
+              className={shared.stateDetail}
+              data-testid="web-vocab-load-error-detail"
+            >
+              {phase.reason}
+            </span>
           </div>
-        )}
-      {phase.kind === 'ready' && learning !== null && total > 0 && (
+          <button
+            type="button"
+            data-testid="web-vocab-load-retry"
+            aria-label={text.loadRetryName}
+            onClick={retry}
+          >
+            {text.loadRetry}
+          </button>
+        </div>
+      )}
+      {phase.kind === 'ready' && learning === null && (
+        <LanguagePrompt
+          prompt={website.showChooseLanguagePrompt('vocabulary')}
+          testIds={{
+            title: 'web-vocab-no-learning',
+            detail: 'web-vocab-no-learning-detail',
+            link: 'web-vocab-open-settings',
+          }}
+          layout="page"
+        />
+      )}
+      {phase.kind === 'ready' && learning !== null && libraryEmpty && (
+        <div className={`${shared.box} ${styles.block} ${styles.empty}`}>
+          <div className={styles.emptyTitle} data-testid="web-vocab-empty">
+            {text.emptyTitle}
+          </div>
+          <p data-testid="web-vocab-empty-detail">{text.emptyDetail}</p>
+        </div>
+      )}
+      {phase.kind === 'ready' && learning !== null && !libraryEmpty && (
         <>
+          <VocabularyTabs
+            selected={tab}
+            tabs={website.showTabCounts(
+              sections.word.page.total,
+              sections.phrase.page.total,
+            )}
+            onSelect={selectTab}
+          />
           {(['word', 'phrase'] as const).map((type) => (
             <VocabularySection
               key={type}
+              website={website}
               type={type}
+              selected={tab === type}
+              filtered={sections[type].filtered}
+              onClear={clearConditions}
               page={sections[type].page}
+              loaded={sections[type].loaded}
               busy={sections[type].busy}
               error={sections[type].error}
               language={learning}
-              nativeLanguage={settings?.nativeLanguage ?? null}
-              explainId={explainId}
+              explanation={
+                explainId !== null && explanation !== null
+                  ? { entryId: explainId, area: explanation }
+                  : null
+              }
               onPage={(pageNumber) =>
                 void fetchSection(type, pageNumber, conditionsRef.current)
               }
               onRetryPage={() =>
                 void fetchSection(
                   type,
-                  sections[type].page.page,
+                  sections[type].requestedPage,
                   conditionsRef.current,
                 )
               }
               onToggleExplain={toggleExplain}
-              onDelete={askDelete}
+              onRetryLookUp={entryExplanation.retryLookUp}
+              onAskAi={entryExplanation.askAi}
+              onDelete={(entry, opener) => void removeEntry(entry, opener)}
               onChanged={replaceEntry}
               announce={setAnnouncement}
             />
           ))}
         </>
       )}
-      {pending !== null && (
+      {confirmation !== null && (
         <DeleteDialog
-          entryText={pending.entry.text}
-          state={deleteState}
-          onConfirm={() => void confirmDelete()}
-          onCancel={cancelDelete}
+          confirmation={confirmation}
+          onConfirm={() => website.answer(true)}
+          onCancel={() => website.answer(false)}
         />
       )}
       <p

@@ -3,7 +3,7 @@ get:
     - 學習時間
   summary: 取得期間的學習時間
   operationId: getStudyTimeSummary
-  description: 取得當前學習語言在指定起訖當地日期（含首尾）的學習時間；其他語言的紀錄不列出。
+  description: 取得當前學習語言在指定起訖當地日期（含首尾）的學習時間，與不受起訖日期影響的全部紀錄總和；其他語言的紀錄不列出也不計入。
   x-inner-needs:
     data:
       - name: study_time_records
@@ -28,7 +28,7 @@ get:
         format: date
   responses:
     '200':
-      description: 期間的學習時間
+      description: 期間的學習時間與全部紀錄的總和
       content:
         application/json:
           schema:

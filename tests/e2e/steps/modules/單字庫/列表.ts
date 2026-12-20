@@ -2,8 +2,8 @@ import { createBdd, type DataTable } from 'playwright-bdd'
 import {
   assertItem,
   assertNotice,
-  assertSection,
-  assertSectionCount,
+  assertTab,
+  assertTabCount,
   assertVocabularyList,
   filterByStatus,
   openVocabularyPage,
@@ -38,16 +38,16 @@ Then('單字庫列出下列項目：', async ({ world }, dataTable: DataTable) =
 })
 
 Then(
-  '單字庫的 {string} 區塊列出下列項目：',
-  async ({ world }, 區塊: string, dataTable: DataTable) => {
-    await assertSection(world, 區塊, dataTable.hashes())
+  '單字庫的 {string} 分頁列出下列項目：',
+  async ({ world }, 分頁: string, dataTable: DataTable) => {
+    await assertTab(world, 分頁, dataTable.hashes())
   },
 )
 
 Then(
-  '單字庫的 {string} 區塊顯示共 {int} 筆、第 {int} 頁',
-  async ({ world }, 區塊: string, 筆數: number, 頁次: number) => {
-    await assertSectionCount(world, 區塊, 筆數, 頁次)
+  '單字庫的 {string} 分頁顯示共 {int} 筆、第 {int} 頁',
+  async ({ world }, 分頁: string, 筆數: number, 頁次: number) => {
+    await assertTabCount(world, 分頁, 筆數, 頁次)
   },
 )
 

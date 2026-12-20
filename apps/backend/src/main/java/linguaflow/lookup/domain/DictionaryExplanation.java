@@ -29,6 +29,22 @@ public record DictionaryExplanation(Result result, String lemma, List<Dictionary
         return entries.stream().map(DictionaryEntry::phonetic).filter(p -> p != null && !p.isBlank()).findFirst();
     }
 
+    /** 第一項解釋的意思；沒有可存的意思時為 null。 */
+    public String getFirstMeaning() {
+        return translationToSave().orElse(null);
+    }
+
+    /** 第一項解釋所屬詞條的讀音；沒有時為 null。 */
+    public String getReading() {
+        return entries.stream().map(DictionaryEntry::reading).filter(r -> r != null && !r.isBlank()).findFirst()
+                .orElse(null);
+    }
+
+    /** 第一項解釋所屬詞條的寫法；沒有解釋時為 null。 */
+    public String getHeadword() {
+        return entries.stream().findFirst().map(DictionaryEntry::headword).orElse(null);
+    }
+
     /** 加入單字庫時將存的翻譯；沒有可存的意思時為空。 */
     public Optional<String> translationToSave() {
         return entries.stream().findFirst().flatMap(entry -> TranslationExcerpt.of(entry.definition()));

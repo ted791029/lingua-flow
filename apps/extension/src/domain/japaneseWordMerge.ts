@@ -1,4 +1,4 @@
-import type { TextSegment } from './textSegment'
+import { hasLetter, type TextSegment } from './textSegment'
 
 /** 日文分詞結果的一個詞素（kuromoji-ipadic 的詞性欄位）。 */
 export interface JapaneseToken {
@@ -51,7 +51,7 @@ export function mergeJapaneseTokens(
         index += 1
       }
     }
-    segments.push({ text, isWord: true })
+    segments.push({ text, isWord: hasLetter(text) })
   }
   return segments
 }

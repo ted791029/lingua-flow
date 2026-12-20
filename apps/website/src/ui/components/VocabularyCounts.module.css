@@ -1,32 +1,57 @@
-.error {
-  margin-top: var(--space-3, 12px);
-  color: var(--color-danger);
+.count {
+  margin: 0;
 }
 
-.errorTitle {
+.count dd {
+  margin: 0;
+}
+
+.total dt {
+  color: var(--color-ink-muted);
   font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
   font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
 }
 
-.button {
-  height: var(--control-height, 40px);
-  padding: 0 var(--space-3, 12px);
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-control, 3px);
-  background: transparent;
-  color: var(--color-ink);
-  font: inherit;
-  cursor: pointer;
+.total dd {
+  margin: var(--space-1) 0 var(--space-3);
+  font-family: var(--text-stat-font-family);
+  font-size: var(--text-stat-font-size);
+  font-weight: var(--text-stat-font-weight);
+  line-height: var(--text-stat-line-height);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.table {
-  border-collapse: collapse;
-  margin-top: var(--space-2, 8px);
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px dashed var(--color-line);
 }
 
-.table th,
-.table td {
-  padding: var(--space-2, 8px) var(--space-3, 12px);
-  border-bottom: 1px solid var(--color-border-control);
-  text-align: left;
+.row dd {
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.status {
+  display: inline-block;
+  padding: 0 0 var(--space-1);
+  border-bottom: 2px solid currentColor;
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+}
+
+.memorizing {
+  color: var(--color-memorizing);
+}
+
+.mastered {
+  color: var(--color-mastered);
 }

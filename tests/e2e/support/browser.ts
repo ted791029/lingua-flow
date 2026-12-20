@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium, type BrowserContext } from '@playwright/test'
 import { ROOT_DIR } from './env'
+import { NAVIGATION_TIMEOUT_MS } from './timeouts'
 
 const EXTENSION_DIR = join(
   ROOT_DIR,
@@ -35,6 +36,7 @@ export async function launchBrowserWithExtension(
       `--load-extension=${EXTENSION_DIR}`,
     ],
   })
+  context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS)
   return {
     context,
     userDataDir,

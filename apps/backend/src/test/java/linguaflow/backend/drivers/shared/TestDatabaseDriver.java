@@ -99,6 +99,23 @@ public class TestDatabaseDriver {
         }
     }
 
+    /** 刪除辭典資料表的所有內容，模擬辭典尚未匯入。 */
+    public void clearDictionary() {
+        jdbc.update("DELETE FROM " + dictSchema + ".dictionary_inflections");
+        jdbc.update("DELETE FROM " + dictSchema + ".dictionary_entries");
+    }
+
+    /** 在測試辭典另外新增一個詞條（不刪除原有的詞條），並確認恰好新增一筆。 */
+    public void addDictionaryEntry(String language, String headword, String definition) {
+        int added = jdbc.update(
+                "INSERT INTO " + dictSchema + ".dictionary_entries"
+                        + " (language, match_key, headword, reading, definition) VALUES (?, ?, ?, NULL, ?)",
+                language, MatchKey.of(headword).value(), headword, definition);
+        if (added != 1) {
+            throw new IllegalStateException("新增辭典詞條 " + headword + " 應恰好一筆，實際 " + added);
+        }
+    }
+
     /** 以新的資料庫連線讀 {@code settings} 唯一一列的母語；為空時回傳 null。 */
     public String freshNativeLanguage() {
         return freshSettingsColumn("native_language");
@@ -248,6 +265,21 @@ public class TestDatabaseDriver {
     /** 以新的資料庫連線加總某語言在起訖日期（含首尾）的 {@code duration_ms}。 */
     public long freshStudyTimeMs(String language, java.time.LocalDate from, java.time.LocalDate to) {
         return freshStudyTimeAggregate("COALESCE(SUM(duration_ms), 0)", language, from, to);
+    }
+
+    /** 以新的資料庫連線加總某語言的全部學習時間紀錄（不限日期，沒有列時為 0）。 */
+    public long freshStudyTimeTotalMs(String language) {
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(
+                        "SELECT COALESCE(SUM(duration_ms), 0) FROM " + userSchema + ".study_time_records WHERE language = ?")) {
+            statement.setString(1, language);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取總學習時數失敗", e);
+        }
     }
 
     /** 以新的資料庫連線讀某語言在起訖日期（含首尾）的學習時間紀錄列數。 */

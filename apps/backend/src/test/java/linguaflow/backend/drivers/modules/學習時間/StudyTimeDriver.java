@@ -29,7 +29,7 @@ public class StudyTimeDriver {
     private ApiResponse last;
     /** 這個 Example 送出過的紀錄：名稱 → 整筆內容（識別碼同一名稱固定）。 */
     private final Map<String, Map<String, Object>> submitted = new LinkedHashMap<>();
-    private int nextOffsetMinutes;
+    private int nextOffsetSeconds;
 
     public StudyTimeDriver(ApiDriver api) {
         this.api = api;
@@ -63,26 +63,53 @@ public class StudyTimeDriver {
             UUID id = name == null || name.isBlank()
                     ? UUID.randomUUID()
                     : UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8));
-            if (!"今天".equals(row.get("日期"))) {
-                throw new IllegalArgumentException("尚未支援的日期：" + row.get("日期"));
-            }
-            long minutes = Long.parseLong(row.get("時間").replace("分鐘", "").trim());
-            LocalDate today = LocalDate.now();
-            ZonedDateTime startedAt = ZonedDateTime.of(today, LocalTime.of(9, 0), ZoneId.systemDefault())
-                    .plusMinutes(nextOffsetMinutes);
-            nextOffsetMinutes += (int) minutes;
+            LocalDate day = switch (row.get("日期")) {
+                case "今天" -> LocalDate.now();
+                case "昨天" -> LocalDate.now().minusDays(1);
+                default -> throw new IllegalArgumentException("尚未支援的日期：" + row.get("日期"));
+            };
+            long durationMs = durationMs(row.get("時間"));
+            ZonedDateTime startedAt = ZonedDateTime.of(day, LocalTime.of(9, 0), ZoneId.systemDefault())
+                    .plusSeconds(nextOffsetSeconds);
+            nextOffsetSeconds += (int) Math.ceil(durationMs / 1000.0);
             Map<String, Object> record = new LinkedHashMap<>();
             record.put("id", id.toString());
             record.put("language", LanguageTags.of(row.get("語言")));
-            record.put("localDate", today.toString());
+            record.put("localDate", day.toString());
             record.put("startedAt", startedAt.toOffsetDateTime().toString());
-            record.put("durationMs", minutes * 60_000);
+            record.put("durationMs", durationMs);
             records.add(record);
             if (name != null && !name.isBlank()) {
                 submitted.put(name, record);
             }
         }
         last = api.post("/api/study-time/records", Map.of("records", records));
+    }
+
+    /** 「N 分鐘」或「N 秒」換算為毫秒。 */
+    public static long durationMs(String text) {
+        String trimmed = text.trim();
+        if (trimmed.endsWith("分鐘")) {
+            return Long.parseLong(trimmed.replace("分鐘", "").trim()) * 60_000;
+        }
+        if (trimmed.endsWith("秒")) {
+            return Long.parseLong(trimmed.replace("秒", "").trim()) * 1_000;
+        }
+        throw new IllegalArgumentException("尚未支援的時間：" + text);
+    }
+
+    /** 取最近一次查看的起訖日期，兩者都往前移動這個期間的天數，再查一次。 */
+    public void viewPrevious() {
+        if (from == null || to == null) {
+            throw new IllegalStateException("先前沒有查看過學習時間");
+        }
+        long days = java.time.temporal.ChronoUnit.DAYS.between(from, to) + 1;
+        from = from.minusDays(days);
+        to = to.minusDays(days);
+        Map<String, String> query = new LinkedHashMap<>();
+        query.put("from", from.toString());
+        query.put("to", to.toString());
+        last = api.get(ApiDriver.withQuery("/api/study-time", query));
     }
 
     /** 以名稱保存的同一個識別碼與完全相同的內容再送出一次，只有這一筆。 */

@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import linguaflow.lookup.application.LookUpDictionary;
-import linguaflow.lookup.application.LookUpDictionary.DictionaryLookup;
-import linguaflow.lookup.application.LookUpDictionary.Sense;
-import linguaflow.lookup.application.RequestAiExplanation;
+import linguaflow.lookup.application.ExplanationQuery;
+import linguaflow.lookup.application.ExplanationQuery.DictionaryLookup;
+import linguaflow.lookup.application.ExplanationQuery.Sense;
+import linguaflow.lookup.domain.ExplanationContext;
 
 @RestController
 class LookupController {
@@ -25,18 +25,20 @@ class LookupController {
         }
     }
 
-    record ExplanationRequest(String text, String sentence, String language, String nativeLanguage) {
+    record ContextRequest(String previousSentence, String subtitleSentence, String nextSentence) {
+    }
+
+    record ExplanationRequest(String text, String sentence, String language, String nativeLanguage,
+            ContextRequest context) {
     }
 
     record ExplanationResponse(String explanation) {
     }
 
-    private final LookUpDictionary lookUpDictionary;
-    private final RequestAiExplanation requestAiExplanation;
+    private final ExplanationQuery explanationQuery;
 
-    LookupController(LookUpDictionary lookUpDictionary, RequestAiExplanation requestAiExplanation) {
-        this.lookUpDictionary = lookUpDictionary;
-        this.requestAiExplanation = requestAiExplanation;
+    LookupController(ExplanationQuery explanationQuery) {
+        this.explanationQuery = explanationQuery;
     }
 
     @GetMapping("/api/dictionary")
@@ -48,12 +50,15 @@ class LookupController {
         if (text.isBlank() || !("word".equals(type) || "phrase".equals(type))) {
             throw new IllegalArgumentException("查詢辭典的內容不合格");
         }
-        return DictionaryLookupResponse.of(lookUpDictionary.lookUp(text, type, language, nativeLanguage));
+        return DictionaryLookupResponse.of(explanationQuery.lookUp(text, type, language, nativeLanguage));
     }
 
     @PostMapping("/api/explanations")
     ExplanationResponse explain(@RequestBody ExplanationRequest request) {
-        return new ExplanationResponse(requestAiExplanation.execute(request.text(), request.sentence(),
-                request.language(), request.nativeLanguage()));
+        ExplanationContext context = request.context() == null ? null
+                : new ExplanationContext(request.context().previousSentence(),
+                        request.context().subtitleSentence(), request.context().nextSentence());
+        return new ExplanationResponse(explanationQuery.askAi(request.text(), request.sentence(), context,
+                request.language(), request.nativeLanguage()).text());
     }
 }

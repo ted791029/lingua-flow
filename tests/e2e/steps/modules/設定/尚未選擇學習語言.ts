@@ -1,6 +1,6 @@
 import { createBdd } from 'playwright-bdd'
 import {
-  assertStatsNoLearning,
+  assertHomeNoLearning,
   assertVocabularyNoLearning,
   goToSettingsFromPrompt,
 } from '../../../drivers/modules/設定/NoLearningLanguageDriver'
@@ -20,8 +20,8 @@ Then(
 )
 
 Then(
-  '統計頁的學習時間與詞彙量都顯示 {string} 與前往設定的操作',
+  '首頁的學習時間與詞彙量都顯示 {string} 與前往設定的操作',
   async ({ world }, 提示: string) => {
-    await assertStatsNoLearning(world, 提示)
+    await assertHomeNoLearning(world, 提示)
   },
 )

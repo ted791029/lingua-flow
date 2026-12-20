@@ -19,12 +19,19 @@ interface BrowserTranslatorFactory {
   }): Promise<BrowserTranslator>
 }
 
+/** Chrome 的翻譯器只認得挪威文的 no，不認得 nb 與 nn。 */
+function translatorLanguage(tag: string): string {
+  return tag.replace(/^(nb|nn)(?=-|$)/i, 'no')
+}
+
+/** 語言模型還沒下載時，Chrome 要求使用者操作過頁面才能建立翻譯器，否則以這個錯誤拒絕（R-10）。 */
+const GESTURE_REQUIRED_ERROR = 'NotAllowedError'
+
+type Creation = BrowserTranslator | 'awaitingGesture' | null
+
 /** 以 Chrome 內建的 `Translator` 在瀏覽器內翻譯，並以「來源語言＋目標語言」為單位重用翻譯器。 */
 export class ChromeTranslator implements MachineTranslator {
-  private readonly translators = new Map<
-    string,
-    Promise<BrowserTranslator | null>
-  >()
+  private readonly translators = new Map<string, Promise<Creation>>()
 
   async translate(
     request: MachineTranslationRequest,
@@ -36,6 +43,9 @@ export class ChromeTranslator implements MachineTranslator {
     if (translator === null) {
       return { status: 'unavailable' }
     }
+    if (translator === 'awaitingGesture') {
+      return { status: 'awaitingGesture' }
+    }
     try {
       return {
         status: 'translated',
@@ -46,10 +56,32 @@ export class ChromeTranslator implements MachineTranslator {
     }
   }
 
+  /** 這組語言在這個瀏覽器是否可以翻譯：只查可用狀態，不建立翻譯器（不觸發語言模型下載）。 */
+  async canTranslate(
+    sourceLanguage: string,
+    targetLanguage: string,
+  ): Promise<boolean> {
+    const factory = (globalThis as { Translator?: BrowserTranslatorFactory })
+      .Translator
+    if (factory === undefined) {
+      return false
+    }
+    try {
+      return (
+        (await factory.availability({
+          sourceLanguage: translatorLanguage(sourceLanguage),
+          targetLanguage: translatorLanguage(targetLanguage),
+        })) !== 'unavailable'
+      )
+    } catch {
+      return false
+    }
+  }
+
   private translatorFor(
     sourceLanguage: string,
     targetLanguage: string,
-  ): Promise<BrowserTranslator | null> {
+  ): Promise<Creation> {
     const key = `${sourceLanguage}>${targetLanguage}`
     const cached = this.translators.get(key)
     if (cached !== undefined) {
@@ -57,7 +89,7 @@ export class ChromeTranslator implements MachineTranslator {
     }
     const created = this.createTranslator(sourceLanguage, targetLanguage).then(
       (translator) => {
-        if (translator === null) {
+        if (translator === null || translator === 'awaitingGesture') {
           this.translators.delete(key)
         }
         return translator
@@ -70,20 +102,26 @@ export class ChromeTranslator implements MachineTranslator {
   private async createTranslator(
     sourceLanguage: string,
     targetLanguage: string,
-  ): Promise<BrowserTranslator | null> {
+  ): Promise<Creation> {
     const factory = (globalThis as { Translator?: BrowserTranslatorFactory })
       .Translator
     if (factory === undefined) {
       return null
     }
     try {
-      const options = { sourceLanguage, targetLanguage }
+      const options = {
+        sourceLanguage: translatorLanguage(sourceLanguage),
+        targetLanguage: translatorLanguage(targetLanguage),
+      }
       if ((await factory.availability(options)) === 'unavailable') {
         return null
       }
       return await factory.create(options)
-    } catch {
-      return null
+    } catch (error) {
+      return error instanceof DOMException &&
+        error.name === GESTURE_REQUIRED_ERROR
+        ? 'awaitingGesture'
+        : null
     }
   }
 }

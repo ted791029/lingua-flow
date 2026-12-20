@@ -10,7 +10,7 @@ import linguaflow.settings.application.ChangeNativeLanguage;
 import linguaflow.settings.application.ChooseLearningLanguage;
 import linguaflow.settings.application.GetSettings;
 import linguaflow.settings.domain.Settings;
-import linguaflow.shared.domain.LanguageCode;
+import linguaflow.shared.domain.Language;
 
 @RestController
 @RequestMapping("/api/settings")
@@ -20,8 +20,8 @@ class SettingsController {
 
         static SettingsResponse of(Settings settings) {
             return new SettingsResponse(
-                    settings.nativeLanguage().map(LanguageCode::tag).orElse(null),
-                    settings.learningLanguage().map(LanguageCode::tag).orElse(null));
+                    settings.nativeLanguage().map(Language::tag).orElse(null),
+                    settings.learningLanguage().map(Language::tag).orElse(null));
         }
     }
 

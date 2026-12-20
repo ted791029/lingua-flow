@@ -16,7 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  * 串流讀取 kaikki.org 的中文維基詞典擷取檔（R-05）：只取 {@code lang_code} 為 {@code ja} 的詞條的詞性、解釋與讀音，
  * 依擷取檔的順序交出；沒有解釋但有轉址的詞條改用轉址目標的解釋。副檔名為 {@code .gz} 時以 gzip 解壓。
  */
-final class WiktionaryReader implements DictionaryReader {
+public final class WiktionaryReader implements DictionaryReader {
 
     private static final String JAPANESE = "ja";
 

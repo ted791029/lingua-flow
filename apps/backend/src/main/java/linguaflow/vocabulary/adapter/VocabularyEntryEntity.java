@@ -50,6 +50,10 @@ class VocabularyEntryEntity {
         String getOriginal() {
             return original;
         }
+
+        LocalDateTime getCreatedAt() {
+            return createdAt;
+        }
     }
 
     @Id

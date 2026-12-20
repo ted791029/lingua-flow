@@ -4,7 +4,7 @@ import org.springframework.stereotype.Repository;
 
 import linguaflow.settings.domain.Settings;
 import linguaflow.settings.domain.SettingsRepository;
-import linguaflow.shared.domain.LanguageCode;
+import linguaflow.shared.domain.Language;
 
 @Repository
 class JpaSettingsRepository implements SettingsRepository {
@@ -24,8 +24,8 @@ class JpaSettingsRepository implements SettingsRepository {
     @Override
     public void save(Settings settings) {
         SettingsEntity entity = singleRow();
-        entity.setNativeLanguage(settings.nativeLanguage().map(LanguageCode::tag).orElse(null));
-        entity.setLearningLanguage(settings.learningLanguage().map(LanguageCode::tag).orElse(null));
+        entity.setNativeLanguage(settings.nativeLanguage().map(Language::tag).orElse(null));
+        entity.setLearningLanguage(settings.learningLanguage().map(Language::tag).orElse(null));
         jpa.save(entity);
     }
 
@@ -34,7 +34,7 @@ class JpaSettingsRepository implements SettingsRepository {
                 .orElseThrow(() -> new IllegalStateException("settings 缺少唯一的一列（id = 1），遷移沒有執行"));
     }
 
-    private static LanguageCode toCode(String tag) {
-        return tag == null ? null : LanguageCode.of(tag);
+    private static Language toCode(String tag) {
+        return tag == null ? null : Language.of(tag);
     }
 }

@@ -8,6 +8,7 @@ import {
 } from '../../shared/VideoDriver'
 import type { World } from '../../shared/World'
 import { RELAY_PORT } from '../../../support/env'
+import { REACHABILITY_TIMEOUT_MS } from '../../../support/timeouts'
 
 /** 無法連線的失敗原因說明文字，來源：001/UI 契約「共用約定」。 */
 const UNREACHABLE_DETAIL =
@@ -106,16 +107,31 @@ interface DictionaryResponse {
   readonly senses: readonly { readonly definition: string }[]
 }
 
+/** 面板現在選取的內容：點選與拖曳時記在 world；滑鼠停在單字上開啟的面板沒有記，改讀面板上的選取內容。 */
+async function currentSelection(
+  world: World,
+  page: Page,
+): Promise<{ text: string; type: 'word' | 'phrase' }> {
+  const shown = (
+    (await page.getByTestId('ext-panel-selected').textContent()) ?? ''
+  ).trim()
+  const recorded = world.selection
+  if (recorded !== undefined && recorded.text === shown) {
+    return recorded
+  }
+  if (shown === '') {
+    throw new Error('還沒有點選或選取任何內容')
+  }
+  return { text: shown, type: shown.includes(' ') ? 'phrase' : 'word' }
+}
+
 /** 直接呼叫後端查詢辭典，帶面板的選取內容與類型、目前字幕語言與設定的母語。 */
 async function lookUp(world: World): Promise<{
   nativeLanguage: string | null
   response: DictionaryResponse | undefined
 }> {
-  const selection = world.selection
-  if (selection === undefined) {
-    throw new Error('還沒有點選或選取任何內容')
-  }
   const page = videoPageOf(world)
+  const selection = await currentSelection(world, page)
   const { nativeLanguage } = await api.settings()
   const { language } = await captionState(page)
   if (nativeLanguage === null) {
@@ -237,7 +253,7 @@ export async function assertPanelClosed(world: World): Promise<void> {
 async function relayReachable(): Promise<boolean> {
   try {
     await fetch(`http://127.0.0.1:${RELAY_PORT}/api/settings`, {
-      signal: AbortSignal.timeout(3_000),
+      signal: AbortSignal.timeout(REACHABILITY_TIMEOUT_MS),
     })
     return true
   } catch {

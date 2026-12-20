@@ -1,61 +1,61 @@
 .page {
-  max-width: 70rem;
+  width: 100%;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: var(--space-6, 24px) var(--space-4, 16px);
+  padding: var(--space-8) var(--space-6);
 }
 
+/* 頁首：左側頁面標題，右側學習語言標籤（DESIGN.md「頁首」） */
 .header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-3, 12px);
-  margin-bottom: var(--space-4, 16px);
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-8);
 }
 
 .title {
   margin: 0;
-  font-family: var(--text-page-title-font-family);
-  font-size: var(--text-page-title-font-size);
-  font-weight: var(--text-page-title-font-weight);
-  line-height: var(--text-page-title-line-height);
 }
 
-.muted {
-  color: var(--color-ink-muted);
-}
-
-.section {
-  margin-bottom: var(--space-6, 24px);
-}
-
-.sectionHeader {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3, 12px);
-}
-
-.sectionTitle {
+.language {
   margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  white-space: nowrap;
+}
+
+.controls {
+  margin: 0;
+}
+
+/* 佔住內容區的載入、失敗與空的單字庫 */
+.block {
+  margin-top: var(--space-6);
+}
+
+/* 第一次載入失敗：標題與說明相連，按鈕與它們相隔 8px */
+.block.failed button {
+  margin-top: 0;
+}
+
+.empty {
+  padding: 48px var(--space-4);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.emptyTitle {
+  color: var(--color-ink);
   font-family: var(--text-section-font-family);
   font-size: var(--text-section-font-size);
   font-weight: var(--text-section-font-weight);
-}
-
-.list {
-  margin: var(--space-2, 8px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.columns {
-  display: none;
-}
-
-.item {
-  display: grid;
-  gap: var(--space-2, 8px);
-  padding: var(--space-3, 12px) 0;
-  border-top: 1px solid var(--color-line);
 }
 
 .srOnly {
@@ -67,61 +67,21 @@
   white-space: nowrap;
 }
 
-.examples {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.status[data-status='memorizing'] {
-  color: var(--color-memorizing);
-}
-
-.status[data-status='mastered'] {
-  color: var(--color-mastered);
-}
-
-.error {
-  color: var(--color-danger);
-}
-
-.button {
-  height: var(--control-height, 40px);
-  padding: 0 var(--space-3, 12px);
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-control, 3px);
-  background: transparent;
-  color: var(--color-ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-@media (min-width: 720px) {
-  .columns,
-  .item {
-    display: grid;
-    grid-template-columns: 1fr 1fr 8rem 2fr;
-    gap: var(--space-3, 12px);
+@media (max-width: 720px) {
+  .page {
+    padding: var(--space-6) var(--space-4);
   }
 
-  .columns {
-    color: var(--color-ink-muted);
+  .header {
+    flex-direction: column;
   }
-}
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2, 8px);
-  margin-bottom: var(--space-4, 16px);
-}
+  .controls select {
+    flex: 1 1 40%;
+  }
 
-.control {
-  height: var(--control-height, 40px);
-  padding: 0 var(--space-2, 8px);
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-control, 3px);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: inherit;
+  /* 帶上 type：與 base.css 的搜尋框規則相比要優先 */
+  .controls input[type='search'] {
+    flex-basis: 100%;
+  }
 }

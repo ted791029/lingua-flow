@@ -2,7 +2,7 @@ spring:
   config:
     import: 'optional:file:../../.env[.properties]'
   datasource:
-    url: jdbc:mysql://127.0.0.1:${DB_PORT:3306}/?useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/?useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
   jpa:
@@ -20,10 +20,12 @@ spring:
       dict_schema: linguaflow_dict
 
 server:
-  address: 127.0.0.1
+  # 容器中改為 0.0.0.0（連接埠只發布在主機的 127.0.0.1，003/R-10）；一般使用維持只監聽本機
+  address: ${SERVER_ADDRESS:127.0.0.1}
   port: 8080
 
 linguaflow:
-  website-dir: ../website/dist
+  # 容器中由 WEBSITE_DIR 指向映像內的網站目錄（003/R-10）
+  website-dir: ${WEBSITE_DIR:../website/dist}
   # 插件的固定識別碼（由 apps/extension/wxt.config.ts 的 key 產生，R-16）
   extension-id: jcnbjdpaomgchkkejadgejdejkbpmmaf

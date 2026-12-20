@@ -9,6 +9,33 @@ services:
       - --collation-server=utf8mb4_bin
     volumes:
       - mysql-data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # 後端與網站（003/R-10）：等資料庫健康才啟動；連接埠只發布在本機，其他裝置連不進來
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    env_file: .env
+    environment:
+      # 容器內連資料庫用服務名稱與 MySQL 的容器連接埠（.env 的 DB_PORT 是發布在主機的連接埠）
+      DB_HOST: mysql
+      DB_PORT: '3306'
+    ports:
+      - '127.0.0.1:${BACKEND_PORT:-8080}:8080'
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   mysql-data:

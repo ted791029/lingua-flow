@@ -32,6 +32,7 @@ async function prepareService(setup: ServiceSetup = {}): Promise<void> {
   await control.resetClaude()
   await control.setClaudeMode('success')
   await control.startService()
+  await control.setServiceDelay(0)
   if (setup.native !== false) {
     await putOk('/api/settings/native-language', {
       nativeLanguage: DEFAULT_NATIVE_LANGUAGE,

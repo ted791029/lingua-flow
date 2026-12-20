@@ -1,29 +1,37 @@
 import { useEffect, useRef, useState } from 'react'
+import { otherStatus } from 'core'
 import {
   vocabularyApi,
   type VocabularyEntry,
 } from '../../adapter/api/vocabularyApi'
 import { vocabularyStrings as text } from '../strings'
-import { ExplanationView, type AiState } from './ExplanationView'
+import type { ExplanationArea, Website } from '../Website'
+import { EntryExplanation } from './EntryExplanation'
 import { TranslationEditor } from './TranslationEditor'
+import shared from '../styles/shared.module.css'
 import styles from './VocabularyRow.module.css'
 
 /** 單字庫的一筆（UI-06）：原文、翻譯（可修改）、狀態（可切換）、例句、刪除與查看解釋。 */
 export function VocabularyRow({
+  website,
   entry,
   language,
-  nativeLanguage,
-  explainOpen,
+  explanation,
   onToggleExplain,
+  onRetryLookUp,
+  onAskAi,
   onDelete,
   onChanged,
   announce,
 }: {
+  readonly website: Website
   readonly entry: VocabularyEntry
   readonly language: string
-  readonly nativeLanguage: string | null
-  readonly explainOpen: boolean
+  /** 展開中的解釋區；沒有展開時為 null。 */
+  readonly explanation: ExplanationArea | null
   readonly onToggleExplain: (entry: VocabularyEntry) => void
+  readonly onRetryLookUp: () => void
+  readonly onAskAi: (sentence: string) => void
   readonly onDelete: (entry: VocabularyEntry, button: HTMLButtonElement) => void
   readonly onChanged: (entry: VocabularyEntry) => void
   readonly announce: (message: string) => void
@@ -36,8 +44,6 @@ export function VocabularyRow({
     kind: 'idle',
   })
   const [editing, setEditing] = useState(false)
-  const [ai, setAi] = useState<AiState>({ kind: 'idle' })
-  const aiSeq = useRef(0)
   const editButton = useRef<HTMLButtonElement>(null)
   const refocus = useRef(false)
 
@@ -48,19 +54,8 @@ export function VocabularyRow({
     }
   }, [editing])
 
-  // 解釋區收起時，進行中與已有的 AI 解釋一併捨棄
-  const [wasOpen, setWasOpen] = useState(explainOpen)
-  if (wasOpen !== explainOpen) {
-    setWasOpen(explainOpen)
-    if (!explainOpen) {
-      setAi({ kind: 'idle' })
-    }
-  }
-  useEffect(() => {
-    aiSeq.current += 1
-  }, [explainOpen])
-
-  const other = entry.status === 'memorizing' ? 'mastered' : 'memorizing'
+  const explainOpen = explanation !== null
+  const other = otherStatus(entry.status)
   const switchStatus = async () => {
     setToggle({ kind: 'busy' })
     const reply = await vocabularyApi.setStatus(entry.id, other)
@@ -89,41 +84,27 @@ export function VocabularyRow({
     return null
   }
 
-  const requestAi = async (sentence: string) => {
-    if (nativeLanguage === null) {
-      return
-    }
-    aiSeq.current += 1
-    const seq = aiSeq.current
-    setAi({ kind: 'loading', sentence })
-    const reply = await vocabularyApi.explain(
-      entry.text,
-      sentence,
-      language,
-      nativeLanguage,
-    )
-    if (seq !== aiSeq.current) {
-      return
-    }
-    setAi(
-      reply.status === 'ok'
-        ? { kind: 'ready', sentence, explanation: reply.value.explanation }
-        : { kind: 'failed', sentence },
-    )
-  }
-
   const hasTranslation = entry.translation !== null && entry.translation !== ''
+  const failure =
+    toggle.kind === 'failed'
+      ? website.showFailure(text.itemFailed, toggle.reason)
+      : null
   return (
     <li className={styles.item} data-testid="web-vocab-item">
       <div>
         <span className={styles.srOnly}>{text.cellNames.text}</span>
-        <span data-testid="web-vocab-text" lang={language}>
+        <h2
+          className={styles.word}
+          data-testid="web-vocab-text"
+          lang={language}
+        >
           {entry.text}
-        </span>
+        </h2>
       </div>
-      <div>
+      <div className={styles.translationCell}>
         <span className={styles.srOnly}>{text.cellNames.translation}</span>
         <span
+          className={styles.translation}
           data-testid="web-vocab-translation"
           lang={entry.translationLanguage ?? ''}
         >
@@ -131,6 +112,7 @@ export function VocabularyRow({
         </span>
         {editing ? (
           <TranslationEditor
+            website={website}
             entryText={entry.text}
             initial={entry.translation ?? ''}
             onSave={saveTranslation}
@@ -143,11 +125,10 @@ export function VocabularyRow({
             }}
           />
         ) : (
-          <div>
+          <div className={styles.edit}>
             <button
               ref={editButton}
               type="button"
-              className={styles.button}
               data-testid="web-vocab-translation-edit"
               aria-label={
                 hasTranslation
@@ -171,7 +152,7 @@ export function VocabularyRow({
           {text.status[entry.status]}
         </span>
       </div>
-      <div>
+      <div className={styles.exampleCell}>
         <span className={styles.srOnly}>{text.cellNames.examples}</span>
         <ul className={styles.examples}>
           {entry.examples.map((example) => (
@@ -179,34 +160,34 @@ export function VocabularyRow({
               <span data-testid="web-example-original" lang={language}>
                 {example.original}
               </span>
-              {explainOpen && nativeLanguage !== null && (
-                <button
-                  type="button"
-                  className={styles.button}
-                  data-testid="web-explain-ai-request"
-                  aria-label={text.aiRequestName(example.original)}
-                  onClick={() => void requestAi(example.original)}
-                >
-                  {text.aiRequest}
-                </button>
+              {explanation?.canAskAi === true && (
+                <div className={styles.askAi}>
+                  <button
+                    type="button"
+                    data-testid="web-explain-ai-request"
+                    aria-label={text.aiRequestName(example.original)}
+                    disabled={explanation.ai.kind === 'loading'}
+                    onClick={() => onAskAi(example.original)}
+                  >
+                    {text.aiRequest}
+                  </button>
+                </div>
               )}
             </li>
           ))}
         </ul>
-        <div className={styles.actions}>
+        <div className={`${shared.row} ${styles.actions}`}>
           <button
             type="button"
-            className={styles.button}
             data-testid="web-vocab-toggle-status"
             aria-label={text.toggleName(entry.text, text.status[other])}
             disabled={toggle.kind === 'busy'}
             onClick={() => void switchStatus()}
           >
-            {text.toggle[other]}
+            {toggle.kind === 'busy' ? text.saving : text.toggle[other]}
           </button>
           <button
             type="button"
-            className={styles.button}
             data-testid="web-vocab-explain"
             aria-expanded={explainOpen}
             onClick={() => onToggleExplain(entry)}
@@ -215,37 +196,53 @@ export function VocabularyRow({
           </button>
           <button
             type="button"
-            className={styles.button}
+            className={shared.dangerText}
             data-testid="web-vocab-delete"
             aria-label={text.deleteName(entry.text)}
+            disabled={toggle.kind === 'busy'}
             onClick={(event) => onDelete(entry, event.currentTarget)}
           >
             {text.delete}
           </button>
         </div>
-        {toggle.kind === 'failed' && (
-          <div className={styles.error}>
-            <div data-testid="web-vocab-item-error">{text.itemFailed}</div>
-            <div data-testid="web-vocab-item-error-detail">{toggle.reason}</div>
-            <button
-              type="button"
-              className={styles.button}
-              data-testid="web-vocab-item-retry"
-              aria-label={text.itemRetryName}
-              onClick={() => void switchStatus()}
-            >
-              {text.itemRetry}
-            </button>
-          </div>
-        )}
       </div>
-      {explainOpen && (
-        <ExplanationView
-          entry={entry}
-          nativeLanguage={nativeLanguage}
-          ai={ai}
-          onRetryAi={(sentence) => void requestAi(sentence)}
-        />
+      {failure !== null && (
+        <div className={styles.full}>
+          <div className={shared.error} role="alert">
+            <div
+              className={shared.errorTitle}
+              data-testid="web-vocab-item-error"
+            >
+              {failure.title}
+            </div>
+            <div
+              className={shared.errorDetail}
+              data-testid="web-vocab-item-error-detail"
+            >
+              {failure.detail}
+            </div>
+            <div className={shared.row}>
+              <button
+                type="button"
+                data-testid="web-vocab-item-retry"
+                aria-label={text.itemRetryName}
+                onClick={() => void switchStatus()}
+              >
+                {text.itemRetry}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {explanation !== null && (
+        <div className={styles.full}>
+          <EntryExplanation
+            entry={entry}
+            explanation={explanation}
+            onRetryLookUp={onRetryLookUp}
+            onRetryAi={onAskAi}
+          />
+        </div>
       )}
     </li>
   )

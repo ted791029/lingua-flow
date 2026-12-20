@@ -1,0 +1,28 @@
+# 建置後端 image 時排除的內容（003/R-10）；.env 含資料庫密碼與 Claude 金鑰，不得進入 image
+.env
+.env.*
+!.env.example
+.git
+node_modules
+**/node_modules
+target
+**/target
+dist
+**/dist
+.output
+**/.output
+.wxt
+**/.wxt
+coverage
+playwright-report
+blob-report
+test-results
+**/test-results
+**/.features-gen
+specs
+.claude
+# 前端測試只需要 package.json，npm ci 的 workspace 才完整
+tests/e2e/*
+!tests/e2e/package.json
+tests/tools
+tests/test-data

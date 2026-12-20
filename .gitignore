@@ -13,6 +13,7 @@ build/
 
 # 測試報告
 test-results/
+.ui-capture/
 playwright-report/
 blob-report/
 coverage/

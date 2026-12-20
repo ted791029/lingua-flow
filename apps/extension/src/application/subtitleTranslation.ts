@@ -8,6 +8,7 @@ const CACHE_LIMIT = 2000
 export type TranslationOutcome =
   | { readonly status: 'translated'; readonly text: string }
   | { readonly status: 'pending' }
+  | { readonly status: 'awaitingGesture' }
   | { readonly status: 'unavailable' }
   | { readonly status: 'failed' }
 
@@ -19,6 +20,8 @@ export class SubtitleTranslation {
   private readonly cache = new Map<string, string>()
   private readonly failed = new Set<string>()
   private readonly unavailablePairs = new Set<string>()
+  /** 要等使用者在頁面上操作後才能開始翻譯的語言對（R-10）。 */
+  private readonly awaitingPairs = new Set<string>()
   private generation = 0
   private readonly listeners = new Set<() => void>()
 
@@ -45,7 +48,17 @@ export class SubtitleTranslation {
     if (this.failed.has(key)) {
       return { status: 'failed' }
     }
+    if (this.awaitingPairs.has(pair)) {
+      return { status: 'awaitingGesture' }
+    }
     return { status: 'pending' }
+  }
+
+  /** 使用者在頁面上操作了：等待中的語言對可以再試，回傳原本有沒有在等待。 */
+  userActed(): boolean {
+    const wasAwaiting = this.awaitingPairs.size > 0
+    this.awaitingPairs.clear()
+    return wasAwaiting
   }
 
   /** 依目前句排程：目前句先翻，再翻後面的句子；上一次排程還沒開始的工作捨棄。 */
@@ -92,6 +105,14 @@ export class SubtitleTranslation {
           this.notify()
           return
         }
+        if (result.status === 'awaitingGesture') {
+          if (generation === this.generation) {
+            this.awaitingPairs.add(pair)
+            this.notify()
+          }
+          return
+        }
+        this.awaitingPairs.delete(pair)
         this.remember(key, result.text)
       } catch {
         this.failed.add(key)

@@ -3,10 +3,18 @@ import { join } from 'node:path'
 import type { BrowserContext, Page, Route } from '@playwright/test'
 import { E2E_DIR } from './env'
 
+/** 自動產生字幕中每個字的出現時間：相對於事件開始時間的毫秒數（對應 `segs[].tOffsetMs`，003/R-01）。 */
+export interface FakeCaptionWord {
+  readonly offsetMs: number
+  readonly text: string
+}
+
 export interface FakeCaptionEvent {
   readonly startMs: number
   readonly durationMs: number
   readonly text: string
+  /** 有值時事件的每個字各是一個 `segs` 項目並帶 `tOffsetMs`（自動產生字幕）；沒有時整段只有一個 `segs`（人工字幕）。 */
+  readonly words?: readonly FakeCaptionWord[]
 }
 
 export interface FakeVideo {
@@ -121,7 +129,13 @@ function captionBody(events: readonly FakeCaptionEvent[]): string {
     events: events.map((event) => ({
       tStartMs: event.startMs,
       dDurationMs: event.durationMs,
-      segs: [{ utf8: event.text }],
+      segs:
+        event.words === undefined
+          ? [{ utf8: event.text }]
+          : event.words.map((word) => ({
+              utf8: word.text,
+              tOffsetMs: word.offsetMs,
+            })),
     })),
   })
 }
@@ -131,10 +145,16 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${video.title} - YouTube</title></head>
 <body>
+<style>
+  .ytp-chrome-bottom { transition: opacity .1s; }
+  .ytp-autohide .ytp-chrome-bottom { opacity: 0; pointer-events: none; }
+  .ytp-right-controls { position: absolute; right: 12px; top: 0; height: 48px; display: flex; align-items: center; gap: 4px; }
+  .ytp-right-controls .ytp-button { width: 36px; height: 36px; border: 0; background: #444; color: #fff; border-radius: 4px; }
+</style>
 <div id="movie_player" class="html5-video-player" tabindex="-1" style="position:relative;width:960px;height:540px;background:#000">
   <video class="html5-main-video" src="/fake-media/${video.id}.wav" muted playsinline style="width:100%;height:100%"></video>
   <div class="ytp-caption-window-container" style="position:absolute;left:0;right:0;bottom:60px;min-height:28px;text-align:center;color:#fff;font-size:20px"><span class="ytp-caption-segment"></span></div>
-  <div class="ytp-chrome-bottom" style="position:absolute;left:0;right:0;bottom:0;height:48px"><div class="ytp-right-controls"></div></div>
+  <div class="ytp-chrome-bottom" style="position:absolute;left:0;right:0;bottom:0;height:48px"><div class="ytp-right-controls"><button class="ytp-subtitles-button ytp-button" aria-label="Subtitles">CC</button><button class="ytp-settings-button ytp-button" aria-label="Settings">S</button><button class="ytp-size-button ytp-button" aria-label="Theater mode">T</button><button class="ytp-fullscreen-button ytp-button" aria-label="Full screen">F</button></div></div>
 </div>
 <script>
 (() => {
@@ -186,6 +206,26 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   }
   setInterval(renderOriginalCaption, 100)
 
+  // 與真實 YouTube 相同：點擊播放器（影片與字幕區，不含控制列）就切換播放與暫停（003/R-03）
+  player.addEventListener('click', (event) => {
+    if (event.target.closest && event.target.closest('.ytp-chrome-bottom')) return
+    if (media.paused) {
+      void media.play()
+    } else {
+      media.pause()
+    }
+  })
+
+  // 控制列自動隱藏：滑鼠在播放器上移動後，3 秒沒有再移動就隱藏，移動時再出現（003/R-05）；
+  // 滑鼠從未移到播放器上時不隱藏，讓沒有操作滑鼠的情境不受計時影響
+  let hideTimer
+  function showControls() {
+    player.classList.remove('ytp-autohide')
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => player.classList.add('ytp-autohide'), 3000)
+  }
+  player.addEventListener('mousemove', showControls)
+
   // YouTube 的鍵盤快捷鍵 k：播放中則暫停，暫停中則播放
   document.addEventListener('keydown', (event) => {
     if (event.key === 'k') {
@@ -235,6 +275,11 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
     setAudioTrack(languageCode, isAutoDubbed) {
       state.audioId = languageCode + '.4'
       state.isAutoDubbed = !!isAutoDubbed
+    },
+    setControlsHidden(hidden) {
+      clearTimeout(hideTimer)
+      player.classList.toggle('ytp-autohide', hidden)
+      if (!hidden) hideTimer = setTimeout(() => player.classList.add('ytp-autohide'), 3000)
     },
     setAdShowing(showing) {
       player.classList.toggle('ad-showing', showing)
@@ -354,6 +399,17 @@ export class FakeYoutube {
       },
       [languageCode, isAutoDubbed] as const,
     )
+  }
+
+  /** 立即隱藏或顯示控制列（YouTube 的自動隱藏）；顯示後 3 秒沒有滑鼠移動又會隱藏。 */
+  setControlsHidden(page: Page, hidden: boolean): Promise<void> {
+    return page.evaluate((value) => {
+      ;(
+        window as unknown as {
+          __fakeYoutube: { setControlsHidden(v: boolean): void }
+        }
+      ).__fakeYoutube.setControlsHidden(value)
+    }, hidden)
   }
 
   setAdShowing(page: Page, showing: boolean): Promise<void> {

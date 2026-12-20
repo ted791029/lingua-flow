@@ -3,11 +3,15 @@ put:
     - 單字庫
   summary: 切換狀態
   operationId: setVocabularyStatus
-  description: 把一筆單字庫項目改為指定的狀態並回傳更改後的項目；已經是該狀態時同樣回應成功。
+  description: >-
+    把一筆單字庫項目改為指定的狀態並回傳更改後的項目；已經是該狀態時同樣回應成功。
+    插件的解釋面板切換時帶入這次的顯示句與字幕是否為自動翻譯，由服務決定是否把它存為例句；網站切換時不帶。
   x-inner-needs:
     data:
       - name: vocabulary_entries
         access: write
+      - name: example_sentences
+        access: delete
     files: []
   parameters:
     - $ref: ../../components/parameters/entryId.yaml
@@ -19,9 +23,17 @@ put:
           type: object
           required:
             - status
+          dependentRequired:
+            example:
+              - autoTranslated
           properties:
             status:
               $ref: ../../components/schemas/VocabularyStatus.yaml
+            example:
+              $ref: ../../components/schemas/NewExampleSentence.yaml
+            autoTranslated:
+              type: boolean
+              description: example 所在的字幕是否為 YouTube 自動翻譯的字幕；沒有帶 example 時不使用
   responses:
     '200':
       description: 更改後的項目

@@ -1,0 +1,126 @@
+import { AiExplanation, DictionaryExplanation } from '../domain/explanation'
+import type { ExplanationContext } from '../domain/ExplanationContext'
+import { Language } from '../domain/Language'
+import type { Selection } from '../domain/selection'
+import type { AiExplainer } from './port/AiExplainer'
+import type { DictionaryLookup } from './port/DictionaryLookup'
+import type { ExplanationDisplay } from './port/ExplanationDisplay'
+import type { MachineTranslator } from './port/MachineTranslator'
+
+export interface ExplanationQueryPorts {
+  readonly dictionary: DictionaryLookup
+  readonly translator: MachineTranslator
+  readonly aiExplainer: AiExplainer
+}
+
+/** 查詢的結果：有辭典的解釋（含沒有收錄）、字幕語言與母語相同而不查詢，或失敗與已改選其他內容。 */
+export type LookUpOutcome =
+  | { readonly kind: 'explained'; readonly explanation: DictionaryExplanation }
+  | { readonly kind: 'skipped' }
+  | { readonly kind: 'failed' }
+
+/**
+ * 解釋面板的查詢（UI-03）：以選取的內容查母語辭典，沒有可用的辭典或沒有收錄時改以機器翻譯代替並標示；
+ * 使用者按下才請 AI 解釋。目前選取的內容改變時，`isCurrent` 回傳 false，先前的結果就不再更新畫面。
+ */
+export class ExplanationQuery {
+  constructor(private readonly ports: ExplanationQueryPorts) {}
+
+  /**
+   * 查詢辭典並顯示結果；機器翻譯在回傳後才完成。已設定母語時一律提供請 AI 解釋；
+   * 字幕語言與母語相同時不查詢、不顯示機器翻譯（S21）。
+   */
+  async lookUp(
+    selection: Selection,
+    nativeLanguage: string,
+    display: ExplanationDisplay,
+    isCurrent: () => boolean,
+  ): Promise<LookUpOutcome> {
+    display.showAskAi()
+    if (
+      new Language(selection.language).isSameAs(new Language(nativeLanguage))
+    ) {
+      return { kind: 'skipped' }
+    }
+    display.showLoading('dictionary')
+    const outcome = await this.ports.dictionary.lookUp({
+      text: selection.text,
+      type: selection.type,
+      language: selection.language,
+      nativeLanguage,
+    })
+    if (!isCurrent()) {
+      return { kind: 'failed' }
+    }
+    if (outcome.status !== 'ok') {
+      display.showLookUpFailure(
+        outcome.status,
+        outcome.status === 'error' ? outcome.message : undefined,
+      )
+      return { kind: 'failed' }
+    }
+    const explanation = new DictionaryExplanation(outcome.value)
+    if (outcome.value.result === 'found') {
+      display.showDictionaryExplanation(explanation)
+      const baseForm = explanation.getHeadword()
+      if (baseForm !== null) {
+        display.showBaseForm(baseForm)
+      }
+      return { kind: 'explained', explanation }
+    }
+    display.showNotInDictionary(explanation)
+    void this.translate(selection, nativeLanguage, display, isCurrent)
+    return { kind: 'explained', explanation }
+  }
+
+  /** 沒有辭典解釋時以機器翻譯代替。 */
+  private async translate(
+    selection: Selection,
+    nativeLanguage: string,
+    display: ExplanationDisplay,
+    isCurrent: () => boolean,
+  ): Promise<void> {
+    display.showLoading('translation')
+    const translation = await this.ports.translator
+      .translate({
+        text: selection.text,
+        sourceLanguage: selection.language,
+        targetLanguage: nativeLanguage,
+      })
+      .catch(() => ({ status: 'unavailable' as const }))
+    if (!isCurrent()) {
+      return
+    }
+    if (translation.status === 'translated') {
+      display.showMachineTranslation(translation.text)
+    } else {
+      display.showUntranslatable()
+    }
+  }
+
+  /** 使用者按下「請 AI 解釋」或「重試」：送出一次，先顯示載入中，結果或失敗再更新；已顯示的辭典解釋與機器翻譯不動。 */
+  async askAi(
+    selection: Selection,
+    nativeLanguage: string,
+    display: ExplanationDisplay,
+    isCurrent: () => boolean,
+    context?: ExplanationContext,
+  ): Promise<void> {
+    display.showLoading('ai')
+    const outcome = await this.ports.aiExplainer.explain({
+      text: selection.text,
+      sentence: selection.sentence,
+      language: selection.language,
+      nativeLanguage,
+      ...(context === undefined ? {} : { context }),
+    })
+    if (!isCurrent()) {
+      return
+    }
+    if (outcome.status === 'ok') {
+      display.showAiExplanation(new AiExplanation(outcome.value.explanation))
+    } else {
+      display.showAiFailure()
+    }
+  }
+}

@@ -3,7 +3,7 @@ import type {
   PlayerState,
   SubtitleSource,
 } from '../../application/port/SubtitleSource'
-import type { CaptionSegment } from '../../domain/captionTrack'
+import type { CaptionSegmentData } from '../../domain/captionTrack'
 
 /** 頁面環境的腳本與內容腳本以 `window.postMessage` 傳遞，兩邊以這個標記辨識自己的訊息（R-08）。 */
 const CHANNEL = 'linguaflow-page'
@@ -32,8 +32,8 @@ export function postToContent(payload: Payload): void {
   window.postMessage({ channel: CHANNEL, ...payload }, window.location.origin)
 }
 
-function isSegment(value: unknown): value is CaptionSegment {
-  const segment = value as Partial<CaptionSegment> | null
+function isSegment(value: unknown): value is CaptionSegmentData {
+  const segment = value as Partial<CaptionSegmentData> | null
   return (
     typeof segment === 'object' &&
     segment !== null &&

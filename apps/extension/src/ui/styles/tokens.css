@@ -1,4 +1,4 @@
-/* 複製自 specs/truth/ui/tokens.css（由 ui-design 依 DESIGN.md 產生），請改 DESIGN.md 後重新轉出並再次複製 */
+/* 複製自 specs/truth/ui/tokens.css（由 ui-design 依 DESIGN.md 產生），請改 DESIGN.md 後重新轉出並再次複製；插件的字型家族名稱加上 `LinguaFlow ` 前綴（003/R-07，見 ui/fonts.ts），複製後只改這一項 */
 :root {
   --color-paper: oklch(0.95 0.025 85);
   --color-surface: oklch(0.985 0.012 85);
@@ -21,62 +21,62 @@
   --color-caption-memorizing: oklch(0.8 0.15 55);
   --color-caption-mastered: oklch(0.83 0.15 155);
   --text-page-title-font-family:
-    'Courier Prime', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    monospace;
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
   --text-page-title-font-size: 1.5rem;
   --text-page-title-font-weight: 700;
   --text-page-title-line-height: 1.3;
   --text-section-font-family:
-    'Courier Prime', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    monospace;
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
   --text-section-font-size: 1.125rem;
   --text-section-font-weight: 700;
   --text-section-line-height: 1.4;
   --text-body-font-family:
-    'Source Sans 3', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    sans-serif;
+    'LinguaFlow Source Sans 3', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', sans-serif;
   --text-body-font-size: 1rem;
   --text-body-font-weight: 400;
   --text-body-line-height: 1.6;
   --text-label-font-family:
-    'Courier Prime', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    monospace;
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
   --text-label-font-size: 0.875rem;
   --text-label-font-weight: 700;
   --text-label-line-height: 1.4;
   --text-stat-font-family:
-    'Courier Prime', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    monospace;
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
   --text-stat-font-size: 2rem;
   --text-stat-font-weight: 700;
   --text-stat-line-height: 1.1;
   --text-caption-original-font-family:
-    'Source Sans 3', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    sans-serif;
+    'LinguaFlow Source Sans 3', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', sans-serif;
   --text-caption-original-font-size: clamp(18px, 2.6cqi, 36px);
   --text-caption-original-font-weight: 600;
   --text-caption-original-line-height: 1.35;
   --text-caption-translation-font-family:
-    'Source Sans 3', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    sans-serif;
+    'LinguaFlow Source Sans 3', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', sans-serif;
   --text-caption-translation-font-size: clamp(15px, 2cqi, 28px);
   --text-caption-translation-font-weight: 400;
   --text-caption-translation-line-height: 1.4;
   --text-panel-term-font-family:
-    'Courier Prime', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    monospace;
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
   --text-panel-term-font-size: 20px;
   --text-panel-term-font-weight: 700;
   --text-panel-term-line-height: 1.3;
   --text-panel-body-font-family:
-    'Source Sans 3', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    sans-serif;
+    'LinguaFlow Source Sans 3', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', sans-serif;
   --text-panel-body-font-size: 15px;
   --text-panel-body-font-weight: 400;
   --text-panel-body-line-height: 1.55;
   --text-panel-label-font-family:
-    'Courier Prime', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
-    monospace;
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
   --text-panel-label-font-size: 13px;
   --text-panel-label-font-weight: 700;
   --text-panel-label-line-height: 1.4;
@@ -87,6 +87,7 @@
   --space-6: 24px;
   --space-8: 32px;
   --page-max: 960px;
+  --sidebar-width: 220px;
   --stripe-red: 6px;
   --stripe-yellow: 4px;
   --panel-width: 360px;

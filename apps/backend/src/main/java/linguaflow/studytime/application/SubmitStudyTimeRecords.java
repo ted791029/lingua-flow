@@ -9,7 +9,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import linguaflow.shared.domain.LanguageCode;
+import linguaflow.shared.domain.Language;
 import linguaflow.studytime.domain.StudyTimeRecord;
 import linguaflow.studytime.domain.StudyTimeRecordRepository;
 
@@ -52,7 +52,7 @@ public class SubmitStudyTimeRecords {
     private boolean accept(Submission submission) {
         StudyTimeRecord record;
         try {
-            record = new StudyTimeRecord(submission.id(), LanguageCode.of(submission.language()), submission.localDate(),
+            record = new StudyTimeRecord(submission.id(), Language.of(submission.language()), submission.localDate(),
                     submission.startedAt(), submission.durationMs() == null ? 0 : submission.durationMs());
         } catch (IllegalArgumentException e) {
             return false;

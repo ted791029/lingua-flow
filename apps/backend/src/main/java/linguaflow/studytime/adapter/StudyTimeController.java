@@ -22,7 +22,8 @@ import linguaflow.studytime.application.SubmitStudyTimeRecords.Submission;
 @RequestMapping("/api/study-time")
 class StudyTimeController {
 
-    record StudyTimeResponse(String from, String to, String language, boolean hasRecords, long durationMs) {
+    record StudyTimeResponse(String from, String to, String language, boolean hasRecords, long durationMs,
+            long totalDurationMs) {
     }
 
     record RecordRequest(UUID id, String language, LocalDate localDate, OffsetDateTime startedAt, Long durationMs) {
@@ -67,6 +68,6 @@ class StudyTimeController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         StudyTime result = getStudyTime.execute(from, to);
         return new StudyTimeResponse(result.from().toString(), result.to().toString(), result.language(),
-                result.summary().hasRecords(), result.summary().durationMs());
+                result.summary().hasRecords(), result.summary().durationMs(), result.totalDurationMs());
     }
 }

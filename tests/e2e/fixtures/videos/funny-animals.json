@@ -1,0 +1,26 @@
+{
+  "id": "funny-animals",
+  "videoId": "funny-animals",
+  "title": "Funny Animals",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 6000,
+        "text": "Many young children really enjoy watching funny animal videos every single evening these days."
+      }
+    ]
+  }
+}

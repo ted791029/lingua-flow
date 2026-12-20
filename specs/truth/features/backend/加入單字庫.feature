@@ -55,67 +55,133 @@ Feature: 加入單字庫
         | 原文  | 翻譯 | 狀態   | 例句                         |
         | apple | 蘋果 | 已熟練 | I ate an apple this morning. |
 
-  Rule: 再次加入已存在的單字時，必須更新為選擇的狀態
+  Rule: 加入已在單字庫的內容時，狀態與例句都不能改變
 
-    Example: apple 已熟練時從另一句以記憶中再次加入 Apple
+    Example: apple 已熟練時從另一句以記憶中加入 Apple
       # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
       # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       And 在單字庫把 "apple" 切換為 "已熟練"
       When 以 "記憶中" 加入 "英文" 單字 "Apple"，例句 "Apple pie is great."
-      Then 插件取得的單字庫有下列內容：
-        | 文字  | 狀態   |
-        | Apple | 記憶中 |
+      Then 單字庫列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句                         |
+        | apple | 蘋果 | 已熟練 | I ate an apple this morning. |
 
   Rule: 同一學習語言中文字相同（不分大小寫）的單字只能有一筆
 
-    Example: 以記憶中加入 apple、切換為已熟練、再以記憶中加入 Apple 後查看單字庫
+    Example: 以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫
       # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
       # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
-      And 在單字庫把 "apple" 切換為 "已熟練"
-      And 以 "記憶中" 加入 "英文" 單字 "Apple"，例句 "Apple pie is great."
+      And 在解釋面板把 "Apple" 切換為 "已熟練"，例句 "Apple pie is great."
+      # 預設值：影片 "Morning Talk" 的英文字幕另有一句 "An apple a day keeps the doctor away."
+      And 在解釋面板把 "apple" 切換為 "記憶中"，例句 "An apple a day keeps the doctor away."
       When 查看單字庫
       # 預設值：例句依加入時間由舊到新，每句分行顯示；同一筆的第 2 句起，原文、翻譯與狀態欄留白
       Then 單字庫列出下列項目：
-        | 原文  | 翻譯 | 狀態   | 例句                         |
-        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
-        |       |      |        | Apple pie is great.          |
+        | 原文  | 翻譯 | 狀態   | 例句                                  |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning.          |
+        |       |      |        | An apple a day keeps the doctor away. |
 
-  Rule: 再次加入時必須多存一句例句
+  Rule: 已熟練切回記憶中時，必須多存一句這次的例句
 
-    Example: 以記憶中加入 apple、切換為已熟練、再以記憶中加入 Apple 後查看單字庫
+    Example: 以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫
       # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
       # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
-      And 在單字庫把 "apple" 切換為 "已熟練"
-      And 以 "記憶中" 加入 "英文" 單字 "Apple"，例句 "Apple pie is great."
+      And 在解釋面板把 "Apple" 切換為 "已熟練"，例句 "Apple pie is great."
+      # 預設值：影片 "Morning Talk" 的英文字幕另有一句 "An apple a day keeps the doctor away."
+      And 在解釋面板把 "apple" 切換為 "記憶中"，例句 "An apple a day keeps the doctor away."
       When 查看單字庫
       # 預設值：例句依加入時間由舊到新，每句分行顯示；同一筆的第 2 句起，原文、翻譯與狀態欄留白
       Then 單字庫列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句                                  |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning.          |
+        |       |      |        | An apple a day keeps the doctor away. |
+
+  Rule: 記憶中切換為已熟練時，不能多存例句
+
+    Example: 以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      And 在解釋面板把 "Apple" 切換為 "已熟練"，例句 "Apple pie is great."
+      # 預設值：影片 "Morning Talk" 的英文字幕另有一句 "An apple a day keeps the doctor away."
+      And 在解釋面板把 "apple" 切換為 "記憶中"，例句 "An apple a day keeps the doctor away."
+      When 查看單字庫
+      # 預設值：例句依加入時間由舊到新，每句分行顯示；同一筆的第 2 句起，原文、翻譯與狀態欄留白
+      Then 單字庫列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句                                  |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning.          |
+        |       |      |        | An apple a day keeps the doctor away. |
+
+  Rule: 自動翻譯的字幕上切換狀態時，不能多存例句
+
+    Example: apple 已熟練時在自動翻譯成英文的字幕上切換為記憶中
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 在單字庫把 "apple" 切換為 "已熟練"
+      # 預設值：這時看的是 YouTube 自動翻譯成英文的字幕，其中一句是 "She bought a green apple."
+      When 在自動翻譯字幕的解釋面板把 "apple" 切換為 "記憶中"，例句 "She bought a green apple."
+      Then 單字庫列出下列項目：
         | 原文  | 翻譯 | 狀態   | 例句                         |
         | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
-        |       |      |        | Apple pie is great.          |
+
+  Rule: 在網站切換狀態時，不能多存例句
+
+    Example: apple 已熟練時在單字庫切換為記憶中
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 在單字庫把 "apple" 切換為 "已熟練"
+      When 在單字庫把 "apple" 切換為 "記憶中"
+      Then 單字庫列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句                         |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
+
+  Rule: 加入時，不論選擇的狀態都必須存下這次的例句
+
+    Example: 以已熟練加入 store、以記憶中加入 practice 後查看單字庫
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And "英文" 辭典另外收錄下列詞條：
+        | 詞條     | 解釋 |
+        | store    | 商店 |
+        | practice | 練習 |
+      # 預設值：影片 "Store Story" 有英文人工字幕，YouTube 字幕已打開並選擇英文；前兩段字幕為 "Okay. So I went to the store, and I bought" 與 "some apples. They were cheap."，第三段是一整句 "So what I'm trying to say is that if you really want to learn a language, you have to practice every single day."
+      And 以 "已熟練" 加入 "英文" 單字 "store"，例句 "So I went to the store, and I bought some apples."
+      And 以 "記憶中" 加入 "英文" 單字 "practice"，例句 "you have to practice every single day."
+      When 查看單字庫
+      Then 單字庫列出下列項目：
+        | 原文     | 翻譯 | 狀態   | 例句                                              |
+        | practice | 練習 | 記憶中 | you have to practice every single day.            |
+        | store    | 商店 | 已熟練 | So I went to the store, and I bought some apples. |
 
   Rule: 加入的單字必須以將存的翻譯存進單字庫
 
-    Example: 以記憶中加入 apple、切換為已熟練、再以記憶中加入 Apple 後查看單字庫
+    Example: 以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫
       # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
       # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
-      And 在單字庫把 "apple" 切換為 "已熟練"
-      And 以 "記憶中" 加入 "英文" 單字 "Apple"，例句 "Apple pie is great."
+      And 在解釋面板把 "Apple" 切換為 "已熟練"，例句 "Apple pie is great."
+      # 預設值：影片 "Morning Talk" 的英文字幕另有一句 "An apple a day keeps the doctor away."
+      And 在解釋面板把 "apple" 切換為 "記憶中"，例句 "An apple a day keeps the doctor away."
       When 查看單字庫
       # 預設值：英文辭典中 "apple" 的第一個意思是「蘋果」
       # 預設值：例句依加入時間由舊到新，每句分行顯示；同一筆的第 2 句起，原文、翻譯與狀態欄留白
       Then 單字庫列出下列項目：
-        | 原文  | 翻譯 | 狀態   | 例句                         |
-        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
-        |       |      |        | Apple pie is great.          |
+        | 原文  | 翻譯 | 狀態   | 例句                                  |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning.          |
+        |       |      |        | An apple a day keeps the doctor away. |
 
   Rule: 辭典沒有收錄的內容加入時，翻譯必須留空
 
@@ -129,16 +195,17 @@ Feature: 加入單字庫
         | 原文             | 翻譯 | 狀態   | 例句                                 |
         | long story short |      | 記憶中 | So long story short, we stayed home. |
 
-  Rule: 再次加入時，單字的翻譯必須維持原本的內容
+  Rule: 切換狀態時，單字的翻譯必須維持原本的內容
 
-    Example: 把 apple 的翻譯改為 蘋果；蘋果樹 後從另一句再次加入 apple
+    Example: 把 apple 的翻譯改為 蘋果；蘋果樹 並切換為已熟練後，在解釋面板從另一句切換為記憶中
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
       # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
       And 把 "apple" 的翻譯改為 "蘋果；蘋果樹"
+      And 在單字庫把 "apple" 切換為 "已熟練"
       # 預設值：英文辭典中 "apple" 的第一個意思是「蘋果」
-      When 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "Apple pie is great."
+      When 在解釋面板把 "apple" 切換為 "記憶中"，例句 "Apple pie is great."
       Then 單字庫列出下列項目：
         | 原文  | 翻譯         | 狀態   | 例句                         |
         | apple | 蘋果；蘋果樹 | 記憶中 | I ate an apple this morning. |
@@ -194,27 +261,30 @@ Feature: 加入單字庫
 
   Rule: 原文完全相同的例句不能重複儲存
 
-    Example: 從同一句再次加入 apple
+    Example: 以已熟練加入 apple 後在解釋面板從同一句切換為記憶中
       # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
       # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
-      And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
-      When 以 "已熟練" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      And 以 "已熟練" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      When 在解釋面板把 "apple" 切換為 "記憶中"，例句 "I ate an apple this morning."
       Then 單字庫列出下列項目：
         | 原文  | 翻譯 | 狀態   | 例句                         |
-        | apple | 蘋果 | 已熟練 | I ate an apple this morning. |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
 
   Rule: 例句達到上限後再存新例句，必須刪除最舊的一句
 
-    Example: apple 已有 3 句例句時再從新的一句加入
+    Example: apple 已熟練且已有 3 句例句時在解釋面板從新的一句切換為記憶中
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
       # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
       # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
       Given 系統處於 "已有單字"
-      And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "Apple pie is great."
-      And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "An apple a day keeps the doctor away."
+      And 在單字庫把 "apple" 切換為 "已熟練"
+      And 在解釋面板把 "apple" 切換為 "記憶中"，例句 "Apple pie is great."
+      And 在單字庫把 "apple" 切換為 "已熟練"
+      And 在解釋面板把 "apple" 切換為 "記憶中"，例句 "An apple a day keeps the doctor away."
+      And 在單字庫把 "apple" 切換為 "已熟練"
       # 預設值：這時 "apple" 已有 3 句例句，最舊的是 "I ate an apple this morning."
-      When 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "She bought a green apple."
+      When 在解釋面板把 "apple" 切換為 "記憶中"，例句 "She bought a green apple."
       Then 單字庫列出下列項目：
         | 原文  | 翻譯 | 狀態   | 例句                                  |
         | apple | 蘋果 | 記憶中 | Apple pie is great.                   |
@@ -231,8 +301,7 @@ Feature: 加入單字庫
       When 以 "已熟練" 加入 "英文（英國）" 單字 "Apple"，例句 "Apple pie is great."
       Then 單字庫列出下列項目：
         | 原文  | 翻譯 | 狀態   | 例句                         |
-        | apple | 蘋果 | 已熟練 | I ate an apple this morning. |
-        |       |      |        | Apple pie is great.          |
+        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |
 
   Rule: 加入的單字必須以辭典詞條的大小寫存入單字庫
 

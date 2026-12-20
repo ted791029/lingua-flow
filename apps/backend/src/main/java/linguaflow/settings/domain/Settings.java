@@ -2,21 +2,21 @@ package linguaflow.settings.domain;
 
 import java.util.Optional;
 
-import linguaflow.shared.domain.LanguageCode;
+import linguaflow.shared.domain.Language;
 
 /** 使用者的設定：母語與當前學習語言，只有一份。學習語言只保存主語言子標籤。 */
-public final class Settings {
+public final class Settings implements LanguagePreference {
 
-    private LanguageCode nativeLanguage;
-    private LanguageCode learningLanguage;
+    private Language nativeLanguage;
+    private Language learningLanguage;
 
-    public Settings(LanguageCode nativeLanguage, LanguageCode learningLanguage) {
+    public Settings(Language nativeLanguage, Language learningLanguage) {
         this.nativeLanguage = nativeLanguage;
-        this.learningLanguage = learningLanguage == null ? null : LanguageCode.of(learningLanguage.primary());
+        this.learningLanguage = learningLanguage == null ? null : Language.of(learningLanguage.primary());
     }
 
     /** 更改母語；與當前學習語言是同一種語言時不改並回傳 false。 */
-    public boolean setNativeLanguage(LanguageCode language) {
+    public boolean setNativeLanguage(Language language) {
         if (learningLanguage != null && language.isSameAs(learningLanguage)) {
             return false;
         }
@@ -25,19 +25,49 @@ public final class Settings {
     }
 
     /** 選擇當前學習語言；與母語是同一種語言時不改並回傳 false。 */
-    public boolean chooseLearningLanguage(LanguageCode language) {
+    public boolean chooseLearningLanguage(Language language) {
         if (nativeLanguage != null && language.isSameAs(nativeLanguage)) {
             return false;
         }
-        learningLanguage = LanguageCode.of(language.primary());
+        learningLanguage = Language.of(language.primary());
         return true;
     }
 
-    public Optional<LanguageCode> nativeLanguage() {
+    @Override
+    public void apply() {
+        // 後端的設定寫入資料庫後立即生效
+    }
+
+    @Override
+    public boolean isLoaded() {
+        return true;
+    }
+
+    @Override
+    public boolean hasNativeLanguage() {
+        return nativeLanguage != null;
+    }
+
+    @Override
+    public boolean hasLearningLanguage() {
+        return learningLanguage != null;
+    }
+
+    @Override
+    public Optional<Language> getNativeLanguage() {
         return Optional.ofNullable(nativeLanguage);
     }
 
-    public Optional<LanguageCode> learningLanguage() {
+    @Override
+    public Optional<Language> getLearningLanguage() {
         return Optional.ofNullable(learningLanguage);
+    }
+
+    public Optional<Language> nativeLanguage() {
+        return getNativeLanguage();
+    }
+
+    public Optional<Language> learningLanguage() {
+        return getLearningLanguage();
     }
 }

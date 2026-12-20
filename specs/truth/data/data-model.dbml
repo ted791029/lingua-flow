@@ -11,8 +11,7 @@ Project linguaflow {
     | 交易 | 範圍 | 失敗處理 |
     |---|---|---|
     | 加入單字或片語 | 插入 vocabulary_entries（含 translation、translation_language）與 example_sentences | 整筆回滾；uk_vocabulary_entries_language_key 擋下同一語言的重複內容 |
-    | 再次加入 | 更新 vocabulary_entries（status）；插入 example_sentences；超出句數上限時刪除該項目最舊的 example_sentences | 整筆回滾，狀態與例句都維持原內容；uk_example_sentences_entry_original 擋下重複的例句 |
-    | 切換狀態 | 更新 vocabulary_entries（status） | 整筆回滾 |
+    | 切換狀態 | 更新 vocabulary_entries（status）；插入 example_sentences；超出句數上限時刪除該項目最舊的 example_sentences | 整筆回滾，狀態與例句都維持原內容；uk_example_sentences_entry_original 擋下重複的例句 |
     | 刪除單字庫項目 | 刪除 vocabulary_entries 列與它的 example_sentences | 整筆回滾，項目與例句都保留 |
     | 修改單字的翻譯 | 更新 vocabulary_entries（translation、translation_language） | 整筆回滾，翻譯維持原內容 |
     | 收下一批學習時間紀錄 | 插入多筆 study_time_records | 整批回滾；主鍵擋下已收下的紀錄 |

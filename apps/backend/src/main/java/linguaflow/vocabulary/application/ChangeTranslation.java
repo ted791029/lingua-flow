@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import linguaflow.settings.application.GetLanguages;
-import linguaflow.shared.domain.LanguageCode;
+import linguaflow.shared.domain.Language;
 import linguaflow.vocabulary.domain.VocabularyEntry;
 import linguaflow.vocabulary.domain.VocabularyEntryRepository;
 
@@ -26,8 +26,8 @@ public class ChangeTranslation {
     @Transactional
     public VocabularyEntry execute(long entryId, String translation) {
         VocabularyEntry entry = repository.findById(entryId).orElseThrow(() -> new EntryNotFoundException(entryId));
-        String nativeTag = getLanguages.execute().nativeLanguage().map(LanguageCode::tag).orElse(null);
-        if (!entry.changeTranslation(translation, nativeTag)) {
+        String nativeTag = getLanguages.execute().nativeLanguage().map(Language::tag).orElse(null);
+        if (!entry.editTranslation(translation, nativeTag)) {
             throw new BlankTranslationException();
         }
         return repository.save(entry);

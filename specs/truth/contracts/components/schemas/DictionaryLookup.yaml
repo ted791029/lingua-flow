@@ -13,7 +13,7 @@ properties:
       - found
       - not_found
       - no_dictionary
-    description: found 為有收錄、not_found 為辭典沒有收錄、no_dictionary 為沒有可用的母語辭典
+    description: found 為有收錄、not_found 為辭典沒有收錄、no_dictionary 為沒有可用的母語辭典（包括辭典尚未匯入）
   lemma:
     type:
       - string

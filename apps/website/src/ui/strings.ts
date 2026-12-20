@@ -39,14 +39,16 @@ export const settingsStrings = {
     `學習語言已改為${language}，其他語言的單字與學習時間會保留。重新整理影片頁後套用。`,
 } as const
 
-// 統計頁（001/UI-07）
+// 首頁（003/UI-05，原統計頁）
 export const statsStrings = {
-  pageTitle: '統計',
+  pageTitle: '首頁',
+  pageSubtitle: '目前學習語言累積的學習時間與詞彙量',
+  headerLanguage: (language: string) => `學習語言：${language}`,
+  headerNoLanguage: '尚未選擇學習語言',
   loading: '載入中…',
-  settingsLoadErrorTitle: '無法載入設定',
   loadRetry: '重試',
-  settingsRetryName: '重試載入設定',
   timeTitle: '學習時間',
+  totalLabel: '總學習時數',
   periodGroup: '期間種類',
   periods: { day: '每天', week: '每週', month: '每月' },
   prevNames: { day: '前一天', week: '前一週', month: '前一個月' },
@@ -65,7 +67,9 @@ export const statsStrings = {
   countTitle: '詞彙量',
   countErrorTitle: '無法載入詞彙量',
   countRetryName: '重試載入詞彙量',
-  columns: ['語言', '總數', '已熟練', '記憶中'],
+  countTotal: '總數',
+  countMemorizing: '記憶中',
+  countMastered: '已熟練',
 } as const
 
 // 單字庫頁（001/UI-06）
@@ -76,16 +80,19 @@ export const vocabularyStrings = {
   loadErrorTitle: '無法載入單字庫',
   loadRetry: '重試',
   loadRetryName: '重試載入單字庫',
-  noLearningTitle: '請先選擇學習語言',
   noLearningDetail:
     '單字庫只列出目前學習語言的單字。到設定頁選擇學習語言後，這裡就會列出它的單字。',
-  openSettings: '到設定頁',
   emptyTitle: '單字庫還沒有內容',
   emptyDetail:
     '在 YouTube 影片頁打開 LinguaFlow 插件，點字幕中的單字或選取片語，就能加入單字庫。',
   words: '單字',
   phrases: '片語',
-  sectionEmpty: { word: '這一區沒有單字', phrase: '這一區沒有片語' },
+  tabsName: '單字庫分頁',
+  sectionEmpty: { word: '還沒有單字', phrase: '還沒有片語' },
+  sectionEmptyDetail: {
+    word: '在 YouTube 影片頁打開 LinguaFlow 插件，點字幕中的單字，就能加入單字。',
+    phrase: '在字幕上拖曳選取相連的詞，就能加入片語。',
+  },
   listName: { word: '單字列表', phrase: '片語列表' },
   total: (total: number) => `共 ${total} 筆`,
   page: (page: number, pages: number) => `第 ${page} 頁，共 ${pages} 頁`,
@@ -111,7 +118,7 @@ export const vocabularyStrings = {
   filterName: '狀態',
   filterOptions: { all: '全部狀態', memorizing: '記憶中', mastered: '已熟練' },
   searchName: '搜尋單字或片語',
-  noMatch: '沒有符合的單字',
+  noMatch: { word: '沒有符合的單字', phrase: '沒有符合的片語' },
   clear: '清除條件',
   paginationName: { word: '單字分頁', phrase: '片語分頁' },
   prevName: { word: '單字上一頁', phrase: '片語上一頁' },
@@ -147,7 +154,10 @@ export const vocabularyStrings = {
   dictionaryTitle: '辭典解釋',
   lemma: '原形：',
   dictionaryMissing: '辭典沒有收錄',
-  translateHint: '可以選一句例句請 AI 解釋。',
+  translating: '正在翻譯…',
+  translationLabel: '機器翻譯，僅供參考',
+  untranslatable: '無法翻譯這個內容',
+  untranslatableDetail: '可以選一句例句請 AI 解釋。',
   lookupFailed: '查詢失敗',
   lookupRetryName: '重試查詢',
   noNativeTitle: '請先設定母語',
@@ -161,4 +171,14 @@ export const vocabularyStrings = {
   aiFailed: 'AI 解釋失敗',
   aiFailedDetail: 'AI 沒有回應或暫時無法使用，請按「重試」再試一次。',
   aiRetryName: '重試 AI 解釋',
+} as const
+
+// 網站版面與側邊選單（003/UI-04）
+export const navStrings = {
+  brand: 'LinguaFlow',
+  navName: '主要導覽',
+  home: '首頁',
+  vocabulary: '單字庫',
+  settings: '設定',
+  titleSuffix: '｜LinguaFlow',
 } as const

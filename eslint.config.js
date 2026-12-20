@@ -30,7 +30,16 @@ const layerImports = (patterns, message) => ({
 })
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/.output/**', '**/.wxt/**'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '**/.output/**',
+      '**/.wxt/**',
+      '**/build/**',
+      '**/coverage/**',
+      '**/*.min.js',
+    ],
+  },
   ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
 

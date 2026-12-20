@@ -56,7 +56,7 @@ test('加入或切換狀態到標色更新的時間', async ({ world }) => {
     'memorizing',
   )
   const toggled = await mark('mastered', () =>
-    page.getByTestId('ext-panel-toggle-status').click(),
+    page.getByTestId('ext-panel-add-mastered').click(),
   )
   report('SC-005 加入到標色更新 (ms)', {
     value: Math.round(added),

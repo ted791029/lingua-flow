@@ -60,6 +60,7 @@ function explanationFor(body: string): string {
 export class FakeClaudeApi {
   private server: Server | undefined
   private mode: ClaudeMode = 'success'
+  private delayMs = 0
   private received: ClaudeCall[] = []
   private readonly pending = new Set<ServerResponse>()
 
@@ -87,6 +88,11 @@ export class FakeClaudeApi {
     this.mode = mode
   }
 
+  /** 之後每次正常回覆前先等這麼久（毫秒）。 */
+  setDelay(ms: number): void {
+    this.delayMs = ms
+  }
+
   calls(): readonly ClaudeCall[] {
     return this.received
   }
@@ -94,6 +100,7 @@ export class FakeClaudeApi {
   reset(): void {
     this.releasePending()
     this.mode = 'success'
+    this.delayMs = 0
     this.received = []
   }
 
@@ -119,7 +126,10 @@ export class FakeClaudeApi {
       return
     }
     if (this.mode === 'error') {
-      response.writeHead(500, { 'content-type': 'application/json' })
+      response.writeHead(500, {
+        'content-type': 'application/json',
+        connection: 'close',
+      })
       response.end(
         JSON.stringify({
           type: 'error',
@@ -128,7 +138,17 @@ export class FakeClaudeApi {
       )
       return
     }
-    response.writeHead(200, { 'content-type': 'application/json' })
+    if (this.delayMs > 0) {
+      // 延遲的回覆照常送出：重置時砍掉連線，後端連線池下一次重用到壞連線，下一個測試的第一次呼叫就會失敗
+      await new Promise((resolve) => setTimeout(resolve, this.delayMs))
+      if (response.destroyed) {
+        return
+      }
+    }
+    response.writeHead(200, {
+      'content-type': 'application/json',
+      connection: 'close',
+    })
     response.end(
       JSON.stringify({
         id: 'msg_fake',

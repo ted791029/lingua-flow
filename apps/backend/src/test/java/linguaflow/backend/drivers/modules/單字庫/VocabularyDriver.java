@@ -29,7 +29,7 @@ public class VocabularyDriver {
     public record Conditions(String status, String search) {
     }
 
-    /** 最近一次查看單字庫某區塊某一頁：區塊的 type 與頁次。 */
+    /** 最近一次查看單字庫某分頁某一頁：分頁的 type 與頁次。 */
     public record PageView(String type, int page) {
     }
 
@@ -71,17 +71,26 @@ public class VocabularyDriver {
         return api.put("/api/vocabulary/" + entryId + "/status", Map.of("status", statusValue(狀態)));
     }
 
+    /** 在解釋面板切換單字庫項目的狀態：不論切換方向都帶這次的顯示句與是否為自動翻譯的字幕，是否存為例句由服務決定。 */
+    public ApiResponse switchStatus(long entryId, String 狀態, String 句子, boolean autoTranslated) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("status", statusValue(狀態));
+        body.put("example", Map.of("original", 句子));
+        body.put("autoTranslated", autoTranslated);
+        return api.put("/api/vocabulary/" + entryId + "/status", body);
+    }
+
     /** 刪除單字庫項目（DELETE /api/vocabulary/{id}）。 */
     public ApiResponse delete(long entryId) {
         return api.delete("/api/vocabulary/" + entryId);
     }
 
-    /** 單字庫列表一個區塊的第一頁（GET /api/vocabulary，帶保存的查詢條件）。 */
+    /** 單字庫列表一個分頁的第一頁（GET /api/vocabulary，帶保存的查詢條件）。 */
     public ApiResponse list(String type) {
         return page(type, 1);
     }
 
-    /** 單字庫列表一個區塊的某一頁（GET /api/vocabulary，帶保存的查詢條件）。 */
+    /** 單字庫列表一個分頁的某一頁（GET /api/vocabulary，帶保存的查詢條件）。 */
     public ApiResponse page(String type, int page) {
         Map<String, String> query = new LinkedHashMap<>();
         query.put("type", type);
@@ -164,7 +173,7 @@ public class VocabularyDriver {
         return lastAll;
     }
 
-    /** 業務狀態名稱換成請求的 status 值（依 VocabularyStatus）。 */
+    /** 業務狀態名稱換成請求的 status 值（依 MasteryStatus）。 */
     public static String statusValue(String 狀態) {
         return switch (狀態) {
             case "記憶中" -> "memorizing";

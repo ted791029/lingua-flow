@@ -1,19 +1,12 @@
 import { primaryLanguage } from '../domain/captionTrack'
-import type { TextSegment } from '../domain/textSegment'
+import { segmentByIntl, type TextSegment } from '../domain/textSegment'
+
+export { segmentByIntl }
 
 /** 選取的範圍：第一個與最後一個詞在片段清單中的位置（含）。 */
 export interface WordRange {
   readonly first: number
   readonly last: number
-}
-
-/** 非日文以 `Intl.Segmenter` 的單字粒度切詞（R-12）。 */
-export function segmentByIntl(text: string, language: string): TextSegment[] {
-  const segmenter = new Intl.Segmenter(language, { granularity: 'word' })
-  return Array.from(segmenter.segment(text), (part) => ({
-    text: part.segment,
-    isWord: part.isWordLike === true,
-  }))
 }
 
 export function isJapanese(language: string): boolean {

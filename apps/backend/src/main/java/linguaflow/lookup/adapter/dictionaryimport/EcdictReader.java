@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
  * 串流讀取 ECDICT 的 {@code ecdict.csv}（R-05）：只取單字、音標、中文解釋與詞形變化，略過沒有中文解釋的列。
  * 中文解釋每一行是一個詞性的解釋，一行匯入成一項；詞形變化取類型 {@code 0} 的原形（R-06）。
  */
-final class EcdictReader implements DictionaryReader {
+public final class EcdictReader implements DictionaryReader {
 
     private static final Pattern PART_OF_SPEECH = Pattern.compile("^([a-z]+\\.(?:\\s*&\\s*[a-z]+\\.)*)\\s*");
 

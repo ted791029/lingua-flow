@@ -1,10 +1,12 @@
 import { createBdd } from 'playwright-bdd'
 import {
   closeCaptions,
+  moveMouseToPlayer,
   openCaptions,
   openVideo,
   playForMinutes,
   playToSentence,
+  playToWord,
   reloadVideoPage,
   switchCaptionTrack,
   userPausesVideo,
@@ -25,6 +27,14 @@ Step('重新整理影片頁', async ({ world }) => {
 
 Step('影片播放到句子 {string}', async ({ world }, 句子: string) => {
   await playToSentence(world, 句子)
+})
+
+Step('影片播放到說出單字 {string} 的時候', async ({ world }, 單字: string) => {
+  await playToWord(world, 單字)
+})
+
+Step('滑鼠移到播放器上', async ({ world }) => {
+  await moveMouseToPlayer(world)
 })
 
 Step('把 YouTube 字幕切換為 {string}', async ({ world }, 字幕: string) => {

@@ -1,7 +1,5 @@
 import { BACKEND_URL } from '../../support/env'
-
-/** 直接呼叫後端 API 的逾時（毫秒）。 */
-const API_TIMEOUT_MS = 10_000
+import { HTTP_TIMEOUT_MS } from '../../support/timeouts'
 
 export interface ApiResult {
   readonly status: number
@@ -27,7 +25,7 @@ async function call(
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(API_TIMEOUT_MS),
+    signal: AbortSignal.timeout(HTTP_TIMEOUT_MS),
   })
   const text = await response.text()
   return {

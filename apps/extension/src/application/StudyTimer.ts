@@ -1,0 +1,234 @@
+import { Language } from 'core'
+import { isSameLanguage, primaryLanguage } from '../domain/captionTrack'
+import type { PluginSwitch } from '../domain/PluginSwitch'
+import { StudyTimeCounter, type StudyChunk } from '../domain/StudyTimeCounter'
+import { toRecord } from '../domain/studyRecord'
+import type { TimingMode } from '../domain/TabArbiter'
+import type { CaptionFeed } from './port/CaptionFeed'
+import type { Clock } from './port/Clock'
+import type { LanguagePreference } from './port/LanguagePreference'
+import type { MediaSampler } from './port/MediaSampler'
+import type { Playback } from './port/Playback'
+import type { StudyTimeSink } from './port/StudyTimeSink'
+import type { TabCoordinator } from './port/TabCoordinator'
+import type { UnsentStudyTime } from './UnsentStudyTime'
+
+/** 取樣與交給暫存、補送的間隔（R-13）：每秒取樣、每 5 秒暫存、每 30 秒補送。 */
+const SAMPLE_MS = 1000
+const STORE_MS = 5000
+const FLUSH_MS = 30_000
+
+/** 目前的計時狀況：不計時、音軌語言未定而暫記，或計時。 */
+type Timing =
+  | { readonly kind: 'none' }
+  | { readonly kind: 'pending' | 'counting'; readonly language: string }
+
+export interface StudyTimerPorts {
+  readonly clock: Clock
+  readonly sampler: MediaSampler
+  readonly sink: StudyTimeSink
+  readonly unsent: UnsentStudyTime
+  readonly newId: () => string
+  readonly pluginSwitch: PluginSwitch
+  readonly preference: LanguagePreference
+  readonly playback: Playback
+  readonly captions: CaptionFeed
+  readonly tabs: TabCoordinator
+}
+
+/**
+ * 內容腳本的學習時間計時：每秒取樣（count）、判定計時條件（001/UI-04 的 T1～T8）、
+ * 音軌語言未定時暫記（hold）、多個分頁只計一次，並定時交給收納處與補送。
+ */
+export class StudyTimer {
+  /** 計時中的累計。 */
+  private readonly counter = new StudyTimeCounter()
+  /** 音軌語言未定時暫記的累計。 */
+  private readonly pendingCounter = new StudyTimeCounter()
+  /** 最近開始播放的分頁正在暫記時，這個分頁先暫記的累計。 */
+  private readonly shadowCounter = new StudyTimeCounter()
+  private pendingChunks: StudyChunk[] = []
+  private shadowChunks: StudyChunk[] = []
+  private mode: TimingMode = 'own'
+  private wasPlaying = false
+  private lastReport = ''
+
+  constructor(private readonly ports: StudyTimerPorts) {}
+
+  start(): void {
+    this.ports.tabs.onMode((mode) => {
+      if (this.mode === 'shadow' && mode !== 'shadow') {
+        this.shadowChunks = []
+      }
+      this.mode = mode
+    })
+    this.ports.tabs.onShadowResult((counted) => this.shadowResolved(counted))
+    this.ports.clock.setInterval(() => this.count(), SAMPLE_MS)
+    this.ports.clock.setInterval(() => this.store(), STORE_MS)
+    this.ports.clock.setInterval(
+      () => void this.ports.unsent.resend(),
+      FLUSH_MS,
+    )
+    // 載入頁面時先補送上次留下的紀錄
+    void this.ports.unsent.resend()
+  }
+
+  /** 換影片：暫記中的時間全部捨棄，放掉目前累計的基準。 */
+  reset(): void {
+    this.counter.take()
+    this.pendingCounter.take()
+    this.shadowCounter.take()
+    this.pendingChunks = []
+    this.shadowChunks = []
+    this.wasPlaying = false
+    this.mode = 'own'
+    this.idle()
+  }
+
+  /** 取樣一次：判定計時條件，依影片的位置與播放速度累計，語言改變或跨日時交出上一段。 */
+  count(): void {
+    const media = this.ports.sampler.sample()
+    const playing = media !== null && !media.paused
+    const timing = playing ? this.timing() : ({ kind: 'none' } as const)
+    this.coordinate(timing, playing)
+    const own = this.mode === 'own'
+    const shadow = this.mode === 'shadow'
+    const input = (active: boolean) => ({
+      now: this.ports.clock.now(),
+      counting: active,
+      language: active && timing.kind !== 'none' ? timing.language : null,
+      positionSeconds: media?.positionSeconds ?? 0,
+      playbackRate: media?.playbackRate ?? 1,
+    })
+    this.record(this.counter.tick(input(own && timing.kind === 'counting')))
+    this.hold(
+      this.pendingChunks,
+      this.pendingCounter.tick(input(own && timing.kind === 'pending')),
+    )
+    const shadowed = this.shadowCounter.tick(
+      input(shadow && timing.kind === 'counting'),
+    )
+    if (shadow) {
+      this.hold(this.shadowChunks, shadowed)
+    }
+    this.resolvePending()
+    if (!playing && this.wasPlaying) {
+      // 影片暫停時立即交出累計的時間並補送
+      this.store()
+      void this.ports.unsent.resend()
+    }
+    this.wasPlaying = playing
+  }
+
+  /** 計時條件 T1～T8（影片播放中由呼叫的 count 判定）。 */
+  private timing(): Timing {
+    const { pluginSwitch, preference, playback, captions } = this.ports
+    if (
+      !pluginSwitch.isEnabled() ||
+      !playback.isPlaying() ||
+      playback.isAdPlaying() ||
+      !captions.isSubtitleOn() ||
+      !preference.isLoaded()
+    ) {
+      return { kind: 'none' }
+    }
+    const track = captions.readSubtitle()
+    if (track === null || !track.hasContent() || track.isAutoTranslated()) {
+      return { kind: 'none' }
+    }
+    const subtitle = track.getLanguage()
+    if (preference.isAvailable()) {
+      const learning = preference.getLearningLanguage()
+      if (learning === null || !isSameLanguage(subtitle, learning)) {
+        return { kind: 'none' }
+      }
+    }
+    const language = primaryLanguage(subtitle)
+    if (captions.isAudioPending()) {
+      return { kind: 'pending', language }
+    }
+    return this.audioMatches(subtitle)
+      ? { kind: 'counting', language }
+      : { kind: 'none' }
+  }
+
+  /** T7、T8：目前音軌不是自動配音，語言與字幕語言相同；讀不到音軌時不符合。 */
+  private audioMatches(subtitleLanguage: string): boolean {
+    const audio = this.ports.captions.currentAudioTrack()
+    return (
+      audio !== null &&
+      !audio.isAutoDubbed() &&
+      audio.getLanguage().isSameAs(new Language(subtitleLanguage))
+    )
+  }
+
+  /** 暫記中的音軌語言有了結果：符合的部分依原本的時刻與語言計入，其餘捨棄。 */
+  private resolvePending(): void {
+    if (this.ports.captions.isAudioPending()) {
+      return
+    }
+    const chunk = this.pendingCounter.take()
+    if (chunk !== null) {
+      this.pendingChunks.push(chunk)
+    }
+    if (this.pendingChunks.length === 0) {
+      return
+    }
+    const counted = this.pendingChunks.filter((held) =>
+      this.audioMatches(held.language),
+    )
+    this.pendingChunks = []
+    counted.forEach((held) => this.record(held))
+    this.ports.tabs.resolved(counted.length > 0)
+  }
+
+  /** 最近開始播放的分頁的暫記有了結果：不符合時，這個分頁先暫記的時間才計入。 */
+  private shadowResolved(counted: boolean): void {
+    const chunk = this.shadowCounter.take()
+    if (chunk !== null) {
+      this.shadowChunks.push(chunk)
+    }
+    const kept = counted ? [] : this.shadowChunks
+    this.shadowChunks = []
+    kept.forEach((held) => this.record(held))
+  }
+
+  /** 回報給背景服務：是否符合條件、是否暫記、是否剛開始播放。 */
+  private coordinate(timing: Timing, playing: boolean): void {
+    const report = {
+      eligible: timing.kind !== 'none',
+      pending: timing.kind === 'pending',
+      started: playing && !this.wasPlaying,
+    }
+    const key = JSON.stringify(report)
+    if (report.started || key !== this.lastReport) {
+      this.ports.tabs.report(report)
+    }
+    this.lastReport = key
+  }
+
+  /** 不再符合條件：結束累計，放掉基準。 */
+  private idle(): void {
+    this.lastReport = ''
+    this.ports.tabs.report({ eligible: false, pending: false, started: false })
+  }
+
+  /** 定時暫存：交出目前累計的時間。 */
+  private store(): void {
+    this.record(this.counter.take())
+  }
+
+  /** 暫記（hold）：先放著，等音軌語言判定，符合才計入。 */
+  private hold(list: StudyChunk[], chunk: StudyChunk | null): void {
+    if (chunk !== null) {
+      list.push(chunk)
+    }
+  }
+
+  /** 計入：把累計好的一段交給收納處暫存。 */
+  private record(chunk: StudyChunk | null): void {
+    if (chunk !== null) {
+      void this.ports.sink.add(toRecord(chunk, this.ports.newId()))
+    }
+  }
+}

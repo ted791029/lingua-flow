@@ -1,0 +1,77 @@
+{
+  "id": "daily-english",
+  "videoId": "daily-english",
+  "title": "Daily English",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English (auto-generated)",
+      "kind": "asr"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 6200,
+        "text": "so today we are going to talk about how to learn english",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "so"
+          },
+          {
+            "offsetMs": 450,
+            "text": " today"
+          },
+          {
+            "offsetMs": 900,
+            "text": " we"
+          },
+          {
+            "offsetMs": 1350,
+            "text": " are"
+          },
+          {
+            "offsetMs": 1800,
+            "text": " going"
+          },
+          {
+            "offsetMs": 2250,
+            "text": " to"
+          },
+          {
+            "offsetMs": 2700,
+            "text": " talk"
+          },
+          {
+            "offsetMs": 3150,
+            "text": " about"
+          },
+          {
+            "offsetMs": 4400,
+            "text": " how"
+          },
+          {
+            "offsetMs": 4850,
+            "text": " to"
+          },
+          {
+            "offsetMs": 5300,
+            "text": " learn"
+          },
+          {
+            "offsetMs": 5750,
+            "text": " english"
+          }
+        ]
+      }
+    ]
+  }
+}

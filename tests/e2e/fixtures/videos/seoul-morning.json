@@ -1,0 +1,26 @@
+{
+  "id": "seoul-morning",
+  "videoId": "seoul-morning",
+  "title": "Seoul Morning",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "ko.4",
+    "languageCode": "ko",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "ko",
+      "name": "한국어"
+    }
+  ],
+  "captions": {
+    "ko": [
+      {
+        "startMs": 0,
+        "durationMs": 6000,
+        "text": "저는 매일 아침 일찍 일어나 따뜻한 커피를 마시고, 지하철을 타고 회사에 가면서 한국어 뉴스를 듣습니다."
+      }
+    ]
+  }
+}

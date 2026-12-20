@@ -1,62 +1,81 @@
-import { forwardRef } from 'react'
 import {
-  otherStatus,
-  type AiState,
-  type LookupState,
-  type TranslationState,
-} from 'core'
-import type { AddReason } from '../domain/addEligibility'
+  forwardRef,
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import type {
-  ExplanationPanel as PanelModel,
-  PanelView,
-} from '../application/explanationPanel'
+  AddUnavailableReason,
+  LookupState,
+  TranslationState,
+  VocabularyStatus,
+} from 'core'
+import type { PanelView } from './PluginUi'
 import { languageName, statusName, strings } from './strings'
 
+/** 面板上的按鈕轉達給流程的操作。 */
+export interface PanelActions {
+  closePanel(): void
+  retryLookUp(): void
+  askAi(): void
+  chooseStatus(status: VocabularyStatus): void
+  retrySaving(): void
+}
+
+/** 一則標題與說明；`error` 為失敗（標題用錯誤的顏色），其餘為一般的提示。 */
 function Notice({
+  role,
+  error = false,
   title,
   detail,
   titleId,
   detailId,
   action,
 }: {
+  readonly role: 'alert' | 'status'
+  readonly error?: boolean
   readonly title: string
   readonly detail: string
   readonly titleId: string
   readonly detailId?: string
-  readonly action?: React.ReactNode
+  readonly action?: ReactNode
 }) {
   return (
-    <div className="lf-panel-notice">
-      <div className="lf-panel-notice-title" data-testid={titleId}>
-        {title}
-      </div>
-      <div className="lf-panel-notice-detail" data-testid={detailId}>
-        {detail}
+    <>
+      <div role={role} className={error ? 'lf-panel-error' : undefined}>
+        <strong className="lf-panel-notice-title" data-testid={titleId}>
+          {title}
+        </strong>
+        <p className="lf-panel-notice-detail" data-testid={detailId}>
+          {detail}
+        </p>
       </div>
       {action}
-    </div>
+    </>
   )
 }
 
 function Lookup({
   lookup,
-  panel,
+  actions,
 }: {
   readonly lookup: LookupState
-  readonly panel: PanelModel
+  readonly actions: PanelActions
 }) {
   switch (lookup.kind) {
     case 'loading':
       return (
-        <div data-testid="ext-panel-lookup-loading">
+        <p role="status" data-testid="ext-panel-lookup-loading">
           {strings.lookupLoading}
-        </div>
+        </p>
       )
     case 'skipped':
       return null
     case 'noNative':
       return (
         <Notice
+          role="status"
           title={strings.panelNoNativeTitle}
           detail={strings.panelNoNativeDetail}
           titleId="ext-panel-no-native"
@@ -76,6 +95,8 @@ function Lookup({
     case 'failed':
       return (
         <Notice
+          role="alert"
+          error
           title={strings.lookupErrorTitle}
           detail={
             lookup.reason === 'unreachable'
@@ -90,7 +111,7 @@ function Lookup({
               className="lf-panel-button"
               data-testid="ext-panel-lookup-retry"
               aria-label={strings.retryLookupName}
-              onClick={() => panel.retryLookup()}
+              onClick={() => actions.retryLookUp()}
             >
               {strings.retry}
             </button>
@@ -101,34 +122,30 @@ function Lookup({
       const { dictionary } = lookup
       if (dictionary.result === 'not_found') {
         return (
-          <div data-testid="ext-panel-dictionary-missing">
-            {strings.dictionaryMissing}
-          </div>
+          <>
+            <h3 className="lf-panel-title">{strings.dictionaryTitle}</h3>
+            <p data-testid="ext-panel-dictionary-missing">
+              {strings.dictionaryMissing}
+            </p>
+          </>
         )
       }
       if (dictionary.result === 'no_dictionary') {
         return null
       }
       return (
-        <div className="lf-panel-dictionary">
-          {dictionary.phonetic !== null && (
-            <span className="lf-panel-phonetic">{dictionary.phonetic}</span>
-          )}
+        <>
+          <h3 className="lf-panel-title">{strings.dictionaryTitle}</h3>
+          {dictionary.phonetic !== null && <span>{dictionary.phonetic}</span>}
           {dictionary.senses.map((sense, index) => (
-            <div key={index} className="lf-panel-sense">
+            <p key={index}>
               {sense.partOfSpeech !== null && (
-                <span className="lf-panel-pos">{sense.partOfSpeech}</span>
+                <span className="lf-panel-pos">{sense.partOfSpeech} </span>
               )}
               <span data-testid="ext-panel-dictionary">{sense.definition}</span>
-            </div>
+            </p>
           ))}
-          {dictionary.lemma !== null && (
-            <div>
-              {strings.lemmaLabel}
-              <span data-testid="ext-panel-lemma">{dictionary.lemma}</span>
-            </div>
-          )}
-        </div>
+        </>
       )
     }
   }
@@ -146,30 +163,31 @@ function Translation({
       return null
     case 'loading':
       return (
-        <div data-testid="ext-panel-translation-loading">
+        <p role="status" data-testid="ext-panel-translation-loading">
           {strings.translationLoading}
-        </div>
+        </p>
       )
     case 'text':
       return (
-        <div>
-          <div
+        <p>
+          <span
             data-testid="ext-panel-translation"
             lang={nativeLanguage ?? undefined}
           >
             {translation.text}
-          </div>
-          <div
-            className="lf-panel-label"
+          </span>{' '}
+          <span
+            className="lf-panel-tag"
             data-testid="ext-panel-translation-label"
           >
             {strings.translationLabel}
-          </div>
-        </div>
+          </span>
+        </p>
       )
     case 'unavailable':
       return (
         <Notice
+          role="alert"
           title={strings.translationErrorTitle}
           detail={strings.translationErrorDetail}
           titleId="ext-panel-translation-error"
@@ -178,66 +196,84 @@ function Translation({
   }
 }
 
-function Ai({
-  ai,
-  view,
-  panel,
-}: {
-  readonly ai: AiState
-  readonly view: PanelView
-  readonly panel: PanelModel
-}) {
+function AiResult({ view }: { readonly view: PanelView }) {
+  const { ai } = view
   switch (ai.kind) {
-    case 'idle':
-      return view.canRequestAi && view.lookup.kind !== 'loading' ? (
-        <button
-          type="button"
-          className="lf-panel-button"
-          data-testid="ext-panel-ai-request"
-          onClick={() => panel.requestAi()}
-        >
-          {strings.aiRequest}
-        </button>
-      ) : null
     case 'loading':
-      return <div data-testid="ext-panel-ai-loading">{strings.aiLoading}</div>
+      return (
+        <p role="status" data-testid="ext-panel-ai-loading">
+          {strings.aiLoading}
+        </p>
+      )
     case 'result':
       return (
-        <div>
-          <div className="lf-panel-label">{strings.aiTitle}</div>
-          <div
+        <>
+          <h3 className="lf-panel-title">{strings.aiTitle}</h3>
+          <p
             className="lf-panel-ai"
             data-testid="ext-panel-ai-result"
             lang={view.nativeLanguage ?? undefined}
           >
             {ai.text}
-          </div>
-        </div>
+          </p>
+        </>
       )
-    case 'failed':
-      return (
-        <Notice
-          title={strings.aiErrorTitle}
-          detail={strings.aiErrorDetail}
-          titleId="ext-panel-ai-error"
-          detailId="ext-panel-ai-error-detail"
-          action={
-            <button
-              type="button"
-              className="lf-panel-button"
-              data-testid="ext-panel-ai-retry"
-              aria-label={strings.retryAiName}
-              onClick={() => panel.requestAi()}
-            >
-              {strings.retry}
-            </button>
-          }
-        />
-      )
+    default:
+      return null
   }
 }
 
-function reasonText(reason: AddReason): string {
+function Ai({
+  view,
+  actions,
+}: {
+  readonly view: PanelView
+  readonly actions: PanelActions
+}) {
+  if (view.ai.kind === 'failed') {
+    return (
+      <Notice
+        role="alert"
+        error
+        title={strings.aiErrorTitle}
+        detail={strings.aiErrorDetail}
+        titleId="ext-panel-ai-error"
+        detailId="ext-panel-ai-error-detail"
+        action={
+          <button
+            type="button"
+            className="lf-panel-button"
+            data-testid="ext-panel-ai-retry"
+            aria-label={strings.retryAiName}
+            onClick={() => actions.askAi()}
+          >
+            {strings.retry}
+          </button>
+        }
+      />
+    )
+  }
+  return (
+    <>
+      <AiResult view={view} />
+      {view.canAskAi && (
+        <div className="lf-panel-buttons">
+          <button
+            type="button"
+            className="lf-panel-button"
+            data-testid="ext-panel-ai-request"
+            disabled={view.ai.kind === 'loading'}
+            onClick={() => actions.askAi()}
+          >
+            {strings.aiRequest}
+          </button>
+        </div>
+      )}
+    </>
+  )
+}
+
+function reasonText(reason: AddUnavailableReason): string {
   switch (reason.kind) {
     case 'noSettings':
       return strings.reasonNoSettings
@@ -250,30 +286,46 @@ function reasonText(reason: AddReason): string {
   }
 }
 
+/** 加入或切換失敗的原因：內容已被刪除、語言已不是學習語言要分別說明（001/UI 共用約定「失敗原因」）。 */
+function saveFailureText(
+  save: Extract<PanelView['save'], { kind: 'failed' }>,
+  language: string,
+): string {
+  if (save.reason === 'unreachable') {
+    return strings.lookupUnreachable
+  }
+  if (save.code === 'entry_not_found') {
+    return strings.entryDeleted
+  }
+  if (save.code === 'not_learning_language') {
+    return strings.languageNoLongerLearning(languageName(language))
+  }
+  return strings.lookupServiceError
+}
+
 const SAVE_LINE_ID = 'lf-save-translation'
 
 /** 加入區（UI-03「加入區的內容」）。 */
 function AddArea({
   view,
-  panel,
+  actions,
 }: {
   readonly view: PanelView
-  readonly panel: PanelModel
+  readonly actions: PanelActions
 }) {
   const { add, save } = view
   const busy = save.kind === 'saving'
   const saveLine = (() => {
-    if (!add.canAdd || view.lookup.kind === 'failed') {
+    if (
+      !add.canChoose ||
+      add.status !== null ||
+      view.lookup.kind === 'failed'
+    ) {
       return null
     }
-    const text =
-      view.lookup.kind === 'loading'
-        ? strings.lookupLoading
-        : view.lookup.kind === 'done'
-          ? (view.lookup.dictionary.translationToSave ?? '')
-          : ''
+    const text = add.translationToSave ?? strings.lookupLoading
     return (
-      <div className="lf-panel-save-line" id={SAVE_LINE_ID}>
+      <span className="lf-panel-save-line" id={SAVE_LINE_ID}>
         {strings.saveTranslationLabel}
         <span
           data-testid="ext-panel-save-translation"
@@ -281,93 +333,81 @@ function AddArea({
         >
           {text}
         </span>
-      </div>
+      </span>
     )
   })()
+  const buttonName = (status: 'memorizing' | 'mastered') => {
+    const name = statusName(status)
+    if (add.status === null) {
+      return strings.addName(name)
+    }
+    return add.status === status
+      ? strings.currentStatusName(name)
+      : strings.switchStatusName(name)
+  }
   return (
-    <div className="lf-panel-add">
-      {add.entry !== null && (
-        <div>
+    <>
+      {add.status !== null && (
+        <p>
           {strings.vocabularyStatusLabel}
           <span
+            className="lf-panel-vocab-status"
             data-testid="ext-panel-vocab-status"
-            data-status={add.entry.status}
+            data-status={add.status}
           >
-            {statusName(add.entry.status)}
+            {statusName(add.status)}
           </span>
-        </div>
+        </p>
       )}
-      {add.canAdd && (
+      {add.canChoose && (
         <div className="lf-panel-buttons">
-          {(['memorizing', 'mastered'] as const).map((status) => (
-            <button
-              key={status}
-              type="button"
-              className="lf-panel-button"
-              data-testid={`ext-panel-add-${status}`}
-              aria-describedby={saveLine === null ? undefined : SAVE_LINE_ID}
-              disabled={busy}
-              onClick={() => panel.addToVocabulary(status)}
-            >
-              {status === 'memorizing'
-                ? strings.addMemorizing
-                : strings.addMastered}
-            </button>
-          ))}
-        </div>
-      )}
-      {saveLine}
-      {add.canToggle && add.entry !== null && (
-        <button
-          type="button"
-          className="lf-panel-button"
-          data-testid="ext-panel-toggle-status"
-          disabled={busy}
-          onClick={() => panel.toggleStatus()}
-        >
-          {strings.toSwitchTo(otherStatus(add.entry.status))}
-        </button>
-      )}
-      {add.canReadd && (
-        <div className="lf-panel-buttons">
-          {(['memorizing', 'mastered'] as const).map((status) => (
-            <button
-              key={status}
-              type="button"
-              className="lf-panel-button"
-              data-testid={`ext-panel-readd-${status}`}
-              disabled={busy}
-              onClick={() => panel.addToVocabulary(status)}
-            >
-              {status === 'memorizing'
-                ? strings.readdMemorizing
-                : strings.readdMastered}
-            </button>
-          ))}
+          {(['memorizing', 'mastered'] as const).map((status) => {
+            const current = add.status === status
+            return (
+              <button
+                key={status}
+                type="button"
+                className="lf-panel-button"
+                data-testid={`ext-panel-add-${status}`}
+                aria-label={buttonName(status)}
+                aria-describedby={saveLine === null ? undefined : SAVE_LINE_ID}
+                aria-pressed={current}
+                disabled={busy || current}
+                onClick={() => actions.chooseStatus(status)}
+              >
+                {status === 'memorizing'
+                  ? strings.addMemorizing
+                  : strings.addMastered}
+              </button>
+            )
+          })}
+          {saveLine}
         </div>
       )}
       {add.reasons.map((reason) => (
-        <div
+        <p
           key={reason.kind}
           className="lf-panel-reason"
           data-testid="ext-panel-add-reason"
         >
           {reasonText(reason)}
-        </div>
+        </p>
       ))}
-      {busy && <div data-testid="ext-panel-save-loading">{strings.saving}</div>}
+      {busy && (
+        <p role="status" data-testid="ext-panel-save-loading">
+          {strings.saving}
+        </p>
+      )}
       {save.kind === 'failed' && (
         <Notice
+          role="alert"
+          error
           title={
             save.operation === 'add'
               ? strings.addFailedTitle
               : strings.switchFailedTitle
           }
-          detail={
-            save.reason === 'unreachable'
-              ? strings.lookupUnreachable
-              : strings.lookupServiceError
-          }
+          detail={saveFailureText(save, view.selection.language)}
           titleId="ext-panel-save-error"
           detailId="ext-panel-save-error-detail"
           action={
@@ -380,28 +420,104 @@ function AddArea({
                   ? strings.retryAddName
                   : strings.retrySwitchName
               }
-              onClick={() => panel.retrySaving()}
+              onClick={() => actions.retrySaving()}
             >
               {strings.retry}
             </button>
           }
         />
       )}
-    </div>
+    </>
   )
+}
+
+/** 放不下的區塊可以用鍵盤聚焦後捲動。 */
+function setScrollable(element: HTMLElement, name: string | null) {
+  if (name === null) {
+    element.removeAttribute('tabindex')
+    element.removeAttribute('role')
+    element.removeAttribute('aria-label')
+    return
+  }
+  element.tabIndex = 0
+  element.setAttribute('role', 'group')
+  element.setAttribute('aria-label', name)
+}
+
+/**
+ * 內容超過最大高度時只捲動中間；中間不到一行高時改為除了關閉鈕以外一起捲動，剛失敗時捲到失敗的標題
+ * （003/UI-03「內容超過最大高度」）。同一個選取的內容更新時保留捲動的位置，換成另一個詞時回到頂端。
+ */
+function useFittedCard(view: PanelView) {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const allRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+  const selectionRef = useRef(view.selection)
+  const failureShown = useRef(false)
+
+  // 每次畫面更新（內容或最大高度改變）後重新判定
+  useLayoutEffect(() => {
+    const card = cardRef.current
+    const all = allRef.current
+    const content = contentRef.current
+    if (card === null || all === null || content === null) {
+      return
+    }
+    const kept =
+      selectionRef.current === view.selection
+        ? { all: all.scrollTop, content: content.scrollTop }
+        : { all: 0, content: 0 }
+    selectionRef.current = view.selection
+
+    card.classList.remove('lf-tight')
+    const line = Number.parseFloat(getComputedStyle(content).lineHeight)
+    const overflowing = [content, all].some(
+      (element) => element.scrollHeight > element.clientHeight + 1,
+    )
+    const tight = overflowing && content.clientHeight < line
+    card.classList.toggle('lf-tight', tight)
+    setScrollable(
+      content,
+      overflowing && !tight ? strings.panelContentName : null,
+    )
+    setScrollable(all, tight ? strings.panelAllName : null)
+    all.scrollTop = kept.all
+    content.scrollTop = kept.content
+
+    const failed = view.save.kind === 'failed'
+    if (tight && failed && !failureShown.current) {
+      const title = card.querySelector('[data-testid="ext-panel-save-error"]')
+      if (title !== null) {
+        all.scrollTop +=
+          title.getBoundingClientRect().top -
+          all.getBoundingClientRect().top -
+          8
+      }
+    }
+    failureShown.current = failed
+  })
+
+  return { cardRef, allRef, contentRef }
 }
 
 /** 解釋面板（UI-03）：不鎖住其他操作，開啟時不移動焦點。 */
 export const ExplanationPanel = forwardRef<
   HTMLDivElement,
-  { readonly view: PanelView; readonly panel: PanelModel }
->(function ExplanationPanel({ view, panel }, ref) {
+  {
+    readonly view: PanelView
+    readonly actions: PanelActions
+    readonly style?: CSSProperties
+  }
+>(function ExplanationPanel({ view, actions, style }, ref) {
+  const { cardRef, allRef, contentRef } = useFittedCard(view)
+  const { baseForm, completion, lookup, selection } = view
   return (
     <div
       className="lf-panel"
       data-testid="ext-panel"
       role="dialog"
       aria-label={strings.panelName}
+      style={style}
       ref={ref}
     >
       <div
@@ -409,38 +525,81 @@ export const ExplanationPanel = forwardRef<
         data-testid="ext-panel-announcement"
         role="status"
       >
-        {view.completion ?? strings.panelAnnouncement(view.selection.text)}
+        {completion === null
+          ? strings.panelAnnouncement(selection.text)
+          : strings.saveCompletion[completion.kind](
+              statusName(completion.status),
+            )}
       </div>
-      <button
-        type="button"
-        className="lf-panel-close"
-        data-testid="ext-panel-close"
-        aria-label={strings.panelCloseName}
-        onClick={() => panel.close()}
-      >
-        {strings.panelClose}
-      </button>
-      <div
-        className="lf-panel-selected"
-        data-testid="ext-panel-selected"
-        lang={view.selection.language}
-      >
-        {view.selection.text}
+      <div className="lf-panel-card" ref={cardRef}>
+        <button
+          type="button"
+          className="lf-panel-close"
+          data-testid="ext-panel-close"
+          aria-label={strings.panelCloseName}
+          onClick={() => actions.closePanel()}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+        <div className="lf-panel-all" ref={allRef}>
+          <div className="lf-panel-head">
+            <h2
+              className="lf-panel-selected"
+              data-testid="ext-panel-selected"
+              lang={selection.language}
+            >
+              {selection.text}
+            </h2>
+            {baseForm !== null && (
+              <p className="lf-panel-lemma">
+                {strings.lemmaLabel}
+                <b data-testid="ext-panel-lemma" lang={selection.language}>
+                  {baseForm}
+                </b>
+              </p>
+            )}
+          </div>
+          <div
+            className="lf-panel-content"
+            data-testid="ext-panel-content"
+            ref={contentRef}
+          >
+            <p
+              className="lf-panel-sentence"
+              data-testid="ext-panel-sentence"
+              lang={selection.language}
+            >
+              {selection.sentence}
+            </p>
+            <section className="lf-panel-section">
+              <Lookup lookup={lookup} actions={actions} />
+              <Translation
+                translation={view.translation}
+                nativeLanguage={view.nativeLanguage}
+              />
+              <Ai view={view} actions={actions} />
+            </section>
+          </div>
+          <section
+            className="lf-panel-add-area"
+            data-testid="ext-panel-add-area"
+          >
+            <AddArea view={view} actions={actions} />
+          </section>
+        </div>
       </div>
-      <div
-        className="lf-panel-sentence"
-        data-testid="ext-panel-sentence"
-        lang={view.selection.language}
-      >
-        {view.selection.sentence}
-      </div>
-      <Lookup lookup={view.lookup} panel={panel} />
-      <Translation
-        translation={view.translation}
-        nativeLanguage={view.nativeLanguage}
-      />
-      <AddArea view={view} panel={panel} />
-      <Ai ai={view.ai} view={view} panel={panel} />
     </div>
   )
 })

@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import linguaflow.lookup.application.LookUpDictionary.DictionaryLookup;
-import linguaflow.lookup.application.LookUpDictionary.Sense;
+import linguaflow.lookup.application.ExplanationQuery.DictionaryLookup;
+import linguaflow.lookup.application.ExplanationQuery.Sense;
 import linguaflow.vocabulary.application.AddVocabularyEntry;
 import linguaflow.vocabulary.application.ChangeStatus;
 import linguaflow.vocabulary.application.ChangeTranslation;
@@ -25,8 +25,8 @@ import linguaflow.vocabulary.application.LookUpVocabularyEntry;
 import linguaflow.vocabulary.application.port.VocabularyQuery;
 import linguaflow.vocabulary.domain.ExampleSentence;
 import linguaflow.vocabulary.domain.VocabularyEntry;
-import linguaflow.vocabulary.domain.VocabularyStatus;
-import linguaflow.vocabulary.domain.VocabularyType;
+import linguaflow.vocabulary.domain.MasteryStatus;
+import linguaflow.vocabulary.domain.EntryType;
 
 @RestController
 @RequestMapping("/api/vocabulary")
@@ -41,7 +41,7 @@ class VocabularyController {
     record TranslationRequest(String translation) {
     }
 
-    record StatusRequest(String status) {
+    record StatusRequest(String status, NewExample example, Boolean autoTranslated) {
     }
 
     record EntryResponse(long id, String text, String type, String language, String status) {
@@ -102,7 +102,7 @@ class VocabularyController {
             throw new IllegalArgumentException("缺少例句");
         }
         var result = addVocabularyEntry.execute(new AddVocabularyEntry.Command(request.text(),
-                VocabularyType.parse(request.type()), request.language(), VocabularyStatus.parse(request.status()),
+                EntryType.parse(request.type()), request.language(), MasteryStatus.parse(request.status()),
                 request.example().original()));
         return ResponseEntity.status(result.created() ? HttpStatus.CREATED : HttpStatus.OK)
                 .body(EntryResponse.of(result.entry()));
@@ -119,8 +119,8 @@ class VocabularyController {
             @RequestParam(required = false) String status,
             @RequestParam(required = false) String search,
             @RequestParam(defaultValue = "1") int page) {
-        VocabularyQuery.Page result = listVocabulary.page(VocabularyType.parse(type),
-                status == null ? null : VocabularyStatus.parse(status), search, page);
+        VocabularyQuery.Page result = listVocabulary.page(EntryType.parse(type),
+                status == null ? null : MasteryStatus.parse(status), search, page);
         return new PageResponse(result.items().stream().map(DetailResponse::of).toList(), result.total(), page,
                 VocabularyQuery.PAGE_SIZE);
     }
@@ -132,7 +132,9 @@ class VocabularyController {
 
     @PutMapping("/{entryId}/status")
     EntryResponse changeStatus(@PathVariable long entryId, @RequestBody StatusRequest request) {
-        return EntryResponse.of(changeStatus.execute(entryId, VocabularyStatus.parse(request.status())));
+        return EntryResponse.of(changeStatus.execute(entryId, MasteryStatus.parse(request.status()),
+                request.example() == null ? null : request.example().original(),
+                Boolean.TRUE.equals(request.autoTranslated())));
     }
 
     @DeleteMapping("/{entryId}")

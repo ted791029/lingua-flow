@@ -5,7 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import linguaflow.settings.domain.Settings;
 import linguaflow.settings.domain.SettingsRepository;
-import linguaflow.shared.domain.LanguageCode;
+import linguaflow.shared.domain.Language;
 
 @Service
 public class ChooseLearningLanguage {
@@ -22,7 +22,7 @@ public class ChooseLearningLanguage {
         if (tag == null) {
             throw new IllegalArgumentException("學習語言不能改回沒有學習語言");
         }
-        LanguageCode language = LanguageCode.of(tag);
+        Language language = Language.of(tag);
         Settings settings = repository.load();
         if (!settings.chooseLearningLanguage(language)) {
             throw new LanguageConflictException("學習語言不能與母語相同：" + tag);

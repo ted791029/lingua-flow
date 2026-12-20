@@ -1,5 +1,6 @@
 classDiagram
-%% domain-design 標色：{"plan": "001-youtube-language-learning", "first": true}
+%% domain-design 標色：{"plan": "003-usage-feedback", "classes": ["StudyTimeHistory"], "members": [["Website", "methods", "showTotalStudyTime"], ["Website", "methods", "showTab"], ["Website", "methods", "showTabCounts"], ["Website", "methods", "showEmptyTab"]]}
+  note "<b>003-usage-feedback 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 3 網站畫面（C-DREQ-01-6：呈現方式會變）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_3_網站畫面 {
@@ -10,8 +11,12 @@ classDiagram
       +showError(message: string)
       +showFailure(reason: string)
       +showStatistics(period: StatisticsPeriod, minutes: int)
+      +🔵showTotalStudyTime(minutes: int)
       +showVocabularySize(size: VocabularySize)
       +showChooseLanguagePrompt()
+      +🔵showTab(entryType: EntryType)
+      +🔵showTabCounts(wordCount: int, phraseCount: int)
+      +🔵showEmptyTab(entryType: EntryType)
     }
   }
   class PanelDisplay["«interface»<br>PanelDisplay"]
@@ -21,6 +26,7 @@ classDiagram
   class VocabularyEntry
   class ExplanationView
   class StatisticsPeriod
+  class StudyTimeHistory
   class VocabularySize
   PanelDisplay <|.. Website
   ExplanationDisplay <|.. Website
@@ -29,6 +35,7 @@ classDiagram
   Website ..> VocabularyEntry : 修改翻譯、切換狀態
   Website ..> ExplanationView : 查看解釋
   Website ..> StatisticsPeriod : 顯示
+  Website ..> StudyTimeHistory : 顯示總學習時數
   Website ..> VocabularySize : 顯示
   style Website fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style PanelDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
@@ -38,4 +45,6 @@ classDiagram
   style VocabularyEntry fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style ExplanationView fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style StatisticsPeriod fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimeHistory fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style VocabularySize fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimeHistory stroke:#2563eb,stroke-width:4px

@@ -8,6 +8,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import linguaflow.backend.drivers.modules.查詢解釋.AiExplanationDriver;
+import linguaflow.backend.drivers.modules.查詢解釋.AiExplanationDriver.Context;
 import linguaflow.backend.drivers.modules.查詢解釋.AiExplanationDriver.Request;
 import linguaflow.backend.drivers.modules.查詢解釋.DictionaryDriver;
 import linguaflow.backend.drivers.shared.ApiResponse;
@@ -40,6 +41,14 @@ public class AI解釋 {
                 selection.nativeLanguage()));
     }
 
+    @When("請 AI 解釋，附上前一句 {string} 與後一句 {string}")
+    public void 請AI解釋附上前一句與後一句(String 前一句, String 後一句) {
+        var selection = dictionary.selection();
+        // 原句就是整個字幕句（前後句由插件依字幕切句的結果送出，後端只轉交）
+        ai.request(new Request(selection.text(), selection.sentence(), selection.language(),
+                selection.nativeLanguage(), new Context(前一句, selection.sentence(), 後一句)));
+    }
+
     @When("重試 AI 解釋")
     public void 重試AI解釋() {
         ai.retry();
@@ -69,6 +78,16 @@ public class AI解釋 {
         assertThat(prompt).as("AI 服務收到的提示包含原句").contains(request.sentence());
         assertThat(prompt).as("AI 服務收到的提示要求以 %s 解釋", 語言)
                 .satisfiesAnyOf(p -> assertThat(p).contains(語言), p -> assertThat(p).contains(LanguageTags.of(語言)));
+    }
+
+    @Then("回傳 AI 依原句與前後句寫的 {string} 解釋")
+    public void 回傳AI依原句與前後句寫的解釋(String 語言) {
+        回傳AI依原句寫的解釋(語言);
+        Context context = ai.lastRequest().context();
+        assertThat(context).as("這次請 AI 解釋有附上下文").isNotNull();
+        String prompt = ai.lastPrompt();
+        assertThat(prompt).as("AI 服務收到的提示包含前一句").contains(context.previousSentence());
+        assertThat(prompt).as("AI 服務收到的提示包含後一句").contains(context.nextSentence());
     }
 
     @Then("系統回覆 AI 解釋失敗")

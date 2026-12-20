@@ -1,13 +1,13 @@
 import type { VocabularyItem } from 'core'
 import type {
-  Settings,
+  SettingsData,
   SettingsStore,
 } from '../../application/port/SettingsStore'
 
 const CACHE_KEY = 'settings-cache'
 
 interface Cached {
-  readonly settings: Settings
+  readonly settings: SettingsData
   readonly vocabulary: readonly VocabularyItem[]
 }
 
@@ -19,7 +19,7 @@ export class ChromeSettingsCache implements SettingsStore {
   }
 
   async save(
-    settings: Settings,
+    settings: SettingsData,
     vocabulary: readonly VocabularyItem[],
   ): Promise<void> {
     const cached: Cached = { settings, vocabulary }

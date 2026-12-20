@@ -1,5 +1,5 @@
 import { guarded, guardedAsync, guardedSilently } from './guard'
-import type { CaptionSegment } from '../../domain/captionTrack'
+import type { CaptionSegmentData } from '../../domain/captionTrack'
 import { postToContent } from '../messaging/bridge'
 
 /** YouTube 播放器請求字幕的路徑（R-09）。 */
@@ -9,16 +9,19 @@ interface Json3Event {
   readonly tStartMs?: number
   readonly dDurationMs?: number
   readonly aAppend?: number
-  readonly segs?: ReadonlyArray<{ readonly utf8?: string }>
+  readonly segs?: ReadonlyArray<{
+    readonly utf8?: string
+    readonly tOffsetMs?: number
+  }>
 }
 
 /** 解析 JSON 格式的字幕，略過沒有文字的事件與自動產生字幕中用來附加換行的事件。 */
-export function parseCaptionBody(body: string): CaptionSegment[] {
+export function parseCaptionBody(body: string): CaptionSegmentData[] {
   const events = guarded(
     () => (JSON.parse(body) as { events?: readonly Json3Event[] }).events ?? [],
     [] as readonly Json3Event[],
   )
-  const segments: CaptionSegment[] = []
+  const segments: CaptionSegmentData[] = []
   for (const event of events) {
     if (event.aAppend === 1 || event.segs === undefined) {
       continue
@@ -27,10 +30,20 @@ export function parseCaptionBody(body: string): CaptionSegment[] {
     if (text.trim() === '') {
       continue
     }
+    // 自動產生的字幕每個字帶 tOffsetMs（相對於這個事件開始）；人工字幕沒有（R-01）
+    const timed = event.segs.some((seg) => seg.tOffsetMs !== undefined)
     segments.push({
       startMs: event.tStartMs ?? 0,
       durationMs: event.dDurationMs ?? 0,
       text,
+      ...(timed
+        ? {
+            words: event.segs.map((seg) => ({
+              text: seg.utf8 ?? '',
+              offsetMs: seg.tOffsetMs ?? 0,
+            })),
+          }
+        : {}),
     })
   }
   return segments

@@ -6,7 +6,7 @@ Table study_time_records {
   duration_ms bigint [not null, note: '計入的長度，單位為毫秒']
 
   indexes {
-    (language, local_date, duration_ms) [name: 'ix_study_time_records_language_date', note: '供依語言與期間加總']
+    (language, local_date, duration_ms) [name: 'ix_study_time_records_language_date', note: '供依語言與期間加總，也供加總一種語言的全部紀錄']
   }
 
   Note: '''

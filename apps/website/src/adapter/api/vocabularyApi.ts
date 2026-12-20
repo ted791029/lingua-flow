@@ -1,5 +1,10 @@
+import type { AiExplanationRequest, DictionaryResult } from 'core'
 import type { Settings } from './settingsApi'
-import { serviceMessages } from './serviceMessages'
+import {
+  failureReason,
+  serviceMessages,
+  type ServiceError,
+} from './serviceMessages'
 
 /** 單字庫項目的一句例句（契約的 ExampleSentence）。 */
 export interface ExampleSentence {
@@ -53,10 +58,9 @@ async function call<T>(
     if (response.ok) {
       return { status: 'ok', value: parsed as T }
     }
-    const error = parsed as { message?: string } | null
     return {
       status: 'failed',
-      reason: error?.message ?? serviceMessages.serviceError,
+      reason: failureReason(parsed as ServiceError | null),
     }
   } catch {
     return {
@@ -70,20 +74,6 @@ async function call<T>(
 export interface ListConditions {
   readonly status: '' | 'memorizing' | 'mastered'
   readonly search: string
-}
-
-/** 辭典的一項解釋（契約的 DictionarySense）。 */
-export interface DictionarySense {
-  readonly partOfSpeech: string | null
-  readonly definition: string
-}
-
-/** 查詢辭典的結果（契約的 DictionaryLookup）。 */
-export interface DictionaryLookup {
-  readonly result: 'found' | 'not_found' | 'no_dictionary'
-  readonly lemma: string | null
-  readonly phonetic: string | null
-  readonly senses: readonly DictionarySense[]
 }
 
 function pageUrl(
@@ -118,20 +108,15 @@ export const vocabularyApi = {
       translation,
     }),
   dictionary: (id: number, nativeLanguage: string) =>
-    call<DictionaryLookup>(
+    call<DictionaryResult>(
       'GET',
       `/api/vocabulary/${id}/dictionary?nativeLanguage=${encodeURIComponent(nativeLanguage)}`,
     ),
-  explain: (
-    text: string,
-    sentence: string,
-    language: string,
-    nativeLanguage: string,
-  ) =>
+  explain: (request: AiExplanationRequest) =>
     call<{ explanation: string }>('POST', '/api/explanations', {
-      text,
-      sentence,
-      language,
-      nativeLanguage,
+      text: request.text,
+      sentence: request.sentence,
+      language: request.language,
+      nativeLanguage: request.nativeLanguage,
     }),
 }

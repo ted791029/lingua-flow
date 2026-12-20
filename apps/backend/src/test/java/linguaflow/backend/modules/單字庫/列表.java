@@ -50,16 +50,16 @@ public class 列表 {
         vocabulary.record(Kind.LIST, vocabulary.list("word"), vocabulary.list("phrase"));
     }
 
-    @When("查看單字庫 {string} 區塊第 {int} 頁")
-    public void 查看單字庫區塊第頁(String 區塊, int 頁次) {
-        String type = typeOf(區塊);
+    @When("查看單字庫 {string} 分頁第 {int} 頁")
+    public void 查看單字庫分頁第頁(String 分頁, int 頁次) {
+        String type = typeOf(分頁);
         vocabulary.viewedPage(type, 頁次);
         vocabulary.record(Kind.PAGE, vocabulary.page(type, 頁次));
     }
 
-    @Then("單字庫的 {string} 區塊列出下列項目：")
-    public void 單字庫的區塊列出下列項目(String 區塊, DataTable table) {
-        String type = typeOf(區塊);
+    @Then("單字庫的 {string} 分頁列出下列項目：")
+    public void 單字庫的分頁列出下列項目(String 分頁, DataTable table) {
+        String type = typeOf(分頁);
         List<Expected> expected = expectedEntries(table.asMaps());
         Operation operation = vocabulary.lastOperation();
         assertThat(operation.kind()).as("這次的動作").isEqualTo(Kind.LIST);
@@ -67,31 +67,31 @@ public class 列表 {
         assertThat(response.status()).as("單字庫列表的回應（本文：%s）", response.body()).isEqualTo(200);
         List<JsonNode> items = new ArrayList<>();
         response.json().path("items").forEach(items::add);
-        assertThat(items.stream().map(列表::describe).toList()).as("%s區塊", 區塊)
+        assertThat(items.stream().map(列表::describe).toList()).as("%s分頁", 分頁)
                 .isEqualTo(expected.stream().map(列表::describe).toList());
         assertThat(response.json().path("total").asLong()).as("total").isEqualTo(expected.size());
-        // 權威狀態：只查當前學習語言、該區塊、符合保存的查詢條件的列
+        // 權威狀態：只查當前學習語言、該分頁、符合保存的查詢條件的列
         assertThat(matching(database.freshEntries(database.freshLearningLanguage()), type).stream()
-                .map(列表::describe).toList()).as("資料庫中的%s區塊", 區塊)
+                .map(列表::describe).toList()).as("資料庫中的%s分頁", 分頁)
                 .isEqualTo(expected.stream().map(列表::describe).toList());
     }
 
-    @Then("單字庫的 {string} 區塊顯示共 {int} 筆、第 {int} 頁")
-    public void 單字庫的區塊顯示共筆第頁(String 區塊, int 筆數, int 頁次) {
-        String type = typeOf(區塊);
+    @Then("單字庫的 {string} 分頁顯示共 {int} 筆、第 {int} 頁")
+    public void 單字庫的分頁顯示共筆第頁(String 分頁, int 筆數, int 頁次) {
+        String type = typeOf(分頁);
         Operation operation = vocabulary.lastOperation();
         assertThat(operation.kind()).as("這次的動作").isEqualTo(Kind.LIST);
         ApiResponse response = operation.responses()["word".equals(type) ? 0 : 1];
         assertThat(response.status()).as("單字庫列表的回應（本文：%s）", response.body()).isEqualTo(200);
         assertThat(response.json().path("total").asLong()).as("total").isEqualTo(筆數);
         assertThat(response.json().path("page").asInt()).as("page").isEqualTo(頁次);
-        assertThat(database.freshTypeCount(database.freshLearningLanguage(), type)).as("資料庫的%s列數", 區塊)
+        assertThat(database.freshTypeCount(database.freshLearningLanguage(), type)).as("資料庫的%s列數", 分頁)
                 .isEqualTo(筆數);
     }
 
-    @Then("單字庫的 {string} 區塊共有 {int} 筆，第 {int} 頁列出 {int} 筆")
-    public void 單字庫的區塊共有筆第頁列出筆(String 區塊, int 總數, int 頁次, int 筆數) {
-        String type = typeOf(區塊);
+    @Then("單字庫的 {string} 分頁共有 {int} 筆，第 {int} 頁列出 {int} 筆")
+    public void 單字庫的分頁共有筆第頁列出筆(String 分頁, int 總數, int 頁次, int 筆數) {
+        String type = typeOf(分頁);
         Operation operation = vocabulary.lastOperation();
         assertThat(operation.kind()).as("這次的動作").isEqualTo(Kind.PAGE);
         ApiResponse response = operation.responses()[0];
@@ -103,7 +103,7 @@ public class 列表 {
         assertThat(body.path("items").size()).as("這一頁的筆數").isEqualTo(筆數);
         // 權威狀態：依 sort_key（空值排最後）、match_key 排列後跳過前面幾頁的 id 與回應依序相同
         String language = database.freshLearningLanguage();
-        assertThat(database.freshTypeCount(language, type)).as("資料庫的%s列數", 區塊).isEqualTo(總數);
+        assertThat(database.freshTypeCount(language, type)).as("資料庫的%s列數", 分頁).isEqualTo(總數);
         List<Long> ids = database.freshEntryIds(language, type);
         List<Long> expectedIds = ids.stream().skip((long) (頁次 - 1) * PAGE_SIZE).limit(PAGE_SIZE).toList();
         List<Long> actualIds = new ArrayList<>();
@@ -111,13 +111,29 @@ public class 列表 {
         assertThat(actualIds).as("這一頁的 id 依序").isEqualTo(expectedIds);
     }
 
+    @Then("單字庫兩個分頁的筆數如下：")
+    public void 單字庫兩個分頁的筆數如下(DataTable table) {
+        Operation operation = vocabulary.lastOperation();
+        assertThat(operation.kind()).as("這次的動作").isEqualTo(Kind.LIST);
+        List<StoredEntry> stored = database.freshEntries(database.freshLearningLanguage());
+        for (Map<String, String> row : table.asMaps()) {
+            String type = typeOf(row.get("分頁"));
+            int count = Integer.parseInt(row.get("筆數"));
+            ApiResponse response = operation.responses()["word".equals(type) ? 0 : 1];
+            assertThat(response.status()).as("單字庫列表的回應（本文：%s）", response.body()).isEqualTo(200);
+            assertThat(response.json().path("total").asLong()).as("%s分頁的 total", row.get("分頁")).isEqualTo(count);
+            // 權威狀態：符合保存的查詢條件的列數
+            assertThat(matching(stored, type)).as("資料庫中的%s分頁", row.get("分頁")).hasSize(count);
+        }
+    }
+
     private static final int PAGE_SIZE = 50;
 
-    private static String typeOf(String 區塊) {
-        return switch (區塊) {
+    private static String typeOf(String 分頁) {
+        return switch (分頁) {
             case "單字" -> "word";
             case "片語" -> "phrase";
-            default -> throw new IllegalArgumentException("未知的區塊：" + 區塊);
+            default -> throw new IllegalArgumentException("未知的分頁：" + 分頁);
         };
     }
 
@@ -155,7 +171,7 @@ public class 列表 {
         try {
             for (String type : List.of("word", "phrase")) {
                 ApiResponse page = vocabulary.list(type);
-                assertThat(page.json().path("items").size()).as("有英文單字時 %s 區塊仍沒有項目", type).isZero();
+                assertThat(page.json().path("items").size()).as("有英文單字時 %s 分頁仍沒有項目", type).isZero();
                 assertThat(page.json().path("total").asLong()).as("total").isZero();
             }
             vocabulary.fetchAll();

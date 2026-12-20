@@ -1,6 +1,2 @@
-import type { TextSegment } from '../../domain/textSegment'
-
-/** 日文分詞的 port：把原文切成詞與詞之間的標點，詞尾變化已合併（R-12）。 */
-export interface JapaneseTokenizer {
-  segment(text: string): Promise<readonly TextSegment[]>
-}
+// 日文分詞的 port 定義在 domain（SubtitleSentence 切詞時使用），這裡保留原本的匯入路徑。
+export type { JapaneseTokenizer } from '../../domain/JapaneseTokenizer'

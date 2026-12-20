@@ -1,0 +1,32 @@
+/* 分頁標籤：「單字」「片語」加筆數，選取中的標籤下方是主色底線（DESIGN.md「分頁標籤」）；字型與高度在 base.css */
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin: var(--space-6) 0 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--color-ink-muted);
+}
+
+.tab:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-primary);
+}
+
+.count {
+  font-variant-numeric: lining-nums tabular-nums;
+}

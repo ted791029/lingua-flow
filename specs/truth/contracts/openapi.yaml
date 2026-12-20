@@ -59,6 +59,8 @@ components:
       $ref: components/schemas/ExampleSentence.yaml
     Explanation:
       $ref: components/schemas/Explanation.yaml
+    ExplanationContext:
+      $ref: components/schemas/ExplanationContext.yaml
     LanguageCode:
       $ref: components/schemas/LanguageCode.yaml
     LanguageTag:

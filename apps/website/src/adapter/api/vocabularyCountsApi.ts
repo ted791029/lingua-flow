@@ -1,5 +1,9 @@
 import type { ApiReply } from './vocabularyApi'
-import { serviceMessages } from './serviceMessages'
+import {
+  failureReason,
+  serviceMessages,
+  type ServiceError,
+} from './serviceMessages'
 
 /** 當前學習語言的詞彙量（契約的 VocabularyCounts）。 */
 export interface VocabularyCounts {
@@ -23,12 +27,11 @@ export const vocabularyCountsApi = {
           value: (await response.json()) as VocabularyCounts,
         }
       }
-      const error = (await response.json().catch(() => null)) as {
-        message?: string
-      } | null
       return {
         status: 'failed',
-        reason: error?.message ?? serviceMessages.serviceError,
+        reason: failureReason(
+          (await response.json().catch(() => null)) as ServiceError | null,
+        ),
       }
     } catch {
       return {

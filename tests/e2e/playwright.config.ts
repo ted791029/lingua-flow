@@ -24,6 +24,11 @@ export default defineConfig({
   fullyParallel: false,
   retries: 0,
   timeout: 60_000,
+  use: {
+    // 單一動作（click、fill、focus 等）的預設逾時，與 Driver 的 UI_TIMEOUT_MS 一致；
+    // 沒設時預設不限時，元素不存在會一路等到 60 秒的單一測試逾時才失敗
+    actionTimeout: 8_000,
+  },
   globalSetup: './support/globalSetup.ts',
   globalTeardown: './support/globalTeardown.ts',
   reporter: [['list']],

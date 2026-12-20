@@ -10,12 +10,13 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * 由本機服務提供建置後的網站（R-15）：靜態檔來自 {@code linguaflow.website-dir}，
- * 網站的路由轉到 {@code index.html}，{@code /api/**} 不受影響。
+ * 非 {@code /api}、非靜態檔的網址都轉到 {@code index.html}。
  */
 @Configuration
 public class WebsiteConfig implements WebMvcConfigurer {
 
     private static final String INDEX = "forward:/index.html";
+    private static final String SITE_PATH = "(?!api$|assets$)[^.]+";
 
     private final String websiteLocation;
 
@@ -32,9 +33,9 @@ public class WebsiteConfig implements WebMvcConfigurer {
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
+        // 非 /api、非靜態檔的網址都交給網站的前端路由（不存在的網址由前端轉到首頁）
         registry.addViewController("/").setViewName(INDEX);
-        registry.addViewController("/settings").setViewName(INDEX);
-        registry.addViewController("/vocabulary").setViewName(INDEX);
-        registry.addViewController("/stats").setViewName(INDEX);
+        registry.addViewController("/{path:" + SITE_PATH + "}").setViewName(INDEX);
+        registry.addViewController("/{path:" + SITE_PATH + "}/**").setViewName(INDEX);
     }
 }

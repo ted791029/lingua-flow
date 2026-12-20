@@ -20,6 +20,14 @@ class JdbcStudyTimeQuery implements StudyTimeQuery {
     }
 
     @Override
+    public long total(String language) {
+        Long total = jdbc.queryForObject(
+                "SELECT COALESCE(SUM(duration_ms), 0) FROM " + schema + ".study_time_records WHERE language = ?",
+                Long.class, language);
+        return total == null ? 0 : total;
+    }
+
+    @Override
     public Summary summarize(String language, LocalDate from, LocalDate to) {
         return jdbc.queryForObject(
                 "SELECT COUNT(*) AS records, COALESCE(SUM(duration_ms), 0) AS total FROM " + schema

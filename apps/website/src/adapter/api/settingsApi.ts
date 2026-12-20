@@ -1,4 +1,8 @@
-import { serviceMessages } from './serviceMessages'
+import {
+  failureReason,
+  serviceMessages,
+  type ServiceError,
+} from './serviceMessages'
 
 /** 設定（契約的 Settings）：母語與當前學習語言，尚未設定或選擇時為 null。 */
 export interface Settings {
@@ -31,16 +35,15 @@ async function call(
     if (response.ok) {
       return { status: 'ok', settings: (await response.json()) as Settings }
     }
-    const error = (await response.json().catch(() => null)) as {
-      code?: string
-      message?: string
-    } | null
+    const error = (await response
+      .json()
+      .catch(() => null)) as ServiceError | null
     if (response.status === 409 && error?.code === 'language_conflict') {
       return { status: 'conflict' }
     }
     return {
       status: 'failed',
-      reason: error?.message ?? serviceMessages.serviceError,
+      reason: failureReason(error),
     }
   } catch {
     return {

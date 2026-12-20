@@ -1,5 +1,6 @@
 package linguaflow.lookup.adapter.tokenizer.kuromoji;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -20,7 +21,7 @@ class KuromojiTokenizer implements JapaneseTokenizer {
     private final Tokenizer tokenizer = new Tokenizer();
 
     @Override
-    public Optional<String> literalReading(String text) {
+    public Optional<String> readingOf(String text) {
         StringBuilder reading = new StringBuilder();
         for (Token token : tokenizer.tokenize(text)) {
             String katakana = token.getReading();
@@ -30,6 +31,11 @@ class KuromojiTokenizer implements JapaneseTokenizer {
             reading.append(toHiragana(katakana));
         }
         return reading.isEmpty() ? Optional.empty() : Optional.of(reading.toString());
+    }
+
+    @Override
+    public List<String> tokenize(String text) {
+        return tokenizer.tokenize(text).stream().map(Token::getSurface).toList();
     }
 
     private static String toHiragana(String katakana) {

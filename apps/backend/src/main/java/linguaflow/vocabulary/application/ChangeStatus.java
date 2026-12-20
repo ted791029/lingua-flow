@@ -5,9 +5,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import linguaflow.vocabulary.domain.VocabularyEntry;
 import linguaflow.vocabulary.domain.VocabularyEntryRepository;
-import linguaflow.vocabulary.domain.VocabularyStatus;
+import linguaflow.vocabulary.domain.MasteryStatus;
 
-/** 切換單字庫項目的狀態；已經是該狀態時同樣成功。 */
+/** 切換單字庫項目的狀態；已經是該狀態時同樣成功。插件的解釋面板帶這次的顯示句，是否存為例句由項目決定。 */
 @Service
 public class ChangeStatus {
 
@@ -19,9 +19,9 @@ public class ChangeStatus {
 
     /** @throws EntryNotFoundException 項目已不存在 */
     @Transactional
-    public VocabularyEntry execute(long entryId, VocabularyStatus status) {
+    public VocabularyEntry execute(long entryId, MasteryStatus status, String sentence, boolean autoTranslated) {
         VocabularyEntry entry = repository.findById(entryId).orElseThrow(() -> new EntryNotFoundException(entryId));
-        entry.changeStatus(status);
+        entry.switchStatus(status, sentence, autoTranslated);
         return repository.save(entry);
     }
 }

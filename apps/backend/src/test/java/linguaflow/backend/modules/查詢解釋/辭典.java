@@ -4,6 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.Map;
+
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import linguaflow.backend.drivers.modules.單字庫.VocabularyDriver;
@@ -12,6 +16,7 @@ import linguaflow.backend.drivers.modules.查詢解釋.DictionaryDriver;
 import linguaflow.backend.drivers.modules.設定.SettingsDriver;
 import linguaflow.backend.drivers.shared.ApiResponse;
 import linguaflow.backend.drivers.shared.LanguageTags;
+import linguaflow.backend.drivers.shared.TestDatabaseDriver;
 
 public class 辭典 {
 
@@ -19,13 +24,23 @@ public class 辭典 {
     private final VocabularyDriver vocabulary;
     private final SettingsDriver settings;
     private final AiExplanationDriver ai;
+    private final TestDatabaseDriver database;
 
     public 辭典(DictionaryDriver dictionary, VocabularyDriver vocabulary, SettingsDriver settings,
-            AiExplanationDriver ai) {
+            AiExplanationDriver ai, TestDatabaseDriver database) {
         this.dictionary = dictionary;
         this.vocabulary = vocabulary;
         this.settings = settings;
         this.ai = ai;
+        this.database = database;
+    }
+
+    @Given("{string} 辭典另外收錄下列詞條：")
+    public void 辭典另外收錄下列詞條(String 語言, DataTable table) {
+        String language = LanguageTags.of(語言).split("-")[0];
+        for (Map<String, String> row : table.asMaps()) {
+            database.addDictionaryEntry(language, row.get("詞條"), row.get("解釋"));
+        }
     }
 
     @When("在句子 {string} 點選 {string} 單字 {string}")

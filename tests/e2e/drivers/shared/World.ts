@@ -33,6 +33,9 @@ export class World {
   /** 最近一次滑鼠位置，用來確保「移入」時座標改變。 */
   mouse: { x: number; y: number } | undefined
 
+  /** 這個情境改變了測試辭典；結束時要重新匯入原本的測試辭典。 */
+  dictionaryChanged = false
+
   get browser(): ExtensionBrowser {
     if (this.current === undefined) {
       throw new Error('瀏覽器還沒啟動，要先有「系統處於」的起點')

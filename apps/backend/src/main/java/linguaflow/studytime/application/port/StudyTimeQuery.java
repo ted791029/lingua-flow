@@ -10,4 +10,7 @@ public interface StudyTimeQuery {
     }
 
     Summary summarize(String language, LocalDate from, LocalDate to);
+
+    /** 一種語言全部紀錄的加總長度（毫秒，未四捨五入，不限日期）。 */
+    long total(String language);
 }

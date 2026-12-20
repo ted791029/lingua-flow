@@ -1,0 +1,36 @@
+{
+  "id": "store-story",
+  "videoId": "store-story",
+  "title": "Store Story",
+  "durationMs": 60000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 4000,
+        "text": "Okay. So I went to the store, and I bought"
+      },
+      {
+        "startMs": 4000,
+        "durationMs": 3000,
+        "text": "some apples. They were cheap."
+      },
+      {
+        "startMs": 7000,
+        "durationMs": 7000,
+        "text": "So what I'm trying to say is that if you really want to learn a language, you have to practice every single day."
+      }
+    ]
+  }
+}

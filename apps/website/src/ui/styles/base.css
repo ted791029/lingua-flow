@@ -1,25 +1,146 @@
-/* 網站的基本樣式：只使用 tokens.css 的設計代幣 */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
+/* 網站的全域樣式：逐條取自設計原型 specs/plans/003-usage-feedback/ui/prototype/home.html 的 <style>（重設、內文、標題、焦點框、按鈕與輸入框的共用外觀），只使用 tokens.css 的設計代幣；字型由 main.tsx 載入的 @fontsource 套件提供 */
+:root {
   color-scheme: light dark;
 }
-
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
 body {
   margin: 0;
+  font-variant-numeric: lining-nums;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--text-body-font-family);
   font-size: var(--text-body-font-size);
-  font-weight: var(--text-body-font-weight);
   line-height: var(--text-body-line-height);
 }
-
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+h1 {
+  font-size: var(--text-page-title-font-size);
+  font-weight: var(--text-page-title-font-weight);
+  line-height: var(--text-page-title-line-height);
+  margin: 0 0 var(--space-8);
+}
+h2 {
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+  line-height: var(--text-section-line-height);
+  margin: 0 0 var(--space-1);
+}
+h3 {
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  color: var(--color-ink-muted);
+  margin: var(--space-3) 0 var(--space-1);
+}
+p {
+  margin: var(--space-1) 0;
+}
+.muted {
+  color: var(--color-ink-muted);
+}
+
+/* 按鈕：預設為次要按鈕 */
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: transparent;
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-feedback) var(--ease-out),
+    color var(--duration-feedback) var(--ease-out),
+    border-color var(--duration-feedback) var(--ease-out);
+}
+button:hover:not(:disabled) {
+  background: var(--color-paper);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: -5px;
+}
+
+/* 輸入框與選單 */
+select,
+input {
+  min-height: var(--control-height);
+}
+select,
+input,
+textarea {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-3);
+  font-size: var(--text-body-font-size);
+}
+textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--text-body-line-height);
+}
+input[type='search'] {
+  flex: 1 1 220px;
+}
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+select[aria-invalid='true'],
+input[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 文字角色的字型：標題、標籤與按鈕用打字機字，內文用黑體（DESIGN.md 的字體） */
+h1 {
+  font-family: var(--text-page-title-font-family);
+}
+h2 {
+  font-family: var(--text-section-font-family);
+}
+h3,
+button {
+  font-family: var(--text-label-font-family);
 }

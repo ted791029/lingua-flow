@@ -21,7 +21,7 @@ class VocabularyCountsController {
     @GetMapping("/api/vocabulary-counts")
     CountsResponse counts() {
         VocabularyCounts result = countVocabulary.execute();
-        return new CountsResponse(result.language(), result.counts().total(), result.counts().mastered(),
-                result.counts().memorizing());
+        return new CountsResponse(result.language(), result.counts().total(), result.counts().masteredCount(),
+                result.counts().learningCount());
     }
 }

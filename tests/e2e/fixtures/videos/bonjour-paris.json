@@ -2,7 +2,7 @@
   "id": "bonjour-paris",
   "videoId": "bonjour-paris",
   "title": "Bonjour Paris",
-  "durationMs": 20000,
+  "durationMs": 420000,
   "audioTrack": {
     "id": "fr.4",
     "languageCode": "fr",
@@ -20,6 +20,11 @@
         "startMs": 0,
         "durationMs": 3000,
         "text": "J'aime ce café."
+      },
+      {
+        "startMs": 4000,
+        "durationMs": 6000,
+        "text": "Quand je me promène le long de la Seine avec mes amis le dimanche matin, nous achetons toujours du pain frais et du fromage."
       }
     ]
   },
@@ -29,6 +34,11 @@
         "startMs": 0,
         "durationMs": 3000,
         "text": "I like this coffee."
+      },
+      {
+        "startMs": 4000,
+        "durationMs": 6000,
+        "text": "When I walk along the Seine with my friends on Sunday mornings, we always buy fresh bread and cheese."
       }
     ]
   }

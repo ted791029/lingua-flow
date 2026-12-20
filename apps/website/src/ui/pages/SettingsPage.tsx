@@ -8,25 +8,26 @@ import { ResourceState } from '../components/ResourceState'
 import { useApiResource } from '../hooks/useApiResource'
 import { languageName, LANGUAGES, LEARNING_LANGUAGES } from '../languages'
 import { settingsStrings as text } from '../strings'
+import { useWebsite, type ErrorNotice } from '../Website'
+import shared from '../styles/shared.module.css'
 import styles from './SettingsPage.module.css'
 
-type NativeError =
-  | {
-      readonly kind: 'failed'
-      readonly reason: string
-      readonly language: string
-    }
-  | { readonly kind: 'conflict'; readonly detail: string }
+/** 一個設定區的錯誤；`retryLanguage` 為儲存失敗時可以重試的語言，語言衝突時為 null。 */
+interface SaveError {
+  readonly notice: ErrorNotice
+  readonly retryLanguage: string | null
+}
 
-type LearningError =
-  | {
-      readonly kind: 'failed'
-      readonly reason: string
-      readonly language: string
-    }
-  | { readonly kind: 'conflict'; readonly detail: string }
+/** 母語與學習語言相同：選單標為不合格並指向說明。 */
+function isConflict(error: SaveError | null): boolean {
+  return error !== null && error.retryLanguage === null
+}
+
+const NATIVE_ERROR_ID = 'web-native-error'
+const LEARNING_ERROR_ID = 'web-learning-error'
 
 export function SettingsPage() {
+  const website = useWebsite()
   const {
     state: load,
     retry: retryLoad,
@@ -42,11 +43,11 @@ export function SettingsPage() {
   }, [])
   const [selected, setSelected] = useState('')
   const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<NativeError | null>(null)
+  const [error, setError] = useState<SaveError | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [learningChoice, setLearningChoice] = useState<string | null>(null)
   const [savingLearning, setSavingLearning] = useState(false)
-  const [learningError, setLearningError] = useState<LearningError | null>(null)
+  const [learningError, setLearningError] = useState<SaveError | null>(null)
 
   const saveNative = useCallback(
     async (language: string, current: Settings) => {
@@ -62,16 +63,21 @@ export function SettingsPage() {
         setMessage(text.nativeChanged(languageName(language)))
       } else if (reply.status === 'conflict') {
         setError({
-          kind: 'conflict',
-          detail: text.nativeConflictDetail(
-            languageName(current.learningLanguage ?? ''),
+          notice: website.showSameLanguageError(
+            text.nativeConflictDetail(
+              languageName(current.learningLanguage ?? ''),
+            ),
           ),
+          retryLanguage: null,
         })
       } else {
-        setError({ kind: 'failed', reason: reply.reason, language })
+        setError({
+          notice: website.showFailure(text.saveFailed, reply.reason),
+          retryLanguage: language,
+        })
       }
     },
-    [setSettings],
+    [setSettings, website],
   )
 
   const saveLearning = useCallback(
@@ -93,24 +99,41 @@ export function SettingsPage() {
         )
       } else if (reply.status === 'conflict') {
         setLearningError({
-          kind: 'conflict',
-          detail: text.learningConflictDetail(
-            languageName(current.nativeLanguage ?? ''),
+          notice: website.showSameLanguageError(
+            text.learningConflictDetail(
+              languageName(current.nativeLanguage ?? ''),
+            ),
           ),
+          retryLanguage: null,
         })
       } else {
-        setLearningError({ kind: 'failed', reason: reply.reason, language })
+        setLearningError({
+          notice: website.showFailure(text.saveFailed, reply.reason),
+          retryLanguage: language,
+        })
       }
     },
-    [setSettings],
+    [setSettings, website],
   )
 
   return (
     <main className={styles.page} data-testid="web-settings-page">
-      <h1 className={styles.title}>{text.pageTitle}</h1>
+      <h1 className={styles.title} data-testid="web-page-title">
+        {text.pageTitle}
+      </h1>
+      {message !== null && (
+        <p
+          className={styles.message}
+          data-testid="web-settings-message"
+          role="status"
+        >
+          {message}
+        </p>
+      )}
       {load.kind !== 'ready' && (
         <ResourceState
           state={load}
+          className={shared.box}
           loadingText={text.loading}
           errorTitle={text.loadErrorTitle}
           retryLabel={text.loadRetry}
@@ -127,24 +150,30 @@ export function SettingsPage() {
         </ResourceState>
       )}
       {load.kind === 'ready' && (
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>{text.nativeTitle}</h2>
-          <p className={styles.muted}>{text.nativeDescription}</p>
+        <section
+          className={`${shared.box} ${shared.striped} ${styles.section}`}
+          data-testid="web-native-card"
+        >
+          <h2 data-testid="web-native-title">{text.nativeTitle}</h2>
+          <p className={styles.muted} data-testid="web-native-description">
+            {text.nativeDescription}
+          </p>
           {load.value.nativeLanguage === null ? (
             <p data-testid="web-native-empty">{text.nativeEmpty}</p>
           ) : (
             <p>
               {text.nativeCurrent}
-              <span data-testid="web-native-current">
+              <span className={styles.current} data-testid="web-native-current">
                 {languageName(load.value.nativeLanguage)}
               </span>
             </p>
           )}
-          <div className={styles.row}>
+          <div className={shared.row}>
             <select
-              className={styles.select}
               data-testid="web-native-select"
               aria-label={text.nativeSelectName}
+              aria-invalid={isConflict(error) || undefined}
+              aria-describedby={isConflict(error) ? NATIVE_ERROR_ID : undefined}
               value={selected}
               onChange={(event) => setSelected(event.target.value)}
             >
@@ -157,7 +186,7 @@ export function SettingsPage() {
             </select>
             <button
               type="button"
-              className={styles.button}
+              className={shared.primary}
               data-testid="web-native-save"
               disabled={
                 saving ||
@@ -170,25 +199,29 @@ export function SettingsPage() {
             </button>
           </div>
           {error !== null && (
-            <div className={styles.error}>
-              <div className={styles.errorTitle} data-testid="web-native-error">
-                {error.kind === 'conflict'
-                  ? text.conflictTitle
-                  : text.saveFailed}
+            <div className={shared.error} role="alert" id={NATIVE_ERROR_ID}>
+              <div className={shared.errorTitle} data-testid="web-native-error">
+                {error.notice.title}
               </div>
-              <div data-testid="web-native-error-detail">
-                {error.kind === 'conflict' ? error.detail : error.reason}
+              <div
+                className={shared.errorDetail}
+                data-testid="web-native-error-detail"
+              >
+                {error.notice.detail}
               </div>
-              {error.kind === 'failed' && (
-                <button
-                  type="button"
-                  className={`${styles.button} ${styles.secondary}`}
-                  data-testid="web-native-retry"
-                  aria-label={text.nativeRetryName}
-                  onClick={() => void saveNative(error.language, load.value)}
-                >
-                  {text.nativeRetry}
-                </button>
+              {error.retryLanguage !== null && (
+                <div className={shared.row}>
+                  <button
+                    type="button"
+                    data-testid="web-native-retry"
+                    aria-label={text.nativeRetryName}
+                    onClick={() =>
+                      void saveNative(error.retryLanguage ?? '', load.value)
+                    }
+                  >
+                    {text.nativeRetry}
+                  </button>
+                </div>
               )}
             </div>
           )}
@@ -203,15 +236,6 @@ export function SettingsPage() {
           onChoose={setLearningChoice}
           onSave={(language) => void saveLearning(language, load.value)}
         />
-      )}
-      {message !== null && (
-        <p
-          className={styles.message}
-          data-testid="web-settings-message"
-          role="status"
-        >
-          {message}
-        </p>
       )}
     </main>
   )
@@ -228,31 +252,37 @@ function LearningSection({
   readonly settings: Settings
   readonly choice: string | null
   readonly saving: boolean
-  readonly error: LearningError | null
+  readonly error: SaveError | null
   readonly onChoose: (language: string) => void
   readonly onSave: (language: string) => void
 }) {
   const current = settings.learningLanguage
   const value = choice ?? current ?? ''
   return (
-    <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>{text.learningTitle}</h2>
-      <p className={styles.muted}>{text.learningDescription}</p>
+    <section
+      className={`${shared.box} ${shared.striped} ${styles.section}`}
+      data-testid="web-learning-card"
+    >
+      <h2 data-testid="web-learning-title">{text.learningTitle}</h2>
+      <p className={styles.muted} data-testid="web-learning-description">
+        {text.learningDescription}
+      </p>
       {current === null ? (
         <p data-testid="web-learning-empty">{text.learningEmpty}</p>
       ) : (
         <p>
           {text.learningCurrent}
-          <span data-testid="web-learning-current">
+          <span className={styles.current} data-testid="web-learning-current">
             {languageName(current)}
           </span>
         </p>
       )}
-      <div className={styles.row}>
+      <div className={shared.row}>
         <select
-          className={styles.select}
           data-testid="web-learning-select"
           aria-label={text.learningSelectName}
+          aria-invalid={isConflict(error) || undefined}
+          aria-describedby={isConflict(error) ? LEARNING_ERROR_ID : undefined}
           value={value}
           onChange={(event) => onChoose(event.target.value)}
         >
@@ -265,7 +295,7 @@ function LearningSection({
         </select>
         <button
           type="button"
-          className={styles.button}
+          className={shared.primary}
           data-testid="web-learning-save"
           disabled={saving || value === '' || value === current}
           onClick={() => onSave(value)}
@@ -274,23 +304,27 @@ function LearningSection({
         </button>
       </div>
       {error !== null && (
-        <div className={styles.error}>
-          <div className={styles.errorTitle} data-testid="web-learning-error">
-            {error.kind === 'conflict' ? text.conflictTitle : text.saveFailed}
+        <div className={shared.error} role="alert" id={LEARNING_ERROR_ID}>
+          <div className={shared.errorTitle} data-testid="web-learning-error">
+            {error.notice.title}
           </div>
-          <div data-testid="web-learning-error-detail">
-            {error.kind === 'conflict' ? error.detail : error.reason}
+          <div
+            className={shared.errorDetail}
+            data-testid="web-learning-error-detail"
+          >
+            {error.notice.detail}
           </div>
-          {error.kind === 'failed' && (
-            <button
-              type="button"
-              className={`${styles.button} ${styles.secondary}`}
-              data-testid="web-learning-retry"
-              aria-label={text.learningRetryName}
-              onClick={() => onSave(error.language)}
-            >
-              {text.learningRetry}
-            </button>
+          {error.retryLanguage !== null && (
+            <div className={shared.row}>
+              <button
+                type="button"
+                data-testid="web-learning-retry"
+                aria-label={text.learningRetryName}
+                onClick={() => onSave(error.retryLanguage ?? '')}
+              >
+                {text.learningRetry}
+              </button>
+            </div>
           )}
         </div>
       )}

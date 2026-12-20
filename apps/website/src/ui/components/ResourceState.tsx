@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { ResourceState as State } from '../hooks/useApiResource'
-import styles from './ResourceState.module.css'
+import shared from '../styles/shared.module.css'
 
 interface Props<T> {
   readonly state: State<T>
@@ -16,6 +16,8 @@ interface Props<T> {
     readonly detail: string
     readonly retry: string
   }
+  /** 佔住整頁內容區時加上的外框樣式。 */
+  readonly className?: string
   readonly children: (value: T) => ReactNode
 }
 
@@ -28,21 +30,29 @@ export function ResourceState<T>({
   retryName,
   onRetry,
   testIds,
+  className = '',
   children,
 }: Props<T>) {
   if (state.kind === 'loading') {
-    return <p data-testid={testIds.loading}>{loadingText}</p>
+    return (
+      <div className={`${shared.state} ${className}`}>
+        <p role="status" data-testid={testIds.loading}>
+          {loadingText}
+        </p>
+      </div>
+    )
   }
   if (state.kind === 'failed') {
     return (
-      <div className={styles.error}>
-        <div className={styles.errorTitle} data-testid={testIds.error}>
+      <div className={`${shared.state} ${className}`} role="alert">
+        <div className={shared.stateTitle} data-testid={testIds.error}>
           {errorTitle}
         </div>
-        <div data-testid={testIds.detail}>{state.reason}</div>
+        <div className={shared.stateDetail} data-testid={testIds.detail}>
+          {state.reason}
+        </div>
         <button
           type="button"
-          className={styles.button}
           data-testid={testIds.retry}
           aria-label={retryName}
           onClick={onRetry}

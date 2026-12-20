@@ -6,6 +6,7 @@ import {
 import type { ClaudeCall, ClaudeMode } from './fakeClaudeApi'
 import { CONTROL_PORT, CONTROL_URL } from './env'
 import { fakeClaude, relay } from './state'
+import { HTTP_TIMEOUT_MS } from './timeouts'
 
 async function readJson(
   request: IncomingMessage,
@@ -32,6 +33,9 @@ export async function startControlServer() {
         case '/claude/mode':
           fakeClaude.setMode(body.mode as ClaudeMode)
           return reply(response, {})
+        case '/claude/delay':
+          fakeClaude.setDelay(body.ms as number)
+          return reply(response, {})
         case '/claude/calls':
           return reply(response, fakeClaude.calls())
         case '/claude/reset':
@@ -41,6 +45,9 @@ export async function startControlServer() {
           return reply(response, { count: relay.requestCount })
         case '/relay/stop':
           await relay.stop()
+          return reply(response, {})
+        case '/relay/delay':
+          await relay.setDelay(body.ms as number)
           return reply(response, {})
         case '/relay/start':
           await relay.start()
@@ -66,6 +73,7 @@ async function post(path: string, body: unknown = {}): Promise<unknown> {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(HTTP_TIMEOUT_MS),
   })
   return response.json()
 }
@@ -73,6 +81,7 @@ async function post(path: string, body: unknown = {}): Promise<unknown> {
 /** 測試（worker）使用的控制用戶端。 */
 export const control = {
   setClaudeMode: (mode: ClaudeMode) => post('/claude/mode', { mode }),
+  setClaudeDelay: (ms: number) => post('/claude/delay', { ms }),
   claudeCalls: async (): Promise<ClaudeCall[]> =>
     (await post('/claude/calls')) as ClaudeCall[],
   resetClaude: () => post('/claude/reset'),
@@ -81,6 +90,8 @@ export const control = {
     ((await post('/relay/count')) as { count: number }).count,
   /** 模擬 LinguaFlow 服務無法連線。 */
   stopService: () => post('/relay/stop'),
+  /** 服務收到插件的每個請求後延遲這麼久（毫秒，真實時間）才轉送；0 為不延遲。 */
+  setServiceDelay: (ms: number) => post('/relay/delay', { ms }),
   /** 恢復服務連線。 */
   startService: () => post('/relay/start'),
 }

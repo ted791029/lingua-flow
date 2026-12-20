@@ -1,12 +1,13 @@
+import { VocabularySize } from 'core'
 import { vocabularyCountsApi } from '../../adapter/api/vocabularyCountsApi'
 import { fromReply, useApiResource } from '../hooks/useApiResource'
-import { languageName } from '../languages'
 import { statsStrings as text } from '../strings'
+import type { Website } from '../Website'
 import { ResourceState } from './ResourceState'
 import styles from './VocabularyCounts.module.css'
 
-/** 統計頁詞彙量區的內容（UI-07）：當前學習語言一列，載入與重試獨立於學習時間區。 */
-export function VocabularyCounts({ language }: { readonly language: string }) {
+/** 首頁詞彙量卡片的內容（UI-05）：當前學習語言的總數、記憶中與已熟練，卡片不重複顯示語言名稱。 */
+export function VocabularyCounts({ website }: { readonly website: Website }) {
   const { state, retry } = useApiResource(
     async () => fromReply(await vocabularyCountsApi.get()),
     [],
@@ -27,27 +28,41 @@ export function VocabularyCounts({ language }: { readonly language: string }) {
         retry: 'web-count-retry',
       }}
     >
-      {(counts) => (
-        <table className={styles.table} data-testid="web-count-table">
-          <thead>
-            <tr>
-              {text.columns.map((column) => (
-                <th key={column} scope="col">
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <tr data-testid="web-count-row">
-              <td data-testid="web-count-language">{languageName(language)}</td>
-              <td data-testid="web-count-total">{counts.total}</td>
-              <td data-testid="web-count-mastered">{counts.mastered}</td>
-              <td data-testid="web-count-memorizing">{counts.memorizing}</td>
-            </tr>
-          </tbody>
-        </table>
-      )}
+      {(counts) => {
+        const { total, memorizing, mastered } = website.showVocabularySize(
+          new VocabularySize(counts.mastered, counts.memorizing),
+        )
+        return (
+          <dl className={styles.count} data-testid="web-count-summary">
+            <div className={styles.total}>
+              <dt data-testid="web-count-total-label">{total.label}</dt>
+              <dd data-testid="web-count-total">{total.count}</dd>
+            </div>
+            <div className={styles.row}>
+              <dt>
+                <span
+                  className={`${styles.status} ${styles.memorizing}`}
+                  data-testid="web-count-memorizing-label"
+                >
+                  {memorizing.label}
+                </span>
+              </dt>
+              <dd data-testid="web-count-memorizing">{memorizing.count}</dd>
+            </div>
+            <div className={styles.row}>
+              <dt>
+                <span
+                  className={`${styles.status} ${styles.mastered}`}
+                  data-testid="web-count-mastered-label"
+                >
+                  {mastered.label}
+                </span>
+              </dt>
+              <dd data-testid="web-count-mastered">{mastered.count}</dd>
+            </div>
+          </dl>
+        )
+      }}
     </ResourceState>
   )
 }

@@ -152,7 +152,114 @@ export async function switchIsOn(page: Page): Promise<boolean> {
   )
 }
 
-/** 把假頁面的影片位置設為該句第一段的開始時間，維持原本的播放或暫停。 */
+type CaptionEvent = FakeVideo['captions'][string][number]
+
+function eventsOf(
+  video: FakeVideo,
+  language: string,
+  translationLanguage?: string,
+): readonly CaptionEvent[] {
+  return translationLanguage === undefined
+    ? (video.captions[language] ?? [])
+    : (video.autoTranslations?.[`${language}>${translationLanguage}`] ?? [])
+}
+
+/**
+ * 事件中第 `charIndex` 個字元所屬的字開始說出的時間（003/R-01）：有每個字的時間時取該字的時間，
+ * 沒有時依字元位置按事件的長度等比例推算。
+ */
+function timeOfCharacter(event: CaptionEvent, charIndex: number): number {
+  if (event.words !== undefined) {
+    let end = 0
+    for (const word of event.words) {
+      end += word.text.length
+      if (charIndex < end) {
+        return event.startMs + word.offsetMs
+      }
+    }
+    return event.startMs
+  }
+  return (
+    event.startMs +
+    Math.round((event.durationMs * charIndex) / Math.max(event.text.length, 1))
+  )
+}
+
+/** 找出一句顯示句（或一個字）開始說出的時間；找不到時丟出錯誤。 */
+function locateText(
+  video: FakeVideo,
+  language: string,
+  text: string,
+  translationLanguage?: string,
+): number {
+  const events = eventsOf(video, language, translationLanguage)
+  try {
+    // 跨字幕段合併成的整句：第一段的開始時間
+    return sentenceSegments(video, language, text, translationLanguage)[0]
+      .startMs
+  } catch {
+    // 整句不是連續字幕段的組合：找包含它的字幕段
+  }
+  for (const event of events) {
+    const index = event.text.indexOf(text)
+    if (index >= 0) {
+      return timeOfCharacter(event, index)
+    }
+  }
+  // 跨字幕段、從段中開始的句子：把各段以空白相接後找，再換算成所在段的字元位置
+  let joined = ''
+  const starts: number[] = []
+  for (const event of events) {
+    starts.push(joined.length)
+    joined += `${event.text} `
+  }
+  const at = joined.indexOf(text)
+  if (at >= 0) {
+    let order = starts.length - 1
+    while (starts[order] > at) {
+      order -= 1
+    }
+    return timeOfCharacter(events[order], at - starts[order])
+  }
+  throw new Error(
+    `影片 ${video.title} 的 ${language} 字幕軌沒有這一句：${text}`,
+  )
+}
+
+/** 找出一個字開始說出的時間：以空白或標點為界的第一個相同的字。 */
+function locateWord(
+  video: FakeVideo,
+  language: string,
+  word: string,
+  translationLanguage?: string,
+): number {
+  for (const event of eventsOf(video, language, translationLanguage)) {
+    const match = new RegExp(`(^|[\\s,.!?])${word}(?=$|[\\s,.!?])`).exec(
+      event.text,
+    )
+    if (match !== null) {
+      return timeOfCharacter(event, match.index + match[1].length)
+    }
+  }
+  throw new Error(
+    `影片 ${video.title} 的 ${language} 字幕軌沒有這個字：${word}`,
+  )
+}
+
+/** 設定影片位置（秒）。 */
+function setPosition(page: Page, seconds: number): Promise<void> {
+  return page.evaluate(
+    ([selector, value]) => {
+      const media = document.querySelector<HTMLVideoElement>(selector as string)
+      if (media !== null) {
+        media.currentTime = value as number
+      }
+    },
+    [MAIN_VIDEO, seconds] as const,
+  )
+}
+
+/** 把假頁面的影片位置設為這句開始說出的時間，維持原本的播放或暫停。 */
 export async function playToSentence(
   world: World,
   sentence: string,
@@ -163,32 +270,89 @@ export async function playToSentence(
     throw new Error('還沒有開啟影片')
   }
   const captions = await captionState(page)
-  const segments = sentenceSegments(
+  const startMs = locateText(
     video,
     captions.language,
     sentence,
     captions.translationLanguage,
   )
-  await page.evaluate(
-    ([selector, seconds]) => {
-      const media = document.querySelector<HTMLVideoElement>(selector as string)
-      if (media !== null) {
-        media.currentTime = seconds as number
-      }
-    },
-    [MAIN_VIDEO, segments[0].startMs / 1000] as const,
-  )
+  await setPosition(page, startMs / 1000 + SETTLE_AFTER_START_S)
   if (await switchIsOn(page)) {
     await expect(page.getByTestId('ext-subtitle-original')).toHaveText(
       sentence,
       { timeout: UI_TIMEOUT_MS },
     )
   } else {
+    const first = eventsOf(
+      video,
+      captions.language,
+      captions.translationLanguage,
+    ).find(
+      (event) =>
+        event.startMs <= startMs + 1 &&
+        startMs < event.startMs + event.durationMs,
+    )
     await expect(page.locator('.ytp-caption-segment')).toHaveText(
-      segments[0].text,
+      first?.text ?? sentence,
       { timeout: UI_TIMEOUT_MS },
     )
   }
+}
+
+/** 影片位置設在字開始說出的時間之後多少秒：讓插件依該字的時間決定出現的字幕，又不會跨到下一個字。 */
+const SETTLE_AFTER_START_S = 0.1
+
+/**
+ * 不移動滑鼠，播放到某個字開始說出之後停住（dsl.md「影片播放到說出單字」）：影片位置設在該字開始時間之後，
+ * 然後暫停；不等待特定的字幕文字，出現的時間由之後的 Then 驗證。
+ */
+export async function playToWord(world: World, word: string): Promise<void> {
+  const page = videoPageOf(world)
+  const video = world.currentVideo
+  if (video === undefined) {
+    throw new Error('還沒有開啟影片')
+  }
+  const captions = await captionState(page)
+  const startMs = locateWord(
+    video,
+    captions.language,
+    word,
+    captions.translationLanguage,
+  )
+  await setPosition(page, startMs / 1000 + SETTLE_AFTER_START_S)
+  await page.evaluate((selector) => {
+    document.querySelector<HTMLVideoElement>(selector)?.pause()
+  }, MAIN_VIDEO)
+  await expect
+    .poll(() => currentPosition(page), { timeout: UI_TIMEOUT_MS })
+    .toBeGreaterThanOrEqual(startMs / 1000)
+}
+
+/** 控制列是否被 YouTube 的自動隱藏藏起來。 */
+export function controlsHidden(page: Page): Promise<boolean> {
+  return page.evaluate(
+    () =>
+      document
+        .getElementById('movie_player')
+        ?.classList.contains('ytp-autohide') ?? false,
+  )
+}
+
+/** 把滑鼠移到播放器中央偏上、不在插件畫面之上的位置，等控制列出現。 */
+export async function moveMouseToPlayer(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  const box = await page.locator('#movie_player').boundingBox()
+  if (box === null) {
+    throw new Error('找不到播放器')
+  }
+  const target = { x: box.x + box.width / 2, y: box.y + box.height * 0.25 }
+  // 先從旁邊移進來，確保座標改變、一定會有滑鼠移動事件
+  await page.mouse.move(target.x - 40, target.y)
+  await page.mouse.move(target.x, target.y, { steps: 3 })
+  world.mouse = target
+  await expect
+    .poll(() => controlsHidden(page), { timeout: UI_TIMEOUT_MS })
+    .toBe(false)
 }
 
 export async function currentPosition(page: Page): Promise<number> {
@@ -321,9 +485,12 @@ export async function advanceClockForMinutes(
   await expect(page.locator('html')).not.toHaveAttribute(
     'data-linguaflow-flushing',
     'true',
-    { timeout: UI_TIMEOUT_MS },
+    { timeout: FLUSH_TIMEOUT_MS },
   )
 }
+
+/** 等插件補送完暫存的紀錄：長時間播放（例如 70 分鐘）的暫存紀錄多，依序寫入與送出需要較久。 */
+const FLUSH_TIMEOUT_MS = 60_000
 
 /** 等插件讀到播放器狀態的變化所需的真實時間（播放器狀態每 250 毫秒讀一次，留兩次）。 */
 const PLUGIN_STATE_SETTLE_MS = 600
@@ -379,7 +546,7 @@ export async function tickSeconds(
     await expect(page.locator('html')).not.toHaveAttribute(
       'data-linguaflow-flushing',
       'true',
-      { timeout: UI_TIMEOUT_MS },
+      { timeout: FLUSH_TIMEOUT_MS },
     )
   }
 }

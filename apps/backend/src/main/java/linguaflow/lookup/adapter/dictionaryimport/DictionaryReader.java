@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 /** 串流讀取一種語言的辭典檔。 */
-interface DictionaryReader {
+public interface DictionaryReader {
 
     void read(Path source, DictionarySink sink) throws IOException;
 }

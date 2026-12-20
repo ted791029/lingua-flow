@@ -1,5 +1,9 @@
 import type { ApiReply } from './vocabularyApi'
-import { serviceMessages } from './serviceMessages'
+import {
+  failureReason,
+  serviceMessages,
+  type ServiceError,
+} from './serviceMessages'
 
 /** 當前學習語言在一段期間的學習時間（契約的 StudyTimeSummary）。 */
 export interface StudyTimeSummary {
@@ -8,6 +12,8 @@ export interface StudyTimeSummary {
   readonly language: string | null
   readonly hasRecords: boolean
   readonly durationMs: number
+  /** 當前學習語言全部紀錄的加總（毫秒，未四捨五入，不受期間影響）。 */
+  readonly totalDurationMs: number
 }
 
 const REQUEST_TIMEOUT_MS = 10_000
@@ -28,12 +34,11 @@ export const studyTimeApi = {
           value: (await response.json()) as StudyTimeSummary,
         }
       }
-      const error = (await response.json().catch(() => null)) as {
-        message?: string
-      } | null
       return {
         status: 'failed',
-        reason: error?.message ?? serviceMessages.serviceError,
+        reason: failureReason(
+          (await response.json().catch(() => null)) as ServiceError | null,
+        ),
       }
     } catch {
       return {

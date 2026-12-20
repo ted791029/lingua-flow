@@ -16,17 +16,24 @@ import linguaflow.vocabulary.application.port.VocabularyQuery;
 import linguaflow.vocabulary.domain.ExampleSentence;
 import linguaflow.vocabulary.domain.VocabularyEntry;
 import linguaflow.vocabulary.domain.VocabularyEntryRepository;
-import linguaflow.vocabulary.domain.VocabularyStatus;
-import linguaflow.vocabulary.domain.VocabularyType;
+import linguaflow.vocabulary.domain.VocabularySize;
+import linguaflow.vocabulary.domain.MasteryStatus;
+import linguaflow.vocabulary.domain.EntryCatalog;
+import linguaflow.vocabulary.domain.EntryType;
 
 @Repository
-class JpaVocabularyEntryRepository implements VocabularyEntryRepository, VocabularyQuery {
+class JpaVocabularyEntryRepository implements VocabularyEntryRepository, VocabularyQuery, EntryCatalog {
 
     private static final String ORDER_BY =
             " order by case when e.sortKey is null then 1 else 0 end, e.sortKey, e.matchKey, e.id";
 
     @PersistenceContext
     private EntityManager entityManager;
+
+    @Override
+    public Optional<VocabularyEntry> find(String language, String matchKey) {
+        return findByLanguageAndMatchKey(language, matchKey);
+    }
 
     @Override
     public Optional<VocabularyEntry> findByLanguageAndMatchKey(String language, String matchKey) {
@@ -86,13 +93,23 @@ class JpaVocabularyEntryRepository implements VocabularyEntryRepository, Vocabul
     }
 
     @Override
-    public Counts counts(String language) {
-        long mastered = count(language, VocabularyStatus.MASTERED);
-        long memorizing = count(language, VocabularyStatus.MEMORIZING);
-        return new Counts(mastered + memorizing, mastered, memorizing);
+    public VocabularySize size(String language) {
+        return counts(language);
     }
 
-    private long count(String language, VocabularyStatus status) {
+    @Override
+    public void remove(long id) {
+        deleteById(id);
+    }
+
+    @Override
+    public VocabularySize counts(String language) {
+        long mastered = count(language, MasteryStatus.MASTERED);
+        long memorizing = count(language, MasteryStatus.LEARNING);
+        return new VocabularySize(mastered + memorizing, mastered, memorizing);
+    }
+
+    private long count(String language, MasteryStatus status) {
         return entityManager
                 .createQuery("select count(e) from VocabularyEntryEntity e where e.language = :language"
                         + " and e.status = :status", Long.class)
@@ -111,47 +128,64 @@ class JpaVocabularyEntryRepository implements VocabularyEntryRepository, Vocabul
     }
 
     @Override
-    public Page page(String language, VocabularyType type, VocabularyStatus status, String search, int page) {
+    public List<VocabularyEntry> list(String language, EntryType entryType, MasteryStatus status, String keyword,
+            int page, int pageSize) {
+        TypedQuery<VocabularyEntryEntity> query = entityManager.createQuery(
+                "select e from VocabularyEntryEntity e" + where(status, keyword) + ORDER_BY,
+                VocabularyEntryEntity.class);
+        bind(query, language, entryType, status, keyword);
+        return query.setFirstResult((page - 1) * pageSize).setMaxResults(pageSize).getResultList().stream()
+                .map(JpaVocabularyEntryRepository::toDomain).toList();
+    }
+
+    @Override
+    public long count(String language, EntryType entryType, MasteryStatus status, String keyword) {
+        TypedQuery<Long> query = entityManager.createQuery(
+                "select count(e) from VocabularyEntryEntity e" + where(status, keyword), Long.class);
+        bind(query, language, entryType, status, keyword);
+        return query.getSingleResult();
+    }
+
+    private static String where(MasteryStatus status, String keyword) {
         StringBuilder where = new StringBuilder(" where e.language = :language and e.type = :type");
         if (status != null) {
             where.append(" and e.status = :status");
         }
-        if (search != null) {
+        if (keyword != null) {
             where.append(" and e.matchKey like :search escape '!'");
         }
-        TypedQuery<VocabularyEntryEntity> query = entityManager.createQuery(
-                "select e from VocabularyEntryEntity e" + where + ORDER_BY, VocabularyEntryEntity.class);
-        TypedQuery<Long> count = entityManager.createQuery(
-                "select count(e) from VocabularyEntryEntity e" + where, Long.class);
-        for (TypedQuery<?> q : List.of(query, count)) {
-            q.setParameter("language", language);
-            q.setParameter("type", type.value());
-            if (status != null) {
-                q.setParameter("status", status.value());
-            }
-            if (search != null) {
-                q.setParameter("search", "%" + escapeLike(MatchKey.of(search).value()) + "%");
-            }
+        return where.toString();
+    }
+
+    private static void bind(TypedQuery<?> query, String language, EntryType entryType, MasteryStatus status,
+            String keyword) {
+        query.setParameter("language", language);
+        query.setParameter("type", entryType.value());
+        if (status != null) {
+            query.setParameter("status", status.value());
         }
-        List<VocabularyEntry> items = query
-                .setFirstResult((page - 1) * PAGE_SIZE)
-                .setMaxResults(PAGE_SIZE)
-                .getResultList().stream().map(JpaVocabularyEntryRepository::toDomain).toList();
-        return new Page(items, count.getSingleResult());
+        if (keyword != null) {
+            query.setParameter("search", "%" + escapeLike(MatchKey.of(keyword).value()) + "%");
+        }
     }
 
     private static String escapeLike(String value) {
         return value.replace("!", "!!").replace("%", "!%").replace("_", "!_");
     }
 
+    /** 日文項目的排列鍵就是它的讀音；其他語言沒有讀音。 */
+    private static String readingOf(VocabularyEntryEntity entity) {
+        return "ja".equals(entity.getLanguage()) ? entity.getSortKey() : null;
+    }
+
     private static VocabularyEntry toDomain(VocabularyEntryEntity entity) {
         List<ExampleSentence> examples = new ArrayList<>();
         for (ExampleEntity example : entity.getExamples()) {
-            examples.add(new ExampleSentence(example.getId(), example.getOriginal()));
+            examples.add(new ExampleSentence(example.getId(), example.getOriginal(), example.getCreatedAt()));
         }
         return new VocabularyEntry(entity.getId(), entity.getLanguage(), entity.getText(),
-                VocabularyType.parse(entity.getType()), VocabularyStatus.parse(entity.getStatus()),
-                entity.getTranslation(), entity.getTranslationLanguage(), entity.getLemma(), entity.getSortKey(),
+                EntryType.parse(entity.getType()), MasteryStatus.parse(entity.getStatus()),
+                entity.getTranslation(), entity.getTranslationLanguage(), entity.getLemma(), readingOf(entity),
                 examples);
     }
 }

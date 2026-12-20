@@ -1,10 +1,14 @@
 package linguaflow.lookup.adapter.dictionary;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import linguaflow.lookup.adapter.dictionaryimport.DictionaryImporter;
+import linguaflow.lookup.adapter.dictionaryimport.DictionaryReader;
 import linguaflow.lookup.domain.Dictionary;
 import linguaflow.lookup.domain.DictionaryEntry;
 import linguaflow.shared.domain.MatchKey;
@@ -16,15 +20,33 @@ public abstract class JdbcDictionary implements Dictionary {
     private final String schema;
     private final String language;
 
-    protected JdbcDictionary(JdbcTemplate jdbc, String schema, String language) {
+    private final DictionaryImporter importer;
+    private final DictionaryReader reader;
+
+    protected JdbcDictionary(JdbcTemplate jdbc, String schema, String language, DictionaryImporter importer,
+            DictionaryReader reader) {
         this.jdbc = jdbc;
         this.schema = schema;
         this.language = language;
+        this.importer = importer;
+        this.reader = reader;
+    }
+
+    @Override
+    public void importDictionary(Path source) throws IOException {
+        importer.importFrom(language, reader, source);
     }
 
     @Override
     public String language() {
         return language;
+    }
+
+    @Override
+    public boolean isImported() {
+        return Boolean.TRUE.equals(jdbc.queryForObject(
+                "SELECT EXISTS (SELECT 1 FROM " + schema + ".dictionary_entries WHERE language = ?)",
+                Boolean.class, language));
     }
 
     @Override

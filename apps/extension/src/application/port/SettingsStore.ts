@@ -1,7 +1,7 @@
 import type { VocabularyItem } from 'core'
 
 /** 設定（契約的 Settings）：母語與當前學習語言，尚未設定或選擇時為 null。 */
-export interface Settings {
+export interface SettingsData {
   readonly nativeLanguage: string | null
   readonly learningLanguage: string | null
 }
@@ -10,13 +10,13 @@ export interface Settings {
 export type SettingsResult =
   | {
       readonly status: 'ok'
-      readonly settings: Settings
+      readonly settings: SettingsData
       readonly vocabulary: readonly VocabularyItem[]
     }
   /** 服務無法連線或發生錯誤；`settings` 是最近一次取得的內容，從未取得過時沒有。 */
   | {
       readonly status: 'unreachable' | 'error'
-      readonly settings?: Settings
+      readonly settings?: SettingsData
       readonly vocabulary?: readonly VocabularyItem[]
     }
 
@@ -24,12 +24,15 @@ export type SettingsResult =
 export interface SettingsStore {
   load(): Promise<
     | {
-        readonly settings: Settings
+        readonly settings: SettingsData
         readonly vocabulary: readonly VocabularyItem[]
       }
     | undefined
   >
-  save(settings: Settings, vocabulary: readonly VocabularyItem[]): Promise<void>
+  save(
+    settings: SettingsData,
+    vocabulary: readonly VocabularyItem[],
+  ): Promise<void>
 }
 
 /** 開關在插件儲存空間的狀態（R-08）；從未操作過為關閉。 */
@@ -43,4 +46,12 @@ export interface SwitchStore {
 /** 取得設定的 port：內容腳本經背景服務取得。 */
 export interface SettingsSync {
   sync(): Promise<SettingsResult>
+}
+
+/** 插件顯示設定在插件儲存空間的狀態（003/R-05）；「顯示字幕翻譯」從未操作過為開啟。 */
+export interface DisplaySettingsStore {
+  readShowTranslation(): Promise<boolean>
+  writeShowTranslation(on: boolean): Promise<void>
+  /** 其他分頁改變了「顯示字幕翻譯」。 */
+  onShowTranslationChange(listener: (on: boolean) => void): void
 }

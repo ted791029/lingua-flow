@@ -13,7 +13,8 @@
     "Language",
     "Word",
     "MachineTranslator",
-    "JapaneseTokenizer"
+    "JapaneseTokenizer",
+    "Script"
    ]
   },
   {
@@ -52,12 +53,13 @@
    "id": "L0T",
    "title": "Level 0 核心概念模組：學習時間（C-DREQ-01-7）",
    "name": "學習時間",
-   "desc": "時間紀錄、補送與統計",
+   "desc": "時間紀錄、補送、期間統計與總學習時數",
    "classes": [
     "StudyTimeSink",
     "StudyTimeStore",
     "UnsentStudyTime",
     "StudyTimeRecord",
+    "StudyTimeHistory",
     "StatisticsPeriod",
     "PeriodUnit"
    ]
@@ -66,7 +68,7 @@
    "id": "L0P",
    "title": "Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）",
    "name": "插件的字幕與學習輔助",
-   "desc": "斷句合併、滑鼠暫停、計時判定、標色比對\nYouTube 與畫面的抽象",
+   "desc": "斷句與顯示句、滑鼠暫停、計時判定、標色比對、插件顯示設定\nYouTube 與畫面的抽象",
    "classes": [
     "BilingualSubtitle",
     "HoverPause",
@@ -82,18 +84,23 @@
     "CaptionFeed",
     "SubtitleScreen",
     "MarkScreen",
-    "ServiceStatus"
+    "ServiceStatus",
+    "PluginDisplaySettings",
+    "DisplaySentence",
+    "WordTiming",
+    "ExplanationContext"
    ]
   },
   {
    "id": "L0E",
    "title": "Level 0 核心概念模組：插件與網站共用的解釋檢視（C-DREQ-01-7）",
    "name": "解釋檢視",
-   "desc": "開啟、查詢與關閉解釋的規則",
+   "desc": "點選、停留與拖曳開啟，查詢與關閉解釋的規則\n面板與滑鼠位置的抽象",
    "classes": [
     "ExplanationView",
     "Selection",
-    "PanelDisplay"
+    "PanelDisplay",
+    "PointerPosition"
    ]
   },
   {
@@ -182,6 +189,7 @@
   "L0S_A2": "A2",
   "L0S_A3": "A3",
   "L0Q_L0Q": "L0Q",
+  "L0Q_L0P": "L0Q",
   "L0Q_L0E": "L0E",
   "L0Q_P1": "P1",
   "L0Q_P2": "P2",
@@ -198,6 +206,7 @@
   "L0T_A3": "A3",
   "L0P_L0P": "L0P",
   "L0P_L0E": "L0E",
+  "L0P_P2": "P2",
   "L0P_P5": "P5",
   "L0P_A1": "A1",
   "L0P_A3": "A3",
@@ -217,7 +226,8 @@
    "L0V <.. L0P : 標色用的單字庫抽象",
    "L0T <.. L0P : 計入時間",
    "L0Q <.. L0E : 查詢與請 AI",
-   "L0P <.. L0E : 選取的字幕句",
+   "L0P <.. L0E : 選取的顯示句",
+   "L0P <.. L0Q : AI 解釋的上下文",
    "L0Q <|.. P1 : 擴充實作（Dictionary）",
    "L0Q <|.. P2 : 擴充實作（AiService）",
    "L0S <|.. P3 : 擴充實作（MachineTranslator）",
@@ -225,7 +235,7 @@
    "L0P <|.. P5 : 擴充實作（Playback、CaptionFeed）",
    "L0P <|.. A1 : SubtitleScreen、MarkScreen",
    "L0V <|.. A1 : VocabularyActionDisplay",
-   "L0E <|.. A1 : PanelDisplay",
+   "L0E <|.. A1 : PanelDisplay、PointerPosition",
    "L0Q <|.. A1 : ExplanationDisplay",
    "L0E <|.. A2 : PanelDisplay",
    "L0Q <|.. A2 : ExplanationDisplay",
@@ -247,6 +257,7 @@
    "A3 <.[#green]. Client",
    "note right of Client",
    "  Client 組裝（相當於 Main）：建立各插件與應用模組的類別，交給需要它們的類別（S86–S91）",
+   "  辭典匯入指令也是進入點，只呼叫 Dictionary.import（S109）",
    "  沒有 Level 2 門面：沒有「希望能夠簡化」的句子，組裝由 Client 做",
    "end note"
   ]

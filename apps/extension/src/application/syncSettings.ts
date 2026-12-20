@@ -1,6 +1,6 @@
 import type { VocabularyItem } from 'core'
 import type {
-  Settings,
+  SettingsData,
   SettingsResult,
   SettingsStore,
 } from './port/SettingsStore'
@@ -12,7 +12,7 @@ export type ServiceReply<T> =
 
 /** 服務 API 的 port（背景服務使用）。 */
 export interface SettingsApi {
-  getSettings(): Promise<ServiceReply<Settings>>
+  getSettings(): Promise<ServiceReply<SettingsData>>
   /** 當前學習語言的整份單字庫（契約的 VocabularyList）。 */
   getAllVocabulary(): Promise<
     ServiceReply<{ readonly items: readonly VocabularyItem[] }>

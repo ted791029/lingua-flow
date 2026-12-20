@@ -12,19 +12,22 @@ public final class VocabularyEntry {
     /** 一個項目最多保留的例句數，超過時捨棄最舊的。 */
     public static final int MAX_EXAMPLES = 3;
 
+    /** 依讀音排列的語言。 */
+    private static final String JAPANESE = "ja";
+
     private final Long id;
     private final String language;
     private final String text;
-    private final VocabularyType type;
-    private VocabularyStatus status;
+    private final EntryType type;
+    private MasteryStatus status;
     private String translation;
     private String translationLanguage;
     private final String lemma;
-    private final String sortKey;
+    private final String reading;
     private final List<ExampleSentence> examples;
 
-    public VocabularyEntry(Long id, String language, String text, VocabularyType type, VocabularyStatus status,
-            String translation, String translationLanguage, String lemma, String sortKey,
+    public VocabularyEntry(Long id, String language, String text, EntryType type, MasteryStatus status,
+            String translation, String translationLanguage, String lemma, String reading,
             List<ExampleSentence> examples) {
         this.id = id;
         this.language = Objects.requireNonNull(language, "language");
@@ -34,7 +37,7 @@ public final class VocabularyEntry {
         this.translation = translation;
         this.translationLanguage = translation == null ? null : translationLanguage;
         this.lemma = lemma;
-        this.sortKey = sortKey;
+        this.reading = reading == null || reading.isBlank() ? null : reading;
         this.examples = new ArrayList<>(examples);
     }
 
@@ -43,15 +46,21 @@ public final class VocabularyEntry {
         return MatchKey.of(text).value();
     }
 
-    /** 再次加入：保留第一次的文字、原形與翻譯，更新狀態並補上例句（原文相同的不重複，超過上限捨棄最舊的）。 */
-    public void addAgain(VocabularyStatus newStatus, String exampleOriginal) {
+    /**
+     * 切換狀態；只有從已熟練切回記憶中、且這次的顯示句不是 YouTube 自動翻譯的字幕時，才把顯示句存為例句，
+     * 網站切換（沒有顯示句）與其他方向都不存例句。
+     *
+     * @return 狀態有改變時為 true
+     */
+    public boolean switchStatus(MasteryStatus newStatus, String sentence, boolean autoTranslated) {
+        Objects.requireNonNull(newStatus, "status");
+        MasteryStatus before = this.status;
         this.status = newStatus;
-        addExample(exampleOriginal);
-    }
-
-    /** 切換狀態；已經是該狀態時維持不變。 */
-    public void changeStatus(VocabularyStatus newStatus) {
-        this.status = Objects.requireNonNull(newStatus, "status");
+        if (before == MasteryStatus.MASTERED && newStatus == MasteryStatus.LEARNING && sentence != null
+                && !sentence.isBlank() && !autoTranslated) {
+            addExample(sentence);
+        }
+        return before != newStatus;
     }
 
     public void addExample(String original) {
@@ -69,7 +78,7 @@ public final class VocabularyEntry {
      *
      * @return 去除前後空白後是空白時不改並回傳 false
      */
-    public boolean changeTranslation(String newTranslation, String nativeLanguage) {
+    public boolean editTranslation(String newTranslation, String nativeLanguage) {
         String stripped = newTranslation == null ? "" : newTranslation.strip();
         if (stripped.isEmpty()) {
             return false;
@@ -77,6 +86,36 @@ public final class VocabularyEntry {
         this.translation = stripped;
         this.translationLanguage = nativeLanguage;
         return true;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public String getTranslation() {
+        return translation;
+    }
+
+    public MasteryStatus getMasteryStatus() {
+        return status;
+    }
+
+    public EntryType getEntryType() {
+        return type;
+    }
+
+    /** 日文項目在加入當下記下的平假名讀音，用於排列；取不到讀音或不是日文時為 null。 */
+    public String getReading() {
+        return reading;
+    }
+
+    /** 加入當下記下的原形；沒有記下時為 null。 */
+    public String getBaseForm() {
+        return lemma;
+    }
+
+    public List<ExampleSentence> getExamples() {
+        return examples();
     }
 
     public Long id() {
@@ -91,11 +130,11 @@ public final class VocabularyEntry {
         return text;
     }
 
-    public VocabularyType type() {
+    public EntryType type() {
         return type;
     }
 
-    public VocabularyStatus status() {
+    public MasteryStatus status() {
         return status;
     }
 
@@ -111,8 +150,9 @@ public final class VocabularyEntry {
         return lemma;
     }
 
+    /** 列表的排列鍵：日文為平假名讀音，取不到讀音時為 null（排在最後）；其他語言同比對鍵。 */
     public String sortKey() {
-        return sortKey;
+        return JAPANESE.equals(language) ? reading : matchKey();
     }
 
     public List<ExampleSentence> examples() {
