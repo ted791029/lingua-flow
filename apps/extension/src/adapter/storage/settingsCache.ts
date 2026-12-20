@@ -25,4 +25,16 @@ export class ChromeSettingsCache implements SettingsStore {
     const cached: Cached = { settings, vocabulary }
     await chrome.storage.local.set({ [CACHE_KEY]: cached })
   }
+
+  /** 加入或切換成功：以服務回傳的項目更新或新增快取中的一筆；還沒有快取時不做。 */
+  async saveItem(item: VocabularyItem): Promise<void> {
+    const cached = await this.load()
+    if (cached === undefined) {
+      return
+    }
+    const vocabulary = cached.vocabulary.some((other) => other.id === item.id)
+      ? cached.vocabulary.map((other) => (other.id === item.id ? item : other))
+      : [...cached.vocabulary, item]
+    await this.save(cached.settings, vocabulary)
+  }
 }

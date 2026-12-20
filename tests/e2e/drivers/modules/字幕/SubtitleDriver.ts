@@ -18,7 +18,7 @@ import type { World } from '../../shared/World'
 
 const ORIGINAL_CAPTION = '.ytp-caption-window-container'
 
-/** 提示出現前要先推進插件時鐘（毫秒，0 為不用等）：沒有字幕內容的提示要等 5 秒（001/UI-02「空狀態」）。 */
+/** 提示出現前要先推進插件時鐘（毫秒，0 為不用等）：沒有字幕內容的提示要等 5 秒（20261125-220826/UI-02「空狀態」）。 */
 const NOTICE_WAITS: ReadonlyMap<string, number> = new Map([
   ['請開啟 YouTube 字幕', 0],
   ['這部影片目前沒有字幕內容', 5_000],

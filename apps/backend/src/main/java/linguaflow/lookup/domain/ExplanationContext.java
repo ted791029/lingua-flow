@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * 請 AI 解釋時附上的上下文：顯示句所屬的字幕句與它前、後各一個字幕句（沒有時為 null）。
- * 只送到外部 AI 服務，不保存（003/R-02）。
+ * 只送到外部 AI 服務，不保存（20261218-234241/R-02）。
  */
 public record ExplanationContext(String previousSentence, String subtitleSentence, String nextSentence) {
 

@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import type { BrowserContext, Page, Route } from '@playwright/test'
 import { E2E_DIR } from './env'
 
-/** 自動產生字幕中每個字的出現時間：相對於事件開始時間的毫秒數（對應 `segs[].tOffsetMs`，003/R-01）。 */
+/** 自動產生字幕中每個字的出現時間：相對於事件開始時間的毫秒數（對應 `segs[].tOffsetMs`，20261218-234241/R-01）。 */
 export interface FakeCaptionWord {
   readonly offsetMs: number
   readonly text: string
@@ -206,7 +206,7 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   }
   setInterval(renderOriginalCaption, 100)
 
-  // 與真實 YouTube 相同：點擊播放器（影片與字幕區，不含控制列）就切換播放與暫停（003/R-03）
+  // 與真實 YouTube 相同：點擊播放器（影片與字幕區，不含控制列）就切換播放與暫停（20261218-234241/R-03）
   player.addEventListener('click', (event) => {
     if (event.target.closest && event.target.closest('.ytp-chrome-bottom')) return
     if (media.paused) {
@@ -216,7 +216,7 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
     }
   })
 
-  // 控制列自動隱藏：滑鼠在播放器上移動後，3 秒沒有再移動就隱藏，移動時再出現（003/R-05）；
+  // 控制列自動隱藏：滑鼠在播放器上移動後，3 秒沒有再移動就隱藏，移動時再出現（20261218-234241/R-05）；
   // 滑鼠從未移到播放器上時不隱藏，讓沒有操作滑鼠的情境不受計時影響
   let hideTimer
   function showControls() {

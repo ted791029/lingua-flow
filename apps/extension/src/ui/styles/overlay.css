@@ -488,7 +488,7 @@
   white-space: nowrap;
 }
 
-/* 設定面板：貼在控制列上方、右緣對齊設定按鈕（位置由 App 計算）（003/UI-01） */
+/* 設定面板：貼在控制列上方、右緣對齊設定按鈕（位置由 App 計算）（20261218-234241/UI-01） */
 .lf-settings-anchor {
   position: absolute;
   z-index: 4;

@@ -48,7 +48,7 @@ export interface SettingsSync {
   sync(): Promise<SettingsResult>
 }
 
-/** 插件顯示設定在插件儲存空間的狀態（003/R-05）；「顯示字幕翻譯」從未操作過為開啟。 */
+/** 插件顯示設定在插件儲存空間的狀態（20261218-234241/R-05）；「顯示字幕翻譯」從未操作過為開啟。 */
 export interface DisplaySettingsStore {
   readShowTranslation(): Promise<boolean>
   writeShowTranslation(on: boolean): Promise<void>

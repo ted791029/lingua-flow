@@ -40,8 +40,8 @@
 這個範例的兩個架構測試工具都有研究紀錄與安裝位置；task 在 Setup 安裝、在 Foundational 撰寫規則，不必自行挑選工具。
 
 ```markdown
-| 後端架構測試 | `com.tngtech.archunit:archunit` | 套件 | 1.5.1 | 001/R-20 |
-| 前端架構測試 | `eslint` 的 `no-restricted-imports` 與 `no-restricted-globals` | 套件 | ^10.15.0 | 001/R-18、001/R-20 |
+| 後端架構測試 | `com.tngtech.archunit:archunit` | 套件 | 1.5.1 | 20261125-220826/R-20 |
+| 前端架構測試 | `eslint` 的 `no-restricted-imports` 與 `no-restricted-globals` | 套件 | ^10.15.0 | 20261125-220826/R-18、20261125-220826/R-20 |
 
 | `apps/backend` | test | …、`com.tngtech.archunit:archunit@1.5.1` |
 | `.` | devDependencies | `typescript@~6.0.3`、`eslint@^10.15.0`、… |
@@ -52,6 +52,6 @@
 這個範例只列了 BDD 測試工具，沒有架構測試；task 不能加入清單以外的套件，架構測試任務排不出來，領域層引用 Spring 或 React 時沒有任何檢查會失敗。
 
 ```markdown
-| 後端驗收測試 | `io.cucumber:cucumber-java` | 套件 | 7.15.0 | 001/R-15 |
-| 前端驗收測試 | `playwright-bdd` | 套件 | ^9.2.1 | 001/R-15 |
+| 後端驗收測試 | `io.cucumber:cucumber-java` | 套件 | 7.15.0 | 20261125-220826/R-15 |
+| 前端驗收測試 | `playwright-bdd` | 套件 | ^9.2.1 | 20261125-220826/R-15 |
 ```

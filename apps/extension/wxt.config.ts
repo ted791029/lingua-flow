@@ -87,7 +87,7 @@ export default defineConfig({
         resources: ['page.js'],
         matches: ['https://www.youtube.com/*'],
       },
-      // 內容腳本把字型檔讀成 ArrayBuffer 註冊到頁面（003/R-07），只開放給 YouTube
+      // 內容腳本把字型檔讀成 ArrayBuffer 註冊到頁面（20261218-234241/R-07），只開放給 YouTube
       {
         resources: ['assets/*.woff2'],
         matches: ['https://www.youtube.com/*'],

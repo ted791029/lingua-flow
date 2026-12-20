@@ -1,4 +1,4 @@
-// 以 Compose 實際啟動一次，逐項檢查 003 的啟動需求（NFR-008、NFR-009、SC-010、R-10）。
+// 以 Compose 實際啟動一次，逐項檢查 20261218-234241 的啟動需求（NFR-008、NFR-009、SC-010、R-10）。
 // 用法（在根目錄）：node tests/tools/check-compose-start.mjs
 // 使用專案名稱 linguaflow-check 與另一組連接埠，不碰平常使用的容器與 volume；結束時以 down -v 清除自己建立的東西。
 import { execFileSync, spawnSync } from 'node:child_process'

@@ -5,7 +5,7 @@ export interface TextSegment {
   readonly isWord: boolean
 }
 
-/** 含有文字（字母）：數字、標點與音樂符號等沒有文字的內容不能點選或停留開啟（003/UI-02）。 */
+/** 含有文字（字母）：數字、標點與音樂符號等沒有文字的內容不能點選或停留開啟（20261218-234241/UI-02）。 */
 export function hasLetter(text: string): boolean {
   return /\p{L}/u.test(text)
 }

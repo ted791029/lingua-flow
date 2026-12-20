@@ -7,7 +7,7 @@ import linguaflow.lookup.application.port.JapaneseTokenizer;
 import linguaflow.shared.domain.Language;
 import linguaflow.shared.domain.MatchKey;
 
-/** 單字庫：加入項目、依單字或片語分頁列出項目，並計算各分頁符合目前條件的筆數（003/R-06）。整個服務只有一個。 */
+/** 單字庫：加入項目、依單字或片語分頁列出項目，並計算各分頁符合目前條件的筆數（20261218-234241/R-06）。整個服務只有一個。 */
 public class VocabularyBook {
 
     /** 單字庫每一頁的筆數。 */

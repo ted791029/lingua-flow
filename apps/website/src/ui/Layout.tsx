@@ -19,7 +19,7 @@ const LINKS = [
   },
 ] as const
 
-/** 目前路由的頁名，頁名同時是分頁標題的開頭（003/UI-04「分頁標題」）。 */
+/** 目前路由的頁名，頁名同時是分頁標題的開頭（20261218-234241/UI-04「分頁標題」）。 */
 function pageName(pathname: string): string {
   const current = LINKS.find((link) =>
     link.end ? pathname === link.to : pathname.startsWith(link.to),

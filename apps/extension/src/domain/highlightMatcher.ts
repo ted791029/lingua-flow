@@ -51,10 +51,10 @@ export function findHighlights(
     } else {
       const key = wordKeys(entry.getText(), spaced)
       phrases.set(key, entry)
+      // 詞數與切詞同一規則：連字號與撇號以外的符號都切開（state-of-the-art 是 4 個詞）
       longestPhrase = Math.max(
         longestPhrase,
-        entry.getText().split(/\s+/u).length,
-        1,
+        key === '' ? 1 : key.split(' ').length,
       )
     }
   }
@@ -67,7 +67,7 @@ export function findHighlights(
   })
   const marks: HighlightMatch[] = []
   for (const position of positions) {
-    const item = words.get(wordKeys(segments[position].text, spaced))
+    const item = words.get(wordKeys(segments[position]?.text ?? '', spaced))
     if (item !== undefined) {
       marks.push({
         kind: 'word',
@@ -87,15 +87,20 @@ export function findHighlights(
       to < positions.length && to - from + 1 <= maxWords;
       to += 1
     ) {
-      const key = wordKeys(segments[positions[to]].text, spaced)
+      const fromPosition = positions[from]
+      const toPosition = positions[to]
+      if (fromPosition === undefined || toPosition === undefined) {
+        break
+      }
+      const key = wordKeys(segments[toPosition]?.text ?? '', spaced)
       joined =
         to === from ? key : spaced ? `${joined} ${key}` : `${joined}${key}`
       const item = phrases.get(joined)
       if (item !== undefined && to > from) {
         candidates.push({
           kind: 'phrase',
-          first: positions[from],
-          last: positions[to],
+          first: fromPosition,
+          last: toPosition,
           entry: item,
         })
       }

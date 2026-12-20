@@ -82,6 +82,9 @@ export class CaptionSegment {
       return this.proportional(charIndex)
     }
     let found = this.wordStarts[0]
+    if (found === undefined) {
+      return this.proportional(charIndex)
+    }
     for (const start of this.wordStarts) {
       if (start.char > charIndex) {
         break

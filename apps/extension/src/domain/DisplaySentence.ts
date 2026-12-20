@@ -91,15 +91,17 @@ export class DisplaySentence implements CoreDisplaySentence {
       this.segments.length === segments.length &&
       this.segments.every(
         (segment, index) =>
-          segment.text === segments[index].text &&
-          segment.isWord === segments[index].isWord,
+          segment.text === segments[index]?.text &&
+          segment.isWord === segments[index]?.isWord,
       )
     ) {
       return
     }
     this.segments = segments
     this.parts = segments.map((segment) => new Word(segment.text))
-    this.words = this.parts.filter((_, index) => segments[index].isWord)
+    this.words = this.parts.filter(
+      (_, index) => segments[index]?.isWord === true,
+    )
   }
 
   /** 每個片段各一個 Word（含空白與標點），順序與片段相同；還沒有片段時為空。 */

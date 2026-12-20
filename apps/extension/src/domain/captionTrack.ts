@@ -69,7 +69,7 @@ export function sentenceAt<
   let last = -1
   while (low <= high) {
     const middle = (low + high) >> 1
-    if (sentences[middle].startMs <= positionMs) {
+    if ((sentences[middle]?.startMs ?? Infinity) <= positionMs) {
       last = middle
       low = middle + 1
     } else {
@@ -82,8 +82,9 @@ export function sentenceAt<
     index >= 0 && index > last - OVERLAP_LOOKBACK;
     index -= 1
   ) {
-    if (positionMs < sentences[index].endMs) {
-      return { index, sentence: sentences[index] }
+    const sentence = sentences[index]
+    if (sentence !== undefined && positionMs < sentence.endMs) {
+      return { index, sentence }
     }
   }
   return undefined

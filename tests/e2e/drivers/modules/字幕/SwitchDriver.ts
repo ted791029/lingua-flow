@@ -7,7 +7,7 @@ import {
 import type { World } from '../../shared/World'
 
 /**
- * 插件儲存空間中開關的鍵（擬定）：開關存在 `chrome.storage.local`（001/R-08）。
+ * 插件儲存空間中開關的鍵（擬定）：開關存在 `chrome.storage.local`（20261125-220826/R-08）。
  * apps/extension/src/adapter/storage/switchStore.ts 要用同一個鍵與布林值。
  */
 export const SWITCH_STORAGE_KEY = 'switch'

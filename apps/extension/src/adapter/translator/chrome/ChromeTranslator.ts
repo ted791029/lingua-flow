@@ -27,7 +27,8 @@ function translatorLanguage(tag: string): string {
 /** 語言模型還沒下載時，Chrome 要求使用者操作過頁面才能建立翻譯器，否則以這個錯誤拒絕（R-10）。 */
 const GESTURE_REQUIRED_ERROR = 'NotAllowedError'
 
-type Creation = BrowserTranslator | 'awaitingGesture' | null
+/** `null` 是這個瀏覽器不能翻譯這組語言；`failed` 是建立翻譯器時發生錯誤（下次再試）。 */
+type Creation = BrowserTranslator | 'awaitingGesture' | 'failed' | null
 
 /** 以 Chrome 內建的 `Translator` 在瀏覽器內翻譯，並以「來源語言＋目標語言」為單位重用翻譯器。 */
 export class ChromeTranslator implements MachineTranslator {
@@ -46,13 +47,16 @@ export class ChromeTranslator implements MachineTranslator {
     if (translator === 'awaitingGesture') {
       return { status: 'awaitingGesture' }
     }
+    if (translator === 'failed') {
+      return { status: 'failed' }
+    }
     try {
       return {
         status: 'translated',
         text: await translator.translate(request.text),
       }
     } catch {
-      return { status: 'unavailable' }
+      return { status: 'failed' }
     }
   }
 
@@ -89,7 +93,11 @@ export class ChromeTranslator implements MachineTranslator {
     }
     const created = this.createTranslator(sourceLanguage, targetLanguage).then(
       (translator) => {
-        if (translator === null || translator === 'awaitingGesture') {
+        if (
+          translator === null ||
+          translator === 'awaitingGesture' ||
+          translator === 'failed'
+        ) {
           this.translators.delete(key)
         }
         return translator
@@ -121,7 +129,7 @@ export class ChromeTranslator implements MachineTranslator {
       return error instanceof DOMException &&
         error.name === GESTURE_REQUIRED_ERROR
         ? 'awaitingGesture'
-        : null
+        : 'failed'
     }
   }
 }

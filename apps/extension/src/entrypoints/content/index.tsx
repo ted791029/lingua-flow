@@ -47,13 +47,14 @@ export default defineContentScript({
   runAt: 'document_start',
   cssInjectionMode: 'ui',
   async main(ctx) {
-    // 字型註冊在頁面的 document.fonts，不阻擋字幕與計時（003/R-07）
+    // 字型註冊在頁面的 document.fonts，不阻擋字幕與計時（20261218-234241/R-07）
     void registerFonts()
     // 先接好頁面環境腳本的訊息，再注入腳本
     const clock = createClock()
     const source = new PageBridge()
     const pluginUi = new PluginUi()
     const youtube = new YouTube()
+    const vocabularyService = new BackgroundVocabularyService()
     const session = new BilingualSubtitle({
       screen: pluginUi,
       source,
@@ -66,7 +67,8 @@ export default defineContentScript({
       dictionary: new BackgroundDictionaryLookup(),
       aiExplainer: new BackgroundAiExplainer(),
       tokenizer: new BackgroundTokenizer(),
-      vocabulary: new BackgroundVocabularyService(),
+      vocabulary: vocabularyService,
+      vocabularyElsewhere: vocabularyService,
     })
     void session.start()
 
@@ -106,7 +108,7 @@ export default defineContentScript({
         >
       | undefined
 
-    // 開關與設定按鈕在播放器控制列（003/R-05）；在自己的 Shadow DOM 內，:root 的設計記號改寫成 :host
+    // 開關與設定按鈕在播放器控制列（20261218-234241/R-05）；在自己的 Shadow DOM 內，:root 的設計記號改寫成 :host
     let controlBar: ControlBarMount | undefined
     const mountControlBarWhenWatching = () => {
       if (!isWatchPage()) {

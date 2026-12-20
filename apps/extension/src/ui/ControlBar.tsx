@@ -3,7 +3,7 @@ import { usePluginView, type PluginUi } from './PluginUi'
 import { SettingsButton } from './SettingsButton'
 import { SwitchButton } from './SwitchButton'
 
-/** 播放器控制列右側的開關與設定按鈕（003/UI-01）。 */
+/** 播放器控制列右側的開關與設定按鈕（20261218-234241/UI-01）。 */
 export function ControlBar({
   session,
   ui,

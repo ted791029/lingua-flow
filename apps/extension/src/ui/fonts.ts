@@ -1,4 +1,4 @@
-// 插件隨附的字型（003/R-07）：Courier Prime（400、700）與 Source Sans 3（400、600、700）取自 @fontsource 套件，
+// 插件隨附的字型（20261218-234241/R-07）：Courier Prime（400、700）與 Source Sans 3（400、600、700）取自 @fontsource 套件，
 // 只用 latin 與 latin-ext 子集。Shadow Root 內的 @font-face 不會生效，所以把 woff2 讀成 ArrayBuffer，
 // 以 FontFace 註冊到頁面的 document.fonts；以 ArrayBuffer 建立不經過網址載入，不受 YouTube 頁面 CSP 的 font-src 限制。
 // 家族名稱加上 `LinguaFlow ` 前綴，避免和 YouTube 自己的同名字型互相影響；tokens.css 引用的就是加前綴的名稱。

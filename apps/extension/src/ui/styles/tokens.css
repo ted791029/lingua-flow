@@ -1,4 +1,4 @@
-/* 複製自 specs/truth/ui/tokens.css（由 ui-design 依 DESIGN.md 產生），請改 DESIGN.md 後重新轉出並再次複製；插件的字型家族名稱加上 `LinguaFlow ` 前綴（003/R-07，見 ui/fonts.ts），複製後只改這一項 */
+/* 複製自 specs/truth/ui/tokens.css（由 ui-design 依 DESIGN.md 產生），請改 DESIGN.md 後重新轉出並再次複製；插件的字型家族名稱加上 `LinguaFlow ` 前綴（20261218-234241/R-07，見 ui/fonts.ts），複製後只改這一項 */
 :root {
   --color-paper: oklch(0.95 0.025 85);
   --color-surface: oklch(0.985 0.012 85);

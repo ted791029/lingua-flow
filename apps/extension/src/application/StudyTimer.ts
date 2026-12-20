@@ -16,6 +16,8 @@ import type { UnsentStudyTime } from './UnsentStudyTime'
 /** 取樣與交給暫存、補送的間隔（R-13）：每秒取樣、每 5 秒暫存、每 30 秒補送。 */
 const SAMPLE_MS = 1000
 const STORE_MS = 5000
+/** 離開暫記模式後等結果的上限：暫記最多 10 秒，加上訊息傳遞的餘裕。 */
+const SHADOW_WAIT_MS = 15000
 const FLUSH_MS = 30_000
 
 /** 目前的計時狀況：不計時、音軌語言未定而暫記，或計時。 */
@@ -37,7 +39,7 @@ export interface StudyTimerPorts {
 }
 
 /**
- * 內容腳本的學習時間計時：每秒取樣（count）、判定計時條件（001/UI-04 的 T1～T8）、
+ * 內容腳本的學習時間計時：每秒取樣（count）、判定計時條件（20261125-220826/UI-04 的 T1～T8）、
  * 音軌語言未定時暫記（hold）、多個分頁只計一次，並定時交給收納處與補送。
  */
 export class StudyTimer {
@@ -49,6 +51,8 @@ export class StudyTimer {
   private readonly shadowCounter = new StudyTimeCounter()
   private pendingChunks: StudyChunk[] = []
   private shadowChunks: StudyChunk[] = []
+  /** 離開暫記模式的時刻（毫秒）；還在等最近開始播放的分頁的結果時才有值。 */
+  private shadowOrphanedAt: number | null = null
   private mode: TimingMode = 'own'
   private wasPlaying = false
   private lastReport = ''
@@ -58,7 +62,8 @@ export class StudyTimer {
   start(): void {
     this.ports.tabs.onMode((mode) => {
       if (this.mode === 'shadow' && mode !== 'shadow') {
-        this.shadowChunks = []
+        // 離開暫記模式時先保留暫記的時間，等最近開始播放的分頁的結果；太久沒有結果時由 count 放行
+        this.shadowOrphanedAt = this.ports.clock.now()
       }
       this.mode = mode
     })
@@ -80,6 +85,7 @@ export class StudyTimer {
     this.shadowCounter.take()
     this.pendingChunks = []
     this.shadowChunks = []
+    this.shadowOrphanedAt = null
     this.wasPlaying = false
     this.mode = 'own'
     this.idle()
@@ -112,6 +118,7 @@ export class StudyTimer {
       this.hold(this.shadowChunks, shadowed)
     }
     this.resolvePending()
+    this.releaseOrphanedShadow()
     if (!playing && this.wasPlaying) {
       // 影片暫停時立即交出累計的時間並補送
       this.store()
@@ -137,11 +144,12 @@ export class StudyTimer {
       return { kind: 'none' }
     }
     const subtitle = track.getLanguage()
-    if (preference.isAvailable()) {
-      const learning = preference.getLearningLanguage()
-      if (learning === null || !isSameLanguage(subtitle, learning)) {
-        return { kind: 'none' }
-      }
+    // 從未取得過設定（服務無法連線又沒有快取）、尚未選擇學習語言時都不計時（T6）
+    const learning = preference.isAvailable()
+      ? preference.getLearningLanguage()
+      : null
+    if (learning === null || !isSameLanguage(subtitle, learning)) {
+      return { kind: 'none' }
     }
     const language = primaryLanguage(subtitle)
     if (captions.isAudioPending()) {
@@ -182,8 +190,20 @@ export class StudyTimer {
     this.ports.tabs.resolved(counted.length > 0)
   }
 
+  /** 離開暫記模式後一直沒有收到結果：對方沒有確定計時，這個分頁先暫記的時間計入，不遺失。 */
+  private releaseOrphanedShadow(): void {
+    if (
+      this.shadowOrphanedAt !== null &&
+      this.mode !== 'shadow' &&
+      this.ports.clock.now() - this.shadowOrphanedAt > SHADOW_WAIT_MS
+    ) {
+      this.shadowResolved(false)
+    }
+  }
+
   /** 最近開始播放的分頁的暫記有了結果：不符合時，這個分頁先暫記的時間才計入。 */
   private shadowResolved(counted: boolean): void {
+    this.shadowOrphanedAt = null
     const chunk = this.shadowCounter.take()
     if (chunk !== null) {
       this.shadowChunks.push(chunk)

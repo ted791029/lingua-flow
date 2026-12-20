@@ -11,7 +11,7 @@ import {
 } from '../../shared/VideoDriver'
 import type { World } from '../../shared/World'
 
-/** 設定面板中的項目名稱與定位（003/UI-01）。 */
+/** 設定面板中的項目名稱與定位（20261218-234241/UI-01）。 */
 const SETTING_ITEMS: ReadonlyMap<string, string> = new Map([
   ['顯示字幕翻譯', 'ext-settings-show-translation'],
 ])

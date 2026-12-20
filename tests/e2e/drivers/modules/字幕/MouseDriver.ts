@@ -24,7 +24,7 @@ async function nextFrames(page: Page): Promise<void> {
 }
 
 /**
- * 字幕框內沒有詞的位置（翻譯列的中心，或字幕框的內距；擬定）：停在詞上會依 003/FR-063 開啟解釋面板，
+ * 字幕框內沒有詞的位置（翻譯列的中心，或字幕框的內距；擬定）：停在詞上會依 20261218-234241/FR-063 開啟解釋面板，
  * 所以只取上層元素是字幕、又不在任何 ext-subtitle-word 之上的位置。
  */
 async function pointOnSubtitle(

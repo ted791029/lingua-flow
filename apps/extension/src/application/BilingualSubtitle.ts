@@ -111,6 +111,10 @@ export interface BilingualSubtitlePorts {
   readonly aiExplainer: AiExplainer
   readonly tokenizer: JapaneseTokenizer
   readonly vocabulary: VocabularyService
+  /** 其他分頁加入或切換單字成功時通知這個分頁（沒有時只更新自己）。 */
+  readonly vocabularyElsewhere?: {
+    onSavedElsewhere(listener: (item: VocabularyItem) => void): void
+  }
 }
 
 interface TrackContent {
@@ -254,6 +258,7 @@ export class BilingualSubtitle {
       this.refresh()
     })
     ports.source.onNavigate(() => this.navigated())
+    ports.vocabularyElsewhere?.onSavedElsewhere((item) => this.saved(item))
     ports.switchStore.onChange((on) => this.applySwitch(on))
     ports.displaySettings.onShowTranslationChange((on) =>
       this.applyDisplaySettings(on),
@@ -288,7 +293,7 @@ export class BilingualSubtitle {
     this.refresh()
   }
 
-  /** 任何一次呼叫服務成功時，服務提示也消失（001/UI-01）。 */
+  /** 任何一次呼叫服務成功時，服務提示也消失（20261125-220826/UI-01）。 */
   private serviceAnswered<T extends { readonly status: string }>(
     outcome: T,
   ): T {
@@ -609,8 +614,9 @@ export class BilingualSubtitle {
   private navigated(): void {
     this.contents.clear()
     this.scheduledKey = undefined
+    // 先放掉滑鼠暫停的狀態：面板關閉時不得對新的影片呼叫播放
+    this.hover.reset()
     this.explanationView.close()
-    this.hover.switchedOff()
     this.explanationView.reset()
     this.resetNoContentWait()
     // 重新取得設定前，上一支影片頁取得的單字庫可能屬於已經切換掉的學習語言，不能繼續標色
@@ -662,7 +668,7 @@ export class BilingualSubtitle {
       this.resetNoContentWait()
       return {
         switchOn: true,
-        notice: 'captionsOff',
+        notice: adShowing ? null : 'captionsOff',
         serviceNotice: this.serviceNotice,
         subtitle: null,
         hideOriginalCaption: false,
@@ -676,7 +682,7 @@ export class BilingualSubtitle {
     if (!hasContent) {
       return {
         switchOn: true,
-        notice: this.noContentElapsed ? 'noContent' : null,
+        notice: this.noContentElapsed && !adShowing ? 'noContent' : null,
         serviceNotice: this.serviceNotice,
         subtitle: null,
         hideOriginalCaption: false,
@@ -725,7 +731,7 @@ export class BilingualSubtitle {
 
   /**
    * 同一句前後兩條顯示句之間的空檔：原文已說完，只留這句的翻譯列；
-   * 關閉「顯示字幕翻譯」或沒有翻譯列時不顯示字幕框（003/UI-02）。
+   * 關閉「顯示字幕翻譯」或沒有翻譯列時不顯示字幕框（20261218-234241/UI-02）。
    */
   private gap(
     trackKey: string,
@@ -829,7 +835,7 @@ export class BilingualSubtitle {
 
   /**
    * 「顯示字幕翻譯」關閉時不顯示翻譯列與翻譯相關的提示；翻譯照常排程，重新打開時立即顯示。
-   * 尚未設定母語、無法讀取設定的提示不受影響（003/UI-02）。
+   * 尚未設定母語、無法讀取設定的提示不受影響（20261218-234241/UI-02）。
    */
   private visibleTranslation(translation: TranslationRow): TranslationRow {
     const isSettingsPrompt =
@@ -866,7 +872,11 @@ export class BilingualSubtitle {
       this.scheduledKey = scheduleKey
       this.translation.schedule(texts, index, language, native)
     }
-    const outcome = this.translation.lookup(texts[index], language, native)
+    const currentText = texts[index]
+    if (currentText === undefined) {
+      return { kind: 'none' }
+    }
+    const outcome = this.translation.lookup(currentText, language, native)
     switch (outcome.status) {
       case 'translated':
         sentence?.attachTranslation(outcome.text)

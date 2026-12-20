@@ -31,7 +31,7 @@ public class VocabularyTableDriver {
         this.database = database;
     }
 
-    /** 新增一筆單字（記憶中），回傳新列的 id；比對鍵依 001/R-04 由文字算出。 */
+    /** 新增一筆單字（記憶中），回傳新列的 id；比對鍵依 20261125-220826/R-04 由文字算出。 */
     public long insertEntry(Connection connection, String language, String text) throws SQLException {
         String key = MatchKey.of(text).value();
         String sql = "INSERT INTO " + database.userSchema() + ".vocabulary_entries"

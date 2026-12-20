@@ -25,6 +25,8 @@ export const TOKENIZE_MESSAGE = 'linguaflow:tokenize'
 export const READING_MESSAGE = 'linguaflow:reading'
 export const ADD_MESSAGE = 'linguaflow:add'
 export const SET_STATUS_MESSAGE = 'linguaflow:set-status'
+/** 背景服務通知其他分頁：有單字加入或切換了狀態。 */
+export const VOCABULARY_SAVED_MESSAGE = 'linguaflow:vocabulary-saved'
 
 async function ask<T>(message: unknown, fallback: T): Promise<T> {
   try {
@@ -91,8 +93,25 @@ export class BackgroundTokenizer implements JapaneseTokenizer {
   }
 }
 
-/** 內容腳本端：經背景服務加入單字或切換狀態。 */
+/** 內容腳本端：經背景服務加入單字或切換狀態，並接收其他分頁的加入與切換。 */
 export class BackgroundVocabularyService implements VocabularyService {
+  /** 其他分頁加入或切換成功：收到服務回傳的項目。 */
+  onSavedElsewhere(listener: (item: VocabularyItem) => void): void {
+    chrome.runtime.onMessage.addListener((message: unknown) => {
+      const request = message as {
+        type?: string
+        item?: VocabularyItem
+      } | null
+      if (
+        request?.type === VOCABULARY_SAVED_MESSAGE &&
+        request.item !== undefined
+      ) {
+        listener(request.item)
+      }
+      return false
+    })
+  }
+
   add(request: AddVocabularyRequest): Promise<ServiceOutcome<VocabularyItem>> {
     return ask({ type: ADD_MESSAGE, request }, { status: 'unreachable' })
   }

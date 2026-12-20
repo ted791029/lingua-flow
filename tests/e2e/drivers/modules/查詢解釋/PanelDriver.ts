@@ -10,11 +10,11 @@ import type { World } from '../../shared/World'
 import { RELAY_PORT } from '../../../support/env'
 import { REACHABILITY_TIMEOUT_MS } from '../../../support/timeouts'
 
-/** 無法連線的失敗原因說明文字，來源：001/UI 契約「共用約定」。 */
+/** 無法連線的失敗原因說明文字，來源：20261125-220826/UI 契約「共用約定」。 */
 const UNREACHABLE_DETAIL =
   '無法連線到 LinguaFlow 服務。請確認這台電腦的 LinguaFlow 服務已啟動，再按「重試」。'
 
-/** 001/FR-023 的 AI 時限（毫秒）；沒有 AI 解釋要等超過這個時限再讀一次。 */
+/** 20261125-220826/FR-023 的 AI 時限（毫秒）；沒有 AI 解釋要等超過這個時限再讀一次。 */
 const AI_LIMIT_MS = 15_000
 
 const PUNCTUATION = /[,.!?;:、。，！？]+$/u

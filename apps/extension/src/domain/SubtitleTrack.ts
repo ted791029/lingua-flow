@@ -63,7 +63,11 @@ class JoinedTrack implements TrackTimeline {
     if (index < 0) {
       return this.placed[0]?.segment.startMs ?? 0
     }
-    const { segment, charStart } = this.placed[index]
+    const current = this.placed[index]
+    if (current === undefined) {
+      return 0
+    }
+    const { segment, charStart } = current
     const local = charIndex - charStart
     if (local >= segment.text.length) {
       const next = this.placed[index + 1]
@@ -77,7 +81,11 @@ class JoinedTrack implements TrackTimeline {
     if (index < 0) {
       return this.placed[0]?.segment.startMs ?? 0
     }
-    const { segment, charStart } = this.placed[index]
+    const current = this.placed[index]
+    if (current === undefined) {
+      return 0
+    }
+    const { segment, charStart } = current
     return segment.endTimeAt(
       Math.min(charIndex - charStart, segment.text.length),
     )
@@ -90,7 +98,7 @@ class JoinedTrack implements TrackTimeline {
     let found = -1
     while (low <= high) {
       const middle = (low + high) >> 1
-      if (this.placed[middle].charStart <= charIndex) {
+      if ((this.placed[middle]?.charStart ?? Infinity) <= charIndex) {
         found = middle
         low = middle + 1
       } else {
@@ -147,22 +155,22 @@ export class SubtitleTrack {
 
     let punctuated = false
     for (let index = 0; index < text.length; index += 1) {
-      if (!ENDINGS.has(text[index])) {
+      if (!ENDINGS.has(text[index] ?? '')) {
         continue
       }
       let end = index + 1
       while (
         end < text.length &&
-        (ENDINGS.has(text[end]) || CLOSERS.has(text[end]))
+        (ENDINGS.has(text[end] ?? '') || CLOSERS.has(text[end] ?? ''))
       ) {
         end += 1
       }
       punctuated = true
-      const next = text[end]
+      const next = text[end] ?? ''
       const breaks =
         end >= text.length ||
         segmentEnds.has(end) ||
-        ALWAYS_BREAK.has(text[index]) ||
+        ALWAYS_BREAK.has(text[index] ?? '') ||
         /\s/.test(next)
       if (
         breaks &&
@@ -201,12 +209,12 @@ export class SubtitleTrack {
     const bounds = [0, ...[...cuts].sort((a, b) => a - b), text.length]
     const sentences: SubtitleSentence[] = []
     for (let order = 0; order + 1 < bounds.length; order += 1) {
-      let from = bounds[order]
-      let to = bounds[order + 1]
-      while (from < to && /\s/.test(text[from])) {
+      let from = bounds[order] ?? 0
+      let to = bounds[order + 1] ?? text.length
+      while (from < to && /\s/.test(text[from] ?? '')) {
         from += 1
       }
-      while (to > from && /\s/.test(text[to - 1])) {
+      while (to > from && /\s/.test(text[to - 1] ?? '')) {
         to -= 1
       }
       if (to > from) {
@@ -230,10 +238,13 @@ export class SubtitleTrack {
     )
     for (let order = 1; order < words.length; order += 1) {
       const previous = words[order - 1]
-      const gap =
-        words[order].ms - (previous.ms + previous.length * MS_PER_CHAR)
+      const current = words[order]
+      if (previous === undefined || current === undefined) {
+        continue
+      }
+      const gap = current.ms - (previous.ms + previous.length * MS_PER_CHAR)
       if (gap >= PAUSE_MS) {
-        cuts.add(words[order].char)
+        cuts.add(current.char)
       }
     }
   }

@@ -169,7 +169,7 @@ function StudyTimeSection({
   )
   // 總學習時數只在進入頁面、重新整理或重試時取得，切換期間時不變
   const [total, setTotal] = useState<number | null>(null)
-  const { state: section, retry } = useApiResource(async () => {
+  const { state: section, retry: retryLoad } = useApiResource(async () => {
     const reply = await studyTimeApi.summary(
       dateText(period.getStartDate()),
       dateText(period.getEndDate()),
@@ -180,6 +180,11 @@ function StudyTimeSection({
     return fromReply(reply)
   }, [period.getUnit(), period.getStartDate().getTime()])
 
+  // 重試時總學習時數也重新取得；切換期間不重取
+  const retry = () => {
+    setTotal(null)
+    retryLoad()
+  }
   const change = (next: StatisticsPeriod) => setPeriod(next)
   const totalTime =
     total === null

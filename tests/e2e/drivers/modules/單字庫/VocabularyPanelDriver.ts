@@ -7,7 +7,7 @@ import {
 } from '../../shared/VideoDriver'
 import type { World } from '../../shared/World'
 
-/** 業務狀態名稱對應 `data-status` 與請求的 `status`（依 001/UI 契約「狀態的呈現」）。 */
+/** 業務狀態名稱對應 `data-status` 與請求的 `status`（依 20261125-220826/UI 契約「狀態的呈現」）。 */
 export function statusValue(狀態: string): 'memorizing' | 'mastered' {
   switch (狀態) {
     case '記憶中':

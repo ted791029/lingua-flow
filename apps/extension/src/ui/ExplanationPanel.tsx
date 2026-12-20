@@ -286,7 +286,7 @@ function reasonText(reason: AddUnavailableReason): string {
   }
 }
 
-/** 加入或切換失敗的原因：內容已被刪除、語言已不是學習語言要分別說明（001/UI 共用約定「失敗原因」）。 */
+/** 加入或切換失敗的原因：內容已被刪除、語言已不是學習語言要分別說明（20261125-220826/UI 共用約定「失敗原因」）。 */
 function saveFailureText(
   save: Extract<PanelView['save'], { kind: 'failed' }>,
   language: string,
@@ -446,7 +446,7 @@ function setScrollable(element: HTMLElement, name: string | null) {
 
 /**
  * 內容超過最大高度時只捲動中間；中間不到一行高時改為除了關閉鈕以外一起捲動，剛失敗時捲到失敗的標題
- * （003/UI-03「內容超過最大高度」）。同一個選取的內容更新時保留捲動的位置，換成另一個詞時回到頂端。
+ * （20261218-234241/UI-03「內容超過最大高度」）。同一個選取的內容更新時保留捲動的位置，換成另一個詞時回到頂端。
  */
 function useFittedCard(view: PanelView) {
   const cardRef = useRef<HTMLDivElement>(null)

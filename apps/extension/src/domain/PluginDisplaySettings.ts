@@ -1,9 +1,9 @@
-/** 把「顯示字幕翻譯」存進插件儲存空間的出口（003/R-05）。 */
+/** 把「顯示字幕翻譯」存進插件儲存空間的出口（20261218-234241/R-05）。 */
 export interface DisplaySettingsMemory {
   writeShowTranslation(on: boolean): Promise<void>
 }
 
-/** 插件的顯示設定：只存在這台電腦的瀏覽器，不送到服務（003/R-05）。 */
+/** 插件的顯示設定：只存在這台電腦的瀏覽器，不送到服務（20261218-234241/R-05）。 */
 export class PluginDisplaySettings {
   /** 從未操作過時為開啟。 */
   constructor(

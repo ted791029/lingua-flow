@@ -140,7 +140,7 @@ export function App({
     }
   }, [ui, settingsOpen])
 
-  // 解釋面板貼在整個字幕框的上方、水平置中於選取的內容，距播放器邊緣 8px 以內（003/UI-03「面板的位置」）
+  // 解釋面板貼在整個字幕框的上方、水平置中於選取的內容，距播放器邊緣 8px 以內（20261218-234241/UI-03「面板的位置」）
   const selectedKey = view.subtitle?.selected
     ? `${view.subtitle.selected.first}-${view.subtitle.selected.last}`
     : ''

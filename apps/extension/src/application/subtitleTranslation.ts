@@ -112,8 +112,13 @@ export class SubtitleTranslation {
           }
           return
         }
-        this.awaitingPairs.delete(pair)
-        this.remember(key, result.text)
+        if (result.status === 'failed') {
+          // 只有這一句失敗：不影響語言對，下次播放到這一句時再試
+          this.failed.add(key)
+        } else {
+          this.awaitingPairs.delete(pair)
+          this.remember(key, result.text)
+        }
       } catch {
         this.failed.add(key)
       }

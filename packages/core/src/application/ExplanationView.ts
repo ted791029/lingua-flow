@@ -76,6 +76,8 @@ export class ExplanationView {
   private context: ExplanationContext | undefined
   /** 辭典的結果還沒回來，或設定還在取得中而還沒查詢：設定改變時由 settingsChanged 重新查詢。 */
   private lookingUp = false
+  /** 上一次查詢因為設定從未取得過而失敗；設定取得後要重新查詢。 */
+  private settingsFailed = false
   /** 選取其他內容、關閉或重試查詢時遞增，先前的查詢結果就捨棄。 */
   private lookUpGeneration = 0
   /** 選取其他內容、關閉或再次請 AI 解釋時遞增，先前的 AI 結果就捨棄。 */
@@ -123,7 +125,7 @@ export class ExplanationView {
 
   /** 設定取得完成（或重新取得）：還沒查到時，依新的設定查詢。 */
   settingsChanged(): void {
-    if (this.lookingUp) {
+    if (this.lookingUp || this.settingsFailed) {
       this.query()
     }
   }
@@ -272,6 +274,7 @@ export class ExplanationView {
     const native = this.ports.nativeLanguage()
     this.lookUpGeneration += 1
     this.lookingUp = native.kind === 'loading'
+    this.settingsFailed = native.kind === 'none'
     if (native.kind === 'loading') {
       display.showLoading('dictionary')
       return

@@ -22,7 +22,7 @@ import type { StudyRecord } from '../../domain/studyRecord'
 
 /** 插件呼叫服務的等待上限：3 秒沒有結果視為無法連線（UI 共用約定）。 */
 const REQUEST_TIMEOUT_MS = 3000
-/** 請 AI 解釋的等待上限：比 001/FR-023 的 15 秒短一點，逾時視為 AI 解釋失敗。 */
+/** 請 AI 解釋的等待上限：比 20261125-220826/FR-023 的 15 秒短一點，逾時視為 AI 解釋失敗。 */
 const AI_TIMEOUT_MS = 15_000
 /** 加入單字庫時，201 為新加入；已在單字庫而沒有更改時為 200。 */
 const HTTP_CREATED = 201

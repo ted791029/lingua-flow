@@ -11,7 +11,8 @@
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",
-    "arch": "eslint --no-error-on-unmatched-pattern packages/core/src apps/extension/src apps/website/src"
+    "arch": "eslint --no-error-on-unmatched-pattern packages/core/src apps/extension/src apps/website/src",
+    "typecheck": "tsc --noEmit -p apps/extension/tsconfig.json"
   },
   "devDependencies": {
     "@fontsource/courier-prime": "^5.3.1",

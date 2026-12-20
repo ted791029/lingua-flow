@@ -169,13 +169,13 @@ export class SubtitleSentence {
         break
       }
       const limit = this.limitFrom(position, maxChars)
-      let cut = this.cutPoint(position, limit, spaced, text)
+      let cut = this.cutPoint(position, limit, spaced, text, language)
       if (cut <= position) {
         cut = limit
       }
       pieces.push({ from: position, to: cut })
       position = cut
-      while (position < this.to && /\s/.test(text[position])) {
+      while (position < this.to && /\s/.test(text[position] ?? '')) {
         position += 1
       }
     }
@@ -210,20 +210,41 @@ export class SubtitleSentence {
     return limit
   }
 
+  /** 不以空白分隔的語言：在不超過 `limit` 的最後一個詞界切開，不把一個詞切成兩半；沒有詞界時才取 `limit`。 */
+  private wordBoundaryBefore(
+    position: number,
+    limit: number,
+    language: string,
+  ): number {
+    let boundary = this.from
+    let best = -1
+    for (const segment of segmentByIntl(this.text, language)) {
+      boundary += segment.text.length
+      if (boundary > limit) {
+        break
+      }
+      if (boundary > position) {
+        best = boundary
+      }
+    }
+    return best > position ? best : limit
+  }
+
   /** 切點的優先序：標點之後 → 連接詞與介系詞之前 → 任一詞界；同一優先序取最接近上限者。 */
   private cutPoint(
     position: number,
     limit: number,
     spaced: boolean,
     text: string,
+    language: string,
   ): number {
     for (let cut = limit; cut > position; cut -= 1) {
-      if (PUNCTUATION_BREAKS.has(text[cut - 1])) {
+      if (PUNCTUATION_BREAKS.has(text[cut - 1] ?? '')) {
         return cut
       }
     }
     if (!spaced) {
-      return limit
+      return this.wordBoundaryBefore(position, limit, language)
     }
     for (let cut = limit; cut > position; cut -= 1) {
       if (cut < text.length && text[cut - 1] === ' ') {
@@ -233,7 +254,7 @@ export class SubtitleSentence {
         }
       }
     }
-    if (limit < this.to && /\s/.test(text[limit])) {
+    if (limit < this.to && /\s/.test(text[limit] ?? '')) {
       return limit
     }
     for (let cut = limit; cut > position; cut -= 1) {

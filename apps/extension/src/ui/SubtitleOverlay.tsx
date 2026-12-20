@@ -224,6 +224,9 @@ function OriginalText({
       {groups.map((group) => {
         const parts = group.indexes.map((index) => {
           const segment = segments[index]
+          if (segment === undefined) {
+            return null
+          }
           if (!segment.isWord) {
             return segment.text
           }

@@ -40,14 +40,21 @@ export function mergeJapaneseTokens(
   while (index < tokens.length) {
     const token = tokens[index]
     index += 1
+    if (token === undefined) {
+      break
+    }
     if (token.pos === '記号') {
       segments.push({ text: token.surface, isWord: false })
       continue
     }
     let text = token.surface
     if (INDEPENDENT_POS.has(token.pos) && token.posDetail1 === '自立') {
-      while (index < tokens.length && attachesToPredicate(tokens[index])) {
-        text += tokens[index].surface
+      for (
+        let next = tokens[index];
+        next !== undefined && attachesToPredicate(next);
+        next = tokens[index]
+      ) {
+        text += next.surface
         index += 1
       }
     }

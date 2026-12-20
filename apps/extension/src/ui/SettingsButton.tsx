@@ -5,7 +5,7 @@ interface SettingsButtonProps {
   readonly onToggle: () => void
 }
 
-/** 控制列上開關右邊的設定按鈕（003/UI-01）。 */
+/** 控制列上開關右邊的設定按鈕（20261218-234241/UI-01）。 */
 export function SettingsButton({ open, onToggle }: SettingsButtonProps) {
   return (
     <button

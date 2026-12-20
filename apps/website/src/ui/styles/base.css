@@ -1,4 +1,4 @@
-/* 網站的全域樣式：逐條取自設計原型 specs/plans/003-usage-feedback/ui/prototype/home.html 的 <style>（重設、內文、標題、焦點框、按鈕與輸入框的共用外觀），只使用 tokens.css 的設計代幣；字型由 main.tsx 載入的 @fontsource 套件提供 */
+/* 網站的全域樣式：逐條取自設計原型 specs/plans/20261218-234241-usage-feedback/ui/prototype/home.html 的 <style>（重設、內文、標題、焦點框、按鈕與輸入框的共用外觀），只使用 tokens.css 的設計代幣；字型由 main.tsx 載入的 @fontsource 套件提供 */
 :root {
   color-scheme: light dark;
 }

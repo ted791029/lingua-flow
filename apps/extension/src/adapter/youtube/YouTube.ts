@@ -108,7 +108,7 @@ function readState(): PlayerState | undefined {
   }
   const adShowing = player.classList.contains(AD_CLASS)
   const audio = readAudio(player)
-  // 音軌語言還沒讀到、載入未滿 10 秒：計時暫記（001/UI-04「暫記」）
+  // 音軌語言還沒讀到、載入未滿 10 秒：計時暫記（20261125-220826/UI-04「暫記」）
   const audioPending =
     audio === undefined && Date.now() - loadedAt < AUDIO_UNDETERMINED_MS
   const autoCaption = readAutoCaptionLanguage(player)

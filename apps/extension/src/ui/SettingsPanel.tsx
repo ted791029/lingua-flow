@@ -6,7 +6,7 @@ interface SettingsPanelProps {
   readonly onShowTranslation: (on: boolean) => void
 }
 
-/** 插件設定面板：目前只有「顯示字幕翻譯」（003/UI-01）。 */
+/** 插件設定面板：目前只有「顯示字幕翻譯」（20261218-234241/UI-01）。 */
 export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(
   function SettingsPanel({ showTranslation, onShowTranslation }, ref) {
     const labelId = useId()

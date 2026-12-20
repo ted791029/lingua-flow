@@ -1,4 +1,4 @@
-// 網站的介面文字集中在這裡（001/UI-05）。
+// 網站的介面文字集中在這裡（20261125-220826/UI-05）。
 export const settingsStrings = {
   pageTitle: '設定',
   loading: '載入中…',
@@ -39,7 +39,7 @@ export const settingsStrings = {
     `學習語言已改為${language}，其他語言的單字與學習時間會保留。重新整理影片頁後套用。`,
 } as const
 
-// 首頁（003/UI-05，原統計頁）
+// 首頁（20261218-234241/UI-05，原統計頁）
 export const statsStrings = {
   pageTitle: '首頁',
   pageSubtitle: '目前學習語言累積的學習時間與詞彙量',
@@ -72,7 +72,7 @@ export const statsStrings = {
   countMastered: '已熟練',
 } as const
 
-// 單字庫頁（001/UI-06）
+// 單字庫頁（20261125-220826/UI-06）
 export const vocabularyStrings = {
   pageTitle: '單字庫',
   learningLanguage: '學習語言：',
@@ -173,7 +173,7 @@ export const vocabularyStrings = {
   aiRetryName: '重試 AI 解釋',
 } as const
 
-// 網站版面與側邊選單（003/UI-04）
+// 網站版面與側邊選單（20261218-234241/UI-04）
 export const navStrings = {
   brand: 'LinguaFlow',
   navName: '主要導覽',

@@ -1,4 +1,4 @@
-// 插件的介面文字集中在這裡（001/UI-01、UI-02）。
+// 插件的介面文字集中在這裡（20261125-220826/UI-01、UI-02）。
 
 export const strings = {
   switchName: 'LinguaFlow 插件',

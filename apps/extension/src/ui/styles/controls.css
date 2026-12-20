@@ -1,4 +1,4 @@
-/* 播放器控制列上的開關與設定按鈕（003/UI-01），逐條移植自原型 extension-video.html；放在自己的 Shadow DOM 內。 */
+/* 播放器控制列上的開關與設定按鈕（20261218-234241/UI-01），逐條移植自原型 extension-video.html；放在自己的 Shadow DOM 內。 */
 .lf-controls {
   display: inline-flex;
   align-items: center;

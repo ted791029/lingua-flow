@@ -1,4 +1,4 @@
-# 後端與網站的 image（003/R-10）：建置內容是 repo 根目錄，例如
+# 後端與網站的 image（20261218-234241/R-10）：建置內容是 repo 根目錄，例如
 #   docker build -f apps/backend/Dockerfile .
 # 三個階段：建置網站 → 建置後端 jar → 以非 root 使用者執行；Claude 的金鑰與資料庫密碼只在執行時由 .env 提供，不進入 image。
 

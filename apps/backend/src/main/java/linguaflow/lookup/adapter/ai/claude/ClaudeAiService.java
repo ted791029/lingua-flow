@@ -47,7 +47,7 @@ class ClaudeAiService implements AiService {
         this.client = builder.build();
     }
 
-    /** 上下文放在原句之前，標明只用來判斷意思（003/R-02）。 */
+    /** 上下文放在原句之前，標明只用來判斷意思（20261218-234241/R-02）。 */
     static String userMessage(String text, String sentence, ExplanationContext context, String language) {
         StringBuilder message = new StringBuilder();
         if (context != null) {

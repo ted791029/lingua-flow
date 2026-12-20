@@ -18,7 +18,7 @@ export class HoverPause {
 
   /**
    * 滑鼠在字幕框內。只有滑鼠移動（座標改變）才算移入：字幕自行出現在滑鼠位置、
-   * 版面改變產生的座標沒變的移動不暫停影片，之後滑鼠在字幕框內移動才算移入（001/UI-02「滑鼠暫停的狀態」）。
+   * 版面改變產生的座標沒變的移動不暫停影片，之後滑鼠在字幕框內移動才算移入（20261125-220826/UI-02「滑鼠暫停的狀態」）。
    */
   pointerEntered(pointerMoved: boolean): void {
     if (pointerMoved) {
@@ -60,6 +60,13 @@ export class HoverPause {
   /** 換影片或關閉開關：插件暫停的影片繼續播放，改為未介入。 */
   switchedOff(): void {
     this.release()
+  }
+
+  /** 換影片：滑鼠暫停的狀態改為未介入，不操作新的影片（20261125-220826/UI-02）。 */
+  reset(): void {
+    this.pausedByPlugin = false
+    this.userTookOver = false
+    this.ownPlay = false
   }
 
   private isIdle(): boolean {

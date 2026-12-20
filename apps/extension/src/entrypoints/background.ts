@@ -1,3 +1,4 @@
+import type { ServiceOutcome, VocabularyItem } from 'core'
 import { createServiceEndpoint } from '#platform'
 import { LinguaFlowService } from '../adapter/api/LinguaFlowService'
 import {
@@ -8,6 +9,7 @@ import {
   SEGMENT_MESSAGE,
   SET_STATUS_MESSAGE,
   TOKENIZE_MESSAGE,
+  VOCABULARY_SAVED_MESSAGE,
 } from '../adapter/messaging/backgroundService'
 import {
   STUDY_MODE_MESSAGE,
@@ -29,7 +31,7 @@ export default defineBackground(() => {
   // kuromoji 組路徑時會把連續的 / 合併，完整網址的 // 會被破壞，所以給相對於插件根目錄的路徑
   const tokenizer = new KuromojiTokenizer(() => '/dict/')
 
-  // 多個分頁同時符合計時條件時，同一段實際時間只計入一處（001/UI-04「跨分頁」）
+  // 多個分頁同時符合計時條件時，同一段實際時間只計入一處（20261125-220826/UI-04「跨分頁」）
   const arbiter = new TabArbiter()
   let notified = new Map<number, TimingMode>()
   const tell = (tabId: number, message: object) => {
@@ -43,6 +45,24 @@ export default defineBackground(() => {
       }
     }
     notified = new Map(modes)
+  }
+  // 加入或切換成功：更新快取，並請其他已開啟影片的分頁立即重新標色（20261125-220826/UI-02「更新標色」）
+  const shared = async (
+    reply: ServiceOutcome<VocabularyItem>,
+    senderTabId: number | undefined,
+  ): Promise<ServiceOutcome<VocabularyItem>> => {
+    if (reply.status === 'ok') {
+      await cache.saveItem(reply.value).catch(() => undefined)
+      const tabs = await chrome.tabs
+        .query({ url: 'https://www.youtube.com/*' })
+        .catch(() => [])
+      for (const tab of tabs) {
+        if (tab.id !== undefined && tab.id !== senderTabId) {
+          tell(tab.id, { type: VOCABULARY_SAVED_MESSAGE, item: reply.value })
+        }
+      }
+    }
+    return reply
   }
   chrome.tabs.onRemoved.addListener((tabId) => {
     // 暫記中的分頁被關閉：暫記的時間捨棄，先暫記同一段時間的分頁改為計入
@@ -83,7 +103,7 @@ export default defineBackground(() => {
           return false
         case STUDY_RESOLVED_MESSAGE: {
           const shadow =
-            tabId === undefined ? undefined : arbiter.shadowOf(tabId)
+            tabId === undefined ? undefined : arbiter.resolvedBy(tabId)
           if (shadow !== undefined) {
             tell(shadow, {
               type: STUDY_SHADOW_RESULT_MESSAGE,
@@ -102,7 +122,10 @@ export default defineBackground(() => {
           void api.explain(request.request as never).then(sendResponse)
           return true
         case ADD_MESSAGE:
-          void api.addVocabulary(request.request as never).then(sendResponse)
+          void api
+            .addVocabulary(request.request as never)
+            .then((reply) => shared(reply, tabId))
+            .then(sendResponse)
           return true
         case SET_STATUS_MESSAGE:
           void api
@@ -111,6 +134,7 @@ export default defineBackground(() => {
               request.status as never,
               request.example as never,
             )
+            .then((reply) => shared(reply, tabId))
             .then(sendResponse)
           return true
         case SUBMIT_STUDY_MESSAGE:

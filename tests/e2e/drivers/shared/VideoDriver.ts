@@ -165,7 +165,7 @@ function eventsOf(
 }
 
 /**
- * 事件中第 `charIndex` 個字元所屬的字開始說出的時間（003/R-01）：有每個字的時間時取該字的時間，
+ * 事件中第 `charIndex` 個字元所屬的字開始說出的時間（20261218-234241/R-01）：有每個字的時間時取該字的時間，
  * 沒有時依字元位置按事件的長度等比例推算。
  */
 function timeOfCharacter(event: CaptionEvent, charIndex: number): number {

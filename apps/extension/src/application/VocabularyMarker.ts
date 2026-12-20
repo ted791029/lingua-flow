@@ -50,17 +50,21 @@ export class VocabularyMarker {
       const inside = sourceIndex.flatMap((source, position) =>
         source >= range.first && source <= range.last ? [position] : [],
       )
-      while (inside.length > 0 && !segments[inside[0]].isWord) {
+      const isWordAt = (position: number | undefined) =>
+        position !== undefined && segments[position]?.isWord === true
+      while (inside.length > 0 && !isWordAt(inside[0])) {
         inside.shift()
       }
-      while (inside.length > 0 && !segments[inside[inside.length - 1]].isWord) {
+      while (inside.length > 0 && !isWordAt(inside[inside.length - 1])) {
         inside.pop()
       }
-      if (inside.length > 0) {
+      const first = inside[0]
+      const last = inside[inside.length - 1]
+      if (first !== undefined && last !== undefined) {
         this.screen.mark(entry.getText(), entry.getMasteryStatus(), {
           kind: range.kind,
-          first: inside[0],
-          last: inside[inside.length - 1],
+          first,
+          last,
         })
       }
     }
