@@ -1,0 +1,87 @@
+/* 分頁面板：頂端有標籤條紋的區塊，內有總筆數、欄名列、列表與頁次 */
+.section {
+  margin-top: var(--space-4);
+  padding: calc(var(--stripe-red) + var(--stripe-yellow)) var(--space-6)
+    var(--space-4);
+}
+
+.total {
+  margin: var(--space-4) 0 0;
+}
+
+.total,
+.pageNumber {
+  color: var(--color-ink-muted);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 欄名列：欄寬與 VocabularyRow 的 .item 相同 */
+.columns {
+  display: grid;
+  grid-template-columns:
+    minmax(7rem, 1.1fr) minmax(8rem, 1.2fr) 5.5rem
+    minmax(12rem, 2.6fr);
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0 var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-muted);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list[aria-busy='true'] {
+  opacity: 0.55;
+}
+
+.pagination {
+  margin-top: var(--space-4);
+}
+
+.loadError {
+  margin: var(--space-4) 0 0;
+}
+
+/* 分頁內沒有項目、沒有符合：置中在面板內 */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: 40px 0 var(--space-6);
+  text-align: center;
+}
+
+.empty p {
+  max-width: 50ch;
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.emptyTitle {
+  color: var(--color-ink);
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+  line-height: var(--text-section-line-height);
+}
+
+@media (max-width: 959px) {
+  .columns {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: calc(var(--stripe-red) + var(--stripe-yellow)) var(--space-4) 0;
+  }
+}

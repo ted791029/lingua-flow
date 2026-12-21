@@ -1,0 +1,49 @@
+type: object
+description: 一筆單字庫項目與它的翻譯、例句
+required:
+  - id
+  - text
+  - type
+  - language
+  - translation
+  - translationLanguage
+  - lemma
+  - status
+  - examples
+properties:
+  id:
+    type: integer
+    format: int64
+    description: 單字庫項目的識別
+  text:
+    type: string
+    description: 單字或片語，大小寫取第一次加入時辭典詞條的寫法，辭典查不到時保留當時畫面上的寫法
+  type:
+    $ref: ./VocabularyType.yaml
+  language:
+    $ref: ./LanguageCode.yaml
+  translation:
+    type:
+      - string
+      - 'null'
+    minLength: 1
+    description: 單字或片語的翻譯；沒有翻譯時為 null
+  translationLanguage:
+    type:
+      - string
+      - 'null'
+    description: 翻譯的語言標籤；沒有翻譯或不知道翻譯的語言時為 null
+  lemma:
+    type:
+      - string
+      - 'null'
+    description: 加入時記下的原形；沒有記原形時為 null
+  status:
+    $ref: ./VocabularyStatus.yaml
+  examples:
+    type: array
+    minItems: 1
+    maxItems: 3
+    description: 例句，依加入順序由舊到新
+    items:
+      $ref: ./ExampleSentence.yaml

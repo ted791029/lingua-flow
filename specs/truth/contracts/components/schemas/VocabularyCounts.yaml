@@ -1,0 +1,26 @@
+type: object
+description: 當前學習語言的詞彙量
+required:
+  - language
+  - total
+  - mastered
+  - memorizing
+properties:
+  language:
+    type:
+      - string
+      - 'null'
+    pattern: '^[a-z]{2,3}$'
+    description: 當前學習語言，BCP 47 的主語言子標籤；尚未選擇學習語言時為 null，三個數量都為 0
+  total:
+    type: integer
+    minimum: 0
+    description: 單字與片語的總數
+  mastered:
+    type: integer
+    minimum: 0
+    description: 已熟練的數量
+  memorizing:
+    type: integer
+    minimum: 0
+    description: 記憶中的數量

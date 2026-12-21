@@ -1,0 +1,102 @@
+{
+ "confirmed": {
+  "AC-21": {
+   "digest": "3bf66334e6cadb51",
+   "replaces": [],
+   "confirmed_at": "2026-11-27T11:08:34+00:00"
+  },
+  "AC-22": {
+   "digest": "bc54653d58a3b180",
+   "replaces": [],
+   "confirmed_at": "2026-11-27T11:08:34+00:00"
+  },
+  "AC-27": {
+   "digest": "c58bdba687773728",
+   "replaces": [],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-28": {
+   "digest": "6af71d77259bf79c",
+   "replaces": [],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-29": {
+   "digest": "32c2fc22ec79348e",
+   "replaces": [],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-30": {
+   "digest": "b6175bae00c7bbf4",
+   "replaces": [],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-31": {
+   "digest": "4fea625c6661785d",
+   "replaces": [],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-32": {
+   "digest": "3c206916327e378f",
+   "replaces": [
+    "FR-039"
+   ],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-33": {
+   "digest": "157034786da85527",
+   "replaces": [
+    "FR-062",
+    "AC-13"
+   ],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-34": {
+   "digest": "791b3ca2fa98f603",
+   "replaces": [
+    "FR-039"
+   ],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-35": {
+   "digest": "e76f4ae2e816ed57",
+   "replaces": [],
+   "confirmed_at": "2026-12-18T00:55:47+00:00"
+  },
+  "AC-36": {
+   "digest": "54d341d625909c78",
+   "replaces": [
+    "FR-039"
+   ],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-37": {
+   "digest": "fb06dd1225ebc1ef",
+   "replaces": [
+    "FR-039"
+   ],
+   "confirmed_at": "2026-12-18T00:55:47+00:00"
+  },
+  "AC-38": {
+   "digest": "7e37439f7fe1596a",
+   "replaces": [],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-39": {
+   "digest": "f1b5ae1fb674d644",
+   "replaces": [],
+   "confirmed_at": "2026-12-04T15:28:27+00:00"
+  },
+  "AC-40": {
+   "digest": "11f78fcb753bfa67",
+   "replaces": [
+    "FR-039"
+   ],
+   "confirmed_at": "2026-12-18T00:55:47+00:00"
+  },
+  "AC-41": {
+   "digest": "b2ae6d86dd3cc440",
+   "replaces": [],
+   "confirmed_at": "2026-12-18T00:55:47+00:00"
+  }
+ }
+}

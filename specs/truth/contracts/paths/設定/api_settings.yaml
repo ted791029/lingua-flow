@@ -1,0 +1,30 @@
+get:
+  tags:
+    - 設定
+  summary: 取得設定
+  operationId: getSettings
+  description: 取得目前的母語與當前學習語言，供網站與插件使用。
+  x-inner-needs:
+    data:
+      - name: settings
+        access: read
+    files: []
+  responses:
+    '200':
+      description: 目前的設定
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Settings.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

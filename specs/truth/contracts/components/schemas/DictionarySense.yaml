@@ -1,0 +1,15 @@
+type: object
+description: 一項辭典解釋
+required:
+  - partOfSpeech
+  - definition
+properties:
+  partOfSpeech:
+    type:
+      - string
+      - 'null'
+    description: 詞性；辭典沒有標示時為 null
+  definition:
+    type: string
+    minLength: 1
+    description: 以母語寫的解釋，不含詞性與音標

@@ -1,0 +1,105 @@
+/* 單字庫的一筆：四欄是原文、翻譯、狀態、例句（DESIGN.md「單字庫列表項目」），欄寬與欄名列相同 */
+.item {
+  display: grid;
+  grid-template-columns:
+    minmax(7rem, 1.1fr) minmax(8rem, 1.2fr) 5.5rem
+    minmax(12rem, 2.6fr);
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+  padding: var(--space-4) 0;
+}
+
+.item + .item {
+  border-top: 1px dashed var(--color-line);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 單字或片語用打字機字（DESIGN.md 區段標題的字型） */
+.word {
+  margin: 0;
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+  line-height: var(--text-section-line-height);
+  overflow-wrap: anywhere;
+}
+
+.translationCell,
+.exampleCell {
+  min-width: 0;
+}
+
+.translation {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.edit,
+.actions {
+  margin: var(--space-2) 0 0;
+}
+
+/* 狀態標記：狀態色的文字加同色底線，剛切換時轉成新的顏色 */
+.status {
+  display: inline-block;
+  padding: 0 0 var(--space-1);
+  border-bottom: 2px solid currentColor;
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  transition:
+    color var(--duration-mark) var(--ease-out),
+    border-color var(--duration-mark) var(--ease-out);
+}
+
+.status[data-status='memorizing'] {
+  color: var(--color-memorizing);
+}
+
+.status[data-status='mastered'] {
+  color: var(--color-mastered);
+}
+
+.examples {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples li {
+  max-width: 70ch;
+  padding: 0 0 var(--space-1);
+}
+
+.askAi {
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+/* 一筆下方佔滿四欄的內容：更新失敗與解釋區 */
+.full {
+  grid-column: 1 / -1;
+}
+
+.full > * {
+  margin-top: 0;
+}
+
+/* 放不下四欄時改為上下排：第一行是原文、翻譯與狀態，例句與操作在下方 */
+@media (max-width: 959px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .exampleCell {
+    grid-column: 1 / -1;
+  }
+}

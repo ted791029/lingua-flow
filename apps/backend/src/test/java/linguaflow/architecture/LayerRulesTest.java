@@ -1,0 +1,96 @@
+package linguaflow.architecture;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
+
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.core.importer.ImportOption;
+import java.util.List;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+class LayerRulesTest {
+
+    private static final List<String> CONTEXTS = List.of("settings", "lookup", "vocabulary", "studytime");
+
+    private static JavaClasses classes;
+
+    @BeforeAll
+    static void importClasses() {
+        classes = new ClassFileImporter()
+                .withImportOption(new ImportOption.DoNotIncludeTests())
+                .importPackages("linguaflow");
+    }
+
+    @Test
+    void domainMustNotDependOnApplicationOrAdapter() {
+        for (String context : CONTEXTS) {
+            noClasses()
+                    .that()
+                    .resideInAPackage("linguaflow." + context + ".domain..")
+                    .should()
+                    .dependOnClassesThat()
+                    .resideInAnyPackage(
+                            "linguaflow." + context + ".application..",
+                            "linguaflow." + context + ".adapter..")
+                    .allowEmptyShould(true)
+                    .check(classes);
+        }
+    }
+
+    @Test
+    void applicationMustNotDependOnAdapter() {
+        for (String context : CONTEXTS) {
+            noClasses()
+                    .that()
+                    .resideInAPackage("linguaflow." + context + ".application..")
+                    .should()
+                    .dependOnClassesThat()
+                    .resideInAPackage("linguaflow." + context + ".adapter..")
+                    .allowEmptyShould(true)
+                    .check(classes);
+        }
+    }
+
+    @Test
+    void domainMustNotDependOnFrameworks() {
+        noClasses()
+                .that()
+                .resideInAnyPackage("..domain..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage("org.springframework..", "jakarta.persistence..", "com.fasterxml.jackson..")
+                .allowEmptyShould(true)
+                .check(classes);
+    }
+
+    @Test
+    void contextsMayOnlyUseEachOthersApplication() {
+        for (String context : CONTEXTS) {
+            for (String other : CONTEXTS) {
+                if (context.equals(other)) {
+                    continue;
+                }
+                noClasses()
+                        .that()
+                        .resideInAPackage("linguaflow." + context + "..")
+                        .should()
+                        .dependOnClassesThat()
+                        .resideInAnyPackage("linguaflow." + other + ".domain..", "linguaflow." + other + ".adapter..")
+                        .allowEmptyShould(true)
+                        .check(classes);
+            }
+        }
+    }
+
+    @Test
+    void contextsMustNotHaveCycles() {
+        slices()
+                .matching("linguaflow.(*)..")
+                .should()
+                .beFreeOfCycles()
+                .allowEmptyShould(true)
+                .check(classes);
+    }
+}

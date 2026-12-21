@@ -1,0 +1,36 @@
+delete:
+  tags:
+    - 單字庫
+  summary: 刪除單字庫項目
+  operationId: deleteVocabularyEntry
+  description: 刪除一筆單字庫項目與它的例句；已經不存在時同樣回應成功。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: delete
+      - name: example_sentences
+        access: delete
+    files: []
+  parameters:
+    - $ref: ../../components/parameters/entryId.yaml
+  responses:
+    '204':
+      description: 項目已刪除或原本就不存在
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤，資料維持操作前的內容（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

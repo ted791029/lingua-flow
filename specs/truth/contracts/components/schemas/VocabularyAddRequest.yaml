@@ -1,0 +1,21 @@
+type: object
+description: 要加入的單字或片語與它的例句
+required:
+  - text
+  - type
+  - language
+  - status
+  - example
+properties:
+  text:
+    type: string
+    minLength: 1
+    description: 畫面上選取的文字
+  type:
+    $ref: ./VocabularyType.yaml
+  language:
+    $ref: ./LanguageTag.yaml
+  status:
+    $ref: ./VocabularyStatus.yaml
+  example:
+    $ref: ./NewExampleSentence.yaml

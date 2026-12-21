@@ -1,0 +1,53 @@
+get:
+  tags:
+    - 學習時間
+  summary: 取得期間的學習時間
+  operationId: getStudyTimeSummary
+  description: 取得當前學習語言在指定起訖當地日期（含首尾）的學習時間，與不受起訖日期影響的全部紀錄總和；其他語言的紀錄不列出也不計入。
+  x-inner-needs:
+    data:
+      - name: study_time_records
+        access: read
+      - name: settings
+        access: read
+    files: []
+  parameters:
+    - name: from
+      in: query
+      required: true
+      description: 期間的第一天
+      schema:
+        type: string
+        format: date
+    - name: to
+      in: query
+      required: true
+      description: 期間的最後一天，不早於 from
+      schema:
+        type: string
+        format: date
+  responses:
+    '200':
+      description: 期間的學習時間與全部紀錄的總和
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/StudyTimeSummary.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

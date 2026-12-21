@@ -1,0 +1,47 @@
+classDiagram
+  %% Level 0 核心概念模組：查詢解釋（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_查詢解釋 {
+    class ExplanationQuery {
+      +lookUp(content: string, language: Language, nativeLanguage: Language, baseForm: string) DictionaryExplanation
+      +askAi(content: string, sentence: string, nativeLanguage: Language) AiExplanation
+    }
+    class Dictionary["«interface»<br>Dictionary"] {
+      +explain(text: string, language: Language)* DictionaryExplanation
+      +isAvailable(subtitleLanguage: Language, nativeLanguage: Language)* bool
+    }
+    class AiService["«interface»<br>AiService"] {
+      +explain(text: string, sentence: string, language: Language)* AiExplanation
+    }
+    class DictionaryExplanation {
+      -firstMeaning: string
+      -reading: string
+      -headword: string
+    }
+    class AiExplanation {
+    }
+    class ExplanationDisplay["«interface»<br>ExplanationDisplay"] {
+      +showDictionaryExplanation(explanation: DictionaryExplanation)
+      +showBaseForm(baseForm: string)
+      +showMachineTranslation(translation: string)
+      +showAskAi()
+      +showNotInDictionary()
+      +showUntranslatable()
+      +showLoading()
+      +showAiExplanation(explanation: AiExplanation)
+      +showAiFailure()
+      +showLookUpFailure()
+    }
+  }
+  class MachineTranslator["«interface»<br>MachineTranslator"]
+  ExplanationQuery --> Dictionary : 查詢辭典
+  ExplanationQuery --> AiService : 請 AI 解釋
+  ExplanationQuery --> MachineTranslator : 查詢時翻譯選取內容
+  ExplanationQuery ..> ExplanationDisplay : 顯示解釋
+  style ExplanationQuery fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Dictionary fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style AiService fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style DictionaryExplanation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style AiExplanation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExplanationDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MachineTranslator fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827

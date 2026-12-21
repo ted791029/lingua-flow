@@ -1,0 +1,18 @@
+package linguaflow.database;
+
+import io.cucumber.spring.CucumberContextConfiguration;
+import linguaflow.LinguaFlowApplication;
+import linguaflow.database.drivers.modules.單字庫.VocabularyTableDriver;
+import linguaflow.database.drivers.modules.學習時間.StudyTimeTableDriver;
+import linguaflow.database.drivers.shared.DatabaseDriver;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.context.ActiveProfiles;
+
+@CucumberContextConfiguration
+@SpringBootTest(classes = LinguaFlowApplication.class, webEnvironment = WebEnvironment.NONE)
+@ActiveProfiles("test")
+@Import({DatabaseDriver.class, VocabularyTableDriver.class, StudyTimeTableDriver.class})
+public class CucumberSpringConfiguration {
+}

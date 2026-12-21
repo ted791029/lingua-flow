@@ -1,0 +1,123 @@
+/* 網站各頁共用的外觀（DESIGN.md 的元件），取自 20261218-234241 的設計原型；一般按鈕與輸入框的外觀在 base.css */
+
+/* 主要按鈕：每個區塊的主要動作 */
+.primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.primary:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--color-primary), var(--color-paper) 15%);
+}
+
+/* 危險按鈕：只用於確認刪除 */
+.danger {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-on-primary);
+}
+
+.danger:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--color-danger), black 12%);
+}
+
+/* 列表中的「刪除」：危險色文字的次要按鈕 */
+.dangerText {
+  color: var(--color-danger);
+}
+
+/* 次要按鈕樣式的連結（到設定頁） */
+.buttonLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  margin-top: var(--space-2);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  text-decoration: none;
+  transition: background-color var(--duration-feedback) var(--ease-out);
+}
+
+.buttonLink:hover {
+  background: var(--color-paper);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+/* 內容區塊：表面色加細外框 */
+.box {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background-color: var(--color-surface);
+}
+
+/* 標籤條紋：區塊頂端一道橘紅加黃的條紋，區塊的上內距要另加 --stripe-red 與 --stripe-yellow */
+.striped {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-stripe-red) 0 var(--stripe-red),
+    var(--color-stripe-yellow) var(--stripe-red)
+      calc(var(--stripe-red) + var(--stripe-yellow)),
+    transparent calc(var(--stripe-red) + var(--stripe-yellow))
+  );
+  background-repeat: no-repeat;
+}
+
+/* 操作失敗：左側危險色的邊條，標題用危險色、說明用鉛筆色 */
+.error {
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-danger);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.errorTitle {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.errorDetail {
+  color: var(--color-ink-muted);
+}
+
+/* 載入與載入失敗：佔住內容區，置中 */
+.state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: 48px var(--space-4);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.state p {
+  margin: 0;
+}
+
+.stateTitle {
+  color: var(--color-danger);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+}
+
+.stateDetail {
+  max-width: 50ch;
+}
+
+.state button {
+  margin-top: var(--space-2);
+  color: var(--color-ink);
+}

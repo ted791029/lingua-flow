@@ -1,0 +1,93 @@
+openapi: 3.1.0
+info:
+  title: LinguaFlow API
+  version: 1.0.0
+  description: >-
+    設定、單字庫、查詢解釋、學習時間與詞彙量，供本機的網站與插件使用。
+    只接受 Host 的主機為 127.0.0.1 或 localhost 的請求；帶 Origin 時必須是與 Host 相同主機與連接埠的 http 來源（網站），
+    或 chrome-extension://{插件識別碼}（插件，識別碼由服務的設定指定）；其他請求一律回應 403（code 為 forbidden_origin）。
+servers:
+  - url: http://127.0.0.1:8080
+    description: 本機後端，網站由同一個位址提供
+tags:
+  - name: 設定
+  - name: 單字庫
+  - name: 查詢解釋
+  - name: 學習時間
+  - name: 詞彙量
+paths:
+  /api/settings:
+    $ref: paths/設定/api_settings.yaml
+  /api/settings/native-language:
+    $ref: paths/設定/api_settings_native-language.yaml
+  /api/settings/learning-language:
+    $ref: paths/設定/api_settings_learning-language.yaml
+  /api/vocabulary:
+    $ref: paths/單字庫/api_vocabulary.yaml
+  /api/vocabulary/all:
+    $ref: paths/單字庫/api_vocabulary_all.yaml
+  /api/vocabulary/{entryId}:
+    $ref: paths/單字庫/api_vocabulary_{entryId}.yaml
+  /api/vocabulary/{entryId}/status:
+    $ref: paths/單字庫/api_vocabulary_{entryId}_status.yaml
+  /api/vocabulary/{entryId}/translation:
+    $ref: paths/單字庫/api_vocabulary_{entryId}_translation.yaml
+  /api/vocabulary/{entryId}/dictionary:
+    $ref: paths/單字庫/api_vocabulary_{entryId}_dictionary.yaml
+  /api/dictionary:
+    $ref: paths/查詢解釋/api_dictionary.yaml
+  /api/explanations:
+    $ref: paths/查詢解釋/api_explanations.yaml
+  /api/study-time:
+    $ref: paths/學習時間/api_study-time.yaml
+  /api/study-time/records:
+    $ref: paths/學習時間/api_study-time_records.yaml
+  /api/vocabulary-counts:
+    $ref: paths/詞彙量/api_vocabulary-counts.yaml
+components:
+  parameters:
+    entryId:
+      $ref: components/parameters/entryId.yaml
+  schemas:
+    DictionaryLookup:
+      $ref: components/schemas/DictionaryLookup.yaml
+    DictionarySense:
+      $ref: components/schemas/DictionarySense.yaml
+    Error:
+      $ref: components/schemas/Error.yaml
+    ExampleSentence:
+      $ref: components/schemas/ExampleSentence.yaml
+    Explanation:
+      $ref: components/schemas/Explanation.yaml
+    ExplanationContext:
+      $ref: components/schemas/ExplanationContext.yaml
+    LanguageCode:
+      $ref: components/schemas/LanguageCode.yaml
+    LanguageTag:
+      $ref: components/schemas/LanguageTag.yaml
+    NewExampleSentence:
+      $ref: components/schemas/NewExampleSentence.yaml
+    Settings:
+      $ref: components/schemas/Settings.yaml
+    StudyTimeReceipts:
+      $ref: components/schemas/StudyTimeReceipts.yaml
+    StudyTimeRecord:
+      $ref: components/schemas/StudyTimeRecord.yaml
+    StudyTimeSummary:
+      $ref: components/schemas/StudyTimeSummary.yaml
+    VocabularyAddRequest:
+      $ref: components/schemas/VocabularyAddRequest.yaml
+    VocabularyCounts:
+      $ref: components/schemas/VocabularyCounts.yaml
+    VocabularyEntry:
+      $ref: components/schemas/VocabularyEntry.yaml
+    VocabularyEntryDetail:
+      $ref: components/schemas/VocabularyEntryDetail.yaml
+    VocabularyList:
+      $ref: components/schemas/VocabularyList.yaml
+    VocabularyPage:
+      $ref: components/schemas/VocabularyPage.yaml
+    VocabularyStatus:
+      $ref: components/schemas/VocabularyStatus.yaml
+    VocabularyType:
+      $ref: components/schemas/VocabularyType.yaml

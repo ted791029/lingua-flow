@@ -1,0 +1,9 @@
+type: object
+description: 加入或在插件的解釋面板切換狀態時附上的例句，只有原文
+required:
+  - original
+properties:
+  original:
+    type: string
+    minLength: 1
+    description: 選取內容所在的顯示句

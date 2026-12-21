@@ -1,0 +1,17 @@
+type: object
+description: 請 AI 解釋時附上的上下文，只送到外部 AI 服務，不保存
+required:
+  - subtitleSentence
+properties:
+  previousSentence:
+    type: string
+    minLength: 1
+    description: 所屬字幕句的前一個字幕句；沒有時省略
+  subtitleSentence:
+    type: string
+    minLength: 1
+    description: 顯示句所屬的字幕句
+  nextSentence:
+    type: string
+    minLength: 1
+    description: 所屬字幕句的後一個字幕句；沒有時省略

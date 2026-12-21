@@ -1,0 +1,28 @@
+{
+  "name": "linguaflow",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "apps/extension",
+    "apps/website",
+    "tests/e2e"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "arch": "eslint --no-error-on-unmatched-pattern packages/core/src apps/extension/src apps/website/src",
+    "typecheck": "tsc --noEmit -p apps/extension/tsconfig.json"
+  },
+  "devDependencies": {
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

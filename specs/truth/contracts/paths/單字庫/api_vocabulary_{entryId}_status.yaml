@@ -1,0 +1,67 @@
+put:
+  tags:
+    - 單字庫
+  summary: 切換狀態
+  operationId: setVocabularyStatus
+  description: >-
+    把一筆單字庫項目改為指定的狀態並回傳更改後的項目；已經是該狀態時同樣回應成功。
+    插件的解釋面板切換時帶入這次的顯示句與字幕是否為自動翻譯，由服務決定是否把它存為例句；網站切換時不帶。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: write
+      - name: example_sentences
+        access: delete
+    files: []
+  parameters:
+    - $ref: ../../components/parameters/entryId.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - status
+          dependentRequired:
+            example:
+              - autoTranslated
+          properties:
+            status:
+              $ref: ../../components/schemas/VocabularyStatus.yaml
+            example:
+              $ref: ../../components/schemas/NewExampleSentence.yaml
+            autoTranslated:
+              type: boolean
+              description: example 所在的字幕是否為 YouTube 自動翻譯的字幕；沒有帶 example 時不使用
+  responses:
+    '200':
+      description: 更改後的項目
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/VocabularyEntry.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '404':
+      description: 項目已不存在（code 為 entry_not_found）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤，資料維持操作前的內容（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

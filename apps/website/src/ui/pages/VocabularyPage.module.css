@@ -1,0 +1,87 @@
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+/* 頁首：左側頁面標題，右側學習語言標籤（DESIGN.md「頁首」） */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-8);
+}
+
+.title {
+  margin: 0;
+}
+
+.language {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  white-space: nowrap;
+}
+
+.controls {
+  margin: 0;
+}
+
+/* 佔住內容區的載入、失敗與空的單字庫 */
+.block {
+  margin-top: var(--space-6);
+}
+
+/* 第一次載入失敗：標題與說明相連，按鈕與它們相隔 8px */
+.block.failed button {
+  margin-top: 0;
+}
+
+.empty {
+  padding: 48px var(--space-4);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.emptyTitle {
+  color: var(--color-ink);
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .header {
+    flex-direction: column;
+  }
+
+  .controls select {
+    flex: 1 1 40%;
+  }
+
+  /* 帶上 type：與 base.css 的搜尋框規則相比要優先 */
+  .controls input[type='search'] {
+    flex-basis: 100%;
+  }
+}

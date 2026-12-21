@@ -1,0 +1,4 @@
+{"word": "映画", "lang_code": "ja", "pos": "noun", "senses": [{"glosses": ["电影"]}], "forms": [{"form": "映画", "tags": ["canonical"], "ruby": [["映", "えい"], ["画", "が"]]}]}
+{"word": "行く", "lang_code": "ja", "pos": "verb", "senses": [{"glosses": ["去"]}], "forms": [{"form": "行く", "tags": ["canonical"], "ruby": [["行", "い"], ["く", "く"]]}]}
+{"word": "明後日", "lang_code": "ja", "pos": "noun", "senses": [{"glosses": ["后天"]}], "forms": [{"form": "明後日", "tags": ["canonical"], "ruby": [["明後日", "あさって"]]}]}
+{"word": "生きる", "lang_code": "ja", "pos": "verb", "senses": [{"glosses": ["活"]}], "forms": [{"form": "生きる", "tags": ["canonical"], "ruby": [["生", "い"], ["きる", "きる"]]}]}

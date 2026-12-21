@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinguaFlow：選一個畫面方向</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #5b5b63; --line: #d9d9de; --paper: #f6f6f3; --card: #ffffff; --focus: #1f5fbf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  header { padding: 2rem clamp(1rem, 4vw, 3rem) 1rem; max-width: 80rem; margin: 0 auto; }
+  h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin: 0 0 0.5rem; text-wrap: balance; }
+  header p { margin: 0; color: var(--muted); max-width: 65ch; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.25rem; padding: 1rem clamp(1rem, 4vw, 3rem) 9rem; max-width: 80rem; margin: 0 auto; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  article[data-kind="擲中"] { border: 2px solid var(--ink); }
+  .kind { font-size: 0.9rem; color: var(--muted); }
+  .kind strong { color: var(--ink); }
+  h2 { font-size: 1.25rem; margin: 0; }
+  .swatches { display: flex; gap: 0.375rem; }
+  .swatch { width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid rgba(0, 0, 0, 0.15); }
+  .sketch { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; display: grid; grid-template-rows: 18% 1fr; }
+  .sketch .bar { display: flex; align-items: center; padding: 0 8%; }
+  .sketch .bar span { display: block; width: 30%; height: 28%; border-radius: 3px; opacity: 0.85; }
+  .sketch .body { padding: 8%; display: flex; flex-direction: column; gap: 6%; }
+  .sketch .title { width: 70%; height: 16%; border-radius: 3px; }
+  .sketch .line { width: 90%; height: 7%; border-radius: 3px; opacity: 0.55; }
+  .sketch .button { width: 34%; height: 18%; border-radius: 4px; margin-top: auto; }
+  dl { margin: 0; display: grid; gap: 0.5rem; }
+  dt { font-size: 0.85rem; color: var(--muted); }
+  dd { margin: 0; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; padding: 0.6rem 1rem; border: 1px solid var(--ink); background: var(--ink); color: #fff; }
+  button.secondary { background: var(--card); color: var(--ink); }
+  button:hover { opacity: 0.88; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  article button { margin-top: auto; }
+  footer { position: fixed; inset: auto 0 0 0; background: var(--card); border-top: 1px solid var(--line); padding: 1rem clamp(1rem, 4vw, 3rem); }
+  footer .row { max-width: 80rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  footer input { flex: 1 1 18rem; font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; }
+  #status { max-width: 80rem; margin: 0.5rem auto 0; color: var(--muted); min-height: 1.6em; }
+  #fallback { display: none; width: 100%; max-width: 80rem; margin: 0.5rem auto 0; font: inherit; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--focus); }
+</style>
+</head>
+<body>
+<header>
+  <h1>LinguaFlow：選一個畫面方向</h1>
+  <p>第 1 輪（一般）。第一張是這次擲骰抽到的方向，其他是值得比較的選擇。按下想要的那張，再把複製的文字貼回對話；都不喜歡可以用下方的按鈕重擲。</p>
+</header>
+<main>
+
+  <article data-kind="擲中">
+    <div class="kind">第 1 張 · <strong>擲中</strong></div>
+    <h2>英漢辭典的書頁</h2>
+    <div class="swatches" aria-label="主要顏色">
+
+      <span class="swatch" style="background: #eeeeea" title="#eeeeea"></span>
+
+      <span class="swatch" style="background: #23407a" title="#23407a"></span>
+
+      <span class="swatch" style="background: #b23a48" title="#b23a48"></span>
+
+    </div>
+    <div class="sketch" aria-hidden="true" style="background: #eeeeea">
+      <div class="bar" style="background: #23407a"><span style="background: #fbfbf8"></span></div>
+      <div class="body">
+        <div class="title" style="background: #1d1d1f"></div>
+        <div class="line" style="background: #1d1d1f"></div>
+        <div class="line" style="background: #1d1d1f"></div>
+        <div class="button" style="background: #b23a48"></div>
+      </div>
+    </div>
+    <dl>
+      <div><dt>感覺像</dt><dd>像翻一本用了很多年的英漢辭典</dd></div>
+      <div><dt>打開第一眼</dt><dd>看影片時點一個字，跳出一塊像辭典詞條的小面板：粗體的字、音標、詞性、解釋依序排好</dd></div>
+      <div><dt>為什麼適合</dt><dd>查單字是最常做的事；辭典把詞頭、音標、詞性、解釋排成固定的順序，解釋面板照這個順序排就一眼找得到；書邊的拇指索引讓人直接翻到想找的地方</dd></div>
+      <div><dt>要注意的地方</dt><dd>辭典的字又小又密，看影片時要放大才不吃力</dd></div>
+    </dl>
+    <button type="button" data-reply="選 1（英漢辭典的書頁）">選這張</button>
+  </article>
+
+  <article data-kind="推薦">
+    <div class="kind">第 2 張 · <strong>推薦</strong></div>
+    <h2>康乃爾筆記本</h2>
+    <div class="swatches" aria-label="主要顏色">
+
+      <span class="swatch" style="background: #f4f5f2" title="#f4f5f2"></span>
+
+      <span class="swatch" style="background: #1f2a44" title="#1f2a44"></span>
+
+      <span class="swatch" style="background: #c8463d" title="#c8463d"></span>
+
+    </div>
+    <div class="sketch" aria-hidden="true" style="background: #f4f5f2">
+      <div class="bar" style="background: #1f2a44"><span style="background: #fbfbf8"></span></div>
+      <div class="body">
+        <div class="title" style="background: #1d1d1f"></div>
+        <div class="line" style="background: #1d1d1f"></div>
+        <div class="line" style="background: #1d1d1f"></div>
+        <div class="button" style="background: #c8463d"></div>
+      </div>
+    </div>
+    <dl>
+      <div><dt>感覺像</dt><dd>像攤開自己做的語言筆記</dd></div>
+      <div><dt>打開第一眼</dt><dd>打開網站的單字庫，左邊一欄是單字，右邊是當時的原句和翻譯，中間隔著一條細紅線</dd></div>
+      <div><dt>為什麼適合</dt><dd>康乃爾筆記左欄寫關鍵字、右欄寫內容、底下寫總結；看影片查到的字收進左欄，原句和翻譯寫在右欄，網站的單字庫就是整本筆記的左欄，統計是每頁底下的總結</dd></div>
+      <div><dt>要注意的地方</dt><dd>筆記本很常見，要靠左欄邊線撐出辨識度；紅色邊線不能和「刪除」的紅色混在一起</dd></div>
+    </dl>
+    <button type="button" data-reply="選 2（康乃爾筆記本）">選這張</button>
+  </article>
+
+  <article data-kind="挑戰者">
+    <div class="kind">第 3 張 · <strong>挑戰者</strong></div>
+    <h2>英文課的錄音帶</h2>
+    <div class="swatches" aria-label="主要顏色">
+
+      <span class="swatch" style="background: #3a3d42" title="#3a3d42"></span>
+
+      <span class="swatch" style="background: #e2662f" title="#e2662f"></span>
+
+      <span class="swatch" style="background: #f1d36b" title="#f1d36b"></span>
+
+    </div>
+    <div class="sketch" aria-hidden="true" style="background: #3a3d42">
+      <div class="bar" style="background: #e2662f"><span style="background: #fbfbf8"></span></div>
+      <div class="body">
+        <div class="title" style="background: #fbfbf8"></div>
+        <div class="line" style="background: #fbfbf8"></div>
+        <div class="line" style="background: #fbfbf8"></div>
+        <div class="button" style="background: #f1d36b"></div>
+      </div>
+    </div>
+    <dl>
+      <div><dt>感覺像</dt><dd>像從抽屜翻出一卷英文課錄音帶</dd></div>
+      <div><dt>打開第一眼</dt><dd>網站的統計頁上方是一個像計數器的大數字，下面每種語言是一卷錄音帶的標籤</dd></div>
+      <div><dt>為什麼適合</dt><dd>學語言的人以前就是聽錄音帶跟讀；隨身聽的計數器只有帶子真的在轉才往前走，正像只在聲音、字幕、學習語言都相同時才累積的學習時間</dd></div>
+      <div><dt>要注意的地方</dt><dd>懷舊感很強，可能讓人覺得在玩復古，而不是一個安靜的學習工具</dd></div>
+    </dl>
+    <button type="button" data-reply="選 3（英文課的錄音帶）">選這張</button>
+  </article>
+
+  <article data-kind="挑戰者">
+    <div class="kind">第 4 張 · <strong>挑戰者</strong></div>
+    <h2>同步口譯廂</h2>
+    <div class="swatches" aria-label="主要顏色">
+
+      <span class="swatch" style="background: #2a2c2e" title="#2a2c2e"></span>
+
+      <span class="swatch" style="background: #e8a33a" title="#e8a33a"></span>
+
+      <span class="swatch" style="background: #d9dcd6" title="#d9dcd6"></span>
+
+    </div>
+    <div class="sketch" aria-hidden="true" style="background: #2a2c2e">
+      <div class="bar" style="background: #e8a33a"><span style="background: #1d1d1f"></span></div>
+      <div class="body">
+        <div class="title" style="background: #fbfbf8"></div>
+        <div class="line" style="background: #fbfbf8"></div>
+        <div class="line" style="background: #fbfbf8"></div>
+        <div class="button" style="background: #d9dcd6"></div>
+      </div>
+    </div>
+    <dl>
+      <div><dt>感覺像</dt><dd>像坐進國際會議的口譯廂</dd></div>
+      <div><dt>打開第一眼</dt><dd>網站的設定頁像一排頻道鈕：母語一顆、學習語言幾顆，亮著的就是正在學的</dd></div>
+      <div><dt>為什麼適合</dt><dd>口譯員一邊聽原文、一邊說出母語，正是字幕原文與翻譯同時出現；口譯廂桌上每種語言一顆頻道鈕，亮燈代表正在聽，就像切換字幕語言</dd></div>
+      <div><dt>要注意的地方</dt><dd>一般人沒進過口譯廂，要一點想像；深色的底在淺色模式要另外處理</dd></div>
+    </dl>
+    <button type="button" data-reply="選 4（同步口譯廂）">選這張</button>
+  </article>
+
+  <article data-kind="挑戰者">
+    <div class="kind">第 5 張 · <strong>挑戰者</strong></div>
+    <h2>圖書館的書標</h2>
+    <div class="swatches" aria-label="主要顏色">
+
+      <span class="swatch" style="background: #e3e5e8" title="#e3e5e8"></span>
+
+      <span class="swatch" style="background: #1c1d1f" title="#1c1d1f"></span>
+
+      <span class="swatch" style="background: #6a4fb3" title="#6a4fb3"></span>
+
+    </div>
+    <div class="sketch" aria-hidden="true" style="background: #e3e5e8">
+      <div class="bar" style="background: #1c1d1f"><span style="background: #fbfbf8"></span></div>
+      <div class="body">
+        <div class="title" style="background: #1d1d1f"></div>
+        <div class="line" style="background: #1d1d1f"></div>
+        <div class="line" style="background: #1d1d1f"></div>
+        <div class="button" style="background: #6a4fb3"></div>
+      </div>
+    </div>
+    <dl>
+      <div><dt>感覺像</dt><dd>像在圖書館的開架區找書</dd></div>
+      <div><dt>打開第一眼</dt><dd>網站的單字庫像一排書背，每本書背上貼著一塊書標</dd></div>
+      <div><dt>為什麼適合</dt><dd>單字庫要依語言、狀態、文字找到東西；圖書館每本書背上都貼著書標和索書號，照分類放就找得到，篩選單字就像依書標找書</dd></div>
+      <div><dt>要注意的地方</dt><dd>書背的感覺做太滿會不好讀，只能借用書標的樣子</dd></div>
+    </dl>
+    <button type="button" data-reply="選 5（圖書館的書標）">選這張</button>
+  </article>
+
+  <article data-kind="標準做法">
+    <div class="kind">第 6 張 · <strong>標準做法</strong></div>
+    <h2>一般的背單字 App</h2>
+    <div class="swatches" aria-label="主要顏色">
+
+      <span class="swatch" style="background: #ffffff" title="#ffffff"></span>
+
+      <span class="swatch" style="background: #58b947" title="#58b947"></span>
+
+      <span class="swatch" style="background: #ffc83d" title="#ffc83d"></span>
+
+    </div>
+    <div class="sketch" aria-hidden="true" style="background: #ffffff">
+      <div class="bar" style="background: #58b947"><span style="background: #1d1d1f"></span></div>
+      <div class="body">
+        <div class="title" style="background: #1d1d1f"></div>
+        <div class="line" style="background: #1d1d1f"></div>
+        <div class="line" style="background: #1d1d1f"></div>
+        <div class="button" style="background: #ffc83d"></div>
+      </div>
+    </div>
+    <dl>
+      <div><dt>感覺像</dt><dd>像大部分背單字 App</dd></div>
+      <div><dt>打開第一眼</dt><dd>一個大大的連續天數和「今天還沒學習！」的提醒，旁邊站著吉祥物</dd></div>
+      <div><dt>為什麼適合</dt><dd>大家一看就知道是學語言的 App，不需要適應</dd></div>
+      <div><dt>要注意的地方</dt><dd>和其他學習 App 長得一樣、記不住，而且一直催人打卡，和「安靜、不催促」正好相反</dd></div>
+    </dl>
+    <button type="button" data-reply="選 6（一般的背單字 App）">選這張</button>
+  </article>
+
+</main>
+<footer>
+  <div class="row">
+    <input id="steer" type="text" placeholder="想調整什麼？例如：要更像夜市、字再圓一點（可留空）" aria-label="想調整什麼">
+    <button type="button" class="secondary" data-reply="保守一點">保守一點</button>
+    <button type="button" class="secondary" data-reply="重擲">重擲</button>
+    <button type="button" class="secondary" data-reply="大膽一點">大膽一點</button>
+  </div>
+  <p id="status" role="status"></p>
+  <textarea id="fallback" rows="2" aria-label="要貼回對話的文字"></textarea>
+</footer>
+<script>
+  const status = document.getElementById('status');
+  const fallback = document.getElementById('fallback');
+  function replyText(base) {
+    const steer = document.getElementById('steer').value.trim();
+    if (!steer) return base;
+    return base.startsWith('選') ? `${base}，調整：${steer}` : `${base}：${steer}`;
+  }
+  function showFallback(text) {
+    fallback.value = text;
+    fallback.style.display = 'block';
+    fallback.focus();
+    fallback.select();
+    status.textContent = '沒辦法自動複製，請按 Ctrl+C（Mac 按 ⌘C）複製下面的文字，再貼回對話。';
+  }
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      fallback.style.display = 'none';
+      status.textContent = `已複製「${text}」，請貼回對話。`;
+    } catch (error) {
+      showFallback(text);
+    }
+  }
+  document.querySelectorAll('button[data-reply]').forEach((button) => {
+    button.addEventListener('click', () => copy(replyText(button.dataset.reply)));
+  });
+</script>
+</body>
+</html>

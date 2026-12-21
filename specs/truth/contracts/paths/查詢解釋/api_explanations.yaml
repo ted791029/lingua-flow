@@ -1,0 +1,66 @@
+post:
+  tags:
+    - 查詢解釋
+  summary: 請 AI 解釋
+  operationId: requestAiExplanation
+  description: 請 AI 依原句並參考上下文以母語解釋選取的內容；只有這個操作會把請求的內容送到外部 AI 服務，解釋不保存。插件的解釋面板帶入 context，網站單字庫依例句解釋時不帶。
+  x-inner-needs:
+    data: []
+    files: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - text
+            - sentence
+            - language
+            - nativeLanguage
+          properties:
+            text:
+              type: string
+              minLength: 1
+              description: 選取的內容
+            sentence:
+              type: string
+              minLength: 1
+              description: 選取內容所在的顯示句或例句
+            language:
+              $ref: ../../components/schemas/LanguageTag.yaml
+            nativeLanguage:
+              $ref: ../../components/schemas/LanguageTag.yaml
+            context:
+              $ref: ../../components/schemas/ExplanationContext.yaml
+  responses:
+    '200':
+      description: AI 的解釋
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Explanation.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '502':
+      description: AI 失敗、逾時、拒絕回答或尚未設定憑證（code 為 ai_explanation_failed）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

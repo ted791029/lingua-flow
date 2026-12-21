@@ -1,0 +1,7 @@
+name: entryId
+in: path
+required: true
+description: 單字庫項目的識別
+schema:
+  type: integer
+  format: int64

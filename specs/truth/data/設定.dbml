@@ -1,0 +1,10 @@
+Table settings {
+  id tinyint [pk, note: '固定為唯一一列的識別']
+  native_language varchar(255) [null, note: '母語的完整語言標籤；尚未設定時為空']
+  learning_language varchar(3) [null, note: '當前學習語言，主語言子標籤；尚未選擇時為空']
+
+  Note: '''
+    使用者的設定，只有一列，建立資料表時即存在。
+    CHECK ck_settings_single_row：id 只能為 1。
+  '''
+}

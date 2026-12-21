@@ -1,0 +1,15 @@
+spring:
+  flyway:
+    schemas:
+      - linguaflow_test
+      - linguaflow_dict_test
+    placeholders:
+      user_schema: linguaflow_test
+      dict_schema: linguaflow_dict_test
+
+linguaflow:
+  test:
+    fake-claude-port: 18089
+
+ANTHROPIC_BASE_URL: http://127.0.0.1:18089
+ANTHROPIC_API_KEY: test-key

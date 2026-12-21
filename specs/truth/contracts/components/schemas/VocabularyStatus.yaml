@@ -1,0 +1,5 @@
+type: string
+enum:
+  - memorizing
+  - mastered
+description: 單字庫項目的狀態，memorizing 為記憶中、mastered 為已熟練

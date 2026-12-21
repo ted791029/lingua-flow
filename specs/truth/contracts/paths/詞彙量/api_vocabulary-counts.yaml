@@ -1,0 +1,32 @@
+get:
+  tags:
+    - 詞彙量
+  summary: 取得當前學習語言的詞彙量
+  operationId: getVocabularyCounts
+  description: 取得當前學習語言目前的詞彙量；其他語言的單字不計入。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: read
+      - name: settings
+        access: read
+    files: []
+  responses:
+    '200':
+      description: 當前學習語言的詞彙量
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/VocabularyCounts.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

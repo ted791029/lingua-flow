@@ -1,0 +1,43 @@
+classDiagram
+  %% Level 3 網站畫面（C-DREQ-01-6：呈現方式會變）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_3_網站畫面 {
+    class Website {
+      +showEntries(entries: VocabularyEntry[], total: int, page: int)
+      +askToConfirm(entry: VocabularyEntry) bool
+      +showSameLanguageError()
+      +showError(message: string)
+      +showFailure(reason: string)
+      +showStatistics(period: StatisticsPeriod, minutes: int)
+      +showVocabularySize(size: VocabularySize)
+      +showChooseLanguagePrompt()
+      +showTab(entryType: EntryType)
+      +showTabCounts(wordCount: int, phraseCount: int)
+      +showEmptyTab(entryType: EntryType)
+    }
+  }
+  class PanelDisplay["«interface»<br>PanelDisplay"]
+  class ExplanationDisplay["«interface»<br>ExplanationDisplay"]
+  class Settings
+  class VocabularyBook
+  class VocabularyEntry
+  class ExplanationView
+  class StatisticsPeriod
+  class VocabularySize
+  PanelDisplay <|.. Website
+  ExplanationDisplay <|.. Website
+  Website ..> Settings : 設定母語與學習語言
+  Website ..> VocabularyBook : 列出、刪除、詞彙量
+  Website ..> VocabularyEntry : 修改翻譯、切換狀態
+  Website ..> ExplanationView : 查看解釋
+  Website ..> StatisticsPeriod : 顯示
+  Website ..> VocabularySize : 顯示
+  style Website fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style PanelDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ExplanationDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Settings fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyBook fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyEntry fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExplanationView fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StatisticsPeriod fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularySize fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

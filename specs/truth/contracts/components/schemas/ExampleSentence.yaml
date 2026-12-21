@@ -1,0 +1,13 @@
+type: object
+description: 單字庫項目的一句例句，只有原文
+required:
+  - id
+  - original
+properties:
+  id:
+    type: integer
+    format: int64
+    description: 例句的識別
+  original:
+    type: string
+    description: 例句原文

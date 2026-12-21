@@ -1,0 +1,37 @@
+type: object
+description: 查詢辭典的結果
+required:
+  - result
+  - lemma
+  - phonetic
+  - senses
+  - translationToSave
+properties:
+  result:
+    type: string
+    enum:
+      - found
+      - not_found
+      - no_dictionary
+    description: found 為有收錄、not_found 為辭典沒有收錄、no_dictionary 為沒有可用的母語辭典（包括辭典尚未匯入）
+  lemma:
+    type:
+      - string
+      - 'null'
+    description: 解釋所屬的原形；與查詢的文字相同或沒有解釋時為 null
+  phonetic:
+    type:
+      - string
+      - 'null'
+    description: 解釋所屬的詞的音標；沒有音標或沒有解釋時為 null
+  senses:
+    type: array
+    description: 解釋，依辭典的順序排列；result 不是 found 時為空陣列
+    items:
+      $ref: ./DictionarySense.yaml
+  translationToSave:
+    type:
+      - string
+      - 'null'
+    minLength: 1
+    description: 加入單字庫時將存的翻譯，有原形時取原形的解釋；沒有可用的辭典、沒有收錄、沒有可存的意思或查詢單字庫項目時為 null

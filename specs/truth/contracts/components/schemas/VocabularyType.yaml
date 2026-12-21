@@ -1,0 +1,5 @@
+type: string
+enum:
+  - word
+  - phrase
+description: 選取內容的類型，word 為單字、phrase 為片語

@@ -1,0 +1,20 @@
+{
+  "id": "silent-walk",
+  "videoId": "silent-walk",
+  "title": "Silent Walk",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": []
+  }
+}

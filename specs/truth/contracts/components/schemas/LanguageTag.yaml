@@ -1,0 +1,7 @@
+type: string
+pattern: '^[A-Za-z]{2,3}(-[A-Za-z0-9_-]+)?$'
+description: 語言標籤，以 BCP 47 的主語言子標籤開頭，可以帶文字、地區或其他部分
+examples:
+  - zh-Hant
+  - en-US
+  - ja

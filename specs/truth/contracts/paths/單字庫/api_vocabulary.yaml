@@ -1,0 +1,129 @@
+get:
+  tags:
+    - 單字庫
+  summary: 列出單字庫的一頁
+  operationId: listVocabulary
+  description: 列出當前學習語言的單字庫中單字或片語其中一類的一頁，兩類各自分頁與計數；狀態與文字條件可同時使用，沒有帶的不篩選，尚未選擇學習語言時回傳空的一頁。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: read
+      - name: example_sentences
+        access: read
+      - name: settings
+        access: read
+    files: []
+  parameters:
+    - name: type
+      in: query
+      required: true
+      description: 要列出單字或片語
+      schema:
+        $ref: ../../components/schemas/VocabularyType.yaml
+    - name: status
+      in: query
+      description: 只列出這種狀態
+      schema:
+        $ref: ../../components/schemas/VocabularyStatus.yaml
+    - name: search
+      in: query
+      description: 單字或片語要包含的文字；空白視為沒有帶
+      schema:
+        type: string
+    - name: page
+      in: query
+      description: 頁次
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+  responses:
+    '200':
+      description: 單字庫的一頁
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/VocabularyPage.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+post:
+  tags:
+    - 單字庫
+  summary: 加入單字或片語
+  operationId: addVocabularyEntry
+  description: >-
+    加入一個單字或片語與它的例句原文；內容已在單字庫時不新增也不更改，回傳既有的項目，重送不會重複新增。
+    翻譯不由請求帶入，新增時由服務依辭典與目前的母語決定，與查詢辭典回應的將存的翻譯相同；原形與日文讀音也在新增時由服務決定。
+    新增時 text 的大小寫由服務決定：辭典有這個文字本身的詞條時取詞條的寫法（一般單字小寫、專有名詞保留大寫），查不到時保留請求的寫法；回應的 text 可能與請求不同。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: write
+      - name: example_sentences
+        access: write
+      - name: settings
+        access: read
+      - name: dictionary_entries
+        access: read
+      - name: dictionary_inflections
+        access: read
+    files: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/VocabularyAddRequest.yaml
+  responses:
+    '200':
+      description: 已在單字庫，未更改，回傳既有的項目
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/VocabularyEntry.yaml
+    '201':
+      description: 已新增，回傳新的項目
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/VocabularyEntry.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '409':
+      description: 語言不是當前學習語言或尚未選擇學習語言，單字庫未更改（code 為 not_learning_language）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤，資料維持操作前的內容（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

@@ -1,0 +1,194 @@
+classDiagram
+%% domain-design 標色：{"plan": "20261218-234241-usage-feedback", "classes": ["PluginDisplaySettings", "DisplaySentence", "WordTiming", "ExplanationContext"], "members": [["BilingualSubtitle", "methods", "applyDisplaySettings"], ["BilingualSubtitle", "methods", "contextOf"], ["SubtitleTrack", "methods", "splitIntoSentences"], ["SubtitleSentence", "methods", "splitIntoDisplaySentences"], ["CaptionSegment", "methods", "timeAt"]]}
+  note "<b>20261218-234241-usage-feedback 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
+  %% Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_插件的字幕與學習輔助 {
+    class BilingualSubtitle {
+      +start()
+      +stop()
+      +show(sentence: SubtitleSentence, displaySentence: DisplaySentence)
+      +🔵applyDisplaySettings()
+      +🔵contextOf(displaySentence: DisplaySentence) ExplanationContext
+    }
+    class HoverPause {
+      -pausedByPlugin: bool
+      -userTookOver: bool
+      +pointerEntered(pointerMoved: bool)
+      +pointerLeft(panelOpen: bool)
+      +userPlayed()
+      +panelClosed(pointerOnSubtitle: bool)
+      +switchedOff()
+    }
+    class VocabularyMarker {
+      +highlight(sentence: SubtitleSentence)
+    }
+    class StudyTimer {
+      +count()
+      -hold(record: StudyTimeRecord)
+    }
+    class PluginSwitch {
+      -enabled: bool
+      +turnOn()
+      +turnOff()
+      -remember()
+      +isEnabled() bool
+    }
+    class SubtitleTrack {
+      -source: CaptionSourceType
+      +🔵splitIntoSentences() SubtitleSentence[]
+      +hasContent() bool
+      +isAutoTranslated() bool
+    }
+    class SubtitleSentence {
+      -original: string
+      -translation: string
+      -startTime: number
+      -endTime: number
+      +isTranslationReady() bool
+      +splitIntoWords() Word[]
+      +attachTranslation(translation: string)
+      +🔵splitIntoDisplaySentences() DisplaySentence[]
+    }
+    class CaptionSegment {
+      -text: string
+      -startTime: number
+      -endTime: number
+      +gapTo(next: CaptionSegment) number
+      +🔵timeAt(charOffset: int) number
+    }
+    class AudioTrack {
+      -isAutoDubbed: bool
+      +isAutoDubbed() bool
+    }
+    class CaptionSourceType["«enumeration»<br>CaptionSourceType"] {
+      MANUAL
+      AUTO_GENERATED
+      AUTO_TRANSLATED
+    }
+    class Playback["«interface»<br>Playback"] {
+      +pause()
+      +resume()
+      +isPlaying() bool
+      +isAdPlaying() bool
+    }
+    class CaptionFeed["«interface»<br>CaptionFeed"] {
+      +isSubtitleOn() bool
+      +readSubtitle() SubtitleTrack
+      +hideSubtitle()
+      +currentAudioTrack() AudioTrack
+      +autoCaptionLanguage() Language
+    }
+    class SubtitleScreen["«interface»<br>SubtitleScreen"] {
+      +showSwitch(enabled: bool)
+      +showSubtitle(displaySentence: DisplaySentence, translation: string)
+      +showNotice(message: string)
+      +showServiceNotRunning()
+      +showSettingsUnreadable()
+    }
+    class MarkScreen["«interface»<br>MarkScreen"] {
+      +mark(text: string, masteryStatus: MasteryStatus)
+    }
+    class ServiceStatus["«interface»<br>ServiceStatus"] {
+      +isReachable() bool
+    }
+    class PluginDisplaySettings {
+      -showTranslation: bool
+      +setShowTranslation(showTranslation: bool)
+      -remember()
+      +isTranslationShown() bool
+    }
+    class DisplaySentence {
+      -original: string
+      +startTime() number
+      +endTime() number
+      +wordsBetween(from: Word, to: Word) Word[]
+    }
+    class WordTiming {
+      -startTime: number
+      -endTime: number
+    }
+    class ExplanationContext {
+    }
+  }
+  class Language
+  class Word
+  class StudyTimeRecord
+  class LanguagePreference["«interface»<br>LanguagePreference"]
+  class MarkedWords["«interface»<br>MarkedWords"]
+  class MachineTranslator["«interface»<br>MachineTranslator"]
+  class JapaneseTokenizer["«interface»<br>JapaneseTokenizer"]
+  class StudyTimeSink["«interface»<br>StudyTimeSink"]
+  SubtitleTrack "*" --> "1" Language
+  SubtitleTrack "1" --> "*" CaptionSegment
+  SubtitleTrack "1" --> "*" SubtitleSentence
+  SubtitleSentence "1..*" --> "1..*" CaptionSegment
+  SubtitleSentence "1" --> "*" Word
+  AudioTrack "*" --> "0..1" Language
+  StudyTimer "*" --> "*" StudyTimeRecord : 暫記
+  SubtitleSentence "*" --> "*" Language
+  SubtitleTrack "*" --> "1" CaptionSourceType : source
+  SubtitleSentence "1" -- "1..*" DisplaySentence
+  SubtitleTrack "1" --> "*" WordTiming
+  DisplaySentence "*" --> "*" WordTiming
+  DisplaySentence "*" --> "1..*" CaptionSegment
+  DisplaySentence "*" --> "*" Word
+  ExplanationContext "*" --> "1" DisplaySentence
+  ExplanationContext "*" --> "0..2" SubtitleSentence : 前後
+  BilingualSubtitle ..> SubtitleScreen : 顯示開關、字幕與提示
+  BilingualSubtitle ..> CaptionFeed : 讀取字幕
+  BilingualSubtitle ..> Playback : 播廣告時不顯示
+  BilingualSubtitle ..> PluginSwitch : 開關開啟才顯示
+  BilingualSubtitle ..> LanguagePreference : 顯示字幕
+  BilingualSubtitle ..> MarkedWords : 套用網站的更改
+  BilingualSubtitle --> MachineTranslator : 顯示母語翻譯
+  BilingualSubtitle ..> ServiceStatus : 提示服務未啟動
+  HoverPause ..> Playback : 暫停與繼續播放
+  HoverPause ..> PluginSwitch : 開關開啟才暫停
+  VocabularyMarker ..> PluginSwitch : 標色
+  VocabularyMarker ..> LanguagePreference : 當前學習語言
+  VocabularyMarker ..> MarkedWords : 取得單字庫項目
+  VocabularyMarker ..> MarkScreen : 標示
+  VocabularyMarker --> JapaneseTokenizer : 比對單字
+  StudyTimer ..> PluginSwitch : 計時
+  StudyTimer ..> Playback : 播放中與廣告
+  StudyTimer ..> CaptionFeed : 字幕與音軌
+  StudyTimer ..> SubtitleTrack : 計時
+  StudyTimer ..> LanguagePreference : 計時
+  StudyTimer ..> AudioTrack : 計時
+  StudyTimer ..> StudyTimeSink : 計入時間
+  SubtitleSentence --> JapaneseTokenizer : 切詞
+  BilingualSubtitle ..> ExplanationContext : 建立上下文
+  BilingualSubtitle ..> DisplaySentence : 以顯示句為單位顯示
+  BilingualSubtitle ..> PluginDisplaySettings : 顯示字幕
+  style BilingualSubtitle fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style HoverPause fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyMarker fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimer fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style PluginSwitch fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SubtitleTrack fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SubtitleSentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style CaptionSegment fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style AudioTrack fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style CaptionSourceType fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Playback fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style CaptionFeed fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style SubtitleScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MarkScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ServiceStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PluginDisplaySettings fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style DisplaySentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style WordTiming fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExplanationContext fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Word fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimeRecord fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MarkedWords fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MachineTranslator fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style StudyTimeSink fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PluginDisplaySettings stroke:#2563eb,stroke-width:4px
+  style DisplaySentence stroke:#2563eb,stroke-width:4px
+  style WordTiming stroke:#2563eb,stroke-width:4px
+  style ExplanationContext stroke:#2563eb,stroke-width:4px

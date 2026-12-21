@@ -1,0 +1,11 @@
+.editor {
+  margin-top: var(--space-2);
+}
+
+.input {
+  width: 100%;
+}
+
+.actions {
+  margin: var(--space-2) 0 0;
+}
