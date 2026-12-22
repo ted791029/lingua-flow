@@ -1,12 +1,12 @@
 import { guarded, guardedSilently } from './guard'
 import type { CaptionFeed } from '../../application/port/CaptionFeed'
 import type { Playback } from '../../application/port/Playback'
-import type { Player } from '../../application/port/Player'
 import type {
   AudioTrackRef,
   PlayerState,
 } from '../../application/port/SubtitleSource'
 import { AudioTrack } from '../../domain/AudioTrack'
+import { trackKeyOf } from '../../domain/captionTrack'
 import type { SubtitleTrack } from '../../domain/SubtitleTrack'
 import { postToContent } from '../messaging/bridge'
 
@@ -132,10 +132,10 @@ function readState(): PlayerState | undefined {
 }
 
 /**
- * YouTube 的播放器與字幕。內容腳本端讀取與操作主 `video` 元素（Player、Playback）；
+ * YouTube 的播放器與字幕。內容腳本端讀取與操作主 `video` 元素（Playback）；
  * 頁面環境的腳本讀播放器的字幕開關、字幕軌與音軌（CaptionFeed），並把變化交給內容腳本（watchPlayer）。
  */
-export class YouTube implements Player, Playback, CaptionFeed {
+export class YouTube implements Playback, CaptionFeed {
   private video(): HTMLVideoElement | null {
     return document.querySelector<HTMLVideoElement>(VIDEO_SELECTOR)
   }
@@ -160,28 +160,62 @@ export class YouTube implements Player, Playback, CaptionFeed {
     )
   }
 
+  isReadDuringAd(): boolean {
+    return this.isAdPlaying()
+  }
+
   pause(): void {
     this.video()?.pause()
   }
 
-  play(): void {
+  resume(): void {
     void this.video()?.play()
   }
 
-  resume(): void {
-    this.play()
+  /** 從指定位置（毫秒）播放。 */
+  playFrom(ms: number): void {
+    const video = this.video()
+    if (video === null) {
+      return
+    }
+    video.currentTime = ms / 1000
+    // 緊接著暫停時瀏覽器會以拒絕回報，不需要處理
+    void video.play()?.catch(() => undefined)
   }
 
   onPlay(listener: () => void): void {
-    // 影片元素在換影片時不變；`play` 事件不冒泡，所以在 document 以 capture 接收
+    this.onVideoEvent('play', listener)
+  }
+
+  /** 影片跳到另一個位置；`listener` 收到新的位置（毫秒）。 */
+  onSeek(listener: (positionMs: number) => void): void {
+    this.onVideoEvent('seeking', (video) => listener(video.currentTime * 1000))
+  }
+
+  onEnded(listener: () => void): void {
+    this.onVideoEvent('ended', listener)
+  }
+
+  /** 影片的位置或播放狀態改變。 */
+  onProgress(listener: () => void): void {
+    for (const type of ['timeupdate', 'pause', 'seeked']) {
+      this.onVideoEvent(type, listener)
+    }
+  }
+
+  private onVideoEvent(
+    type: string,
+    listener: (video: HTMLVideoElement) => void,
+  ): void {
+    // 影片元素在換影片時不變；影片事件不冒泡，所以在 document 以 capture 接收
     document.addEventListener(
-      'play',
+      type,
       (event) => {
         if (
           event.target instanceof HTMLVideoElement &&
           event.target.matches(VIDEO_SELECTOR)
         ) {
-          listener()
+          listener(event.target)
         }
       },
       true,
@@ -198,6 +232,13 @@ export class YouTube implements Player, Playback, CaptionFeed {
    */
   readSubtitle(): SubtitleTrack | null {
     return null
+  }
+
+  trackKey(): string | null {
+    return guarded(() => {
+      const track = readState()?.track
+      return track === undefined ? null : trackKeyOf(track)
+    }, null)
   }
 
   /** 隱藏 YouTube 原本的字幕。 */

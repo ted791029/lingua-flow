@@ -56,6 +56,11 @@ async function applyInjectedFaults(world: World, page: Page): Promise<void> {
 /** 開啟影片：還沒有假 YouTube 頁面時前往 `/watch`，已經在假頁面時以站內換頁切換（不重新載入）。 */
 export async function openVideo(world: World, title: string): Promise<void> {
   const video = loadVideoByTitle(title)
+  // 切換過的音軌只屬於原本那部影片
+  if (world.currentVideo?.id !== video.id) {
+    world.youtube.options.audioLanguage = undefined
+    world.youtube.options.isAutoDubbed = undefined
+  }
   await world.youtube.install(world.browser.context, [video])
   let page = world.videoPage
   if (
@@ -383,6 +388,12 @@ export async function isPaused(page: Page): Promise<boolean> {
   )
 }
 
+/** 插件每 250 毫秒讀一次播放器的狀態：使用者的下一個操作前，先讓插件讀到這次的切換。 */
+async function letPluginReadPlayer(page: Page): Promise<void> {
+  await page.waitForTimeout(500)
+  await settleFrames(page)
+}
+
 export async function switchCaptionTrack(
   world: World,
   label: string,
@@ -399,6 +410,7 @@ export async function switchCaptionTrack(
     await expect
       .poll(async () => (await captionState(page)).translationLanguage)
       .toBe(target)
+    await letPluginReadPlayer(page)
     return
   }
   const language = languageTag(label)
@@ -408,6 +420,7 @@ export async function switchCaptionTrack(
   await expect
     .poll(async () => (await captionState(page)).language)
     .toBe(language)
+  await letPluginReadPlayer(page)
 }
 
 export async function closeCaptions(world: World): Promise<void> {
@@ -421,6 +434,7 @@ export async function closeCaptions(world: World): Promise<void> {
   world.youtube.options.captionsOn = false
   await world.youtube.setCaptions(page, false)
   await expect.poll(async () => (await captionState(page)).on).toBe(false)
+  await letPluginReadPlayer(page)
 }
 
 export async function openCaptions(world: World): Promise<void> {
@@ -438,6 +452,7 @@ export async function openCaptions(world: World): Promise<void> {
     before.translationLanguage,
   )
   await expect.poll(async () => (await captionState(page)).on).toBe(true)
+  await letPluginReadPlayer(page)
 }
 
 /** 使用者以 YouTube 的鍵盤快捷鍵 k 暫停或播放影片，不移動滑鼠。 */
@@ -549,4 +564,199 @@ export async function tickSeconds(
       { timeout: FLUSH_TIMEOUT_MS },
     )
   }
+}
+
+/** 等插件處理完一次操作：兩個畫面更新（dsl.md 的擬定）。 */
+export async function settleFrames(page: Page): Promise<void> {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      }),
+  )
+}
+
+export interface SentenceRange {
+  /** 第一個字開始的時間。 */
+  readonly startMs: number
+  /** 最後一個字結束的時間。 */
+  readonly endMs: number
+  /** 前一條顯示句結束的時間；沒有前一條時為 0。 */
+  readonly previousEndMs: number
+}
+
+/**
+ * 目前字幕軌中一條顯示句的起訖：跨字幕段的整句取各段的起訖，段中切開的句子依字元位置等比例推算
+ * （20261218-234241/UI-02「出現與消失」）。跟讀用的固定資料沒有每個字的時間。
+ */
+export async function sentenceRange(
+  world: World,
+  sentence: string,
+): Promise<SentenceRange> {
+  const page = videoPageOf(world)
+  const video = world.currentVideo
+  if (video === undefined) {
+    throw new Error('還沒有開啟影片')
+  }
+  const captions = await captionState(page)
+  const events = eventsOf(
+    video,
+    captions.language,
+    captions.translationLanguage,
+  )
+  const startMs = locateText(
+    video,
+    captions.language,
+    sentence,
+    captions.translationLanguage,
+  )
+  let joined = ''
+  const starts: number[] = []
+  for (const event of events) {
+    starts.push(joined.length)
+    joined += `${event.text} `
+  }
+  const after = joined.indexOf(sentence) + sentence.length
+  let endMs: number
+  if (joined.includes(sentence)) {
+    let order = starts.length - 1
+    while (starts[order] >= after) {
+      order -= 1
+    }
+    endMs = timeOfCharacter(events[order], after - starts[order])
+  } else {
+    // 日文等字幕段之間不加空白的整句
+    const segments = sentenceSegments(
+      video,
+      captions.language,
+      sentence,
+      captions.translationLanguage,
+    )
+    const last = segments[segments.length - 1]
+    endMs = last.startMs + last.durationMs
+  }
+  const before = events.filter((event) => event.startMs < startMs)
+  const previous = before[before.length - 1]
+  const previousEndMs =
+    previous === undefined
+      ? 0
+      : Math.min(previous.startMs + previous.durationMs, startMs)
+  return { startMs, endMs, previousEndMs }
+}
+
+/** 影片位置設在這一句開始與結束的正中間，維持原本的播放。 */
+export async function playToMiddle(
+  world: World,
+  sentence: string,
+): Promise<void> {
+  const { startMs, endMs } = await sentenceRange(world, sentence)
+  const page = videoPageOf(world)
+  await setPosition(page, (startMs + endMs) / 2000)
+  await expect(page.getByTestId('ext-subtitle-original')).toHaveText(sentence, {
+    timeout: UI_TIMEOUT_MS,
+  })
+}
+
+/** 模擬拖動 YouTube 的進度條到這一句的開頭；跟讀停下時會接著播放。 */
+export async function dragToSentence(
+  world: World,
+  sentence: string,
+): Promise<void> {
+  const { startMs } = await sentenceRange(world, sentence)
+  const page = videoPageOf(world)
+  await setPosition(page, startMs / 1000)
+  await expect(page.getByTestId('ext-shadowing')).toHaveCount(0, {
+    timeout: UI_TIMEOUT_MS,
+  })
+  await expect
+    .poll(() => isPaused(page), { timeout: UI_TIMEOUT_MS })
+    .toBe(false)
+}
+
+/** 模擬在 YouTube 的音軌選單選擇另外提供的人工配音。 */
+export async function switchAudioTrack(
+  world: World,
+  language: string,
+): Promise<void> {
+  const page = videoPageOf(world)
+  const tag = languageTag(language)
+  // 重新整理後仍是同一個音軌
+  world.youtube.options.audioLanguage = tag
+  world.youtube.options.isAutoDubbed = false
+  await world.youtube.setAudioTrack(page, tag, false)
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const player = document.getElementById('movie_player') as unknown as {
+            getAudioTrack(): { Xu: { id: string } }
+          }
+          return player.getAudioTrack().Xu.id.split('.')[0]
+        }),
+      { timeout: UI_TIMEOUT_MS },
+    )
+    .toBe(tag)
+  await letPluginReadPlayer(page)
+}
+
+/** 按下按鍵與跟讀按鈕後，影片或畫面反應的時限（20261221-205519/SC-002）。 */
+export const RESPONSE_MS = 200
+
+/** 在假頁面的搜尋框逐字輸入，不送出。 */
+export async function typeInSearchBox(
+  world: World,
+  text: string,
+): Promise<void> {
+  const page = videoPageOf(world)
+  const box = page.locator('input[name="search_query"]')
+  await box.click()
+  await page.keyboard.type(text)
+  await expect(box).toHaveValue(text)
+  await page.waitForTimeout(RESPONSE_MS)
+}
+
+/** 播放到目前這一段的中途時插播廣告：廣告與影片共用播放器，位置從 0 開始。 */
+export async function playAd(world: World, seconds: number): Promise<void> {
+  const page = videoPageOf(world)
+  const video = world.currentVideo
+  if (video === undefined) {
+    throw new Error('還沒有開啟影片')
+  }
+  const captions = await captionState(page)
+  const now = (await currentPosition(page)) * 1000
+  const event = eventsOf(
+    video,
+    captions.language,
+    captions.translationLanguage,
+  ).find((item) => now < item.startMs + item.durationMs)
+  if (event !== undefined) {
+    await expect
+      .poll(() => currentPosition(page), { timeout: UI_TIMEOUT_MS })
+      .toBeGreaterThanOrEqual((event.startMs + event.durationMs / 2) / 1000)
+  }
+  world.positionBeforeAd = await currentPosition(page)
+  await world.youtube.setAdShowing(page, true)
+  await setPosition(page, 0)
+  await page.evaluate((selector) => {
+    void document.querySelector<HTMLVideoElement>(selector)?.play()
+  }, MAIN_VIDEO)
+  await page.waitForTimeout(seconds * 1000)
+}
+
+/** 廣告結束：回到廣告前的位置繼續播放。 */
+export async function endAd(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  if (world.positionBeforeAd === undefined) {
+    throw new Error('沒有播放中的廣告')
+  }
+  await setPosition(page, world.positionBeforeAd)
+  await page.evaluate((selector) => {
+    void document.querySelector<HTMLVideoElement>(selector)?.play()
+  }, MAIN_VIDEO)
+  await world.youtube.setAdShowing(page, false)
+  world.positionBeforeAd = undefined
+  await expect(page.locator('#movie_player')).not.toHaveClass(/ad-showing/)
+  await expect
+    .poll(() => isPaused(page), { timeout: UI_TIMEOUT_MS })
+    .toBe(false)
 }

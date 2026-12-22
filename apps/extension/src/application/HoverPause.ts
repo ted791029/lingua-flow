@@ -1,4 +1,6 @@
-import type { Player } from './port/Player'
+import type { ShadowingStatus } from 'core'
+import type { PluginSwitch } from '../domain/PluginSwitch'
+import type { Playback } from './port/Playback'
 
 /**
  * 滑鼠暫停（UI-02「滑鼠暫停的狀態」）：滑鼠進入字幕框且影片播放中，插件暫停影片；
@@ -12,16 +14,26 @@ export class HoverPause {
   /** 插件自己呼叫繼續播放時，略過它觸發的播放事件。 */
   private ownPlay = false
 
-  constructor(private readonly player: Player) {
-    player.onPlay(() => this.userPlayed())
+  constructor(
+    private readonly playback: Playback,
+    private readonly pluginSwitch: PluginSwitch,
+    /** 跟讀開啟時滑鼠移入移出不暫停也不播放影片（20261221-205519/FR-010）。 */
+    private readonly shadowing: ShadowingStatus,
+  ) {
+    playback.onPlay(() => this.userPlayed())
   }
 
   /**
    * 滑鼠在字幕框內。只有滑鼠移動（座標改變）才算移入：字幕自行出現在滑鼠位置、
-   * 版面改變產生的座標沒變的移動不暫停影片，之後滑鼠在字幕框內移動才算移入（20261125-220826/UI-02「滑鼠暫停的狀態」）。
+   * 版面改變產生的座標沒變的移動不暫停影片，
+   * 之後滑鼠在字幕框內移動才算移入（20261125-220826/UI-02「滑鼠暫停的狀態」）；插件關閉或播放廣告時不暫停。
    */
   pointerEntered(pointerMoved: boolean): void {
-    if (pointerMoved) {
+    if (
+      pointerMoved &&
+      this.pluginSwitch.isEnabled() &&
+      !this.playback.isAdPlaying()
+    ) {
       this.pauseVideo()
     }
   }
@@ -74,21 +86,21 @@ export class HoverPause {
   }
 
   private pauseVideo(): void {
-    if (!this.isIdle()) {
+    if (!this.isIdle() || this.shadowing.isActive()) {
       return
     }
-    if (this.player.isPaused()) {
+    if (this.playback.isPaused()) {
       this.userTookOver = true
     } else {
-      this.player.pause()
+      this.playback.pause()
       this.pausedByPlugin = true
     }
   }
 
   private release(): void {
-    if (this.pausedByPlugin) {
+    if (this.pausedByPlugin && !this.shadowing.isActive()) {
       this.ownPlay = true
-      this.player.play()
+      this.playback.resume()
     }
     this.pausedByPlugin = false
     this.userTookOver = false

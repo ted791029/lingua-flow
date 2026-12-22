@@ -11,7 +11,6 @@ import {
   type VocabularyPage as Page,
 } from '../../adapter/api/vocabularyApi'
 import type { Settings } from '../../adapter/api/settingsApi'
-import { useEntryExplanation } from '../hooks/useEntryExplanation'
 import { languageName } from '../languages'
 import { vocabularyStrings as text } from '../strings'
 import { useWebsite, useWebsiteView } from '../Website'
@@ -92,15 +91,11 @@ export function VocabularyPage() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const settings = phase.kind === 'ready' ? phase.settings : null
-  const entryExplanation = useEntryExplanation(
-    website,
-    settings?.nativeLanguage ?? null,
-  )
 
   /** 收起展開中的解釋。 */
   const collapse = () => {
     setExplainId(null)
-    entryExplanation.close()
+    website.closeExplanation()
   }
 
   function patchSection(
@@ -186,12 +181,16 @@ export function VocabularyPage() {
         })
       }
       loaded.current = true
+      website.applySettings(settings.value)
       setPhase({ kind: 'ready', settings: settings.value })
     })()
     return () => {
       active = false
     }
-  }, [attempt])
+  }, [attempt, website])
+
+  // 離開單字庫頁時，還沒回來的結果捨棄
+  useEffect(() => () => website.closeExplanation(), [website])
 
   const retry = () => {
     setPhase({ kind: 'loading' })
@@ -268,7 +267,7 @@ export function VocabularyPage() {
       collapse()
     } else {
       setExplainId(entry.id)
-      entryExplanation.open(entry)
+      website.openExplanation(entry)
     }
   }
 
@@ -447,8 +446,8 @@ export function VocabularyPage() {
                 )
               }
               onToggleExplain={toggleExplain}
-              onRetryLookUp={entryExplanation.retryLookUp}
-              onAskAi={entryExplanation.askAi}
+              onRetryLookUp={() => website.retryLookUp()}
+              onAskAi={(sentence) => website.askAi(sentence)}
               onDelete={(entry, opener) => void removeEntry(entry, opener)}
               onChanged={replaceEntry}
               announce={setAnnouncement}

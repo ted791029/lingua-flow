@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 import linguaflow.backend.drivers.modules.學習時間.StudyTimeDriver;
 import linguaflow.backend.drivers.shared.ApiResponse;
 import linguaflow.backend.drivers.shared.LanguageTags;
+import linguaflow.backend.drivers.shared.PeriodViews;
 import linguaflow.backend.drivers.shared.TestDatabaseDriver;
 
 public class 統計 {
@@ -18,7 +19,10 @@ public class 統計 {
     private final StudyTimeDriver studyTime;
     private final TestDatabaseDriver database;
 
-    public 統計(StudyTimeDriver studyTime, TestDatabaseDriver database) {
+    private final PeriodViews periodViews;
+
+    public 統計(StudyTimeDriver studyTime, TestDatabaseDriver database, PeriodViews periodViews) {
+        this.periodViews = periodViews;
         this.studyTime = studyTime;
         this.database = database;
     }
@@ -30,7 +34,7 @@ public class 統計 {
 
     @When("查看前一個期間")
     public void 查看前一個期間() {
-        studyTime.viewPrevious();
+        periodViews.viewPrevious();
     }
 
     @Then("總學習時數為 {string}")

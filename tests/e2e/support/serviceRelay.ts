@@ -1,6 +1,13 @@
 import { createServer, request as httpRequest, type Server } from 'node:http'
 import type { Socket } from 'node:net'
 
+/** 轉送器收到的一個請求；內容以 base64 保存，才看得出是不是二進位資料。 */
+export interface RelayedRequest {
+  readonly method: string
+  readonly path: string
+  readonly body: string
+}
+
 /**
  * 插件測試版的服務轉送器（R-17）：把請求轉送到後端，`stop()` 後拒絕連線以模擬服務無法連線，`start()` 恢復。
  * 轉送時把 `Host` 改成後端的位址，其餘標頭（含 `Origin`）原樣轉送，讓後端的來源檢查照常運作。
@@ -11,6 +18,16 @@ export class ServiceRelay {
   private handled = 0
   private inFlight = 0
   private delayMs = 0
+  private received: RelayedRequest[] = []
+
+  /** 最近一次清除之後收到的請求。 */
+  get requests(): readonly RelayedRequest[] {
+    return this.received
+  }
+
+  clearRequests(): void {
+    this.received = []
+  }
 
   /** 轉送過的請求數，測試用它判斷插件是否已經呼叫過服務。 */
   get requestCount(): number {
@@ -44,7 +61,7 @@ export class ServiceRelay {
       outgoing.on('close', () => {
         this.inFlight -= 1
       })
-      const forward = () => {
+      const forward = (body: Buffer) => {
         const upstream = httpRequest(
           {
             host: '127.0.0.1',
@@ -71,13 +88,23 @@ export class ServiceRelay {
           outgoing.end()
         })
         outgoing.on('error', () => undefined)
-        incoming.pipe(upstream)
+        upstream.end(body)
       }
-      if (this.delayMs > 0) {
-        setTimeout(forward, this.delayMs)
-      } else {
-        forward()
-      }
+      const chunks: Buffer[] = []
+      incoming.on('data', (chunk: Buffer) => chunks.push(chunk))
+      incoming.on('end', () => {
+        const body = Buffer.concat(chunks)
+        this.received.push({
+          method: incoming.method ?? '',
+          path: incoming.url ?? '',
+          body: body.toString('base64'),
+        })
+        if (this.delayMs > 0) {
+          setTimeout(() => forward(body), this.delayMs)
+        } else {
+          forward(body)
+        }
+      })
     })
     server.on('connection', (socket) => {
       this.sockets.add(socket)

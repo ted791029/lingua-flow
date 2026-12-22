@@ -1,0 +1,31 @@
+{
+  "id": "quiet-morning",
+  "videoId": "quiet-morning",
+  "title": "Quiet Morning",
+  "durationMs": 60000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 1500,
+        "text": "Good morning."
+      },
+      {
+        "startMs": 5500,
+        "durationMs": 3000,
+        "text": "[laughs] I love this old song."
+      }
+    ]
+  }
+}

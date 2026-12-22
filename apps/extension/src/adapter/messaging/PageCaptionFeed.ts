@@ -35,21 +35,26 @@ export class PageCaptionFeed implements CaptionFeed {
     source.onPlayerState((state) => {
       this.state = state
     })
-    source.onNavigate(() => {
-      this.tracks.clear()
-      this.state = { captionsOn: false, adShowing: false }
-    })
+    // 播放器的狀態留到下一次讀取：換影片時字幕仍是打開的，不能當成使用者關閉了字幕
+    source.onNavigate(() => this.tracks.clear())
   }
 
   isSubtitleOn(): boolean {
-    return this.state.captionsOn && this.state.track !== undefined
+    return this.trackKey() !== null
+  }
+
+  isReadDuringAd(): boolean {
+    return this.state.adShowing
   }
 
   readSubtitle(): SubtitleTrack | null {
-    const { track } = this.state
-    return track === undefined
-      ? null
-      : (this.tracks.get(trackKeyOf(track)) ?? null)
+    const key = this.trackKey()
+    return key === null ? null : (this.tracks.get(key) ?? null)
+  }
+
+  trackKey(): string | null {
+    const { captionsOn, track } = this.state
+    return captionsOn && track !== undefined ? trackKeyOf(track) : null
   }
 
   hideSubtitle(): void {

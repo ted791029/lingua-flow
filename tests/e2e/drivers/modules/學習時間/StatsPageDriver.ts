@@ -64,7 +64,9 @@ export async function viewPreviousPeriod(world: World): Promise<void> {
 }
 
 /** 從 `web-period-label` 讀出目前期間的起訖日期（YYYY-MM-DD）。 */
-async function currentRange(page: Page): Promise<{ from: string; to: string }> {
+export async function currentRange(
+  page: Page,
+): Promise<{ from: string; to: string }> {
   const label = (await page.getByTestId('web-period-label').textContent()) ?? ''
   const pad = (n: string) => n.padStart(2, '0')
   const days = [...label.matchAll(/(\d+)年(\d+)月(\d+)日/g)].map(

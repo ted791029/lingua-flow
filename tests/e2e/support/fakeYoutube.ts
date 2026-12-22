@@ -151,6 +151,7 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   .ytp-right-controls { position: absolute; right: 12px; top: 0; height: 48px; display: flex; align-items: center; gap: 4px; }
   .ytp-right-controls .ytp-button { width: 36px; height: 36px; border: 0; background: #444; color: #fff; border-radius: 4px; }
 </style>
+<div id="masthead" style="height:40px"><input name="search_query" type="text" aria-label="Search"></div>
 <div id="movie_player" class="html5-video-player" tabindex="-1" style="position:relative;width:960px;height:540px;background:#000">
   <video class="html5-main-video" src="/fake-media/${video.id}.wav" muted playsinline style="width:100%;height:100%"></video>
   <div class="ytp-caption-window-container" style="position:absolute;left:0;right:0;bottom:60px;min-height:28px;text-align:center;color:#fff;font-size:20px"><span class="ytp-caption-segment"></span></div>
@@ -226,15 +227,41 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   }
   player.addEventListener('mousemove', showControls)
 
-  // YouTube 的鍵盤快捷鍵 k：播放中則暫停，暫停中則播放
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'k') {
-      if (media.paused) {
-        void media.play()
-      } else {
-        media.pause()
-      }
+  // 劇院與全螢幕模式：只改變播放器的大小（20261221-205519/NFR-010）
+  player.querySelector('.ytp-size-button').addEventListener('click', () => {
+    const theater = player.dataset.theater === 'true'
+    player.dataset.theater = String(!theater)
+    player.style.width = theater ? '960px' : '100vw'
+    player.style.height = theater ? '540px' : '600px'
+  })
+  player.querySelector('.ytp-fullscreen-button').addEventListener('click', () => {
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else void player.requestFullscreen()
+  })
+
+  function togglePlayback() {
+    if (media.paused) {
+      void media.play()
+    } else {
+      media.pause()
     }
+  }
+
+  // YouTube 的鍵盤快捷鍵 k 與 Space：播放中則暫停，暫停中則播放。在 document 的冒泡階段監聽，
+  // 插件在捕獲階段呼叫 stopImmediatePropagation() 時收不到（20261221-205519/R-06、R-08）
+  document.addEventListener('keydown', (event) => {
+    const origin = event.composedPath()[0]
+    const closest = (selector) => origin instanceof Element && origin.closest(selector) !== null
+    // 在輸入框打字時 YouTube 的快捷鍵都不作用
+    if (closest('input, textarea, [contenteditable="true"]')) return
+    if (event.key === 'k') {
+      togglePlayback()
+      return
+    }
+    if (event.code !== 'Space') return
+    // 焦點在 YouTube 自己的按鈕上時同樣只切換播放，不觸發按鈕；其他按鈕保留瀏覽器原本的觸發
+    if (!closest('button') || closest('#movie_player .ytp-button')) event.preventDefault()
+    togglePlayback()
   })
 
   // 與真實播放器相同名稱的介面（R-09）；不是公開文件記載的介面，只供插件的頁面環境腳本讀取

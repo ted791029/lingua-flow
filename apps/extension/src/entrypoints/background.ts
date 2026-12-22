@@ -16,20 +16,51 @@ import {
   STUDY_REPORT_MESSAGE,
   STUDY_RESOLVED_MESSAGE,
   STUDY_SHADOW_RESULT_MESSAGE,
-  SUBMIT_STUDY_MESSAGE,
+  ADD_STUDY_MESSAGE,
 } from '../adapter/messaging/backgroundStudyTime'
+import { COMPARE_MESSAGE } from '../adapter/messaging/backgroundComparison'
+import { ADD_SHADOWING_MESSAGE } from '../adapter/messaging/backgroundShadowing'
+import { RESEND_MESSAGE } from '../adapter/messaging/flushTracker'
+import { ToWordsSpeller } from '../adapter/numbers/toWordsSpeller'
+import { ChromeStudyTimeOutbox } from '../adapter/storage/pendingStore'
+import { ChromeShadowingOutbox } from '../adapter/storage/shadowingOutbox'
 import { SYNC_MESSAGE } from '../adapter/messaging/backgroundSync'
 import { ChromeSettingsCache } from '../adapter/storage/settingsCache'
 import { KuromojiTokenizer } from '../adapter/tokenizer/kuromoji/kuromojiTokenizer'
 import { syncSettings } from '../application/syncSettings'
+import { UnsentShadowing } from '../application/UnsentShadowing'
+import { UnsentStudyTime } from '../application/UnsentStudyTime'
+import { AnswerComparison } from '../domain/AnswerComparison'
 import { TabArbiter, type TimingMode } from '../domain/TabArbiter'
 
-// 背景服務：呼叫 LinguaFlow 服務、日文分詞、暫存與跨分頁協調（R-08、R-12）
+/** 定時補送暫存紀錄的鬧鐘（R-07、R-13）。 */
+const RESEND_ALARM = 'linguaflow-resend'
+
+// 背景服務：呼叫 LinguaFlow 服務、日文分詞、跟讀比對、暫存與補送、跨分頁協調（R-04、R-07、R-08、R-12）
 export default defineBackground(() => {
   const api = new LinguaFlowService(createServiceEndpoint())
   const cache = new ChromeSettingsCache()
   // kuromoji 組路徑時會把連續的 / 合併，完整網址的 // 會被破壞，所以給相對於插件根目錄的路徑
   const tokenizer = new KuromojiTokenizer(() => '/dict/')
+  const comparison = new AnswerComparison(tokenizer, new ToWordsSpeller())
+
+  // 學習時間與跟讀紀錄的暫存只在這裡讀寫；沒有開著的 YouTube 分頁也照常定時補送
+  const studyTime = new UnsentStudyTime(new ChromeStudyTimeOutbox(), api)
+  const shadowing = new UnsentShadowing(new ChromeShadowingOutbox(), api)
+  const resend = async () => {
+    await Promise.all([studyTime.resend(), shadowing.resend()])
+  }
+  void chrome.alarms.get(RESEND_ALARM).then((alarm) => {
+    if (alarm === undefined) {
+      void chrome.alarms.create(RESEND_ALARM, { periodInMinutes: 0.5 })
+    }
+  })
+  chrome.alarms.onAlarm.addListener((alarm) => {
+    if (alarm.name === RESEND_ALARM) {
+      void resend()
+    }
+  })
+  chrome.runtime.onStartup.addListener(() => void resend())
 
   // 多個分頁同時符合計時條件時，同一段實際時間只計入一處（20261125-220826/UI-04「跨分頁」）
   const arbiter = new TabArbiter()
@@ -83,7 +114,10 @@ export default defineBackground(() => {
         example?: never
         id?: number
         status?: never
-        records?: never
+        record?: never
+        originals?: string[]
+        heardText?: string
+        language?: string
         eligible?: boolean
         pending?: boolean
         started?: boolean
@@ -137,8 +171,27 @@ export default defineBackground(() => {
             .then((reply) => shared(reply, tabId))
             .then(sendResponse)
           return true
-        case SUBMIT_STUDY_MESSAGE:
-          void api.submit(request.records as never).then(sendResponse)
+        case ADD_STUDY_MESSAGE:
+          void studyTime.add(request.record as never).then(sendResponse)
+          return true
+        case ADD_SHADOWING_MESSAGE:
+          void shadowing
+            .add(request.record as never)
+            .then(() => shadowing.resend())
+            .then(sendResponse)
+          return true
+        case RESEND_MESSAGE:
+          void resend().then(sendResponse)
+          return true
+        case COMPARE_MESSAGE:
+          void comparison
+            .unrecognizedWords(
+              request.originals ?? [],
+              String(request.heardText),
+              String(request.language),
+            )
+            .then(sendResponse)
+            .catch(() => sendResponse(null))
           return true
         case SEGMENT_MESSAGE:
           void tokenizer

@@ -12,6 +12,8 @@ spring:
       hibernate:
         default_catalog: ${spring.flyway.placeholders.user_schema}
   flyway:
+    # 版號較早、較晚合併的遷移可以補跑
+    out-of-order: true
     schemas:
       - linguaflow
       - linguaflow_dict

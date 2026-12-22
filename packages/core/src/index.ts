@@ -18,8 +18,13 @@ export type {
   LookupState,
   TranslationState,
 } from './application/port/ExplanationDisplay'
+export type {
+  LanguagePreference,
+  LanguageSettings,
+} from './application/port/LanguagePreference'
 export type { PanelDisplay } from './application/port/PanelDisplay'
 export type { PointerPosition } from './application/port/PointerPosition'
+export type { ShadowingStatus } from './application/port/ShadowingStatus'
 export type {
   AddUnavailableReason,
   SaveCompletion,
@@ -56,9 +61,9 @@ export {
   type CancelTimer,
   type ExplanationTimer,
   type ExplanationViewPorts,
-  type NativeLanguageState,
   type PointerTarget,
 } from './application/ExplanationView'
+export { Settings } from './application/Settings'
 export { VocabularyCollector } from './application/VocabularyCollector'
 export { matchKey } from './domain/matchKey'
 export {
@@ -80,3 +85,7 @@ export {
   minutesOf,
   type StudyTimeEntry,
 } from './domain/StudyTimeHistory'
+export {
+  ShadowingHistory,
+  type ShadowingEntry,
+} from './domain/ShadowingHistory'

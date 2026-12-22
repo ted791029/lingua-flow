@@ -18,6 +18,11 @@ import type {
   StudyTimeStore,
   SubmitResult,
 } from '../../application/port/StudyTimeStore'
+import type {
+  ShadowingStore,
+  ShadowingSubmitResult,
+} from '../../application/port/ShadowingStore'
+import type { ShadowingRecord } from '../../domain/ShadowingRecord'
 import type { StudyRecord } from '../../domain/studyRecord'
 
 /** 插件呼叫服務的等待上限：3 秒沒有結果視為無法連線（UI 共用約定）。 */
@@ -29,7 +34,7 @@ const HTTP_CREATED = 201
 
 /** 背景服務呼叫 LinguaFlow 後端的 API 用戶端：存學習時間紀錄（save）與確認服務連不連得上（isReachable）。 */
 export class LinguaFlowService
-  implements SettingsApi, StudyTimeStore, ServiceStatus
+  implements SettingsApi, StudyTimeStore, ShadowingStore, ServiceStatus
 {
   constructor(private readonly endpoint: ServiceEndpoint) {}
 
@@ -121,6 +126,25 @@ export class LinguaFlowService
     const reply = await this.request<{
       readonly receipts: ReadonlyArray<{ readonly id: string }>
     }>('POST', '/api/study-time/records', { records }, REQUEST_TIMEOUT_MS)
+    return reply.status === 'ok'
+      ? { status: 'ok', ids: reply.value.receipts.map((receipt) => receipt.id) }
+      : { status: 'failed' }
+  }
+
+  /** 送出一批跟讀紀錄；回覆中的每一筆（已收下或內容不合格）都不必再送。 */
+  async saveShadowing(
+    records: readonly ShadowingRecord[],
+  ): Promise<ShadowingSubmitResult> {
+    const body = {
+      records: records.map(({ id, language, date }) => ({
+        id,
+        language,
+        localDate: date,
+      })),
+    }
+    const reply = await this.request<{
+      readonly receipts: ReadonlyArray<{ readonly id: string }>
+    }>('POST', '/api/shadowing/records', body, REQUEST_TIMEOUT_MS)
     return reply.status === 'ok'
       ? { status: 'ok', ids: reply.value.receipts.map((receipt) => receipt.id) }
       : { status: 'failed' }

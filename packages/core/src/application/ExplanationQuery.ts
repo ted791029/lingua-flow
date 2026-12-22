@@ -98,14 +98,14 @@ export class ExplanationQuery {
     }
   }
 
-  /** 使用者按下「請 AI 解釋」或「重試」：送出一次，先顯示載入中，結果或失敗再更新；已顯示的辭典解釋與機器翻譯不動。 */
+  /** 使用者按下「請 AI 解釋」或「重試」：送出一次，先顯示載入中；成功時回傳解釋，失敗時顯示失敗並回傳 null，已改選其他內容時回傳 null；已顯示的辭典解釋與機器翻譯不動。 */
   async askAi(
     selection: Selection,
     nativeLanguage: string,
     display: ExplanationDisplay,
     isCurrent: () => boolean,
     context?: ExplanationContext,
-  ): Promise<void> {
+  ): Promise<AiExplanation | null> {
     display.showLoading('ai')
     const outcome = await this.ports.aiExplainer.explain({
       text: selection.text,
@@ -115,12 +115,12 @@ export class ExplanationQuery {
       ...(context === undefined ? {} : { context }),
     })
     if (!isCurrent()) {
-      return
+      return null
     }
     if (outcome.status === 'ok') {
-      display.showAiExplanation(new AiExplanation(outcome.value.explanation))
-    } else {
-      display.showAiFailure()
+      return new AiExplanation(outcome.value.explanation)
     }
+    display.showAiFailure()
+    return null
   }
 }

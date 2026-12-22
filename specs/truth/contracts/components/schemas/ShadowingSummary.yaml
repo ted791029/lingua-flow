@@ -1,0 +1,31 @@
+type: object
+description: 當前學習語言在一段期間的跟讀句數與全部紀錄的總句數
+required:
+  - from
+  - to
+  - language
+  - count
+  - totalCount
+properties:
+  from:
+    type: string
+    format: date
+    description: 期間的第一天
+  to:
+    type: string
+    format: date
+    description: 期間的最後一天
+  language:
+    type:
+      - string
+      - 'null'
+    pattern: '^[a-z]{2,3}$'
+    description: 當前學習語言，BCP 47 的主語言子標籤；尚未選擇學習語言時為 null
+  count:
+    type: integer
+    minimum: 0
+    description: 當前學習語言在期間內的跟讀句數；沒有紀錄或尚未選擇學習語言時為 0
+  totalCount:
+    type: integer
+    minimum: 0
+    description: 當前學習語言全部紀錄的跟讀句數，不受期間影響；沒有任何紀錄或尚未選擇學習語言時為 0

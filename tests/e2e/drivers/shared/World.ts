@@ -33,6 +33,13 @@ export class World {
   /** 最近一次滑鼠位置，用來確保「移入」時座標改變。 */
   mouse: { x: number; y: number } | undefined
 
+  /** 「下一次念的內容會辨識為」記下、還沒用到的文字。 */
+  nextHeard: string | undefined
+  /** 這個情境中假語音辨識送出過的文字，給「服務收到的內容」檢查。 */
+  heardTexts: string[] = []
+  /** 廣告開始前的影片位置（秒），廣告結束時設回。 */
+  positionBeforeAd: number | undefined
+
   /** 這個情境改變了測試辭典；結束時要重新匯入原本的測試辭典。 */
   dictionaryChanged = false
 

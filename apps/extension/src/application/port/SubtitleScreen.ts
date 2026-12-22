@@ -49,6 +49,8 @@ export interface SubtitleScreen {
   showNotice(notice: SubtitleNotice | null): void
   /** 服務無法使用的提示；null 為收起。 */
   showServiceNotRunning(reason: ServiceNotice | null): void
+  /** 藏住畫面上的原文與翻譯（跟讀作用中）。 */
+  hideSubtitle(): void
   /** 目前顯示句的翻譯列改為提示無法讀取設定。 */
   showSettingsUnreadable(): void
   /** 「顯示字幕翻譯」改變：已打開的設定面板跟著更新。 */

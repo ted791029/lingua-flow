@@ -2,7 +2,12 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium, type BrowserContext } from '@playwright/test'
-import { ROOT_DIR } from './env'
+import {
+  BUILT_IN_RELAY_PORT,
+  BUILT_IN_SERVICE_PORT,
+  environment,
+  ROOT_DIR,
+} from './env'
 import { NAVIGATION_TIMEOUT_MS } from './timeouts'
 
 const EXTENSION_DIR = join(
@@ -12,6 +17,12 @@ const EXTENSION_DIR = join(
   '.output',
   'chrome-mv3-test',
 )
+
+/** 插件寫死的服務位址改連到這個 worker 的後端與轉送器，不會連到平常使用的後端。 */
+const SERVICE_MAPPING = [
+  `MAP 127.0.0.1:${BUILT_IN_SERVICE_PORT} 127.0.0.1:${environment.backendPort}`,
+  `MAP 127.0.0.1:${BUILT_IN_RELAY_PORT} 127.0.0.1:${environment.relayPort}`,
+].join(', ')
 
 export interface ExtensionBrowser {
   readonly context: BrowserContext
@@ -34,6 +45,7 @@ export async function launchBrowserWithExtension(
       '--autoplay-policy=no-user-gesture-required',
       `--disable-extensions-except=${EXTENSION_DIR}`,
       `--load-extension=${EXTENSION_DIR}`,
+      `--host-resolver-rules=${SERVICE_MAPPING}`,
     ],
   })
   context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS)

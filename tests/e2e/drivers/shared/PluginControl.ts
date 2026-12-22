@@ -28,3 +28,57 @@ export function makeTranslatorUnavailable(page: Page): Promise<void> {
     action: 'unavailable-all',
   })
 }
+
+/** 假麥克風寫在 `html` 元素上的狀態（adapter/platform-test/fakeMicrophone.ts）。 */
+export interface MicrophoneState {
+  readonly permission: 'granted' | 'denied' | 'prompt'
+  readonly available: boolean
+  readonly pendingRequests: number
+  readonly capturing: boolean
+  readonly startCount: number
+  readonly stopCount: number
+}
+
+/** 狀態從沒改變過時沒有這個屬性，等同剛重設的假麥克風。 */
+export function microphoneState(page: Page): Promise<MicrophoneState> {
+  return page.evaluate(() => {
+    const text = document.documentElement.getAttribute(
+      'data-linguaflow-microphone',
+    )
+    return text === null
+      ? {
+          permission: 'prompt' as const,
+          available: true,
+          pendingRequests: 0,
+          capturing: false,
+          startCount: 0,
+          stopCount: 0,
+        }
+      : (JSON.parse(text) as MicrophoneState)
+  })
+}
+
+export function controlMicrophone(
+  page: Page,
+  action: 'allow' | 'deny' | 'unplug' | 'reset',
+): Promise<void> {
+  return sendTestCommand(page, { target: 'microphone', action })
+}
+
+export function controlSpeech(
+  page: Page,
+  action: 'disconnect' | 'reconnect' | 'reset',
+): Promise<void> {
+  return sendTestCommand(page, { target: 'speech', action })
+}
+
+/** 假語音辨識送出聽到的文字。 */
+export function saySpeech(page: Page, text: string): Promise<void> {
+  return sendTestCommand(page, { target: 'speech', action: 'say', text })
+}
+
+/** 有可用的麥克風、還沒回答過權限要求，語音辨識服務連得上。 */
+export async function resetShadowingFakes(page: Page): Promise<void> {
+  await controlMicrophone(page, 'reset')
+  await controlSpeech(page, 'reset')
+}

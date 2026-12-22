@@ -31,6 +31,12 @@ export function mountControlBar(options: {
   for (const type of ['click', 'dblclick']) {
     host.addEventListener(type, (event) => event.stopPropagation())
   }
+  // 聚焦在插件按鈕上按 Space、Enter 只操作按鈕，不讓 YouTube 切換播放
+  host.addEventListener('keydown', (event) => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.stopPropagation()
+    }
+  })
   const unmount = options.render(container)
 
   const startedAt = Date.now()

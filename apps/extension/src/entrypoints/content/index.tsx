@@ -1,30 +1,47 @@
-import { createClock, createMediaSampler, reportFlushing } from '#platform'
+import {
+  createClock,
+  createMediaSampler,
+  createMicrophone,
+  createSpeechRecognizer,
+  reportFlushing,
+  scheduleResend,
+} from '#platform'
 import { createTranslator } from '#translator'
 import { createRoot } from 'react-dom/client'
+import { Settings, type ShadowingStatus } from 'core'
 import {
   BackgroundAiExplainer,
   BackgroundDictionaryLookup,
   BackgroundTokenizer,
   BackgroundVocabularyService,
 } from '../../adapter/messaging/backgroundService'
+import { BackgroundAnswerComparer } from '../../adapter/messaging/backgroundComparison'
+import { BackgroundShadowingSink } from '../../adapter/messaging/backgroundShadowing'
 import {
-  BackgroundStudyTimeStore,
+  BackgroundStudyTimeSink,
   BackgroundTabCoordinator,
 } from '../../adapter/messaging/backgroundStudyTime'
+import { FlushTracker } from '../../adapter/messaging/flushTracker'
 import { PageCaptionFeed } from '../../adapter/messaging/PageCaptionFeed'
 import { BackgroundSettingsSync } from '../../adapter/messaging/backgroundSync'
 import { PageBridge } from '../../adapter/messaging/bridge'
-import { ChromeStudyTimeOutbox } from '../../adapter/storage/pendingStore'
 import { ChromeDisplaySettingsStore } from '../../adapter/storage/displaySettingsStore'
 import { ChromeSwitchStore } from '../../adapter/storage/switchStore'
 import {
   mountControlBar,
   type ControlBarMount,
 } from '../../adapter/youtube/controlBar'
+import { registerShadowingKeys } from '../../adapter/youtube/shadowingKeys'
 import { YouTube } from '../../adapter/youtube/YouTube'
 import { BilingualSubtitle } from '../../application/BilingualSubtitle'
+import { HoverPause } from '../../application/HoverPause'
+import { Shadowing } from '../../application/Shadowing'
 import { StudyTimer } from '../../application/StudyTimer'
-import { UnsentStudyTime } from '../../application/UnsentStudyTime'
+import { SyncedVocabulary } from '../../application/SyncedVocabulary'
+import { VocabularyMarker } from '../../application/VocabularyMarker'
+import { PluginDisplaySettings } from '../../domain/PluginDisplaySettings'
+import { PluginSwitch } from '../../domain/PluginSwitch'
+import { ShadowingCounter } from '../../domain/ShadowingCounter'
 import { App } from '../../ui/App'
 import { ControlBar } from '../../ui/ControlBar'
 import { PluginUi } from '../../ui/PluginUi'
@@ -36,6 +53,8 @@ import tokensCss from '../../ui/styles/tokens.css?inline'
 
 const PLAYER_SELECTOR = '#movie_player'
 const VIDEO_SELECTOR = 'video.html5-main-video'
+/** 分頁在背景時畫面不更新，另外定時推進跟讀（毫秒）。 */
+const SHADOWING_TICK_MS = 250
 
 function isWatchPage(): boolean {
   return location.pathname === '/watch'
@@ -54,46 +73,125 @@ export default defineContentScript({
     const source = new PageBridge()
     const pluginUi = new PluginUi()
     const youtube = new YouTube()
+    // 先於其他用例接收字幕與播放器狀態，其他用例收到通知時讀到的才是新的內容
+    const captions = new PageCaptionFeed(source)
     const vocabularyService = new BackgroundVocabularyService()
+    const settingsSync = new BackgroundSettingsSync()
+    const switchStore = new ChromeSwitchStore()
+    const displaySettingsStore = new ChromeDisplaySettingsStore()
+    const pluginSwitch = new PluginSwitch(switchStore)
+    const displaySettings = new PluginDisplaySettings(
+      true,
+      displaySettingsStore,
+    )
+    const preference = new Settings()
+    const markedWords = new SyncedVocabulary()
+    // 跟讀需要雙語字幕，雙語字幕也要知道跟讀是否作用中：跟讀建立之前一律視為沒有作用
+    let shadowing: Shadowing | null = null
+    const shadowingStatus: ShadowingStatus = {
+      isActive: () => shadowing?.isActive() === true,
+    }
+    const hover = new HoverPause(youtube, pluginSwitch, shadowingStatus)
+    const marker = new VocabularyMarker(
+      pluginSwitch,
+      preference,
+      markedWords,
+      pluginUi,
+      shadowingStatus,
+    )
     const session = new BilingualSubtitle({
       screen: pluginUi,
       source,
-      player: youtube,
+      captions,
+      playback: youtube,
+      serviceStatus: settingsSync,
       clock,
       translator: createTranslator(),
-      switchStore: new ChromeSwitchStore(),
-      displaySettings: new ChromeDisplaySettingsStore(),
-      settingsSync: new BackgroundSettingsSync(),
+      switchStore,
+      displaySettingsStore,
+      pluginSwitch,
+      displaySettings,
+      preference,
+      markedWords,
+      marker,
+      hover,
+      shadowing: shadowingStatus,
+      settingsSync,
       dictionary: new BackgroundDictionaryLookup(),
       aiExplainer: new BackgroundAiExplainer(),
       tokenizer: new BackgroundTokenizer(),
-      vocabulary: vocabularyService,
+      vocabularyService,
       vocabularyElsewhere: vocabularyService,
     })
+    // 背景服務暫存與補送學習時間、跟讀紀錄
+    const flush = new FlushTracker(reportFlushing)
+    const practice = new Shadowing({
+      screen: pluginUi,
+      subtitles: session,
+      playback: youtube,
+      pluginSwitch,
+      captions,
+      preference,
+      displaySettings,
+      explanation: session.explanation,
+      clock,
+      microphone: createMicrophone(),
+      recognizer: createSpeechRecognizer(),
+      comparer: new BackgroundAnswerComparer(),
+      counter: new ShadowingCounter(
+        () => clock.now(),
+        () => crypto.randomUUID(),
+        new BackgroundShadowingSink(flush),
+      ),
+    })
+    shadowing = practice
+    pluginUi.connect({
+      subtitle: session,
+      shadowing: practice,
+      pluginSwitch,
+      displaySettings,
+      hover,
+      explanation: session.explanation,
+      collector: session.collector,
+      addArea: session.addArea,
+      marker,
+    })
+    // 早於 YouTube 自己的監聽註冊，停下時才攔得到按鍵（R-06）
+    registerShadowingKeys(pluginUi, () => pluginUi.userActed())
+    youtube.onPlay(() => practice.userPlayed())
+    youtube.onSeek((position) => practice.userSeeked(position))
+    youtube.onEnded(() => practice.videoEnded())
+    youtube.onProgress(() => practice.tick())
+    // 使用條件在跟讀關閉時也要跟著更新按鈕，所以一直推進
+    const advance = () => {
+      practice.tick()
+      requestAnimationFrame(advance)
+    }
+    requestAnimationFrame(advance)
+    window.setInterval(() => practice.tick(), SHADOWING_TICK_MS)
     void session.start()
 
-    // 學習時間：每秒取樣、定時暫存與補送（R-13）；換影片時放掉累計的基準
-    const outbox = new ChromeStudyTimeOutbox()
-    const unsent = new UnsentStudyTime(
-      outbox,
-      new BackgroundStudyTimeStore(),
-      reportFlushing,
-    )
+    // 學習時間：每秒取樣、定時暫存（R-13）；換影片時放掉累計的基準
+    scheduleResend(clock, () => void flush.resend())
     const tracker = new StudyTimer({
       clock,
       sampler: createMediaSampler(() =>
         document.querySelector<HTMLVideoElement>(VIDEO_SELECTOR),
       ),
-      sink: unsent,
-      unsent,
+      sink: new BackgroundStudyTimeSink(flush),
+      unsent: flush,
       newId: () => crypto.randomUUID(),
-      ...session.timingState(),
+      pluginSwitch,
+      preference,
       playback: youtube,
-      captions: new PageCaptionFeed(source),
+      captions,
       tabs: new BackgroundTabCoordinator(),
     })
     tracker.start()
-    source.onNavigate(() => tracker.reset())
+    source.onNavigate(() => {
+      tracker.reset()
+      practice.videoChanged()
+    })
 
     try {
       await injectScript('/page.js', { keepInDom: true })
@@ -121,7 +219,7 @@ export default defineContentScript({
         css: tokensCss.replace(/:root/g, ':host') + controlsCss,
         render: (container) => {
           const root = createRoot(container)
-          root.render(<ControlBar session={session} ui={pluginUi} />)
+          root.render(<ControlBar ui={pluginUi} />)
           return () => root.unmount()
         },
       })
@@ -146,7 +244,7 @@ export default defineContentScript({
           // host 的定位與疊放順序寫在 overlay.css 的 :host（inline style 會被 WXT 的重置蓋掉）
           onMount: (container) => {
             const root = createRoot(container)
-            root.render(<App session={session} ui={pluginUi} />)
+            root.render(<App ui={pluginUi} />)
             // 點選與拖曳在插件字幕與面板上不能讓 YouTube 切換播放
             for (const type of ['mousedown', 'mouseup', 'click', 'dblclick']) {
               ui?.shadowHost.addEventListener(type, (event) =>

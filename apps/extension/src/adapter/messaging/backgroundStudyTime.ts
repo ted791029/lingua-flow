@@ -2,37 +2,25 @@ import type {
   TabCoordinator,
   TabTimingReport,
 } from '../../application/port/TabCoordinator'
-import type {
-  StudyTimeStore,
-  SubmitResult,
-} from '../../application/port/StudyTimeStore'
+import type { StudyTimeSink } from '../../application/port/StudyTimeSink'
 import type { TimingMode } from '../../domain/TabArbiter'
 import type { StudyRecord } from '../../domain/studyRecord'
+import type { FlushTracker } from './flushTracker'
 
-/** 內容腳本請背景服務代為補送學習時間紀錄的訊息類型（R-13、R-14）。 */
-export const SUBMIT_STUDY_MESSAGE = 'linguaflow:submit-study-time'
+/** 內容腳本把學習時間紀錄交給背景服務暫存的訊息類型（R-13、R-14）。 */
+export const ADD_STUDY_MESSAGE = 'linguaflow:add-study-time'
 /** 分頁回報計時狀況、暫記判定的結果，與背景服務通知角色、暫記結果的訊息類型（跨分頁只計一次）。 */
 export const STUDY_REPORT_MESSAGE = 'linguaflow:study-report'
 export const STUDY_RESOLVED_MESSAGE = 'linguaflow:study-resolved'
 export const STUDY_MODE_MESSAGE = 'linguaflow:study-mode'
 export const STUDY_SHADOW_RESULT_MESSAGE = 'linguaflow:study-shadow-result'
 
-/** 內容腳本端：經背景服務補送學習時間紀錄；背景服務沒有回應時視為送出失敗。 */
-export class BackgroundStudyTimeStore implements StudyTimeStore {
-  async submit(records: readonly StudyRecord[]): Promise<SubmitResult> {
-    try {
-      const result = (await chrome.runtime.sendMessage({
-        type: SUBMIT_STUDY_MESSAGE,
-        records,
-      })) as SubmitResult | undefined
-      return result ?? { status: 'failed' }
-    } catch {
-      return { status: 'failed' }
-    }
-  }
+/** 內容腳本端：紀錄交給背景服務暫存；暫存只由背景服務讀寫與補送。 */
+export class BackgroundStudyTimeSink implements StudyTimeSink {
+  constructor(private readonly tracker: FlushTracker) {}
 
-  async save(record: StudyRecord): Promise<boolean> {
-    return (await this.submit([record])).status === 'ok'
+  async add(record: StudyRecord): Promise<void> {
+    await this.tracker.send({ type: ADD_STUDY_MESSAGE, record })
   }
 }
 

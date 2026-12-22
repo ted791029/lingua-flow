@@ -1,0 +1,46 @@
+{
+  "id": "dog-park",
+  "videoId": "dog-park",
+  "title": "Dog Park",
+  "durationMs": 60000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "The park opens at six."
+      },
+      {
+        "startMs": 3500,
+        "durationMs": 3000,
+        "text": "Many people run here."
+      },
+      {
+        "startMs": 7000,
+        "durationMs": 3000,
+        "text": "I bring my dog every day."
+      },
+      {
+        "startMs": 10500,
+        "durationMs": 3000,
+        "text": "He loves the big lake."
+      },
+      {
+        "startMs": 14000,
+        "durationMs": 3000,
+        "text": "We go home at eight."
+      }
+    ]
+  }
+}

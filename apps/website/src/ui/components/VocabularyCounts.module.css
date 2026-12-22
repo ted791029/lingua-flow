@@ -1,12 +1,20 @@
+/* 詞彙量：一行三項，放不下時換行 */
 .count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-8);
   margin: 0;
 }
 
-.count dd {
-  margin: 0;
+.total,
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
-.total dt {
+.count dt {
   color: var(--color-ink-muted);
   font-family: var(--text-label-font-family);
   font-size: var(--text-label-font-size);
@@ -14,28 +22,19 @@
   line-height: var(--text-label-line-height);
 }
 
-.total dd {
-  margin: var(--space-1) 0 var(--space-3);
-  font-family: var(--text-stat-font-family);
-  font-size: var(--text-stat-font-size);
-  font-weight: var(--text-stat-font-weight);
+.count dd {
+  margin: 0;
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
   line-height: var(--text-stat-line-height);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-.row {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding: var(--space-2) 0;
-  border-top: 1px dashed var(--color-line);
-}
-
-.row dd {
-  font-family: var(--text-label-font-family);
-  font-size: var(--text-label-font-size);
-  font-weight: var(--text-label-font-weight);
-  font-variant-numeric: lining-nums tabular-nums;
+.count .total dd {
+  font-family: var(--text-stat-font-family);
+  font-size: var(--text-stat-font-size);
+  font-weight: var(--text-stat-font-weight);
 }
 
 .status {

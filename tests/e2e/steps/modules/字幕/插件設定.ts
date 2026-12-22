@@ -15,7 +15,7 @@ import { test } from '../../fixtures'
 const { Step, Then } = createBdd(test)
 
 Then(
-  '播放器控制列右側、YouTube 自己的按鈕左邊依序顯示插件開關與設定按鈕',
+  '播放器控制列右側、YouTube 自己的按鈕左邊依序顯示插件開關、跟讀與設定按鈕，且是同一組',
   async ({ world }) => {
     await assertControlBar(world)
   },

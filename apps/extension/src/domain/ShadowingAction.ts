@@ -1,0 +1,9 @@
+/** 影片因跟讀停下時可以做的操作。 */
+export enum ShadowingAction {
+  REPLAY = 'REPLAY',
+  START_RECORDING = 'START_RECORDING',
+  STOP_RECORDING = 'STOP_RECORDING',
+  SHOW_ANSWER = 'SHOW_ANSWER',
+  MERGE_NEXT = 'MERGE_NEXT',
+  GO_TO_NEXT = 'GO_TO_NEXT',
+}

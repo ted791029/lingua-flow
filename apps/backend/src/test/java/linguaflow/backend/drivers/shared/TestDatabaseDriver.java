@@ -63,11 +63,12 @@ public class TestDatabaseDriver {
         this.dictSchema = dictSchema;
     }
 
-    /** 清空單字庫與學習時間，並把設定唯一一列的母語與當前學習語言都改為空。 */
+    /** 清空單字庫、學習時間與跟讀紀錄，並把設定唯一一列的母語與當前學習語言都改為空。 */
     public void resetUserData() {
         jdbc.update("DELETE FROM " + userSchema + ".example_sentences");
         jdbc.update("DELETE FROM " + userSchema + ".vocabulary_entries");
         jdbc.update("DELETE FROM " + userSchema + ".study_time_records");
+        jdbc.update("DELETE FROM " + userSchema + ".shadowing_records");
         jdbc.update("UPDATE " + userSchema + ".settings SET native_language = NULL, learning_language = NULL WHERE id = 1");
     }
 
@@ -301,6 +302,55 @@ public class TestDatabaseDriver {
             }
         } catch (SQLException e) {
             throw new IllegalStateException("讀取學習時間紀錄失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線讀 {@code shadowing_records} 中識別碼為某個 UUID 的列數。 */
+    public long freshShadowingRecordCount(java.util.UUID id) {
+        byte[] bytes = java.nio.ByteBuffer.allocate(16)
+                .putLong(id.getMostSignificantBits()).putLong(id.getLeastSignificantBits()).array();
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(
+                        "SELECT COUNT(*) FROM " + userSchema + ".shadowing_records WHERE id = ?")) {
+            statement.setBytes(1, bytes);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取跟讀紀錄失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線讀某語言在起訖日期（含首尾）的跟讀紀錄列數。 */
+    public long freshShadowingRows(String language, java.time.LocalDate from, java.time.LocalDate to) {
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) FROM " + userSchema
+                        + ".shadowing_records WHERE language = ? AND local_date BETWEEN ? AND ?")) {
+            statement.setString(1, language);
+            statement.setObject(2, from);
+            statement.setObject(3, to);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取跟讀句數失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線讀某語言的全部跟讀紀錄列數（不限日期）。 */
+    public long freshShadowingTotal(String language) {
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(
+                        "SELECT COUNT(*) FROM " + userSchema + ".shadowing_records WHERE language = ?")) {
+            statement.setString(1, language);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取總跟讀句數失敗", e);
         }
     }
 

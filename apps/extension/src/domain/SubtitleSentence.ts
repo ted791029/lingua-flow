@@ -3,12 +3,15 @@ import { isSpaceSeparated, primaryLanguage } from './captionTrack'
 import { DisplaySentence } from './DisplaySentence'
 import type { JapaneseTokenizer } from './JapaneseTokenizer'
 import { segmentByIntl, type TextSegment } from './textSegment'
+import { WordTiming } from './WordTiming'
 
 /** 字幕軌合併後的文字與時間（字元位置為整份字幕文字的位置）。 */
 export interface TrackTimeline {
   readonly text: string
   timeAt(charIndex: number): number
   endAt(charIndex: number): number
+  /** 位置 `charIndex` 所在的字開始的時間；字幕沒有每個字的時間時為 null。 */
+  wordStartAt?(charIndex: number): number | null
 }
 
 /** 兩行合計的字數上限依字幕語言的主語言子標籤：每行 `ja` 13、`zh` 與 `ko` 16、其他 42。 */
@@ -192,9 +195,36 @@ export class SubtitleSentence {
           : Math.min(ended, this.timeline.timeAt(next.from)),
         sentenceIndex,
         language,
+        this,
         piece.from - this.from,
+        this.lastWordOf(shown, piece.from, language),
       )
     })
+  }
+
+  /** 顯示句 `shown`（從 `from` 開始）最後一個字的時間；字幕沒有每個字的時間時為 null。 */
+  private lastWordOf(
+    shown: string,
+    from: number,
+    language: string,
+  ): WordTiming | null {
+    const words = segmentByIntl(shown, language)
+    let at = shown.length
+    for (let index = words.length - 1; index >= 0; index -= 1) {
+      const word = words[index]
+      at -= word?.text.length ?? 0
+      if (word?.isWord === true) {
+        const startMs = this.timeline.wordStartAt?.(from + at) ?? null
+        return startMs === null
+          ? null
+          : new WordTiming(
+              at,
+              startMs,
+              this.timeline.endAt(from + at + word.text.length),
+            )
+      }
+    }
+    return null
   }
 
   /** 從 `position` 起字數與時間都不超過上限的最遠位置（不含）。 */

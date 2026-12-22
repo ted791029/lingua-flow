@@ -3,6 +3,7 @@ import { clearUserData } from '../../support/db'
 import { control } from '../../support/control'
 import { api } from './ApiClient'
 import { openVideo, videoPageOf, UI_TIMEOUT_MS } from './VideoDriver'
+import { resetShadowingFakes } from './PluginControl'
 import { writeSwitch } from '../modules/字幕/SwitchDriver'
 import { loadVideoByTitle } from '../../support/fakeYoutube'
 import type { World } from './World'
@@ -33,6 +34,7 @@ async function prepareService(setup: ServiceSetup = {}): Promise<void> {
   await control.setClaudeMode('success')
   await control.startService()
   await control.setServiceDelay(0)
+  await control.clearRelayRequests()
   if (setup.native !== false) {
     await putOk('/api/settings/native-language', {
       nativeLanguage: DEFAULT_NATIVE_LANGUAGE,
@@ -104,6 +106,7 @@ async function watchEnglishVideo(world: World): Promise<void> {
   ])
   await writeSwitch(world, true)
   await openVideo(world, DEFAULT_VIDEO_TITLE)
+  await resetShadowingFakes(videoPageOf(world))
   await expect(videoPageOf(world).getByTestId('ext-subtitle')).toBeVisible({
     timeout: UI_TIMEOUT_MS,
   })

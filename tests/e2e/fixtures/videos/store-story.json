@@ -30,6 +30,16 @@
         "startMs": 7000,
         "durationMs": 7000,
         "text": "So what I'm trying to say is that if you really want to learn a language, you have to practice every single day."
+      },
+      {
+        "startMs": 14100,
+        "durationMs": 600,
+        "text": "[Music]"
+      },
+      {
+        "startMs": 14800,
+        "durationMs": 2000,
+        "text": "Thank you."
       }
     ]
   }

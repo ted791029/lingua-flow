@@ -4,8 +4,8 @@ Feature: 加入單字庫
   Rule: 加入前，查詢辭典必須回傳加入時將存的翻譯
 
     Example: 在英文句子點選單字 apple
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       When 在句子 "I ate an apple this morning." 點選 "英文" 單字 "apple"
       # 預設值：英文辭典中 "apple" 的第一個意思是「蘋果」
@@ -14,8 +14,8 @@ Feature: 加入單字庫
   Rule: 加入的單字必須以選擇的狀態存進單字庫
 
     Example: 以記憶中加入英文單字 apple
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       When 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       Then 插件取得的單字庫有下列內容：
@@ -23,8 +23,8 @@ Feature: 加入單字庫
         | apple | 記憶中 |
 
     Example: 以記憶中加入片語 call it a day 後以已熟練加入同一句的單字 day
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 片語 "call it a day"，例句 "Let's call it a day."
       When 以 "已熟練" 加入 "英文" 單字 "day"，例句 "Let's call it a day."
@@ -36,8 +36,8 @@ Feature: 加入單字庫
   Rule: 切換狀態後，單字庫項目必須改為新的狀態
 
     Example: 以記憶中加入 apple 後切換為已熟練
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       When 在單字庫把 "apple" 切換為 "已熟練"
@@ -58,8 +58,8 @@ Feature: 加入單字庫
   Rule: 加入已在單字庫的內容時，狀態與例句都不能改變
 
     Example: apple 已熟練時從另一句以記憶中加入 Apple
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       And 在單字庫把 "apple" 切換為 "已熟練"
@@ -71,8 +71,8 @@ Feature: 加入單字庫
   Rule: 同一學習語言中文字相同（不分大小寫）的單字只能有一筆
 
     Example: 以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       And 在解釋面板把 "Apple" 切換為 "已熟練"，例句 "Apple pie is great."
@@ -88,8 +88,8 @@ Feature: 加入單字庫
   Rule: 已熟練切回記憶中時，必須多存一句這次的例句
 
     Example: 以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       And 在解釋面板把 "Apple" 切換為 "已熟練"，例句 "Apple pie is great."
@@ -105,8 +105,8 @@ Feature: 加入單字庫
   Rule: 記憶中切換為已熟練時，不能多存例句
 
     Example: 以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       And 在解釋面板把 "Apple" 切換為 "已熟練"，例句 "Apple pie is great."
@@ -149,8 +149,8 @@ Feature: 加入單字庫
   Rule: 加入時，不論選擇的狀態都必須存下這次的例句
 
     Example: 以已熟練加入 store、以記憶中加入 practice 後查看單字庫
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And "英文" 辭典另外收錄下列詞條：
         | 詞條     | 解釋 |
@@ -168,8 +168,8 @@ Feature: 加入單字庫
   Rule: 加入的單字必須以將存的翻譯存進單字庫
 
     Example: 以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       And 在解釋面板把 "Apple" 切換為 "已熟練"，例句 "Apple pie is great."
@@ -186,8 +186,8 @@ Feature: 加入單字庫
   Rule: 辭典沒有收錄的內容加入時，翻譯必須留空
 
     Example: 以記憶中加入辭典沒有收錄的片語 long story short
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       # 預設值：影片 "Morning Talk" 的英文字幕另有一句 "So long story short, we stayed home."；英文辭典沒有收錄片語 "long story short"
       When 以 "記憶中" 加入 "英文" 片語 "long story short"，例句 "So long story short, we stayed home."
@@ -214,8 +214,8 @@ Feature: 加入單字庫
   Rule: 插件取得的整份單字庫必須是目前的內容
 
     Example: 加入片語 call it a day 與單字 day 後插件重新取得單字庫
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 片語 "call it a day"，例句 "Let's call it a day."
       And 以 "已熟練" 加入 "英文" 單字 "day"，例句 "Let's call it a day."
@@ -248,8 +248,8 @@ Feature: 加入單字庫
   Rule: 詞形不同的單字必須是不同的兩筆
 
     Example: 加入 went 後再加入 go
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       # 預設值：英文辭典中 "went" 的原形是 "go"，"go" 的第一個意思是「去」
       And 以 "記憶中" 加入 "英文" 單字 "went"，例句 "We went home early."
@@ -262,8 +262,8 @@ Feature: 加入單字庫
   Rule: 原文完全相同的例句不能重複儲存
 
     Example: 以已熟練加入 apple 後在解釋面板從同一句切換為記憶中
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "已熟練" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
       When 在解釋面板把 "apple" 切換為 "記憶中"，例句 "I ate an apple this morning."
@@ -294,8 +294,8 @@ Feature: 加入單字庫
   Rule: 地區不同的同一語言必須歸入同一種語言
 
     Example: 以美國英文加入 apple 後以英國英文加入 Apple
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文（美國）" 單字 "apple"，例句 "I ate an apple this morning."
       When 以 "已熟練" 加入 "英文（英國）" 單字 "Apple"，例句 "Apple pie is great."
@@ -306,8 +306,8 @@ Feature: 加入單字庫
   Rule: 加入的單字必須以辭典詞條的大小寫存入單字庫
 
     Example: 以記憶中加入句首的單字 Apple 後查看單字庫
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 以 "記憶中" 加入 "英文" 單字 "Apple"，例句 "Apple pie is great."
       # 預設值：英文辭典的詞條是小寫的 "apple"，第一個意思是「蘋果」

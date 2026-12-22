@@ -1,0 +1,26 @@
+{
+  "id": "kyoto-walk",
+  "videoId": "kyoto-walk",
+  "title": "Kyoto Walk",
+  "durationMs": 60000,
+  "audioTrack": {
+    "id": "ja.4",
+    "languageCode": "ja",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "ja",
+      "name": "日本語"
+    }
+  ],
+  "captions": {
+    "ja": [
+      {
+        "startMs": 0,
+        "durationMs": 4000,
+        "text": "橋の前で待っています。"
+      }
+    ]
+  }
+}

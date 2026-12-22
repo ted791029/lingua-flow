@@ -1,19 +1,34 @@
 import { useState, useSyncExternalStore } from 'react'
 import {
+  ExplanationQuery,
+  ExplanationView,
+  Selection,
+  Settings,
   type VocabularyType,
   type AiExplanation,
   type DictionaryExplanation,
   type DictionaryResult,
   type ExplanationDisplay,
+  type LanguageSettings,
   type LoadingArea,
   type PanelDisplay,
-  type Selection,
+  type ShadowingHistory,
+  type ShadowingStatus,
   type StatisticsPeriod,
+  type StudyTimeEntry,
+  type StudyTimeHistory,
   type TranslationState,
   type VocabularySize,
 } from 'core'
+import {
+  EntryDictionaryLookup,
+  ServiceAiExplainer,
+} from '../adapter/api/entryExplanation'
 import type { VocabularyEntry } from '../adapter/api/vocabularyApi'
 import { serviceMessages } from '../adapter/api/serviceMessages'
+import { settingsApi, type SettingsReply } from '../adapter/api/settingsApi'
+import { ChromeTranslator } from '../adapter/translator/chrome/ChromeTranslator'
+import { languageName } from './languages'
 import { labelOf } from './period'
 import {
   settingsStrings,
@@ -71,25 +86,70 @@ export interface ErrorNotice {
   readonly detail: string
 }
 
-/** 總學習時數的文字：滿 60 分鐘「N 小時 M 分鐘」，整數小時「N 小時」，不到 60 分鐘「M 分鐘」。 */
-function hoursText(minutes: number): string {
+/** 儲存語言失敗；`retryLanguage` 為可以重試的語言，母語與學習語言相同時為 null。 */
+export interface SaveError {
+  readonly notice: ErrorNotice
+  readonly retryLanguage: string | null
+}
+
+/** 儲存母語或學習語言的結果：成功時附上新的設定與說明。 */
+export type SaveOutcome =
+  | {
+      readonly status: 'saved'
+      readonly settings: LanguageSettings
+      readonly message: string
+    }
+  | { readonly status: 'failed'; readonly error: SaveError }
+
+/** 整個網站共用一個，已建立的翻譯器可以重用。 */
+const translator = new ChromeTranslator()
+
+/** 網站沒有跟讀，永遠是未開啟。 */
+const NO_SHADOWING: ShadowingStatus = { isActive: () => false }
+
+/** 總學習時數的一個計數器窗與窗外的單位。 */
+export interface TotalTimePart {
+  readonly kind: 'hours' | 'minutes'
+  readonly value: string
+  readonly unit: string
+}
+
+/** 總學習時數分成的窗：不足 60 分鐘只有分鐘，剛好整數小時只有小時。 */
+function totalTimeParts(minutes: number): readonly TotalTimePart[] {
   const hours = Math.floor(minutes / 60)
   const rest = minutes % 60
-  if (hours === 0) {
-    return `${rest} 分鐘`
+  const parts: TotalTimePart[] = []
+  if (hours > 0) {
+    parts.push({
+      kind: 'hours',
+      value: String(hours),
+      unit: statsStrings.hoursUnit,
+    })
   }
-  return rest === 0 ? `${hours} 小時` : `${hours} 小時 ${rest} 分鐘`
+  if (rest > 0 || hours === 0) {
+    parts.push({
+      kind: 'minutes',
+      value: String(rest),
+      unit: statsStrings.minutes,
+    })
+  }
+  return parts
 }
 
 /**
  * 網站的畫面。分頁、刪除確認與解釋區會隨操作改變，由它持有，元件以 {@link useWebsite} 讀取並在改變時重新渲染；
- * 其餘的 `show` 依資料決定要顯示的內容（文字、頁次、空狀態、錯誤），回傳給頁面渲染。每個頁面一個。
+ * 其餘的 `show` 依資料決定要顯示的內容（文字、頁次、空狀態、錯誤），回傳給頁面渲染。
+ * 單字的解釋與語言設定的儲存也由它處理。每個頁面一個。
  */
 export class Website implements PanelDisplay, ExplanationDisplay {
   private current: WebsiteView
   private readonly listeners = new Set<() => void>()
   private answerConfirmation: ((confirmed: boolean) => void) | undefined
   private aiSentence = ''
+  /** 取得的母語與學習語言。 */
+  private readonly settings = new Settings()
+  /** 展開中的單字解釋；沒有展開時為 null。 */
+  private entryExplanation: ExplanationView | null = null
 
   constructor(tab: VocabularyType = 'word') {
     this.current = { tab, explanation: null, confirmation: null }
@@ -193,22 +253,51 @@ export class Website implements PanelDisplay, ExplanationDisplay {
 
   // 首頁的統計與語言設定
 
-  /** 期間的標題、分鐘數與沒有紀錄的說明。 */
+  /** 期間的標題、一種語言在這段期間的學習時間與沒有紀錄的說明。 */
   showStatistics(
     period: StatisticsPeriod,
-    minutes: number,
+    records: readonly StudyTimeEntry[],
+    language: string,
     hasRecords: boolean,
   ) {
+    const minutes = period.totalMinutes(records, language)
     return {
       label: labelOf(period, statsStrings.currentPrefix),
-      minutes: String(minutes),
-      unit: statsStrings.minutes,
+      time: {
+        label: statsStrings.timeItemLabel,
+        value: `${minutes} ${statsStrings.minutes}`,
+      },
       empty: hasRecords ? null : statsStrings.timeEmpty,
     }
   }
 
-  showTotalStudyTime(minutes: number) {
-    return { label: statsStrings.totalLabel, time: hoursText(minutes) }
+  /** 一種語言在這段期間的跟讀句數。 */
+  showShadowingCount(
+    period: StatisticsPeriod,
+    history: ShadowingHistory,
+    language: string,
+  ) {
+    return {
+      label: statsStrings.shadowingItemLabel,
+      value: `${history.countIn(period, language)} ${statsStrings.sentencesUnit}`,
+    }
+  }
+
+  /** 一種語言的總學習時數，不受查看的期間影響。 */
+  showTotalStudyTime(history: StudyTimeHistory, language: string) {
+    return {
+      label: statsStrings.totalLabel,
+      parts: totalTimeParts(history.totalMinutes(language)),
+    }
+  }
+
+  /** 一種語言的總跟讀句數，不受查看的期間影響。 */
+  showTotalShadowingCount(history: ShadowingHistory, language: string) {
+    return {
+      label: statsStrings.totalShadowingLabel,
+      count: String(history.totalCount(language)),
+      unit: statsStrings.sentencesUnit,
+    }
   }
 
   showVocabularySize(size: VocabularySize) {
@@ -239,6 +328,70 @@ export class Website implements PanelDisplay, ExplanationDisplay {
     }
   }
 
+  // 語言設定
+
+  /** 套用取得的設定：單字以其中的母語解釋。 */
+  applySettings(settings: LanguageSettings): void {
+    this.settings.apply(settings)
+  }
+
+  /** 儲存母語；和目前的學習語言相同時不更改。 */
+  async saveNativeLanguage(language: string): Promise<SaveOutcome> {
+    return this.saved(
+      await settingsApi.setNativeLanguage(language),
+      language,
+      settingsStrings.nativeChanged(languageName(language)),
+      () =>
+        settingsStrings.nativeConflictDetail(
+          languageName(this.settings.getLearningLanguage() ?? ''),
+        ),
+    )
+  }
+
+  /** 儲存學習語言；和目前的母語相同時不更改。 */
+  async saveLearningLanguage(language: string): Promise<SaveOutcome> {
+    const message = this.settings.hasLearningLanguage()
+      ? settingsStrings.learningSwitched(languageName(language))
+      : settingsStrings.learningChosen(languageName(language))
+    return this.saved(
+      await settingsApi.setLearningLanguage(language),
+      language,
+      message,
+      () =>
+        settingsStrings.learningConflictDetail(
+          languageName(this.settings.getNativeLanguage() ?? ''),
+        ),
+    )
+  }
+
+  private saved(
+    reply: SettingsReply,
+    language: string,
+    message: string,
+    conflictDetail: () => string,
+  ): SaveOutcome {
+    if (reply.status === 'ok') {
+      this.applySettings(reply.settings)
+      return { status: 'saved', settings: reply.settings, message }
+    }
+    return {
+      status: 'failed',
+      error:
+        reply.status === 'conflict'
+          ? {
+              notice: this.showSameLanguageError(conflictDetail()),
+              retryLanguage: null,
+            }
+          : {
+              notice: this.showFailure(
+                settingsStrings.saveFailed,
+                reply.reason,
+              ),
+              retryLanguage: language,
+            },
+    }
+  }
+
   // 錯誤
 
   /** 母語與學習語言相同，設定沒有更改；`detail` 說明是哪一個語言。 */
@@ -257,6 +410,46 @@ export class Website implements PanelDisplay, ExplanationDisplay {
   }
 
   // 解釋區
+
+  /** 展開單字庫一筆內容的解釋：同一時間只展開一筆，先前展開的收起，它的結果捨棄。 */
+  openExplanation(entry: VocabularyEntry): void {
+    this.closeExplanation()
+    this.entryExplanation = new ExplanationView({
+      shadowing: NO_SHADOWING,
+      query: new ExplanationQuery({
+        dictionary: new EntryDictionaryLookup(entry.id),
+        translator,
+        aiExplainer: new ServiceAiExplainer(),
+      }),
+      display: this,
+      preference: this.settings,
+    })
+    this.entryExplanation.lookUp(
+      new Selection({
+        text: entry.text,
+        type: entry.type,
+        language: entry.language,
+        sentence: entry.examples[0]?.original ?? '',
+      }),
+    )
+  }
+
+  /** 收起解釋，還沒回來的結果捨棄。 */
+  closeExplanation(): void {
+    this.entryExplanation?.close()
+    this.entryExplanation = null
+  }
+
+  /** 查詢失敗時按「重試」。 */
+  retryLookUp(): void {
+    this.entryExplanation?.retryLookUp()
+  }
+
+  /** 依使用者選的例句請 AI 解釋。 */
+  askAi(sentence: string): void {
+    this.aiSentence = sentence
+    this.entryExplanation?.askAi(sentence)
+  }
 
   showPanel(selection: Selection, nativeLanguage: string | null): void {
     const { explanation } = this.current
@@ -286,11 +479,6 @@ export class Website implements PanelDisplay, ExplanationDisplay {
 
   showAskAi(): void {
     this.updateExplanation({ canAskAi: true })
-  }
-
-  /** 接下來請 AI 解釋依據的例句。 */
-  showAiSentence(sentence: string): void {
-    this.aiSentence = sentence
   }
 
   showLoading(area: LoadingArea): void {

@@ -1,0 +1,21 @@
+type: object
+description: 一批跟讀紀錄的收件結果
+required:
+  - receipts
+properties:
+  receipts:
+    type: array
+    description: 每一筆的結果，順序與送出的紀錄相同
+    items:
+      type: object
+      required:
+        - id
+        - accepted
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 紀錄的識別碼
+        accepted:
+          type: boolean
+          description: 是否已收下，先前已收下的也是 true；內容不合格時為 false

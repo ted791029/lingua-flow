@@ -1,0 +1,226 @@
+classDiagram
+%% domain-design 標色：{"plan": "20261221-205519-shadowing-mode", "classes": ["Shadowing", "ShadowingSentence", "ShadowingResult", "ShadowingCounter", "AnswerComparison", "Recording", "SelfCheckReason", "SpeechRecognizer", "Microphone", "ShadowingScreen", "ShadowingAction", "RecordingStatus", "ShadowingCondition", "ShadowingStatus", "ShadowingRecord", "ShadowingSink"], "members": []}
+  note "<b>20261221-205519-shadowing-mode 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
+  %% Level 0 核心概念模組：跟讀（C-DREQ-01-8）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_跟讀 {
+    class Shadowing {
+      -enabled: bool
+      -pausedByShadowing: bool
+      -suspended: bool
+      -selfCheckReason: SelfCheckReason
+      +turnOn()
+      +turnOff()
+      +isActive() bool
+      +conditionsChanged()
+      +videoChanged()
+      +applyDisplaySettings()
+      +isPausedByShadowing() bool
+      +availableActions() ShadowingAction[]
+      +replay()
+      +startRecording()
+      +stopRecording()
+      +showAnswer()
+      +mergeNext()
+      +goToNext()
+      +userSeeked(time: number)
+      +userPlayed()
+      -unavailableReason() ShadowingCondition
+      -stopAtSentenceEnd()
+      -suspend()
+      -resume()
+      -recordingStatus() RecordingStatus
+      -isAnswerShown() bool
+      -isMergeAvailable() bool
+      -hasNext() bool
+      -recordingInterrupted(reason: SelfCheckReason)
+      -showReadyTranslation()
+    }
+    class ShadowingSentence {
+      -counted: bool
+      +startTime() number
+      +endTime() number
+      +contains(time: number) bool
+      +absorbShortSentences(following: DisplaySentence[])
+      +merge(next: ShadowingSentence)
+      +translations() string[]
+      +isTranslationReady() bool
+      +isCounted() bool
+      +markCounted()
+    }
+    class ShadowingResult {
+      -translations: string[]
+      -heardText: string
+      +isUnrecognized(word: Word) bool
+    }
+    class ShadowingCounter {
+      +count(sentence: ShadowingSentence, recording: Recording)
+    }
+    class AnswerComparison {
+      +unrecognizedWords(originals: string[], heardText: string, language: Language) int[]
+      -isSameWording(original: string, heard: string, language: Language) bool
+    }
+    class Recording {
+      -inProgress: bool
+      -duration: number
+      -heardText: string
+      +hear(text: string)
+      +elapse(seconds: number)
+      +stop()
+      +isInProgress() bool
+      +isTimeUp() bool
+      +hasHeardContent() bool
+    }
+    class SelfCheckReason["«enumeration»<br>SelfCheckReason"] {
+      NOT_RECORDED
+      NO_PERMISSION
+      NO_MICROPHONE
+      LANGUAGE_UNSUPPORTED
+      RECOGNIZER_UNREACHABLE
+    }
+    class SpeechRecognizer["«interface»<br>SpeechRecognizer"] {
+      +recognize(language: Language)* string
+      +stop()*
+      +isSupported(language: Language)* bool
+      +isReachable()* bool
+    }
+    class Microphone["«interface»<br>Microphone"] {
+      +hasPermission() bool
+      +requestPermission() bool
+      +isAvailable() bool
+    }
+    class ShadowingScreen["«interface»<br>ShadowingScreen"] {
+      +showShadowingSwitch(enabled: bool)
+      +showShadowingUnavailable(condition: ShadowingCondition)
+      +showShadowingSuspended(condition: ShadowingCondition)
+      +showShadowingPrompt()
+      +showShadowingActions(available: ShadowingAction[], recordingStatus: RecordingStatus, answerShown: bool)
+      +showShadowingResult(result: ShadowingResult)
+      +hideShadowingResult()
+      +hideShadowing()
+      +showRecordingTime(duration: number)
+      +hideRecordingTime()
+      +showNothingHeard()
+      +showSelfCheckReason(reason: SelfCheckReason)
+      +showTranslationStatus(status: TranslationStatus)
+    }
+    class ShadowingAction["«enumeration»<br>ShadowingAction"] {
+      REPLAY
+      START_RECORDING
+      STOP_RECORDING
+      SHOW_ANSWER
+      MERGE_NEXT
+      GO_TO_NEXT
+    }
+    class RecordingStatus["«enumeration»<br>RecordingStatus"] {
+      NOT_STARTED
+      RECORDING
+      RECORDED
+    }
+    class ShadowingCondition["«enumeration»<br>ShadowingCondition"] {
+      PLUGIN_SWITCH_ON
+      SUBTITLE_SHOWN
+      SUBTITLE_IN_LEARNING_LANGUAGE
+      SUBTITLE_NOT_AUTO_TRANSLATED
+      AUDIO_MATCHES_SUBTITLE
+      AUDIO_NOT_AUTO_DUBBED
+    }
+  }
+  class ShadowingStatus["«interface»<br>ShadowingStatus"]
+  class PluginSwitch
+  class CaptionFeed["«interface»<br>CaptionFeed"]
+  class SubtitleTrack
+  class LanguagePreference["«interface»<br>LanguagePreference"]
+  class AudioTrack
+  class Language
+  class DisplaySentence
+  class SubtitleSentence
+  class Playback["«interface»<br>Playback"]
+  class PluginDisplaySettings
+  class ExplanationView
+  class BilingualSubtitle
+  class Word
+  class JapaneseTokenizer["«interface»<br>JapaneseTokenizer"]
+  class ShadowingRecord
+  class ShadowingSink["«interface»<br>ShadowingSink"]
+  ShadowingStatus <|.. Shadowing
+  Shadowing ..> ShadowingScreen : 傳達跟讀能不能用、可以做的操作、結果與錄音時間
+  Shadowing ..> PluginSwitch : 判斷能不能使用
+  Shadowing ..> CaptionFeed : 判斷能不能使用
+  Shadowing ..> SubtitleTrack : 判斷能不能使用
+  Shadowing ..> LanguagePreference : 判斷能不能使用
+  Shadowing ..> AudioTrack : 判斷能不能使用
+  Shadowing ..> Language : 比對語言
+  Shadowing "*" --> "0..1" ShadowingSentence : 目前這一句
+  ShadowingSentence "*" --> "1..*" DisplaySentence
+  ShadowingSentence "*" --> "1..*" SubtitleSentence : 所屬字幕句
+  Shadowing ..> Playback : 從句子開頭播放、播完暫停
+  Shadowing ..> DisplaySentence : 找出目前或接下來的一句
+  Shadowing "*" --> "0..1" ShadowingResult
+  Shadowing ..> ShadowingAction : 目前可以做的操作
+  Shadowing ..> RecordingStatus : 這次停下後的錄音狀態
+  Shadowing ..> ShadowingCondition : 不成立的使用條件
+  ShadowingResult "*" --> "1..*" DisplaySentence : 原文
+  Shadowing ..> PluginDisplaySettings : 對答案
+  Shadowing ..> ExplanationView : 開啟跟讀
+  Shadowing ..> BilingualSubtitle : 取得整份顯示句、藏住或恢復字幕、翻譯的提示
+  Shadowing ..> Microphone : 開始錄音
+  Shadowing "1" --> "0..1" Recording
+  Shadowing --> SpeechRecognizer : 辨識
+  SpeechRecognizer ..> Language : 辨識
+  Shadowing ..> AnswerComparison : 對答案
+  ShadowingResult "*" --> "*" Word : 沒辨識到的字
+  AnswerComparison ..> Language : 比對
+  AnswerComparison --> JapaneseTokenizer : 判斷讀音相同
+  Shadowing ..> ShadowingCounter : 對答案時計入
+  ShadowingCounter ..> ShadowingSentence : 是否已計入
+  ShadowingCounter ..> Recording : 有沒有聽到聲音
+  ShadowingCounter ..> ShadowingRecord : 計入
+  ShadowingCounter ..> ShadowingSink : 計入時暫存
+  Shadowing "*" --> "0..1" SelfCheckReason : selfCheckReason
+  style Shadowing fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingSentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingResult fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingCounter fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style AnswerComparison fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Recording fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SelfCheckReason fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SpeechRecognizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Microphone fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ShadowingScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ShadowingAction fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style RecordingStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingCondition fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PluginSwitch fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style CaptionFeed fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style SubtitleTrack fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style AudioTrack fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style DisplaySentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SubtitleSentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Playback fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PluginDisplaySettings fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExplanationView fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style BilingualSubtitle fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Word fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ShadowingRecord fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingSink fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Shadowing stroke:#2563eb,stroke-width:4px
+  style ShadowingSentence stroke:#2563eb,stroke-width:4px
+  style ShadowingResult stroke:#2563eb,stroke-width:4px
+  style ShadowingCounter stroke:#2563eb,stroke-width:4px
+  style AnswerComparison stroke:#2563eb,stroke-width:4px
+  style Recording stroke:#2563eb,stroke-width:4px
+  style SelfCheckReason stroke:#2563eb,stroke-width:4px
+  style SpeechRecognizer stroke:#2563eb,stroke-width:4px
+  style Microphone stroke:#2563eb,stroke-width:4px
+  style ShadowingScreen stroke:#2563eb,stroke-width:4px
+  style ShadowingAction stroke:#2563eb,stroke-width:4px
+  style RecordingStatus stroke:#2563eb,stroke-width:4px
+  style ShadowingCondition stroke:#2563eb,stroke-width:4px
+  style ShadowingStatus stroke:#2563eb,stroke-width:4px
+  style ShadowingRecord stroke:#2563eb,stroke-width:4px
+  style ShadowingSink stroke:#2563eb,stroke-width:4px

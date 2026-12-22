@@ -1,0 +1,36 @@
+{
+  "id": "harbor-walk",
+  "videoId": "harbor-walk",
+  "title": "Harbor Walk",
+  "durationMs": 60000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 4000,
+        "text": "I saw a ship near the beach."
+      },
+      {
+        "startMs": 4500,
+        "durationMs": 4000,
+        "text": "She bought three books for twenty-five dollars."
+      },
+      {
+        "startMs": 9000,
+        "durationMs": 4000,
+        "text": "I'm gonna go there every day at seven thirty."
+      }
+    ]
+  }
+}

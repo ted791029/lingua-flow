@@ -39,9 +39,17 @@ interface Point {
   y: number
 }
 
-/** 原文中文字等於該詞的 `ext-subtitle-word`（同一句有多個時取第一個）。 */
+/**
+ * 原文中文字等於該詞的 `ext-subtitle-word`（同一句有多個時取第一個）；沒有插件字幕而跟讀結果顯示時，
+ * 改找結果中的詞。
+ */
 async function wordLocator(page: Page, text: string): Promise<Locator> {
-  const words = page.getByTestId('ext-subtitle-word')
+  const inResult =
+    (await page.getByTestId('ext-subtitle').count()) === 0 &&
+    (await page.getByTestId('ext-shadowing-result').count()) > 0
+  const words = page.getByTestId(
+    inResult ? 'ext-shadowing-word' : 'ext-subtitle-word',
+  )
   await expect(words.first()).toBeVisible({ timeout: UI_TIMEOUT_MS })
   const texts = await words.allTextContents()
   const index = texts.findIndex((word) => cleaned(word) === text)
@@ -383,15 +391,20 @@ export async function assertNoOutsideSelection(world: World): Promise<void> {
   expect(outside).toBe('')
 }
 
-/** 以插件測試版的時鐘推進並實際等待（毫秒）。 */
+/**
+ * 以插件測試版的時鐘推進並實際等待（毫秒）。正在錄音時只推進時鐘：錄音時間與期限以插件的時鐘為準。
+ */
 export async function waitSeconds(
   world: World,
   seconds: number,
 ): Promise<void> {
   const page = videoPageOf(world)
   const ms = Math.round(seconds * 1000)
+  const recording = (await page.getByTestId('ext-recording').count()) > 0
   await advancePluginClock(page, ms)
-  await page.waitForTimeout(ms)
+  if (!recording) {
+    await page.waitForTimeout(ms)
+  }
   await nextFrames(page)
 }
 

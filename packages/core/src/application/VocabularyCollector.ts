@@ -9,6 +9,7 @@ import type {
   SaveOperation,
   VocabularyActionDisplay,
 } from './port/VocabularyActionDisplay'
+import type { ShadowingStatus } from './port/ShadowingStatus'
 import type { VocabularyService } from './port/VocabularyService'
 
 /**
@@ -21,6 +22,8 @@ export class VocabularyCollector {
   constructor(
     private readonly service: VocabularyService,
     private readonly display: VocabularyActionDisplay,
+    /** 跟讀作用中不提出也不加入；網站沒有跟讀，不給定。 */
+    private readonly shadowing?: ShadowingStatus,
   ) {}
 
   /**
@@ -31,6 +34,9 @@ export class VocabularyCollector {
     candidate: VocabularyCandidate,
     unavailable: readonly AddUnavailableReason[] = [],
   ): void {
+    if (this.shadowing?.isActive() === true) {
+      return
+    }
     this.candidate = candidate
     this.display.showAddUnavailable(unavailable)
     const existing = candidate.getExisting()
@@ -47,7 +53,11 @@ export class VocabularyCollector {
     isCurrent: () => boolean,
   ): Promise<ServiceOutcome<VocabularyItem>> {
     const candidate = this.candidate
-    if (candidate === null || candidate.getExisting() !== null) {
+    if (
+      this.shadowing?.isActive() === true ||
+      candidate === null ||
+      candidate.getExisting() !== null
+    ) {
       return Promise.resolve({ status: 'error' })
     }
     return this.send(

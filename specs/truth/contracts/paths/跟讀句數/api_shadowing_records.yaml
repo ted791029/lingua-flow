@@ -1,0 +1,52 @@
+post:
+  tags:
+    - 跟讀句數
+  summary: 送出跟讀紀錄
+  operationId: submitShadowingRecords
+  description: 收下一批跟讀紀錄，也用於補送；以相同識別碼重送已收下的紀錄不會重複計入。個別紀錄內容不合格時只有那一筆不收下，其他筆照常收下。
+  x-inner-needs:
+    data:
+      - name: shadowing_records
+        access: write
+    files: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - records
+          properties:
+            records:
+              type: array
+              minItems: 1
+              maxItems: 100
+              description: 要送出的紀錄
+              items:
+                $ref: ../../components/schemas/ShadowingRecord.yaml
+  responses:
+    '200':
+      description: 每一筆的收件結果
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/ShadowingReceipts.yaml
+    '400':
+      description: 整批的格式不合格、有紀錄沒有合格的識別碼或筆數不合格，全部未收下（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤，整批未收下（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

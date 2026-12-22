@@ -1,0 +1,1115 @@
+{
+  "generated_at": "2026-12-22T11:40:29+00:00",
+  "acceptance": {
+    "AC-07": {
+      "hash": "0ba99c7d0a00bf15dfecd9d0f62d3c986f7f77ee1e7c7347b7411ce3883767d1",
+      "text": "    Example: AC-07 停在 Harbor Walk 第一句時連續合併第二、三句，念完三句後對答案\n      # 預設值：影片 \"Harbor Walk\" 是英文原音，YouTube 字幕已打開並選擇英文；只有三句，依序為 \"I saw a ship near the beach.\"、\"She bought three books for twenty-five dollars.\"、\"I'm gonna go there every day at seven thirty.\"\n      Given 開啟影片 \"Harbor Walk\"\n      And 打開跟讀\n      And 影片播完句子 \"I saw a ship near the beach.\"\n      When 按下按鍵 \"E\"\n      Then 影片從句子 \"She bought three books for twenty-five dollars.\" 的開頭播放\n      And 畫面沒有顯示原文與翻譯\n      When 影片播完句子 \"She bought three books for twenty-five dollars.\"\n      Then 影片因跟讀停在句子 \"She bought three books for twenty-five dollars.\"\n      When 按下跟讀的按鈕 \"合併下一句\"\n      Then 影片從句子 \"I'm gonna go there every day at seven thirty.\" 的開頭播放\n      And 畫面沒有顯示原文與翻譯\n      When 影片播完句子 \"I'm gonna go there every day at seven thirty.\"\n      Then 影片因跟讀停在句子 \"I'm gonna go there every day at seven thirty.\"\n      And 跟讀的按鈕由左到右如下：\n        | 按鈕       | 按鍵  | 狀態   |\n        | 重播       | Space | 可以按 |\n        | 開始錄音   | Q     | 可以按 |\n        | 對答案     | R     | 可以按 |\n        | 合併下一句 | E     | 不能按 |\n        | 跳過這句   | S     | 不能按 |\n      When 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器允許使用麥克風\n      And 念出 \"I saw a sheep near the beach she bought three books for twenty-five dollars I'm gonna go there every day at seven thirty\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                                            | 翻譯                       |\n        | I saw a ship near the beach.                    | 我在海灘附近看到一艘船。   |\n        | She bought three books for twenty-five dollars. | 她花了二十五美元買三本書。 |\n        | I'm gonna go there every day at seven thirty.   | 我每天七點半都要去那裡。   |\n      And 跟讀結果把 \"ship\" 以底線標為 \"沒辨識到\"\n",
+      "groups": 5
+    },
+    "AC-14": {
+      "hash": "ec38ded2fe6fa2fbe8029a4edc1f80b1b0fc5b8ef33c3af42e6f0c7e166165ea",
+      "text": "    Example: AC-14 合併 Harbor Walk 第一、二句後重播，對答案後再重播一次\n      # 預設值：影片 \"Harbor Walk\" 是英文原音，YouTube 字幕已打開並選擇英文；只有三句，依序為 \"I saw a ship near the beach.\"、\"She bought three books for twenty-five dollars.\"、\"I'm gonna go there every day at seven thirty.\"\n      Given 開啟影片 \"Harbor Walk\"\n      And 打開跟讀\n      And 影片播完句子 \"I saw a ship near the beach.\"\n      And 按下按鍵 \"E\"\n      And 影片播完句子 \"She bought three books for twenty-five dollars.\"\n      When 按下跟讀的按鈕 \"重播\"\n      Then 影片從句子 \"I saw a ship near the beach.\" 的開頭播放\n      When 影片播完句子 \"I saw a ship near the beach.\"\n      Then 影片為 \"播放中\"\n      When 影片播完句子 \"She bought three books for twenty-five dollars.\"\n      Then 影片因跟讀停在句子 \"She bought three books for twenty-five dollars.\"\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                                            | 翻譯                       |\n        | I saw a ship near the beach.                    | 我在海灘附近看到一艘船。   |\n        | She bought three books for twenty-five dollars. | 她花了二十五美元買三本書。 |\n      When 按下跟讀的按鈕 \"重播\"\n      Then 影片從句子 \"I saw a ship near the beach.\" 的開頭播放\n      And 畫面沒有顯示原文與翻譯\n      When 影片播完句子 \"I saw a ship near the beach.\"\n      Then 影片為 \"播放中\"\n      When 影片播完句子 \"She bought three books for twenty-five dollars.\"\n      Then 影片因跟讀停在句子 \"She bought three books for twenty-five dollars.\"\n",
+      "groups": 7
+    },
+    "AC-08": {
+      "hash": "8c3e3390543f30356e9c9e2bf5b6314f9087c3c94ab8564591f5b8ce612b8434",
+      "text": "    Example: AC-08 在 Dog Park 合併第一、二句後跳過，再合併第三、四句並對答案，然後到第五句對答案\n      # 預設值：影片 \"Dog Park\" 是英文原音，YouTube 字幕已打開並選擇英文；只有五句，依序為 \"The park opens at six.\"、\"Many people run here.\"、\"I bring my dog every day.\"、\"He loves the big lake.\"、\"We go home at eight.\"\n      Given 開啟影片 \"Dog Park\"\n      And 打開跟讀\n      And 影片播完句子 \"The park opens at six.\"\n      When 按下跟讀的按鈕 \"合併下一句\"\n      And 影片播完句子 \"Many people run here.\"\n      And 按下跟讀的按鈕 \"跳過這句\"\n      Then 影片從句子 \"I bring my dog every day.\" 的開頭播放\n      When 影片播完句子 \"I bring my dog every day.\"\n      Then 影片因跟讀停在句子 \"I bring my dog every day.\"\n      When 按下跟讀的按鈕 \"合併下一句\"\n      And 影片播完句子 \"He loves the big lake.\"\n      And 按下跟讀的按鈕 \"對答案\"\n      # 預設值：第一、二句的合併在跳過時已清掉，這次只合併第三、四句\n      Then 跟讀結果顯示下列內容：\n        | 原文                      | 翻譯               |\n        | I bring my dog every day. | 我每天帶我的狗來。 |\n        | He loves the big lake.    | 牠很喜歡那座大湖。 |\n      When 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"We go home at eight.\"\n      Then 影片因跟讀停在句子 \"We go home at eight.\"\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                 | 翻譯           |\n        | We go home at eight. | 我們八點回家。 |",
+      "groups": 5
+    },
+    "AC-12": {
+      "hash": "0d3ba2ae54ba889db013065466d9f25f776059298ee1dacc03953ef28bd0b847",
+      "text": "    Example: AC-12 以日文跟讀 Tokyo Walk，開頭是只有一個詞的 はい。，停下後只念到 映画を\n      # 預設值：影片 \"Tokyo Walk\" 是日文原音，YouTube 字幕已打開並選擇日文；內容依序為 \"はい。\"、\"映画を見に行きました。\"、\"私にも出来る。\"，\"はい。\" 說完後馬上接著說下一句\n      Given 在網站選擇當前學習語言 \"日文\"\n      And 開啟影片 \"Tokyo Walk\"\n      And 打開跟讀\n      When 影片播完句子 \"はい。\"\n      # 預設值：\"はい。\" 算 1 個詞，2 個詞以下的句子會和下一句併成一句\n      Then 影片為 \"播放中\"\n      When 影片播完句子 \"映画を見に行きました。\"\n      Then 影片因跟讀停在句子 \"映画を見に行きました。\"\n      When 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器允許使用麥克風\n      And 念出 \"はい、映画を\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                   | 翻譯           |\n        | はい。                 | 是的。         |\n        | 映画を見に行きました。 | 我去看電影了。 |\n      And 跟讀結果把 \"見、に、行きました\" 以底線標為 \"沒辨識到\"\n      And 跟讀結果顯示它聽到的內容 \"はい、映画を\"\n",
+      "groups": 3
+    },
+    "AC-13": {
+      "hash": "e802d9b06b23a24964c0bf26eb0c4962b93dc079604f2bff8a12d09a994716cc",
+      "text": "    Example: AC-13 學習語言是英文時把音軌換成日文，再開啟日文影片 Tokyo Walk，最後把學習語言換成日文\n      # 預設值：影片 \"Morning Talk\" 另有人工製作的日文配音\n      When 把影片的音軌切換為 \"日文\"\n      Then \"跟讀\" 為 \"關閉\" 且不能按\n      And \"跟讀\" 說明不能使用的原因是 \"音軌不是目前的學習語言\"\n      # 預設值：影片 \"Tokyo Walk\" 是日文原音，YouTube 字幕已打開並選擇日文；內容依序為 \"はい。\"、\"映画を見に行きました。\"、\"私にも出来る。\"\n      When 開啟影片 \"Tokyo Walk\"\n      Then \"跟讀\" 為 \"關閉\" 且不能按\n      And \"跟讀\" 說明不能使用的原因是 \"字幕不是目前的學習語言\"\n      When 在網站選擇當前學習語言 \"日文\"\n      And 重新整理影片頁\n      Then \"跟讀\" 為 \"關閉\" 且可以按\n",
+      "groups": 3
+    },
+    "AC-15": {
+      "hash": "e79a598a7904bb84db0e32cc30d218b766a74a0540774ab4be04505ebad1db7b",
+      "text": "    Example: AC-15 學習語言與音軌都是英文時，把字幕切換為日文\n      When 把 YouTube 字幕切換為 \"日文\"\n      # 預設值：字幕不是學習語言，字幕與音軌的語言也不同；FR-002 的條件順序中字幕語言在前\n      Then \"跟讀\" 為 \"關閉\" 且不能按\n      And \"跟讀\" 說明不能使用的原因是 \"字幕不是目前的學習語言\"",
+      "groups": 1
+    },
+    "AC-01": {
+      "hash": "f0d7ad04265486d677cc7ada2acb031ea2c32943c4ae2d7897e223144f2eac5a",
+      "text": "    Example: AC-01 全程沒有錄音，在 I ate an apple this morning. 播到一半時打開跟讀，對答案、重播、到下一句後關閉跟讀\n      When 影片播放到句子 \"I ate an apple this morning.\" 的中間\n      And 打開跟讀\n      Then 影片從句子 \"I ate an apple this morning.\" 的開頭播放\n      And 畫面沒有顯示原文與翻譯\n      When 影片播完句子 \"I ate an apple this morning.\"\n      Then 影片因跟讀停在句子 \"I ate an apple this morning.\"\n      And 字幕的位置顯示提示 \"試著憑記憶回想、複誦這句，再按下「對答案」\"\n      And 跟讀的按鈕由左到右如下：\n        | 按鈕       | 按鍵  | 狀態   |\n        | 重播       | Space | 可以按 |\n        | 開始錄音   | Q     | 可以按 |\n        | 對答案     | R     | 可以按 |\n        | 合併下一句 | E     | 可以按 |\n        | 跳過這句   | S     | 可以按 |\n      And 畫面沒有顯示原文與翻譯\n      When 按下按鍵 \"R\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                         | 翻譯                     |\n        | I ate an apple this morning. | 我今天早上吃了一顆蘋果。 |\n      And 跟讀的按鈕由左到右如下：\n        | 按鈕       | 按鍵  | 狀態   |\n        | 重播       | Space | 可以按 |\n        | 開始錄音   | Q     | 不能按 |\n        | 對答案     | R     | 不能按 |\n        | 合併下一句 | E     | 不能按 |\n        | 下一句     | S     | 可以按 |\n      When 按下按鍵 \"Space\"\n      Then 影片從句子 \"I ate an apple this morning.\" 的開頭播放\n      And 畫面沒有顯示原文與翻譯\n      When 影片播完句子 \"I ate an apple this morning.\"\n      And 按下按鍵 \"S\"\n      And 影片播完句子 \"Apple pie is great.\"\n      Then 影片因跟讀停在句子 \"Apple pie is great.\"\n      When 關閉跟讀\n      Then 影片為 \"暫停中\"\n      And 畫面沒有顯示跟讀的提示、按鈕與結果\n      And 插件字幕顯示下列內容：\n        | 原文                | 翻譯           |\n        | Apple pie is great. | 蘋果派很好吃。 |\n",
+      "groups": 6
+    },
+    "AC-02": {
+      "hash": "bd77e3fadd2da76b12c0e3ec8c15c69756d3e5f57ba5cd6f42e3972101c27a41",
+      "text": "    Example: AC-02 在 Store Story 從開頭的 Okay. 跟讀到被切成兩條的長句，再到最後一句 Thank you.\n      # 預設值：影片 \"Store Story\" 是英文原音，有英文人工字幕，YouTube 字幕已打開並選擇英文；內容依序為 \"Okay.\"、\"So I went to the store, and I bought some apples.\"、\"They were cheap.\"、被切成兩條顯示的長句 \"So what I'm trying to say is that if you really want to learn a language, you have to practice every single day.\"、只有音樂說明的 \"[Music]\"，最後一句是 \"Thank you.\"\n      # 預設值：\"Okay.\" 說完後馬上接著說下一句\n      Given 開啟影片 \"Store Story\"\n      When 打開跟讀\n      And 影片播完句子 \"Okay.\"\n      Then 影片為 \"播放中\"\n      When 影片播完句子 \"So I went to the store, and I bought some apples.\"\n      Then 影片因跟讀停在句子 \"So I went to the store, and I bought some apples.\"\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                                              | 翻譯                           |\n        | Okay.                                             | 好。                           |\n        | So I went to the store, and I bought some apples. | 所以我去了商店，買了一些蘋果。 |\n      When 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"They were cheap.\"\n      And 按下跟讀的按鈕 \"跳過這句\"\n      And 影片播完句子 \"So what I'm trying to say is that if you really want to learn a language,\"\n      Then 影片因跟讀停在句子 \"So what I'm trying to say is that if you really want to learn a language,\"\n      When 按下跟讀的按鈕 \"跳過這句\"\n      And 影片播完句子 \"you have to practice every single day.\"\n      Then 影片因跟讀停在句子 \"you have to practice every single day.\"\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                                   | 翻譯                                                       |\n        | you have to practice every single day. | 所以我想說的是，如果你真的想學好一種語言，就必須每天練習。 |\n      When 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"[Music]\"\n      Then 影片為 \"播放中\"\n      When 影片播完句子 \"Thank you.\"\n      Then 影片因跟讀停在句子 \"Thank you.\"\n      And 跟讀的按鈕由左到右如下：\n        | 按鈕       | 按鍵  | 狀態   |\n        | 重播       | Space | 可以按 |\n        | 開始錄音   | Q     | 可以按 |\n        | 對答案     | R     | 可以按 |\n        | 合併下一句 | E     | 不能按 |\n        | 跳過這句   | S     | 不能按 |\n",
+      "groups": 8
+    },
+    "AC-03": {
+      "hash": "2fabf5ef530237e518691044815a6fec6cf97e6805ef6a1def34e4db4d82a9c1",
+      "text": "    Example: AC-03 對完 I ate an apple this morning. 的答案後把滑鼠停在 apple 上，再把字幕切換為日文後切換回英文\n      Given 打開跟讀\n      And 影片播完句子 \"I ate an apple this morning.\"\n      When 按下跟讀的按鈕 \"對答案\"\n      And 滑鼠移到單字 \"apple\" 上\n      And 等待 0.3 秒\n      Then 解釋面板尚未開啟\n      When 滑鼠移開跟讀結果\n      Then 影片因跟讀停在句子 \"I ate an apple this morning.\"\n      When 把 YouTube 字幕切換為 \"日文\"\n      Then 畫面沒有顯示跟讀的提示、按鈕與結果\n      And 畫面說明跟讀暫停作用的原因是 \"字幕不是目前的學習語言\"\n      And 影片為 \"暫停中\"\n      And \"跟讀\" 為 \"開啟\" 且可以關閉\n      When 把 YouTube 字幕切換為 \"英文\"\n      Then 影片從句子 \"I ate an apple this morning.\" 的開頭播放\n      And 畫面沒有顯示原文與翻譯\n      When 影片播完句子 \"I ate an apple this morning.\"\n      Then 影片因跟讀停在句子 \"I ate an apple this morning.\"\n      And 字幕的位置顯示提示 \"試著憑記憶回想、複誦這句，再按下「對答案」\"\n",
+      "groups": 5
+    },
+    "AC-16": {
+      "hash": "fab09ad5fcd28ccc4e7ea20b7d583d74431eef39e357e4beb4dec5d6f6827023",
+      "text": "    Example: AC-16 在 Music Break 跟讀開頭的 Okay.，後面接著 [Music] 再接 Let's begin the lesson today.\n      # 預設值：影片 \"Music Break\" 是英文原音，有英文人工字幕，YouTube 字幕已打開並選擇英文；內容依序為 \"Okay.\"、只有音樂說明的 \"[Music]\"、\"Let's begin the lesson today.\"；\"Okay.\" 結束到 \"Let's begin the lesson today.\" 開始不到 3 秒\n      Given 開啟影片 \"Music Break\"\n      When 打開跟讀\n      And 影片播完句子 \"Okay.\"\n      Then 影片為 \"播放中\"\n      When 影片播完句子 \"[Music]\"\n      Then 影片為 \"播放中\"\n      When 影片播完句子 \"Let's begin the lesson today.\"\n      Then 影片因跟讀停在句子 \"Let's begin the lesson today.\"\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                          | 翻譯                 |\n        | Okay.                         | 好。                 |\n        | Let's begin the lesson today. | 我們今天開始上課吧。 |\n",
+      "groups": 4
+    },
+    "AC-17": {
+      "hash": "ea21c852adff089c141170a8b471f0f3045a1d7ed90761ea71672b639ffe591e",
+      "text": "    Example: AC-17 對完 I ate an apple this morning. 的答案後按「重播」\n      Given 打開跟讀\n      And 影片播完句子 \"I ate an apple this morning.\"\n      And 按下跟讀的按鈕 \"對答案\"\n      When 按下跟讀的按鈕 \"重播\"\n      Then 影片從句子 \"I ate an apple this morning.\" 的開頭播放\n      And 畫面沒有顯示跟讀的提示、按鈕與結果\n      When 影片播完句子 \"I ate an apple this morning.\"\n      Then 影片因跟讀停在句子 \"I ate an apple this morning.\"\n      And 字幕的位置顯示提示 \"試著憑記憶回想、複誦這句，再按下「對答案」\"\n",
+      "groups": 2
+    },
+    "AC-20": {
+      "hash": "60a4fecfcce8a5e6de6495f76c5045ad79edba5eaa4346ad74ffea1e90d26d0b",
+      "text": "    Example: AC-20 機器翻譯暫時無法使用時，對 I ate an apple this morning. 的答案\n      Given 機器翻譯暫時無法使用\n      And 打開跟讀\n      And 影片播完句子 \"I ate an apple this morning.\"\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                         | 翻譯     |\n        | I ate an apple this morning. | 翻譯失敗 |",
+      "groups": 1
+    },
+    "AC-09": {
+      "hash": "746b760bba1e11f2e0577182473ec12066415c9e0ee884770ed35bf4c227680a",
+      "text": "    Example: AC-09 看影片 10 分鐘後，前兩句錄音念出聲並對答案、第三句錄音時沒有出聲並對答案，在首頁切換為每週、查看前一週，再把學習語言換成日文\n      When 影片播放 10 分鐘\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      And 打開跟讀\n      And 影片播完句子 \"I ate an apple this morning.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器允許使用麥克風\n      And 念出 \"I ate an apple this morning\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 等待 5 分鐘\n      And 按下跟讀的按鈕 \"對答案\"\n      And 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"Apple pie is great.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 念出 \"Apple pie is great\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"Let's call it a day.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 關閉跟讀\n      And 打開網站\n      # 預設值：第一、二句有錄到聲音而且對過答案，各算 1 句；第三句沒有出聲，不算，所以是 1＋1＝2 句\n      Then 首頁的 \"每天\" 顯示今天的跟讀句數 \"2 句\"\n      # 預設值：總跟讀句數是目前學習語言所有日期的加總；之前沒有跟讀過，所以只有今天的 2 句\n      And 首頁的總跟讀句數為 \"2 句\"\n      # 預設值：學習時間只算影片播放的時間：先播放 10 分鐘，再加上跟讀的三句各約 4 秒，共約 10 分 12 秒，四捨五入為 10 分鐘；停下來的 5 分鐘不算\n      And 首頁的 \"每天\" 顯示今天的學習時間 \"10 分鐘\"\n      And 首頁的總學習時數為 \"10 分鐘\"\n      When 把統計期間切換為 \"每週\"\n      Then 首頁的 \"每週\" 顯示本週的跟讀句數 \"2 句\"\n      When 查看前一個期間\n      # 預設值：上週沒有跟讀過，所以是 0 句；總跟讀句數不隨查看的期間改變，仍是 2 句\n      Then 首頁的跟讀句數為 \"0 句\"\n      And 首頁的總跟讀句數為 \"2 句\"\n      When 在網站選擇當前學習語言 \"日文\"\n      And 點選側邊選單的 \"首頁\"\n      # 預設值：各學習語言分開計算，日文還沒有跟讀過\n      Then 首頁的 \"每天\" 顯示今天的跟讀句數 \"0 句\"\n      And 首頁的總跟讀句數為 \"0 句\"\n",
+      "groups": 4
+    },
+    "AC-10": {
+      "hash": "0343c3a6ac9c9a44e7b2b62d17a0c31c17ecdeeed725aa57b8864abb45ea34fd",
+      "text": "    Example: AC-10 第一句念出聲並對答案後重播再練一次，到第二句時合併第三句一起念並對答案\n      Given 打開跟讀\n      And 影片播完句子 \"I ate an apple this morning.\"\n      When 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器允許使用麥克風\n      And 念出 \"I ate an apple this morning\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 按下跟讀的按鈕 \"重播\"\n      And 影片播完句子 \"I ate an apple this morning.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 念出 \"I ate an apple this morning\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"Apple pie is great.\"\n      And 按下跟讀的按鈕 \"合併下一句\"\n      And 影片播完句子 \"Let's call it a day.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 念出 \"Apple pie is great let's call it a day\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 打開網站\n      # 預設值：第一句練了兩次，只算 1 句；第二、三句合併後一起對答案，也只算 1 句，所以是 1＋1＝2 句\n      Then 首頁的 \"每天\" 顯示今天的跟讀句數 \"2 句\"\n",
+      "groups": 1
+    },
+    "AC-11": {
+      "hash": "63bfe97294ae1e2eefb1fa252b4f8c703b8bc40207aeb2a548b148e4cefac67b",
+      "text": "    Example: AC-11 LinguaFlow 服務無法連線時跟讀兩句，恢復連線後打開網站，再重新開啟瀏覽器\n      Given LinguaFlow 服務無法連線\n      When 打開跟讀\n      And 影片播完句子 \"I ate an apple this morning.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器允許使用麥克風\n      And 念出 \"I ate an apple this morning\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"Apple pie is great.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 念出 \"Apple pie is great\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 關閉跟讀\n      And LinguaFlow 服務恢復連線\n      And 等待 1 分鐘\n      And 打開網站\n      # 預設值：連不上服務時跟讀的兩句先存在插件，恢復連線後補記，所以是 2 句\n      Then 首頁的 \"每天\" 顯示今天的跟讀句數 \"2 句\"\n      When 重新開啟瀏覽器\n      And 打開網站\n      # 預設值：已經補記過的不會再算一次，所以仍是 2 句\n      Then 首頁的 \"每天\" 顯示今天的跟讀句數 \"2 句\"\n",
+      "groups": 2
+    },
+    "AC-18": {
+      "hash": "bde967feb1adf94809059afe6795622e738416f43028642501540578438759f7",
+      "text": "    Example: AC-18 合併第一、二句念出聲並對答案後，把進度條拖到第二句的開頭，再念一次並對答案\n      Given 打開跟讀\n      And 影片播完句子 \"I ate an apple this morning.\"\n      When 按下跟讀的按鈕 \"合併下一句\"\n      And 影片播完句子 \"Apple pie is great.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器允許使用麥克風\n      And 念出 \"I ate an apple this morning apple pie is great\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 把進度條拖到句子 \"Apple pie is great.\" 的開頭\n      And 影片播完句子 \"Apple pie is great.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 念出 \"Apple pie is great\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      And 打開網站\n      # 預設值：拖到的句子在合併範圍內，仍是同一句，只算 1 句\n      Then 首頁的 \"每天\" 顯示今天的跟讀句數 \"1 句\"",
+      "groups": 1
+    },
+    "AC-04": {
+      "hash": "0f77cb2c4f1b92683d2237d4b51b91c348662133c1acefe1cfae40b62d52d572",
+      "text": "    Example: AC-04 第一次錄音時允許麥克風，把 ship 念成 sheep，下一句照著念 twenty-five dollars\n      # 預設值：影片 \"Harbor Walk\" 是英文原音，YouTube 字幕已打開並選擇英文；只有三句，依序為 \"I saw a ship near the beach.\"、\"She bought three books for twenty-five dollars.\"、\"I'm gonna go there every day at seven thirty.\"\n      Given 開啟影片 \"Harbor Walk\"\n      And 打開跟讀\n      When 影片播完句子 \"I saw a ship near the beach.\"\n      Then 畫面沒有顯示紅點與錄音時間\n      And 跟讀的按鈕由左到右如下：\n        | 按鈕       | 按鍵  | 狀態   |\n        | 重播       | Space | 可以按 |\n        | 開始錄音   | Q     | 可以按 |\n        | 對答案     | R     | 可以按 |\n        | 合併下一句 | E     | 可以按 |\n        | 跳過這句   | S     | 可以按 |\n      When 按下按鍵 \"Q\"\n      Then 瀏覽器要求麥克風權限\n      When 在瀏覽器允許使用麥克風\n      Then 影片畫面的右下角顯示紅點與錄音時間 \"0:00\"\n      And 跟讀的按鈕由左到右如下：\n        | 按鈕       | 按鍵  | 狀態   |\n        | 重播       | Space | 不能按 |\n        | 停止錄音   | Q     | 可以按 |\n        | 對答案     | R     | 不能按 |\n        | 合併下一句 | E     | 不能按 |\n        | 跳過這句   | S     | 不能按 |\n      When 等待 2 秒\n      Then 影片畫面的右下角顯示紅點與錄音時間 \"0:02\"\n      When 念出 \"I saw a sheep near the beach\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      Then 畫面沒有顯示紅點與錄音時間\n      And 畫面沒有顯示原文與翻譯\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                         | 翻譯                     |\n        | I saw a ship near the beach. | 我在海灘附近看到一艘船。 |\n      And 跟讀結果把 \"ship\" 以底線標為 \"沒辨識到\"\n      And 跟讀結果顯示它聽到的內容 \"I saw a sheep near the beach\"\n      When 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"She bought three books for twenty-five dollars.\"\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 念出 \"She bought three books for twenty-five dollars\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      # 預設值：這次念的內容辨識為 \"she bought three books for $25\"\n      Then 跟讀結果沒有標示沒辨識到的字\n      And 跟讀結果顯示它聽到的內容 \"she bought three books for $25\"\n",
+      "groups": 7
+    },
+    "AC-05": {
+      "hash": "4329bfdd367174e851d3dc445688a5c047e08f7cf97adc131deac654f26439a5",
+      "text": "    Example: AC-05 錄音 20 秒後才念 I saw a ship，停止後重新錄音念完整句並對答案，重播後再錄音 60 秒都沒有出聲\n      # 預設值：影片 \"Harbor Walk\" 是英文原音，YouTube 字幕已打開並選擇英文；只有三句，依序為 \"I saw a ship near the beach.\"、\"She bought three books for twenty-five dollars.\"、\"I'm gonna go there every day at seven thirty.\"\n      Given 開啟影片 \"Harbor Walk\"\n      And 打開跟讀\n      And 影片播完句子 \"I saw a ship near the beach.\"\n      When 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器允許使用麥克風\n      And 等待 20 秒\n      Then 影片畫面的右下角顯示紅點與錄音時間 \"0:20\"\n      When 念出 \"I saw a ship\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      Then 畫面沒有顯示紅點與錄音時間\n      And 跟讀的按鈕由左到右如下：\n        | 按鈕       | 按鍵  | 狀態   |\n        | 重播       | Space | 可以按 |\n        | 重新錄音   | Q     | 可以按 |\n        | 對答案     | R     | 可以按 |\n        | 合併下一句 | E     | 可以按 |\n        | 跳過這句   | S     | 可以按 |\n      When 按下跟讀的按鈕 \"重新錄音\"\n      Then 影片為 \"暫停中\"\n      And 影片畫面的右下角顯示紅點與錄音時間 \"0:00\"\n      When 念出 \"I saw a sheep near the beach\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果把 \"ship\" 以底線標為 \"沒辨識到\"\n      And 跟讀結果顯示它聽到的內容 \"I saw a sheep near the beach\"\n      When 按下跟讀的按鈕 \"重播\"\n      And 影片播完句子 \"I saw a ship near the beach.\"\n      Then 畫面沒有顯示紅點與錄音時間\n      When 按下跟讀的按鈕 \"開始錄音\"\n      And 等待 60 秒\n      Then 畫面沒有顯示紅點與錄音時間\n      And 畫面顯示 \"沒有聽到聲音\"\n",
+      "groups": 6
+    },
+    "AC-06": {
+      "hash": "348586e47a6f719dbf97b2223a2900e3e49d0dea13697b4f30ed5e7c5081b95f",
+      "text": "    Example: AC-06 第一次錄音時拒絕麥克風，到下一句改為允許後，錄到一半時辨識服務連線中斷，恢復後重新錄音念完整句\n      # 預設值：影片 \"Harbor Walk\" 是英文原音，YouTube 字幕已打開並選擇英文；只有三句，依序為 \"I saw a ship near the beach.\"、\"She bought three books for twenty-five dollars.\"、\"I'm gonna go there every day at seven thirty.\"\n      Given 開啟影片 \"Harbor Walk\"\n      And 打開跟讀\n      And 影片播完句子 \"I saw a ship near the beach.\"\n      When 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器拒絕使用麥克風\n      Then 畫面沒有顯示紅點與錄音時間\n      And 畫面說明改成自己核對的原因是 \"沒有麥克風權限\"\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                         | 翻譯                     |\n        | I saw a ship near the beach. | 我在海灘附近看到一艘船。 |\n      And 跟讀結果沒有標示沒辨識到的字\n      When 按下跟讀的按鈕 \"下一句\"\n      And 影片播完句子 \"She bought three books for twenty-five dollars.\"\n      And 在瀏覽器允許使用麥克風\n      And 按下跟讀的按鈕 \"開始錄音\"\n      And 念出 \"She bought three books\"\n      And 語音辨識服務連線中斷\n      Then 畫面沒有顯示紅點與錄音時間\n      And 畫面說明改成自己核對的原因是 \"連不上語音辨識服務\"\n      When 語音辨識服務恢復連線\n      And 按下跟讀的按鈕 \"重新錄音\"\n      Then 影片畫面的右下角顯示紅點與錄音時間 \"0:00\"\n      When 念出 \"She bought three books for twenty-five dollars\"\n      And 按下跟讀的按鈕 \"停止錄音\"\n      And 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果沒有標示沒辨識到的字\n      And 跟讀結果顯示它聽到的內容 \"She bought three books for twenty-five dollars\"\n",
+      "groups": 5
+    },
+    "AC-19": {
+      "hash": "69e7f2c739963d717b95ed09ee000493fe09f7971b2922334f64d7cc3f500384",
+      "text": "    Example: AC-19 錄音念到 I saw a ship 時拔掉麥克風，再按「對答案」\n      # 預設值：影片 \"Harbor Walk\" 是英文原音，YouTube 字幕已打開並選擇英文；只有三句，依序為 \"I saw a ship near the beach.\"、\"She bought three books for twenty-five dollars.\"、\"I'm gonna go there every day at seven thirty.\"\n      Given 開啟影片 \"Harbor Walk\"\n      And 打開跟讀\n      And 影片播完句子 \"I saw a ship near the beach.\"\n      When 按下跟讀的按鈕 \"開始錄音\"\n      And 在瀏覽器允許使用麥克風\n      And 念出 \"I saw a ship\"\n      And 拔掉麥克風\n      Then 畫面沒有顯示紅點與錄音時間\n      And 畫面說明改成自己核對的原因是 \"沒有麥克風\"\n      When 按下跟讀的按鈕 \"對答案\"\n      Then 跟讀結果顯示下列內容：\n        | 原文                         | 翻譯                     |\n        | I saw a ship near the beach. | 我在海灘附近看到一艘船。 |\n      And 跟讀結果沒有標示沒辨識到的字",
+      "groups": 2
+    }
+  },
+  "coverage": [
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "打開跟讀時，影片必須從目前這一句的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "對答案之前不能顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "對答案之前不能顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "每播完一句，影片必須停下",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "影片因跟讀停下時，必須在字幕的位置提示使用者憑記憶複誦",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "影片因跟讀停下時，必須由左到右列出跟讀的按鈕與對應的按鍵",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "對答案時必須顯示這一句的原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "對答案後，重播與下一句以外的跟讀按鈕必須不能按",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "對答案之前不能顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "重播時必須從這一句的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "到下一句時，必須播完下一句才停下",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "關閉跟讀時，影片必須停在原處",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "關閉跟讀時，跟讀的提示、按鈕與結果必須立刻消失",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "關閉跟讀後，插件字幕必須恢復平常的顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "太短的句子必須和下一句一起播完才停下",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "太短的句子必須和下一句一起播完才停下",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "太短的句子併入下一句後，對答案必須一起顯示併入的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "被切成多條的長句必須每條各停一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "被切成多條的長句必須每條各停一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "停在被切開的長句時，對答案必須顯示停下的那一條與整句的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "沒有對白的字幕必須直接播過去，不能停下",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "8",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "每播完一句，影片必須停下",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "8",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "停在最後一句時，合併下一句與跳過這句必須不能按",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "跟讀停下時，滑鼠停在結果的單字上不能開啟解釋面板",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "跟讀停下時，滑鼠移出結果不能讓影片繼續播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "跟讀暫停作用時，提示、按鈕與結果必須消失",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "跟讀暫停作用時，必須說明原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "影片因跟讀停下時跟讀暫停作用，影片必須停在原處",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "跟讀暫停作用時，跟讀必須維持開啟且可以關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "對答案之前不能顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "跟讀的條件恢復後，必須從停下的那一句的開頭重播",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "跟讀的條件恢復後重播完這一句時，必須回到剛停下時的樣子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "使用者按下錄音按鈕之前不能錄音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "還沒有麥克風權限時，開始錄音必須由瀏覽器要求麥克風權限",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "使用者允許麥克風後，必須直接開始錄音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音中，除了停止錄音以外的跟讀按鈕都不能按",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音中必須顯示已錄音的時間",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "停止錄音後，紅點與錄音時間必須消失",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "停止錄音後，對答案之前不能顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音後對答案，必須照樣顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "對答案時必須只標出沒辨識到的字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音後對答案，必須顯示聽到的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "寫法不同但意思相同的字不能標為沒辨識到",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音中沒有出聲時，不能自動停止錄音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "停止錄音後，紅點與錄音時間必須消失",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "停止錄音後，跟讀的按鈕必須恢復可以按",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "重新錄音時不能重播影片",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "重新錄音時，錄音時間必須從頭計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "重新錄音後，必須只比對最後一次錄的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "使用者按下錄音按鈕之前不能錄音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音達到時間上限時必須自動停止",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音停止時完全沒有聽到內容，必須提示沒有聽到聲音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "使用者拒絕麥克風時不能錄音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "不能錄音或辨識時，必須說明改成自己核對的原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "改成自己核對時，對答案必須只顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音中麥克風或語音辨識服務中斷時，必須立刻停止錄音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "不能錄音或辨識時，必須說明改成自己核對的原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "語音辨識服務恢復後，必須能重新錄音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "語音辨識服務恢復後重新錄音，必須恢復比對念出的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併下一句時，必須直接從併入的句子的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "播放合併的句子時，不能顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "併入的句子播完時，影片必須停下",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併下一句時，必須直接從併入的句子的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "播放合併的句子時，不能顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "併入的句子播完時，影片必須停下",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併到最後一句時，合併下一句與跳過這句必須不能按",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後對答案必須依序顯示合併的每一句與它的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後必須以合併的全部句子比對念出的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "跳過合併的句子時，必須接著播放合併範圍之後的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "離開合併的句子後，必須恢復成一句一停",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "離開合併的句子後，對答案不能包含之前合併的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "離開合併的句子後，必須恢復成一句一停",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "離開合併的句子後，對答案不能包含之前合併的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "跟讀句數必須只計入念出聲並對過答案的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "總跟讀句數必須加總當前學習語言的所有跟讀紀錄",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "跟讀停下的時間不能計入學習時間",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "學習時間.feature",
+      "rule": "學習時間必須只加總當前學習語言的時間",
+      "change": "無"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "學習時間.feature",
+      "rule": "總學習時數必須加總當前學習語言的所有學習紀錄",
+      "change": "無"
+    },
+    {
+      "ac": "AC-09",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "跟讀句數必須是查看的期間內的總和",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "跟讀句數必須是查看的期間內的總和",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "跟讀句數必須是查看的期間內的總和",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "總跟讀句數不能隨查看的期間改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "總跟讀句數不能隨查看的期間改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "跟讀句數必須是查看的期間內的總和",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "跟讀句數與總跟讀句數必須只計入當前學習語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "跟讀句數與總跟讀句數必須只計入當前學習語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "離開之前的同一句，包括合併的句子，只能計入一次跟讀句數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "LinguaFlow 服務無法連線時的跟讀句數，必須在恢復後補記",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "補送的跟讀紀錄必須計入跟讀當天",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "補記過的跟讀句數不能重複計入",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "同一筆跟讀紀錄重送只能計入一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "學習語言不以空格分隔單字時，對答案必須逐詞標出沒辨識到的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "音軌或字幕不是當前學習語言時，跟讀不能開啟",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "跟讀不能使用時，必須說明不成立的條件",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "音軌或字幕不是當前學習語言時，跟讀不能開啟",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "跟讀不能使用時，必須說明不成立的條件",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "音軌與字幕都是當前學習語言時，跟讀必須可以開啟",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "網站導覽.feature",
+      "rule": "網站取得的設定必須有目前的當前學習語言",
+      "change": "無"
+    },
+    {
+      "ac": "AC-14",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後對答案必須依序顯示合併的每一句與它的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "播放合併的句子時，不能顯示原文與翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "音軌或字幕不是當前學習語言時，跟讀不能開啟",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "設定.feature",
+      "rule": "同時有好幾個條件不成立時，「跟讀」只能說明條件順序中最前面的一個",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-16",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-17",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "重播時必須從這一句的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-17",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "顯示結果後重播時，提示與按鈕必須等播完再次停下才出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-17",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "顯示結果後重播時，提示與按鈕必須等播完再次停下才出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀句數.feature",
+      "rule": "合併的句子計入後，拖到合併範圍內的另一句不算離開，再對答案也不能重複計入",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "跟讀句數.feature",
+      "rule": "插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "錄音中麥克風或語音辨識服務中斷時，必須立刻停止錄音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "念到一半麥克風中斷時，必須改成自己核對，不比對已聽到的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "跟讀錄音.feature",
+      "rule": "念到一半麥克風中斷時，必須改成自己核對，不比對已聽到的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "跟讀.feature",
+      "rule": "對答案時翻譯失敗，結果必須和平常的字幕一樣顯示原文與翻譯失敗的提示",
+      "change": "ADD"
+    }
+  ]
+}

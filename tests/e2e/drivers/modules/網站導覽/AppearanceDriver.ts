@@ -113,36 +113,66 @@ export async function setWebsiteWidth(
     .toBe(width)
 }
 
-async function assertCounter(page: Page): Promise<void> {
-  const value = page.getByTestId('web-time-card').getByTestId('web-time-value')
-  await expect(value).toBeVisible({ timeout: UI_TIMEOUT_MS })
-  const counter = value.getByTestId('web-time-counter')
-  await expect(counter).toBeVisible()
-  await expect(counter).toHaveText(/^\d+$/)
-  const valueText = (await value.textContent()) ?? ''
-  const counterText = (await counter.textContent()) ?? ''
-  expect(valueText.replace(counterText, '')).toContain('分鐘')
-  const style = await counter.evaluate((element) => {
+async function assertCounters(page: Page): Promise<void> {
+  const card = page.getByTestId('web-time-card')
+  await expect(card.getByTestId('web-time-total')).toBeVisible({
+    timeout: UI_TIMEOUT_MS,
+  })
+  await expect(card.getByTestId('web-shadowing-total')).toBeVisible()
+  const background = await resolveColor(page, designColor('--color-counter-bg'))
+  const digit = await resolveColor(page, designColor('--color-counter-digit'))
+  const colorsOf = (element: Element) => {
     const computed = getComputedStyle(element)
     return { background: computed.backgroundColor, color: computed.color }
-  })
-  expect(style.background).toBe(
-    await resolveColor(page, designColor('--color-counter-bg')),
-  )
-  expect(style.color).toBe(
-    await resolveColor(page, designColor('--color-counter-digit')),
-  )
+  }
+  let timeCounters = 0
+  for (const name of [
+    'web-time-total-hours',
+    'web-time-total-minutes',
+    'web-shadowing-total-counter',
+  ]) {
+    const counter = card.getByTestId(name)
+    if ((await counter.count()) === 0) {
+      expect(name).not.toBe('web-shadowing-total-counter')
+      continue
+    }
+    timeCounters += name === 'web-shadowing-total-counter' ? 0 : 1
+    await expect(counter).toHaveText(/^\d+$/)
+    expect(await counter.evaluate(colorsOf)).toEqual({
+      background,
+      color: digit,
+    })
+    // 單位在小窗之外
+    const unit = card.getByTestId(
+      name === 'web-shadowing-total-counter'
+        ? 'web-shadowing-total-unit'
+        : `${name}-unit`,
+    )
+    await expect(unit).toBeVisible()
+    expect(
+      await counter.evaluate(
+        (element, id) => element.querySelector(`[data-testid="${id}"]`),
+        (await unit.getAttribute('data-testid')) ?? '',
+      ),
+    ).toBeNull()
+  }
+  expect(timeCounters).toBeGreaterThan(0)
+  for (const name of ['web-time-value', 'web-shadowing-count-value']) {
+    const value = card.getByTestId(name)
+    await expect(value).toBeVisible()
+    expect((await value.evaluate(colorsOf)).background).not.toBe(background)
+  }
 }
 
-/** 學習時間顯示在計數器窗裡；重新整理後仍相同。 */
-export async function assertTimeInCounter(world: World): Promise<void> {
+/** 兩個總數顯示在計數器窗裡；重新整理後仍相同。 */
+export async function assertTotalsInCounter(world: World): Promise<void> {
   const page = await websitePageOf(world)
-  await assertCounter(page)
+  await assertCounters(page)
   await page.reload()
   await expect(page.getByTestId('web-time-loading')).toHaveCount(0, {
     timeout: UI_TIMEOUT_MS,
   })
-  await assertCounter(page)
+  await assertCounters(page)
 }
 
 async function assertCardStripe(page: Page, card: Locator): Promise<void> {
@@ -309,9 +339,14 @@ export async function assertSiteFonts(world: World): Promise<void> {
     'web-period-day',
     'web-period-week',
     'web-period-month',
-    'web-time-counter',
+    'web-time-total-minutes',
+    'web-shadowing-total-counter',
     'web-count-total',
   ]
+  // 有小時的時候總學習時數另有小時的窗
+  if ((await page.getByTestId('web-time-total-hours').count()) > 0) {
+    typewriter.push('web-time-total-hours')
+  }
   for (const testId of typewriter) {
     await assertFont(page, page.getByTestId(testId), TYPEWRITER)
   }

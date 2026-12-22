@@ -1,0 +1,53 @@
+get:
+  tags:
+    - 跟讀句數
+  summary: 取得期間的跟讀句數
+  operationId: getShadowingSummary
+  description: 取得當前學習語言在指定起訖當地日期（含首尾）的跟讀句數，與不受起訖日期影響的總跟讀句數；其他語言的紀錄不列出也不計入。網站以與 GET /api/study-time 相同的起訖日期一起取得，作為學習時間卡片的同一次載入。
+  x-inner-needs:
+    data:
+      - name: shadowing_records
+        access: read
+      - name: settings
+        access: read
+    files: []
+  parameters:
+    - name: from
+      in: query
+      required: true
+      description: 期間的第一天
+      schema:
+        type: string
+        format: date
+    - name: to
+      in: query
+      required: true
+      description: 期間的最後一天，不早於 from
+      schema:
+        type: string
+        format: date
+  responses:
+    '200':
+      description: 期間的跟讀句數與總跟讀句數
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/ShadowingSummary.yaml
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

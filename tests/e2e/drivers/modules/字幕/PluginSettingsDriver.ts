@@ -67,46 +67,60 @@ async function openPanel(world: World, page: Page): Promise<void> {
   )
 }
 
-/** 開關與設定按鈕的位置：都在控制列右側，開關在左、設定按鈕在中、YouTube 自己的按鈕在右。 */
-async function assertControlBarOrder(page: Page): Promise<void> {
-  const pluginSwitch = page.getByTestId('ext-switch')
-  const settings = page.getByTestId('ext-settings-button')
-  await expect(pluginSwitch).toBeVisible({ timeout: UI_TIMEOUT_MS })
-  await expect(settings).toBeVisible({ timeout: UI_TIMEOUT_MS })
-  const [bar, switchBox, settingsBox, youtubeBox] = await Promise.all([
+/** 插件開關、跟讀與設定按鈕在控制列右側的同一個外框內，由左到右，在 YouTube 自己的按鈕左邊。 */
+async function assertControlBarGroup(page: Page): Promise<void> {
+  const group = page.getByTestId('ext-plugin-group')
+  await expect(group).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  const testIds = ['ext-switch', 'ext-shadowing-switch', 'ext-settings-button']
+  expect(
+    await group
+      .locator('button')
+      .evaluateAll((buttons) =>
+        buttons.map((button) => button.getAttribute('data-testid')),
+      ),
+  ).toEqual(testIds)
+  const border = await group.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return { style: style.borderTopStyle, width: style.borderTopWidth }
+  })
+  expect(border.style, '外框沒有邊框').not.toBe('none')
+  expect(parseFloat(border.width)).toBeGreaterThan(0)
+  const [bar, groupBox, youtubeBox, ...buttons] = await Promise.all([
     page.locator('.ytp-right-controls').boundingBox(),
-    pluginSwitch.boundingBox(),
-    settings.boundingBox(),
+    group.boundingBox(),
     page.locator('.ytp-right-controls > .ytp-button').first().boundingBox(),
+    ...testIds.map((testId) => page.getByTestId(testId).boundingBox()),
   ])
-  if (
-    bar === null ||
-    switchBox === null ||
-    settingsBox === null ||
-    youtubeBox === null
-  ) {
-    throw new Error('找不到控制列、插件的按鈕或 YouTube 自己的按鈕')
+  if (bar === null || groupBox === null || youtubeBox === null) {
+    throw new Error('找不到控制列、插件的外框或 YouTube 自己的按鈕')
   }
-  const within = (box: { x: number; width: number }) =>
-    box.x >= bar.x - 1 && box.x + box.width <= bar.x + bar.width + 1
-  expect(within(switchBox), '開關在控制列右側的範圍內').toBe(true)
-  expect(within(settingsBox), '設定按鈕在控制列右側的範圍內').toBe(true)
-  expect(
-    switchBox.x + switchBox.width,
-    '開關在設定按鈕的左邊',
-  ).toBeLessThanOrEqual(settingsBox.x + 1)
-  expect(
-    settingsBox.x + settingsBox.width,
-    '設定按鈕在 YouTube 自己的按鈕的左邊',
-  ).toBeLessThanOrEqual(youtubeBox.x + 1)
+  expect(groupBox.x).toBeGreaterThanOrEqual(bar.x - 1)
+  expect(groupBox.x + groupBox.width).toBeLessThanOrEqual(youtubeBox.x + 1)
+  for (const [index, box] of buttons.entries()) {
+    if (box === null) {
+      throw new Error(`找不到按鈕 ${testIds[index]}`)
+    }
+    expect(box.x).toBeGreaterThanOrEqual(groupBox.x - 1)
+    expect(box.x + box.width).toBeLessThanOrEqual(
+      groupBox.x + groupBox.width + 1,
+    )
+    expect(Math.abs(box.height - (buttons[0]?.height ?? 0))).toBeLessThan(1)
+    const next = buttons[index + 1]
+    if (next !== undefined && next !== null) {
+      expect(box.x + box.width).toBeLessThanOrEqual(next.x + 1)
+    }
+  }
+  const shadowing = page.getByTestId('ext-shadowing-switch')
+  expect((await shadowing.innerText()).trim()).toBe('')
+  await expect(shadowing.locator('svg')).toBeVisible()
 }
 
 export async function assertControlBar(world: World): Promise<void> {
-  await assertControlBarOrder(videoPageOf(world))
-  // 跨視角：重新整理影片分頁並把滑鼠移到播放器上後，兩個按鈕仍可見且順序相同
+  await assertControlBarGroup(videoPageOf(world))
+  // 跨視角：重新整理影片分頁並把滑鼠移到播放器上後，三個按鈕仍在同一個外框內、順序相同
   await reloadVideoPage(world)
   await moveMouseToPlayer(world)
-  await assertControlBarOrder(videoPageOf(world))
+  await assertControlBarGroup(videoPageOf(world))
 }
 
 export async function openSettings(world: World): Promise<void> {

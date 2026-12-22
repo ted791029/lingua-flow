@@ -3,9 +3,9 @@ import {
   type IncomingMessage,
   type ServerResponse,
 } from 'node:http'
-import type { ClaudeCall, ClaudeMode } from './fakeClaudeApi'
-import { CONTROL_PORT, CONTROL_URL } from './env'
-import { fakeClaude, relay } from './state'
+import type { ClaudeCall, ClaudeMode, FakeClaudeApi } from './fakeClaudeApi'
+import { CONTROL_URL } from './env'
+import type { RelayedRequest, ServiceRelay } from './serviceRelay'
 import { HTTP_TIMEOUT_MS } from './timeouts'
 
 async function readJson(
@@ -25,7 +25,11 @@ function reply(response: ServerResponse, body: unknown): void {
 }
 
 /** 在 globalSetup 的程序啟動，讓 worker 中的測試操作假 Claude API 與服務轉送器。 */
-export async function startControlServer() {
+export async function startControlServer(
+  port: number,
+  fakeClaude: FakeClaudeApi,
+  relay: ServiceRelay,
+) {
   const server = createServer((request, response) => {
     void (async () => {
       const body = await readJson(request)
@@ -43,6 +47,11 @@ export async function startControlServer() {
           return reply(response, {})
         case '/relay/count':
           return reply(response, { count: relay.requestCount })
+        case '/relay/requests':
+          return reply(response, relay.requests)
+        case '/relay/requests/clear':
+          relay.clearRequests()
+          return reply(response, {})
         case '/relay/stop':
           await relay.stop()
           return reply(response, {})
@@ -63,7 +72,7 @@ export async function startControlServer() {
   })
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject)
-    server.listen(CONTROL_PORT, '127.0.0.1', resolve)
+    server.listen(port, '127.0.0.1', resolve)
   })
   return server
 }
@@ -88,6 +97,10 @@ export const control = {
   /** 服務轉送器轉送過的請求數。 */
   relayRequestCount: async (): Promise<number> =>
     ((await post('/relay/count')) as { count: number }).count,
+  /** 服務轉送器最近一次清除之後收到的請求。 */
+  relayRequests: async (): Promise<RelayedRequest[]> =>
+    (await post('/relay/requests')) as RelayedRequest[],
+  clearRelayRequests: () => post('/relay/requests/clear'),
   /** 模擬 LinguaFlow 服務無法連線。 */
   stopService: () => post('/relay/stop'),
   /** 服務收到插件的每個請求後延遲這麼久（毫秒，真實時間）才轉送；0 為不延遲。 */

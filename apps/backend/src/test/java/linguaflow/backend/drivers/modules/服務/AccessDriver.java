@@ -42,6 +42,7 @@ public class AccessDriver {
             case "單字庫" -> ApiDriver.withQuery("/api/vocabulary", Map.of("type", "word"));
             case "學習時間" -> ApiDriver.withQuery("/api/study-time", Map.of("from", today.toString(), "to", today.toString()));
             case "詞彙量" -> "/api/vocabulary-counts";
+            case "跟讀句數" -> ApiDriver.withQuery("/api/shadowing", Map.of("from", today.toString(), "to", today.toString()));
             default -> throw new IllegalArgumentException("尚未支援的資料：" + data);
         };
     }
