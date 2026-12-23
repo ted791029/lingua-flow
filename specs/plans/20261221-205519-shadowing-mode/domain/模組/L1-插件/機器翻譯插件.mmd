@@ -6,8 +6,14 @@ classDiagram
       +translate(text: string, source: Language, target: Language) string
       +canTranslate(source: Language, target: Language) bool
     }
+    class Translator {
+      +translate(text: string) string
+      {static} +availability(sourceLanguage: string, targetLanguage: string) string
+    }
   }
   class MachineTranslator["«interface»<br>MachineTranslator"]
   MachineTranslator <|.. ChromeTranslator
+  ChromeTranslator --> "1" Translator
   style ChromeTranslator fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Translator fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style MachineTranslator fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827

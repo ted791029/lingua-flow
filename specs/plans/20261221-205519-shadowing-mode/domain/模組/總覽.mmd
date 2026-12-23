@@ -3,18 +3,18 @@ flowchart BT
     A1["<b>Level 3 插件畫面</b>（C-DREQ-01-6：呈現方式會變）<br>滑鼠與按鍵操作、面板、跟讀的按鈕與說明文字"]
     A2["<b>Level 3 網站畫面</b>（C-DREQ-01-6：呈現方式會變）<br>頁面與操作"]
     A3["<b>Level 3 本機服務</b>（C-DOM-01：邊界類別不留在 Level 0）<br>保存與連線"]
-    A4["<b>Level 3 麥克風</b>（C-DOM-01：邊界類別不留在 Level 0）<br>瀏覽器的麥克風權限與裝置"]
+    A4["<b>Level 3 麥克風</b>（C-DOM-01：邊界類別不留在 Level 0）<br>瀏覽器的麥克風權限與裝置：轉接成 Microphone 的類別與第三方"]
   end
   subgraph level2_box["<b>Level 2 門面／使用案例模組</b>"]
     level2_box_none["（無）沒有「希望能夠簡化」的句子，組裝由 Client 做"]
   end
   subgraph level1_box["<b>Level 1 插件模組</b>"]
     P1["<b>Level 1 辭典插件</b>（C-DREQ-01-1：可抽換）<br>英文與日文辭典"]
-    P2["<b>Level 1 AI 解釋插件</b>（C-DREQ-01-2：可抽換）<br>Claude"]
-    P3["<b>Level 1 機器翻譯插件</b>（C-DREQ-01-3：可抽換）<br>Chrome Translator"]
-    P4["<b>Level 1 日文斷詞插件</b>（C-DREQ-01-4：可抽換）<br>kuromoji"]
+    P2["<b>Level 1 AI 解釋插件</b>（C-DREQ-01-2：可抽換）<br>Claude：轉接成 AiService 的類別與官方 SDK"]
+    P3["<b>Level 1 機器翻譯插件</b>（C-DREQ-01-3：可抽換）<br>Chrome 內建翻譯：轉接成 MachineTranslator 的類別與第三方"]
+    P4["<b>Level 1 日文斷詞插件</b>（C-DREQ-01-4：可抽換）<br>kuromoji：轉接成 JapaneseTokenizer 的類別與第三方"]
     P5["<b>Level 1 YouTube 讀取插件</b>（C-DREQ-01-5：讀取方式會改變）<br>播放器、字幕與音軌"]
-    P6["<b>Level 1 語音辨識插件</b>（C-DREQ-01-8：可抽換）<br>瀏覽器的語音辨識"]
+    P6["<b>Level 1 語音辨識插件</b>（C-DREQ-01-8：可抽換）<br>瀏覽器的語音辨識：轉接成 SpeechRecognizer 的類別與第三方"]
   end
   subgraph level0_box["<b>Level 0 核心概念模組</b>"]
     L0S["<b>Level 0 核心概念模組：設定與語言</b>（C-DREQ-01-7）<br>母語與學習語言、語言比對
@@ -67,6 +67,7 @@ YouTube 與畫面的抽象"]
   A3 -. "ServiceStatus" .-> L0P
   A3 -. "ShadowingStore" .-> L0C
   A4 -. "Microphone" .-> L0R
+  P6 -. "取得收音的音軌" .-> A4
   Client -.-> level0_box
   Client -.-> level1_box
   Client -.-> level3_box
@@ -75,10 +76,11 @@ YouTube 與畫面的抽象"]
   level2_box ~~~ level1_box
   level1_box ~~~ level0_box
   Client ~~~ level3_box
-  linkStyle 33 stroke:#16a34a,stroke-width:2px
+  linkStyle 33 stroke:#9ca3af,stroke-width:2px
   linkStyle 34 stroke:#16a34a,stroke-width:2px
   linkStyle 35 stroke:#16a34a,stroke-width:2px
-  linkStyle 36 stroke:#b59f3b,stroke-dasharray:3 3
+  linkStyle 36 stroke:#16a34a,stroke-width:2px
+  linkStyle 37 stroke:#b59f3b,stroke-dasharray:3 3
   style Client_note1 fill:#fff8c4,stroke:#b59f3b,color:#111827,text-align:left
   style level0_box fill:transparent,stroke:#9ca3af,stroke-width:1px
   style level1_box fill:transparent,stroke:#9ca3af,stroke-width:1px

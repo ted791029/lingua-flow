@@ -83,9 +83,9 @@ classDiagram
       +isReachable()* bool
     }
     class Microphone["«interface»<br>Microphone"] {
-      +hasPermission() bool
-      +requestPermission() bool
-      +isAvailable() bool
+      +hasPermission()* bool
+      +requestPermission()* bool
+      +isAvailable()* bool
     }
     class ShadowingScreen["«interface»<br>ShadowingScreen"] {
       +showShadowingSwitch(enabled: bool)

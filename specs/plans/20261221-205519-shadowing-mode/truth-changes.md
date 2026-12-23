@@ -181,13 +181,14 @@
 
 | 異動 | 對象 | 改動摘要 | 原因 |
 |---|---|---|---|
-| MOD | `domain/ood-linguaflow.puml` | 新增跟讀與跟讀句數的 23 個類別、介面與列舉（含語音辨識的 Strategy：`SpeechRecognizer`／`WebSpeechRecognizer`），既有的 `BilingualSubtitle`、`Playback`、`SubtitleScreen`、`DisplaySentence`、`StatisticsPeriod`、`PluginUi`、`Website`、`LinguaFlowService` 加上跟讀用的操作；按「下一句」由跳到下一句開頭改為從停下處接著播放、經過沒有對白的字幕不停下；重播、下一句、合併下一句、直接播放與拖動進度條開始播放時藏住跟讀的提示、按鈕與結果 | FR-001、FR-002、FR-003、FR-004、FR-006、FR-007、FR-009、FR-011、FR-012、FR-013、FR-014、FR-015、FR-016、FR-017、FR-018、FR-019、FR-020、FR-022、FR-023、FR-024、FR-025、FR-026、FR-027、FR-028、FR-029、FR-030、FR-031、FR-032、FR-036、FR-037、FR-038、AC-17 |
+| MOD | `domain/ood-linguaflow.puml` | 新增跟讀與跟讀句數的 23 個類別、介面與列舉（含語音辨識的 Adapter：`SpeechRecognizer`／`WebSpeechRecognizer`／`SpeechRecognition`，與麥克風的 Adapter：`Microphone`／`BrowserMicrophone`／`MediaDevices`），既有的 `BilingualSubtitle`、`Playback`、`SubtitleScreen`、`DisplaySentence`、`StatisticsPeriod`、`PluginUi`、`Website`、`LinguaFlowService` 加上跟讀用的操作；按「下一句」由跳到下一句開頭改為從停下處接著播放、經過沒有對白的字幕不停下；重播、下一句、合併下一句、直接播放與拖動進度條開始播放時藏住跟讀的提示、按鈕與結果 | FR-001、FR-002、FR-003、FR-004、FR-006、FR-007、FR-009、FR-011、FR-012、FR-013、FR-014、FR-015、FR-016、FR-017、FR-018、FR-019、FR-020、FR-022、FR-023、FR-024、FR-025、FR-026、FR-027、FR-028、FR-029、FR-030、FR-031、FR-032、FR-036、FR-037、FR-038、AC-17 |
 | MOD | `domain/ood-linguaflow.puml` | 移除 8 條沒有行為需要、或與契約和技術研究不一致的依賴線（`LinguaFlowService` 對 `Settings` 與 `VocabularyBook`、`Website` 對 `VocabularyBook`、`ShadowingHistory` 對 `ShadowingRecord`、`AnswerComparison` 對 `Word` 與 `ShadowingSentence`、`VocabularyMarker` 對 `JapaneseTokenizer`、`DisplaySentence` 對 `CaptionSegment`），`AnswerComparison.unrecognizedWords` 改成收各條原文、回傳位置 | 技術：主圖與契約、技術研究對齊 |
-| MOD | `domain/ood-linguaflow-architecture.json` | 新增模組 L0R 跟讀、L0C 跟讀句數、P6 語音辨識插件、A4 麥克風；L0S 加入 `ShadowingStatus`、L0P 加入 `TranslationStatus`、A1 加入 `ShadowingButton` | FR-001、FR-016、FR-019、FR-031 |
+| MOD | `domain/ood-linguaflow.puml` | `AiService`、`MachineTranslator`、`JapaneseTokenizer` 由 Strategy 改為 Adapter，新增被轉接的第三方類別 `AnthropicClient`、`Translator`、`Kuromoji` 與各一條線；`Dictionary` 由 Strategy 改為不套模式，只留介面；既有的類別、操作與線不變 | 技術：外部服務原本標成 Strategy，但換一家後使用者感覺不出不同，應為 Adapter |
+| MOD | `domain/ood-linguaflow-architecture.json` | 新增模組 L0R 跟讀、L0C 跟讀句數、P6 語音辨識插件、A4 麥克風；L0S 加入 `ShadowingStatus`、L0P 加入 `TranslationStatus`、A1 加入 `ShadowingButton`；5 個第三方類別各放進轉接它的模組 | FR-001、FR-016、FR-019、FR-031 |
 | ADD | `domain/模組/L0-核心概念/跟讀.mmd` | 整張模組圖，13 個類別 | FR-002、FR-003、FR-004、FR-006、FR-007、FR-009、FR-014、FR-015、FR-016、FR-017、FR-018、FR-019、FR-020、FR-022、FR-023、FR-024、FR-025、FR-026、FR-027、FR-028、FR-029、FR-038 |
 | ADD | `domain/模組/L0-核心概念/跟讀句數.mmd` | 整張模組圖，5 個類別 | FR-029、FR-030、FR-031、FR-032、FR-037 |
-| ADD | `domain/模組/L1-插件/語音辨識插件.mmd` | 整張模組圖，1 個類別 `WebSpeechRecognizer` | FR-019、FR-023 |
-| ADD | `domain/模組/L3-應用/麥克風.mmd` | 整張模組圖，1 個類別 `BrowserMicrophone` | FR-016、FR-017 |
+| ADD | `domain/模組/L1-插件/語音辨識插件.mmd` | 整張模組圖，2 個類別 `WebSpeechRecognizer`、`SpeechRecognition` | FR-019、FR-023 |
+| ADD | `domain/模組/L3-應用/麥克風.mmd` | 整張模組圖，2 個類別 `BrowserMicrophone`、`MediaDevices` | FR-016、FR-017 |
 | MOD | `domain/模組/L0-核心概念/設定與語言.mmd` | 新增介面 `ShadowingStatus` | FR-001 |
 | MOD | `domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd` | 新增列舉 `TranslationStatus`，`BilingualSubtitle`、`Playback`、`SubtitleScreen`、`DisplaySentence` 新增跟讀用的操作，加上對 `ShadowingStatus` 的依賴 | FR-003、FR-004、FR-007、FR-009、FR-012、FR-036 |
 | MOD | `domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd` | 移除 `VocabularyMarker` 對 `JapaneseTokenizer`、`DisplaySentence` 對 `CaptionSegment` 的依賴 | 技術：主圖與契約、技術研究對齊 |
@@ -199,5 +200,8 @@
 | MOD | `domain/模組/L3-應用/網站畫面.mmd` | 移除對 `VocabularyBook` 的依賴 | 技術：主圖與契約、技術研究對齊 |
 | MOD | `domain/模組/L3-應用/本機服務.mmd` | `LinguaFlowService` 新增 `saveShadowing` | FR-031 |
 | MOD | `domain/模組/L3-應用/本機服務.mmd` | 移除對 `Settings`、`VocabularyBook` 的依賴 | 技術：主圖與契約、技術研究對齊 |
-| MOD | `domain/模組/總覽.mmd` | 新增 4 個模組與它們之間的依賴 | FR-001、FR-031 |
-| MOD | `domain/模組/L0-核心概念/查詢解釋.mmd`、`domain/模組/L1-插件/AI 解釋插件.mmd`、`domain/模組/L1-插件/辭典插件.mmd` | 移除 20261218-234241-usage-feedback 的新增標色，內容不變 | 技術：發布時模組圖只標本 plan 新增的類別與成員 |
+| MOD | `domain/模組/L1-插件/AI 解釋插件.mmd` | 新增第三方類別 `AnthropicClient` 與 `ClaudeAiService` 對它的線；移除 20261218-234241-usage-feedback 的新增標色 | 技術：外部服務原本標成 Strategy，但換一家後使用者感覺不出不同，應為 Adapter |
+| MOD | `domain/模組/L1-插件/機器翻譯插件.mmd` | 新增第三方類別 `Translator` 與 `ChromeTranslator` 對它的線 | 技術：外部服務原本標成 Strategy，但換一家後使用者感覺不出不同，應為 Adapter |
+| MOD | `domain/模組/L1-插件/日文斷詞插件.mmd` | 新增第三方類別 `Kuromoji` 與 `KuromojiTokenizer` 對它的線 | 技術：外部服務原本標成 Strategy，但換一家後使用者感覺不出不同，應為 Adapter |
+| MOD | `domain/模組/總覽.mmd` | 新增 4 個模組與它們之間的依賴，加上語音辨識插件使用麥克風的虛線 | FR-001、FR-031 |
+| MOD | `domain/模組/L0-核心概念/查詢解釋.mmd`、`domain/模組/L1-插件/辭典插件.mmd` | 移除 20261218-234241-usage-feedback 的新增標色，內容不變 | 技術：發布時模組圖只標本 plan 新增的類別與成員 |

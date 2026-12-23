@@ -1,6 +1,6 @@
 # LinguaFlow 的 Ⓒ 前半察覺紀錄
 
-第 1 輪承接自 plan 20261125-220826-youtube-language-learning、第 2 輪承接自 plan 20261218-234241-usage-feedback，內容照原文，節裡的版號、快照、衝突圖與精煉紀錄指的是那個 plan 自己的檔案；這次的察覺是第 3 輪。
+第 1 輪承接自 plan 20261125-220826-youtube-language-learning、第 2 輪承接自 plan 20261218-234241-usage-feedback，內容照原文，節裡的版號、快照、衝突圖與精煉紀錄指的是那個 plan 自己的檔案；這次的察覺是第 3、4 輪。
 
 ## 第 1 輪
 
@@ -180,6 +180,89 @@
 | 使用條件的檢查：`Shadowing.unavailableReason`（Chain of Responsibility） | 「系統得先解析〈輸入參數〉的類型，每類對應的處理方式不同」：S132 是每個條件都要成立，不是依輸入的類型選一種處理；「擴充新的〈輸入參數〉類型」：設計需求 S180 沒有指名使用條件 |
 | 暫存與補送跟讀句數：`UnsentShadowing.add`、`resend`（Proxy） | 「希望能不修改〈RealSubject〉的既有程式碼」：S159 只寫無法連線時暫存與補送，沒有要求不能修改送出或保存的程式；「不必修改〈Subject〉介面的定義」：同樣沒有寫 |
 | 麥克風的權限：`Microphone.requestPermission`、`Shadowing.startRecording`（Proxy） | 「希望能不修改〈RealSubject〉的既有程式碼」：S144 只寫第一次按「開始錄音」時由瀏覽器要求權限，沒有要求不能修改麥克風的程式；「不必修改〈Subject〉介面的定義」：同樣沒有寫 |
+
+### 預設的候選
+
+| Q# | 候選 | 原文 | 狀態 | 預設 | 另一個答案會改什麼 | 回到哪一步 |
+|---|---|---|---|---|---|---|
+
+### 被擋住的候選
+
+| 候選 | 擋住的需求問題 | 哪個空格 |
+|---|---|---|
+
+## 第 4 輪
+
+- 看的是：v8
+- 候選來源：指定的幾處，使用者要求對主圖每個模式重新確認（2026-12-23；察覺判準同日更新 Rule 4、16，新增 Rule 20、21）：主圖上已套 C1–C5 的 `Dictionary`、`AiService`、`MachineTranslator`、`JapaneseTokenizer`、`SpeechRecognizer`，以及第 3 輪沒有衝突的 8 個候選。這一輪的衝突 6–9 取代 C2–C5 的 Strategy；C1 不成衝突，不再有模式。出處的研究紀錄寫成「plan 編號/R-#」
+- 產生：衝突圖 `ood-linguaflow-history/局部圖/v8-C前-第4輪-衝突6.puml`、`ood-linguaflow-history/局部圖/v8-C前-第4輪-衝突7.puml`、`ood-linguaflow-history/局部圖/v8-C前-第4輪-衝突8.puml`、`ood-linguaflow-history/局部圖/v8-C前-第4輪-衝突9.puml`、`ood-linguaflow-history/局部圖/v8-C前-第4輪-衝突10.puml`
+
+### 候選的分型
+
+| 候選 | 創建型 | 行為型 | 結構型 |
+|---|---|---|---|
+| 查辭典：`Dictionary.explain` | 沒有：辭典由外部在建立時給定，沒寫建立的時機，也沒寫只能有一份 | 有：辭典的來源之後要能抽換或增加（S21；設計需求 S86） | 有：辭典的內容來自第三方公布的檔案，格式和我們要的不同（S21；20261125-220826/R-05），接不接得起來要試過才知道 |
+| 請 AI 解釋：`AiService.explain` | 沒有：S20、S87 與 20261125-220826/R-07 都沒寫建立的時機或種類會變，也沒寫只能有一份 | 有：提供 AI 解釋的服務之後要能抽換（設計需求 S87） | 有：執行時呼叫第三方的 Claude API，它收的和回的跟查詢解釋要的不同（S20、S103；20261125-220826/R-07） |
+| 機器翻譯：`MachineTranslator.translate` | 有：翻譯器以「來源語言＋目標語言」為單位建立並重用，缺少使用者操作時不能建立（20261125-220826/R-10） | 有：機器翻譯的服務之後要能抽換（設計需求 S88） | 有：執行時呼叫第三方的 Chrome 內建 `Translator`，它的用法和字幕、查詢解釋要的不同（S10；20261125-220826/R-10） |
+| 日文斷詞：`JapaneseTokenizer.tokenize`、`JapaneseTokenizer.readingOf` | 沒有：斷詞工具由外部在建立時給定，沒寫建立的時機，也沒寫只能有一份 | 有：斷詞工具之後要能抽換（設計需求 S89） | 有：切詞與推讀音時呼叫第三方的 kuromoji，它給的和我們要的不同（S19、S40；20261125-220826/R-12、20261125-220826/R-21） |
+| 語音辨識的服務：`SpeechRecognizer.recognize`、`WebSpeechRecognizer` | 沒有：S148、S151、S180 都沒寫建立辨識服務的時機或種類，也沒寫只能有一份 | 有：辨識的服務之後要能抽換（設計需求 S180） | 有：辨識由外部的服務執行，它給的和跟讀要的接不起來：傳入的是辨識語言標籤與音軌，傳回的是一段一段的結果，也不會告知不支援的語言（S148、S151；20261221-205519/R-01、20261221-205519/R-02、20261221-205519/R-03） |
+| 相同寫法的判斷：`AnswerComparison.isSameWording` | 沒有：沒寫建立的時機或種類 | 有：縮寫、數字與金額、分寫與合寫、日文讀音各有判斷的做法（S149、S170） | 有：數字轉成文字寫法用第三方套件 `to-words`，它給的是一個數字的文字寫法，不是兩個寫法是否相同（20261221-205519/R-04） |
+| 跟讀的階段：`Shadowing` 的各個操作與 `availableActions` | 沒有：沒寫建立的時機或種類 | 有：播放中、因跟讀而停下、錄音中、顯示結果、暫停作用時，能做的操作與字幕的行為不同（S135、S139、S143、S145、S146、S152） | 沒有：沒有介面接不起來、管制或疊加 |
+| 自己核對的原因：`Shadowing.startRecording`、`recordingInterrupted` | 沒有：沒寫建立的時機或種類 | 有：要不要說明、能不能重試依原因而不同（S151） | 沒有：原因只是值；從瀏覽器取得這些原因屬於麥克風與語音辨識兩個候選 |
+| 跟讀作用中時其他類別的反應：`ShadowingStatus.isActive`、`BilingualSubtitle.refresh`、`ExplanationView.close` | 沒有：沒寫建立的時機或種類 | 有：開啟或停止作用後，字幕要藏住或恢復、已開啟的面板要關閉（S135、S141–S143） | 有：跟讀開啟時不得查詢解釋或加入單字庫，是使用前的管制（S141） |
+| 按鍵與操作的對應：`PluginUi.pressShadowingKey`、`shadowingButtons` | 沒有：沒寫建立的時機或種類 | 有：每個按鍵對應一個操作（S139、S145、S152） | 沒有：S139 是不讓按鍵觸發 YouTube 的功能，沒有要用到 YouTube 的能力 |
+| 使用條件的檢查：`Shadowing.unavailableReason` | 沒有：沒寫建立的時機或種類 | 有：逐項檢查條件，回報第一個不成立的（S132、Q1） | 有：條件同時成立時才能使用跟讀，是使用前的管制（S132） |
+| 暫存與補送跟讀句數：`UnsentShadowing.add`、`resend` | 沒有：沒寫建立的時機或種類 | 有：服務連得上時送出，連不上時先暫存（S159） | 有：送到服務前多了暫存與補送的控制（S159）；LinguaFlow 服務是自己的，不是第三方（S79） |
+| 麥克風的權限：`Microphone.requestPermission`、`Shadowing.startRecording` | 沒有：沒寫建立的時機或種類 | 沒有：只有由瀏覽器要求權限一種做法（S144） | 有：執行時用瀏覽器的麥克風，它給的和跟讀要的接不起來（S144、S151；20261221-205519/R-01） |
+
+### 察覺表
+
+| 衝突 | Force（照句型，〈〉為目前情境） | 定位 | 分類 | 出處 |
+|---|---|---|---|---|
+| 6 | 由於〈Claude API 的 Java SDK〉是第三方的依賴，不允許〈查詢解釋 ExplanationQuery〉修改其原始碼，使得〈Claude API 的 Java SDK〉不相容、無法實作〈AI 解釋服務 AiService〉介面 | 橫跨〈查詢解釋 ExplanationQuery〉、〈AI 解釋服務 AiService〉與第三方 SDK 的介面之間（`AiService.explain`）→ 結構型 | 相容性 | S20、S103；20261125-220826/R-07（SDK 收一則 Messages 請求：模型、effort、max_tokens、系統提示與使用者訊息，回一則帶 stop_reason 與文字內容的訊息；我們要給選取的內容、原句、上下文與語言，拿回一份以母語寫的 AiExplanation 或失敗） |
+| 6 | 希望重複利用〈Claude API 的 Java SDK〉（某另一介面）的〈依訊息產生說明文字〉，來實現〈查詢解釋 ExplanationQuery〉的意圖 | 同上 | 重複利用性 | S20（只有使用者要求時才請 AI 依原句以母語解釋）；S87（提供 AI 解釋的服務、AI 供應商） |
+| 6 | 不能修改〈AI 解釋服務 AiService〉介面 | 同上 | 透明度 | 設計需求 S87（抽換時不能修改查詢解釋與其他業務規則；介面一改，呼叫它的查詢解釋就要跟著改） |
+| 7 | 由於〈Chrome 內建的 Translator〉是第三方的依賴，不允許〈字幕 BilingualSubtitle、查詢解釋 ExplanationQuery〉修改其原始碼，使得〈Chrome 內建的 Translator〉不相容、無法實作〈機器翻譯服務 MachineTranslator〉介面 | 橫跨〈字幕、查詢解釋〉、〈機器翻譯服務 MachineTranslator〉與 Chrome 內建翻譯的介面之間（`MachineTranslator.translate`、`MachineTranslator.canTranslate`）→ 結構型 | 相容性 | S1、S10、S21；20261125-220826/R-10（Translator 要先查 availability()，再替每一組「來源語言＋目標語言」建立一個翻譯器，需要下載時還要等使用者操作；我們要一次給文字、來源語言與目標語言就拿到譯文，並直接回答能不能翻成母語） |
+| 7 | 希望重複利用〈Chrome 內建的 Translator〉（某另一介面）的〈翻譯文字〉，來實現〈字幕 BilingualSubtitle、查詢解釋 ExplanationQuery〉的意圖 | 同上 | 重複利用性 | S5（同時顯示原文與母語翻譯）、S21（先顯示選取內容的母語機器翻譯）；S88（機器翻譯的服務） |
+| 7 | 不能修改〈機器翻譯服務 MachineTranslator〉介面 | 同上 | 透明度 | 設計需求 S88（抽換時不能修改字幕、查詢解釋與其他業務規則；介面一改，呼叫它的字幕與查詢解釋就要跟著改） |
+| 8 | 由於〈斷詞工具 kuromoji〉是第三方的依賴，不允許〈字幕句 SubtitleSentence〉修改其原始碼，使得〈斷詞工具 kuromoji〉不相容、無法實作〈日文斷詞 JapaneseTokenizer〉介面 | 橫跨多個介面之間（`JapaneseTokenizer` 的 `tokenize`、`readingOf` 與 kuromoji 自己的介面）→ 結構型 | 相容性 | S19、S40；20261125-220826/R-12（kuromoji 給 行き／まし／た 三個詞素並附詞性；我們要「行きました」一個有完整意思的詞）、20261125-220826/R-21（kuromoji 給每個詞的片假名讀音；我們要整段文字的平假名讀音） |
+| 8 | 希望重複利用〈斷詞工具 kuromoji〉（某另一介面）的〈斷詞與讀音〉，來實現〈字幕句 SubtitleSentence〉的意圖 | 同上 | 重複利用性 | S19（以有完整意思的詞為點選單位）、S40（依字面推得讀音）；設計需求 S89（日文由斷詞工具切詞） |
+| 8 | 不能修改〈日文斷詞 JapaneseTokenizer〉介面 | 同上 | 透明度 | 設計需求 S89（抽換時不能修改點選單位、標色比對、讀音與其他業務規則） |
+| 9 | 由於〈瀏覽器的語音辨識〉是第三方的依賴，不允許〈跟讀 Shadowing〉修改其原始碼，使得〈瀏覽器的語音辨識〉不相容、無法實作〈語音辨識服務 SpeechRecognizer〉介面 | 橫跨〈語音辨識服務 SpeechRecognizer〉與〈瀏覽器的語音辨識〉兩個介面之間（`WebSpeechRecognizer` 的 `recognize`、`isSupported`、`isReachable`）→ 結構型 | 相容性 | S148、S151；20261221-205519/R-01、20261221-205519/R-02、20261221-205519/R-03（對方給：以辨識語言標籤與麥克風音軌開始辨識，傳回分段的已確定與未確定結果，連不上時傳回錯誤代碼，不支援的語言不會報錯；我們要：交給它當前學習語言就得到聽到的內容，並知道支不支援這個語言、連不連得上） |
+| 9 | 希望重複利用〈瀏覽器的語音辨識〉（某另一介面）的〈把聲音辨識成文字〉，來實現〈跟讀 Shadowing〉的意圖 | 同上 | 重複利用性 | S148（必須以當前學習語言辨識，並顯示它聽到的內容）、S151（連不上辨識服務時改成自己核對：辨識由外部的服務提供） |
+| 9 | 不能修改〈語音辨識服務 SpeechRecognizer〉介面 | 同上 | 透明度 | 設計需求 S180（抽換時不能修改跟讀流程、比對、跟讀句數與其他業務規則；跟讀流程用的就是這個介面） |
+| 10 | 由於〈瀏覽器的麥克風〉是第三方的依賴，不允許〈跟讀 Shadowing〉修改其原始碼，使得〈瀏覽器的麥克風〉不相容、無法實作〈麥克風 Microphone〉介面 | 橫跨〈麥克風 Microphone〉與〈瀏覽器的麥克風〉兩個介面之間（`BrowserMicrophone` 的 `requestPermission`、`isAvailable`）→ 結構型 | 相容性 | S144、S151；20261221-205519/R-01（對方給：呼叫 `getUserMedia({ audio: true })` 時要求權限，允許時給音軌，不允許時丟出 `NotAllowedError`，沒有麥克風或無法使用時丟出 `NotFoundError`、`NotReadableError`；我們要：是否允許、有沒有麥克風兩個是或否的答案） |
+| 10 | 希望重複利用〈瀏覽器的麥克風〉（某另一介面）的〈要求麥克風權限〉，來實現〈跟讀 Shadowing〉的意圖 | 同上 | 重複利用性 | S144（必須由瀏覽器要求麥克風權限，允許後直接開始錄音） |
+
+### 衝突表
+
+| 衝突 | 衝突點 | Problem | 解方（模式） |
+|---|---|---|---|
+| 6 AI 解釋服務 | `AiService`（結構） | 已由 Ⓑ 的 R4 化解 | Adapter（Ⓑ 已有目標與 Adapter，主圖還沒有 Adaptee） |
+| 7 機器翻譯服務 | `MachineTranslator`（結構） | 已由 Ⓑ 的 R4 化解 | Adapter（Ⓑ 已有目標與 Adapter，主圖還沒有 Adaptee） |
+| 8 日文斷詞工具 | `JapaneseTokenizer`（結構） | 已由 Ⓑ 的 R4 化解：`SubtitleSentence` 只認得 `JapaneseTokenizer`，轉換寫在 `KuromojiTokenizer`；主圖把 `KuromojiTokenizer` 當成外部工具本身，還沒有畫出被轉接的第三方工具 | Adapter（Ⓑ 已是這個結構，只少被轉接的第三方工具） |
+| 9 語音辨識服務 | `SpeechRecognizer`、`WebSpeechRecognizer`（結構） | 已由 Ⓑ 的 R40 化解：`Shadowing` 只認得 `SpeechRecognizer`，瀏覽器的語音辨識和它不合之處由 `WebSpeechRecognizer` 承接；主圖上還沒有畫出被轉接的瀏覽器語音辨識 | Adapter（Ⓑ 已有目標介面與轉接的類別） |
+| 10 麥克風的權限 | `Microphone`、`BrowserMicrophone`（結構） | 已由 Ⓑ 的 R40 化解 | Adapter（Ⓑ 已有目標與 Adapter，主圖還沒有 Adaptee） |
+
+### 沒有衝突的候選
+
+| 候選 | 句型的哪個空格填不出來 |
+|---|---|
+| 查辭典：`Dictionary.explain`（Strategy、Chain of Responsibility、Adapter） | Strategy「在〈查辭典〉中可抽換多種行為之一」「擴充新的〈行為〉時，不必修改既有的〈Context〉」：S86 換的是辭典的來源，換過去使用者做的事一樣，看到的仍是 S20 的母語辭典解釋，是同一種行為；S21 的英文與日文是依字幕語言查對應的那一套，不是互相抽換。Chain of Responsibility「且未來會持續擴充新的〈輸入參數〉類型及對應處理方式」：設計需求 S86 只指名辭典的來源，沒有指名字幕語言，只剩擴充性一個 Force。Adapter「使得〈Adaptee〉不相容、無法實作〈目標〉介面」：20261125-220826/R-05 寫查詢時只讀本機資料庫，S20 的查詢執行時沒有用到第三方。Ⓑ 的 R4 讓 `ExplanationQuery` 只依賴 `Dictionary` 介面，這個結構不是任何一張卡的 Form |
+| 請 AI 解釋：`AiService.explain`（Strategy） | 「在〈操作〉中可抽換多種行為之一，好比〈行為1〉, 〈行為2〉…（不同種行為）」「擴充新的〈行為〉時，不必修改既有的〈Context〉」：S87 寫的是換成另一家 AI 供應商，使用者一樣是要求後拿到一份依原句以母語寫的解釋（S20），感覺不出是哪一家，只是背後改由別人來提供，是同一種行為 |
+| 請 AI 解釋：`AiService.explain`（Proxy） | 「希望能不修改〈RealSubject〉的既有程式碼」「不必修改〈Subject〉介面的定義，也能輕鬆添加存取控制」：S23 只寫超過 15 秒沒有結果時當作失敗，S87 要求的是抽換服務，都沒有寫要在不改既有程式與介面的情況下添加控制 |
+| 機器翻譯：`MachineTranslator.translate`（Strategy） | 「在〈操作〉中可抽換多種行為之一，好比〈行為1〉, 〈行為2〉…（不同種行為）」「擴充新的〈行為〉時，不必修改既有的〈Context〉」：S88 只寫機器翻譯的服務要能抽換，換過去之後使用者看到的一樣是母語翻譯（S5、S21），只是背後改由別人來提供，是同一種行為 |
+| 機器翻譯：`MachineTranslator.translate`（Factory Method） | 「由於〈產品〉在使用上的一些限制，迫使你必須在 (1) 適當的時機才能創建它」「在擴充〈產品〉的種類時，不必修改〈Context〉」：S5、S9、S10 沒有寫翻譯器的建立有什麼限制，要有使用者操作才能建立這件事只寫在 20261125-220826/R-10，技術研究不能用來證明這一句；設計需求 S88 指名的是抽換翻譯服務，沒有指名擴充翻譯器的種類 |
+| 日文斷詞：`JapaneseTokenizer.tokenize`、`JapaneseTokenizer.readingOf`（Strategy） | 「在〈日文斷詞〉中可抽換多種行為之一」「擴充新的〈行為〉時，不必修改既有的〈Context〉」：設計需求 S89 要求換工具時點選單位與讀音的規則都不變，使用者感覺不出差別，是同一種行為由別人提供；S89 也只寫抽換，沒有寫增加 |
+| 語音辨識的服務：`SpeechRecognizer.recognize`（Strategy） | 「在〈辨識〉中可抽換多種行為之一，好比〈行為1〉,〈行為2〉…（不同種行為）」：S180 的抽換是換成另一套辨識服務，換過去後使用者仍是念一句、看到聽到的內容與沒辨識到的字（S148），感覺不出不同，是同一種行為；「擴充新的〈行為〉時，不必修改既有的〈Context〉」：同一個標準，S180 多的是另一個提供者，不是新的行為 |
+| 相同寫法的判斷：`AnswerComparison.isSameWording`（Strategy、Adapter） | Strategy「在〈判斷相同寫法〉中可抽換多種行為之一」：S149 的各種寫法都要視為相同，是全部都要檢查，不是從中選一種；「擴充新的〈寫法〉時，不必修改既有的〈AnswerComparison〉」：設計需求 S180 沒有指名寫法，起點快照也沒有比對的舊做法。Adapter「希望重複利用〈to-words〉的〈把數字轉成文字〉，來實現〈比對〉的意圖」：S149 只寫數字的文字與數字寫法視為相同，沒有寫要用外部的東西，20261221-205519/R-04 不能證明這一句；「不能修改〈目標〉介面」：原文沒有寫；只剩相容性一個 Force |
+| 跟讀的階段：`Shadowing` 的各個操作與 `availableActions`（State） | 「擴充新的〈狀態〉時，不必修改既有的〈跟讀 Shadowing〉」：設計需求 S180 沒有指名跟讀的階段，起點快照沒有跟讀的舊做法，增量擴充的第 1 項不成立；只剩狀態型一個 Force（S139、S143、S145） |
+| 自己核對的原因：`Shadowing.startRecording`、`recordingInterrupted`（Strategy） | 「且未來會持續擴充新的行為」「擴充新的〈行為〉時，不必修改既有的〈Context〉」：S151 只列出五種原因，設計需求 S180 沒有指名自己核對的原因，起點快照也沒有舊做法 |
+| 跟讀作用中時其他類別的反應：`ShadowingStatus.isActive`、`BilingualSubtitle.refresh`、`ExplanationView.close`（Observer、Proxy） | Observer「擴充新的〈觀察者〉or〈響應式行為〉時，不必修改既有的〈跟讀 Shadowing〉」：設計需求 S180 沒有指名要增加反應，起點快照也沒有舊做法；只剩響應式一個 Force（S135 藏住字幕、S141 關閉已開啟的面板、S142 恢復字幕）。Proxy「希望能不修改〈解釋檢視、單字庫〉的既有程式碼」「不必修改〈Subject〉介面的定義」：S141 只寫跟讀開啟時不得查詢與加入，沒有寫不能改；只剩存取控制一個 Force |
+| 按鍵與操作的對應：`PluginUi.pressShadowingKey`、`shadowingButtons`（Command） | 「我們希望能動態設定操作 1 & 2 的行為」：S139、S145、S152 寫明每個按鍵固定的操作，沒有要能設定；「當擴充新的〈Receiver〉」：設計需求 S180 沒有指名按鍵 |
+| 使用條件的檢查：`Shadowing.unavailableReason`（Chain of Responsibility、Proxy） | Chain of Responsibility「系統得先解析〈輸入參數〉的類型，每類對應的處理方式不同」：S132 是每個條件都要成立，不是依輸入的類型選一種處理；「擴充新的〈輸入參數〉類型」：設計需求 S180 沒有指名使用條件。Proxy「希望能不修改〈跟讀 Shadowing〉的既有程式碼」「不必修改〈Subject〉介面的定義」：S132 只寫條件，沒有寫不能改；只剩存取控制一個 Force |
+| 暫存與補送跟讀句數：`UnsentShadowing.add`、`resend`（State、Proxy） | State「會引起多道行為上的變化」：S159 只有送出一道行為受連不連得上影響；「擴充新的〈狀態〉時，不必修改既有的〈Context〉」：設計需求 S180 沒有指名。Proxy「希望能不修改〈LinguaFlow 服務〉的既有程式碼」「不必修改〈Subject〉介面的定義」：S159 只寫暫存與補送，沒有寫不能改；只剩存取控制一個 Force |
+| 衝突 10 的 麥克風的權限（Adapter） | 「不能修改〈麥克風 Microphone〉介面」：設計需求 S180 只指名辨識服務會抽換，沒有寫麥克風；S144 也沒有寫。另外兩句已成立，不影響衝突 10 |
 
 ### 預設的候選
 

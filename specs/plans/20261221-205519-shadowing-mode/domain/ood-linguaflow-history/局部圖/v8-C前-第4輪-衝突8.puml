@@ -1,0 +1,46 @@
+@startuml v8-C前-第4輪-衝突8
+!pragma layout smetana
+' 衝突圖：Ⓒ 前半第 4 輪的衝突 8，畫在主圖 v8 上。主圖：ood-linguaflow.puml；察覺紀錄：ood-linguaflow-forces.md 第 4 輪
+' 只畫這個衝突：衝突點所在的類別只列衝突的操作；衝突在結構上時畫出整個類別
+' Force 依模式關鍵句分組，同一組同色、放在衝突點的同一側；暖色＝尚未化解（同一輪內不同組不重複），綠色＝已化解
+allowmixing
+hide empty members
+hide circle
+hide <<force>> stereotype
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 70
+skinparam rectangle<<force>> {
+  BorderColor transparent
+  BackgroundColor transparent
+}
+skinparam class {
+  BackgroundColor #E8EAF6
+  BorderColor #1A237E
+  BorderThickness 2
+}
+title 衝突 8 日文斷詞工具（Ⓒ 前半第 4 輪）→ Adapter（已化解）
+
+legend top left
+  <color:#2E7D32>■</color> Adapter：相容性＋重複利用性＋透明度（已化解）
+endlegend
+
+interface JapaneseTokenizer <<interface>> <<C4 Strategy>> #EAF5EA {
+  {abstract} +tokenize(text: string): Word[*]
+  {abstract} +readingOf(text: string): string
+}
+
+
+rectangle "<color:#2E7D32><b>Adapter｜相容性</b>\n<color:#2E7D32>由於〈斷詞工具 kuromoji〉是第三方的依賴，\n<color:#2E7D32>不允許〈字幕句 SubtitleSentence〉修改其原始碼，\n<color:#2E7D32>使得〈斷詞工具 kuromoji〉不相容、\n<color:#2E7D32>無法實作〈日文斷詞 JapaneseTokenizer〉介面\n<color:gray><size:10>出處：S19、S40；20261125-220826/R-12（kuromoji\n<color:gray><size:10>給 行き／まし／た 三個詞素並附詞性；我們要「行きました」一個有完整意思的詞）、\n<color:gray><size:10>20261125-220826/R-21（kuromoji 給每個詞的片假名讀音；\n<color:gray><size:10>我們要整段文字的平假名讀音）" <<force>> as F8a
+F8a -[#2E7D32,thickness=4]down-> JapaneseTokenizer
+rectangle "<color:#2E7D32><b>Adapter｜重複利用性</b>\n<color:#2E7D32>希望重複利用〈斷詞工具 kuromoji〉（某另一介面）的〈斷詞與讀音〉，\n<color:#2E7D32>來實現〈字幕句 SubtitleSentence〉的意圖\n<color:gray><size:10>出處：S19（以有完整意思的詞為點選單位）、S40（依字面推得讀音）；設計需求\n<color:gray><size:10>S89（日文由斷詞工具切詞）" <<force>> as F8b
+F8b -[#2E7D32,thickness=4]down-> JapaneseTokenizer
+F8a -[hidden]right- F8b
+rectangle "<color:#2E7D32><b>Adapter｜透明度</b>\n<color:#2E7D32>不能修改〈日文斷詞 JapaneseTokenizer〉介面\n<color:gray><size:10>出處：設計需求 S89（抽換時不能修改點選單位、標色比對、讀音與其他業務規則）" <<force>> as F8c
+F8c -[#2E7D32,thickness=4]down-> JapaneseTokenizer
+F8b -[hidden]right- F8c
+
+note "<b>Problem（衝突 8）</b>\n已由 Ⓑ 的 R4 化解：SubtitleSentence\n只認得 JapaneseTokenizer，轉換寫在 KuromojiTokenizer；\n主圖把 KuromojiTokenizer 當成外部工具本身，\n還沒有畫出被轉接的第三方工具" as P8 #FFF9C4
+P8 .. JapaneseTokenizer
+@enduml

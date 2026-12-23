@@ -8,8 +8,17 @@ classDiagram
       +isSupported(language: Language) bool
       +isReachable() bool
     }
+    class SpeechRecognition {
+      +start(audioTrack: MediaStreamTrack)
+      +stop()
+    }
   }
   class SpeechRecognizer["«interface»<br>SpeechRecognizer"]
+  class MediaDevices
   SpeechRecognizer <|.. WebSpeechRecognizer
+  WebSpeechRecognizer --> "1" SpeechRecognition
+  MediaDevices <.. WebSpeechRecognizer : 取得收音的音軌（Ⓓ：附註裡的依賴）
   style WebSpeechRecognizer fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SpeechRecognition fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style SpeechRecognizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MediaDevices fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

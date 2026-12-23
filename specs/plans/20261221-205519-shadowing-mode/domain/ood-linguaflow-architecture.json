@@ -153,27 +153,30 @@
    "id": "P2",
    "title": "Level 1 AI 解釋插件（C-DREQ-01-2：可抽換）",
    "name": "AI 解釋插件",
-   "desc": "Claude",
+   "desc": "Claude：轉接成 AiService 的類別與官方 SDK",
    "classes": [
-    "ClaudeAiService"
+    "ClaudeAiService",
+    "AnthropicClient"
    ]
   },
   {
    "id": "P3",
    "title": "Level 1 機器翻譯插件（C-DREQ-01-3：可抽換）",
    "name": "機器翻譯插件",
-   "desc": "Chrome Translator",
+   "desc": "Chrome 內建翻譯：轉接成 MachineTranslator 的類別與第三方",
    "classes": [
-    "ChromeTranslator"
+    "ChromeTranslator",
+    "Translator"
    ]
   },
   {
    "id": "P4",
    "title": "Level 1 日文斷詞插件（C-DREQ-01-4：可抽換）",
    "name": "日文斷詞插件",
-   "desc": "kuromoji",
+   "desc": "kuromoji：轉接成 JapaneseTokenizer 的類別與第三方",
    "classes": [
-    "KuromojiTokenizer"
+    "KuromojiTokenizer",
+    "Kuromoji"
    ]
   },
   {
@@ -189,9 +192,10 @@
    "id": "P6",
    "title": "Level 1 語音辨識插件（C-DREQ-01-8：可抽換）",
    "name": "語音辨識插件",
-   "desc": "瀏覽器的語音辨識",
+   "desc": "瀏覽器的語音辨識：轉接成 SpeechRecognizer 的類別與第三方",
    "classes": [
-    "WebSpeechRecognizer"
+    "WebSpeechRecognizer",
+    "SpeechRecognition"
    ]
   },
   {
@@ -226,9 +230,10 @@
    "id": "A4",
    "title": "Level 3 麥克風（C-DOM-01：邊界類別不留在 Level 0）",
    "name": "麥克風",
-   "desc": "瀏覽器的麥克風權限與裝置",
+   "desc": "瀏覽器的麥克風權限與裝置：轉接成 Microphone 的類別與第三方",
    "classes": [
-    "BrowserMicrophone"
+    "BrowserMicrophone",
+    "MediaDevices"
    ]
   }
  ],
@@ -244,7 +249,6 @@
   "L0S_P3": "P3",
   "L0S_P4": "P4",
   "L0S_A2": "A2",
-  "L0S_A3": "A3",
   "L0Q_L0Q": "L0Q",
   "L0Q_L0P": "L0Q",
   "L0Q_L0E": "L0E",
@@ -256,7 +260,6 @@
   "L0V_L0P": "L0P",
   "L0V_A1": "A1",
   "L0V_A2": "A2",
-  "L0V_A3": "A3",
   "L0T_L0T": "L0T",
   "L0T_L0P": "L0P",
   "L0T_L0C": "L0C",
@@ -281,9 +284,17 @@
   "L0C_L0C": "L0C",
   "L0C_A2": "A2",
   "L0C_A3": "A3",
-  "A1_A1": "A1"
+  "P2_P2": "P2",
+  "P3_P3": "P3",
+  "P4_P4": "P4",
+  "P6_P6": "P6",
+  "P6_A4": "P6",
+  "A1_A1": "A1",
+  "A4_A4": "A4"
  },
- "extra_relations": [],
+ "extra_relations": [
+  "MediaDevices <.[#gray]. WebSpeechRecognizer : 取得收音的音軌 [Ⓓ]"
+ ],
  "overview": {
   "lines": [
    "actor Client",
@@ -320,6 +331,7 @@
    "L0P <|.. A3 : ServiceStatus",
    "L0C <|.. A3 : ShadowingStore",
    "L0R <|.. A4 : Microphone",
+   "A4 <.[#gray]. P6 : 取得收音的音軌",
    "L0S <.[#green]. Client",
    "L0Q <.[#green]. Client",
    "L0V <.[#green]. Client",

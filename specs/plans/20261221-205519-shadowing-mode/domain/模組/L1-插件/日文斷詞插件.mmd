@@ -6,8 +6,13 @@ classDiagram
       +tokenize(text: string) Word[]
       +readingOf(text: string) string
     }
+    class Kuromoji {
+      +tokenize(text: string) Token[]
+    }
   }
   class JapaneseTokenizer["«interface»<br>JapaneseTokenizer"]
   JapaneseTokenizer <|.. KuromojiTokenizer
+  KuromojiTokenizer --> "1" Kuromoji
   style KuromojiTokenizer fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Kuromoji fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827

@@ -5,7 +5,7 @@
 - 驗收：../features/acceptance/
 - 主圖：ood-linguaflow.puml
 - OOA：ooa-linguaflow.md
-- 狀態：結束，最終版 v8
+- 狀態：結束，最終版 v10
 
 ## 直接修
 
@@ -22,12 +22,16 @@
 | R68 | 驗收 | `AnswerComparison` 收 `ShadowingSentence`、回傳 `Word`，但比對在背景服務執行，內容腳本以訊息收送，只能傳文字與位置（技術項） | `unrecognizedWords` 改成收各條原文、聽到的內容與語言，回傳沒辨識到的位置，由 `Shadowing.showAnswer` 換成本句的單字；移除對 `Word`、`ShadowingSentence` 的線。重新走過對答案的驗收，標示的結果不變 | research.md 的 R-04；S148、S149、S154 |
 | R69 | 驗收 | `VocabularyMarker` 對 `JapaneseTokenizer` 的線找不到需要它的行為：S19 的切詞由 `SubtitleSentence` 負責，標色只比對已切好的詞（技術項） | 移除這條線、建立時給定斷詞工具的附註與 C4 Context 標記；`SubtitleSentence`、`VocabularyBook`、`AnswerComparison` 對 `JapaneseTokenizer` 的線不變，抽換斷詞工具時標色仍不用改 | S19、S36、S89 |
 | R70 | 驗收 | `DisplaySentence` 對 `CaptionSegment` 的線找不到需要它的行為：依所在字幕段推算的時間由 `SubtitleTrack` 接起各段後算出，顯示句建立時已有開始與結束時間（技術項） | 移除 [S94-L3]；`SubtitleTrack` 對 `CaptionSegment` 的線與 `DisplaySentence` 對 `WordTiming` 的線不變 | S94；20261218-234241/FR-026 |
+| R71 | 驗收 | 使用者要求對主圖每個模式重新確認（2026-12-23）：`Dictionary` 標成 C1 Strategy，但換一套辭典來源後使用者感覺不出不同，不是不同種行為；查詢時只讀已匯入的內容，沒有用到第三方，也不是 Adapter（技術項） | 拿掉 `Dictionary`、`EcdictDictionary`、`WiktionaryDictionary`、`ExplanationQuery` 的 C1 角色、顏色與線、附註上的 C1，保留 R4 的介面讓來源能抽換；附註寫明只讀已匯入的內容。C1 沒有模式可以承接，不屬於套用 Form，先單獨修並存成 v9。類別、操作與線都沒有改 | 察覺判準 Rule 20、21；S20、S21、S86；20261125-220826/R-05；察覺紀錄第 4 輪 |
+| R72 | 驗收 | `AiService`、`MachineTranslator`、`JapaneseTokenizer`、`SpeechRecognizer` 標成 C2–C5 Strategy，但換供應商後使用者感覺不出不同；執行時會用到第三方，而且它給的和我們要的不合（技術項） | 改成 Adapter，衝突編號接續為 C6–C9：目標、Adapter、Client 換標籤，新增第三方類別 `AnthropicClient`、`Translator`、`Kuromoji`、`SpeechRecognition` 與四條 Adapter 指向它們的線，Adapter 的附註改寫成委派；線上保留 C2–C5 供追溯。詳見對照表第 3 輪，存成 v10 | 察覺判準 Rule 20、21；S87–S89、S180；20261125-220826/R-07、R-10、R-12、R-21；20261221-205519/R-01、R-03；察覺紀錄第 4 輪 |
+| R73 | 驗收 | `Microphone`、`BrowserMicrophone` 沒有標出模式：瀏覽器給的是音軌或錯誤，跟讀要的是有沒有允許、有沒有麥克風（技術項） | 新標 C10 Adapter，`BrowserMicrophone` 補列介面已有的三個操作與委派的附註，新增第三方類別 `MediaDevices` 與一條線；`Shadowing ..> Microphone` 維持原樣。詳見對照表第 3 輪，存成 v10 | 察覺判準 Rule 21；S144、S151；20261221-205519/R-01；察覺紀錄第 4 輪 |
 
 ## 沒修好的問題
 
 | 問題 | 在哪裡 | 試過什麼 |
 |---|---|---|
 | spec 的 NFR-005（對答案後原文與翻譯先顯示，標示與聽到的內容逾時就視為這一句連不上辨識服務）沒有收進 需求.md，主圖沒有承接逾時的規則 | `Shadowing.showAnswer`、自己核對原因 `RECOGNIZER_UNREACHABLE` | 沒有補，需求.md 不在這次可以修改的範圍；要承接時先補需求句，再由 Ⓑ 加上逾時的操作 |
+| 查詢日文辭典時由斷詞工具取得原形（20261125-220826/R-06），主圖沒有畫 `ExplanationQuery` 對 `JapaneseTokenizer` 的線與取得原形的操作 | `ExplanationQuery.lookUp`、`JapaneseTokenizer` | 沒有補：這次限定只改模式標籤與第三方類別，既有的操作與線不變；要補時由 Ⓑ 加上操作與線，`ExplanationQuery` 再補標 C8 的 Client |
 
 ## 預設表
 

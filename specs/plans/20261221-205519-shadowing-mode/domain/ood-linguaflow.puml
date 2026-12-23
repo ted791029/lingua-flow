@@ -73,8 +73,11 @@ skinparam classAttributeIconSize 0
 ' R69 單一職責：切詞由 SubtitleSentence 負責，移除 VocabularyMarker 對 JapaneseTokenizer 的線與 C4 Context 標記
 ' R70 封裝：依字幕段推算時間由 SubtitleTrack 負責，移除 DisplaySentence 對 CaptionSegment 的線
 ' R64 承接需求：按「下一句」或直接播放時從停下處接著播放，經過沒有對白的字幕不停下（AC-02、S138、S162）
-' [C#] 是 Ⓒ 後半套模式的改動，C# 的編號就是衝突編號
-' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：Context 黃、抽象角色藍、具體角色綠
+' R71 封裝：剛好的設計，辭典查詢時只讀已匯入自己這邊的資料，使用者也感覺不出換了來源，不套模式；拿掉 Dictionary 與兩個辭典原本的 C1 標籤，保留 R4 的介面（S86）
+' R72 套用模式：AI 解釋、機器翻譯、日文斷詞、語音辨識原本標的策略模式不成立，改成 Adapter（C6–C9），補上被轉接的第三方
+' R73 套用模式：麥克風補標 Adapter（C10），補上被轉接的瀏覽器麥克風
+' [C#] 是 Ⓒ 後半套模式的改動，C# 的編號就是衝突編號；關係線上的 C2–C5 是同一個地方之前的編號，只供追溯，現在的模式依序是 C6–C9；C1 已移除（R71）
+' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：抽象角色（目標）藍、具體角色（Adapter）綠、第三方依賴（Adaptee）灰，Client 沒有顏色
 
 class Website {
   +showEntries(entries: VocabularyEntry[*], total: int, page: int)
@@ -197,45 +200,55 @@ class Language {
   +charsPerLine(): int
 }
 
-interface MachineTranslator <<interface>> <<C3 Strategy>> #CCFFFF {
+interface MachineTranslator <<interface>> <<C7 目標>> #CCFFFF {
   {abstract} +translate(text: string, source: Language, target: Language): string
   {abstract} +canTranslate(source: Language, target: Language): bool
 }
-class ChromeTranslator <<C3 ConcreteStrategy>> #CCFFCC {
+class ChromeTranslator <<C7 Adapter>> #CCFFCC {
   +translate(text: string, source: Language, target: Language): string
   +canTranslate(source: Language, target: Language): bool
 }
-interface JapaneseTokenizer <<interface>> <<C4 Strategy>> #CCFFFF {
+class Translator <<C7 Adaptee>> #E6E6E6 {
+  +translate(text: string): string
+  {static} +availability(sourceLanguage: string, targetLanguage: string): string
+}
+interface JapaneseTokenizer <<interface>> <<C8 目標>> #CCFFFF {
   {abstract} +tokenize(text: string): Word[*]
   {abstract} +readingOf(text: string): string
 }
-class KuromojiTokenizer <<C4 ConcreteStrategy>> #CCFFCC {
+class KuromojiTokenizer <<C8 Adapter>> #CCFFCC {
   +tokenize(text: string): Word[*]
   +readingOf(text: string): string
 }
-interface Dictionary <<interface>> <<C1 Strategy>> #CCFFFF {
+class Kuromoji <<C8 Adaptee>> #E6E6E6 {
+  +tokenize(text: string): Token[*]
+}
+interface Dictionary {
   {abstract} +explain(text: string, language: Language): DictionaryExplanation
   {abstract} +isAvailable(subtitleLanguage: Language, nativeLanguage: Language): bool
   {abstract} +import()
   {abstract} +isImported(): bool
 }
-class EcdictDictionary <<C1 ConcreteStrategy>> #CCFFCC {
+class EcdictDictionary {
   +explain(text: string, language: Language): DictionaryExplanation
   +isAvailable(subtitleLanguage: Language, nativeLanguage: Language): bool
   +import()
   +isImported(): bool
 }
-class WiktionaryDictionary <<C1 ConcreteStrategy>> #CCFFCC {
+class WiktionaryDictionary {
   +explain(text: string, language: Language): DictionaryExplanation
   +isAvailable(subtitleLanguage: Language, nativeLanguage: Language): bool
   +import()
   +isImported(): bool
 }
-interface AiService <<interface>> <<C2 Strategy>> #CCFFFF {
+interface AiService <<interface>> <<C6 目標>> #CCFFFF {
   {abstract} +explain(text: string, sentence: string, context: ExplanationContext, language: Language): AiExplanation
 }
-class ClaudeAiService <<C2 ConcreteStrategy>> #CCFFCC {
+class ClaudeAiService <<C6 Adapter>> #CCFFCC {
   +explain(text: string, sentence: string, context: ExplanationContext, language: Language): AiExplanation
+}
+class AnthropicClient <<C6 Adaptee>> #E6E6E6 {
+  +messages(): MessageService
 }
 
 class ExplanationView {
@@ -249,7 +262,7 @@ class ExplanationView {
   +autoClose()
   +isOpen(): bool
 }
-class ExplanationQuery <<C1、C2、C3 Context>> #FFFFCC {
+class ExplanationQuery <<C6、C7 Client>> {
   +lookUp(content: string, language: Language, nativeLanguage: Language, baseForm: string): DictionaryExplanation
   +askAi(content: string, sentence: string, context: ExplanationContext, nativeLanguage: Language): AiExplanation
 }
@@ -274,7 +287,7 @@ class DictionaryExplanation {
 class AiExplanation {
 }
 
-class VocabularyBook <<C4 Context>> #FFFFCC {
+class VocabularyBook <<C8 Client>> {
   +add(candidate: VocabularyCandidate, masteryStatus: MasteryStatus, nativeLanguage: Language): bool
   +addUnavailableReason(candidate: VocabularyCandidate, learningLanguage: Language): string
   +find(text: string, language: Language): VocabularyEntry
@@ -381,7 +394,7 @@ class LinguaFlowService {
   +saveShadowing(record: ShadowingRecord): bool
 }
 
-class BilingualSubtitle <<C3 Context>> #FFFFCC {
+class BilingualSubtitle <<C7 Client>> {
   +start()
   +stop()
   +show(sentence: SubtitleSentence, displaySentence: DisplaySentence)
@@ -427,7 +440,7 @@ class SubtitleTrack {
   +isAutoTranslated(): bool
   +getLanguage(): Language
 }
-class SubtitleSentence <<C4 Context>> #FFFFCC {
+class SubtitleSentence <<C8 Client>> {
   -original: string
   -translation: string
   -startTime: number
@@ -474,7 +487,7 @@ class AudioTrack {
   +getLanguage(): Language
 }
 
-class Shadowing <<C5 Context>> #FFFFCC {
+class Shadowing <<C9、C10 Client>> {
   -enabled: bool
   -pausedByShadowing: bool
   -suspended: bool
@@ -543,7 +556,7 @@ class ShadowingSentence {
   +isCounted(): bool
   +markCounted()
 }
-class AnswerComparison {
+class AnswerComparison <<C8 Client>> {
   +unrecognizedWords(originals: string[*], heardText: string, language: Language): int[*]
   -isSameWording(original: string, heard: string, language: Language): bool
 }
@@ -558,12 +571,19 @@ class ShadowingResult {
   +getHeardText(): string
   +isUnrecognized(word: Word): bool
 }
-interface Microphone {
+interface Microphone <<interface>> <<C10 目標>> #CCFFFF {
+  {abstract} +hasPermission(): bool
+  {abstract} +requestPermission(): bool
+  {abstract} +isAvailable(): bool
+}
+class BrowserMicrophone <<C10 Adapter>> #CCFFCC {
   +hasPermission(): bool
   +requestPermission(): bool
   +isAvailable(): bool
 }
-class BrowserMicrophone {
+class MediaDevices <<C10 Adaptee>> #E6E6E6 {
+  +getUserMedia(constraints: MediaStreamConstraints): MediaStream
+  +enumerateDevices(): MediaDeviceInfo[*]
 }
 class Recording {
   -inProgress: bool
@@ -578,17 +598,21 @@ class Recording {
   +getHeardText(): string
   +hasHeardContent(): bool
 }
-interface SpeechRecognizer <<interface>> <<C5 Strategy>> #CCFFFF {
+interface SpeechRecognizer <<interface>> <<C9 目標>> #CCFFFF {
   {abstract} +recognize(language: Language): string
   {abstract} +stop()
   {abstract} +isSupported(language: Language): bool
   {abstract} +isReachable(): bool
 }
-class WebSpeechRecognizer <<C5 ConcreteStrategy>> #CCFFCC {
+class WebSpeechRecognizer <<C9 Adapter>> #CCFFCC {
   +recognize(language: Language): string
   +stop()
   +isSupported(language: Language): bool
   +isReachable(): bool
+}
+class SpeechRecognition <<C9 Adaptee>> #E6E6E6 {
+  +start(audioTrack: MediaStreamTrack)
+  +stop()
 }
 class ShadowingRecord {
   -id: string
@@ -677,11 +701,14 @@ MarkedWords <|.. VocabularyBook : [R6]
 StudyTimeSink <|.. UnsentStudyTime : [R6]
 StudyTimeStore <|.. LinguaFlowService : [R6]
 ServiceStatus <|.. LinguaFlowService : [R6]
-MachineTranslator <|.. ChromeTranslator : [R4、C3]
-JapaneseTokenizer <|.. KuromojiTokenizer : [R4、C4]
-Dictionary <|.. EcdictDictionary : [R4、C1]
-Dictionary <|.. WiktionaryDictionary : [R4、C1]
-AiService <|.. ClaudeAiService : [R4、C2]
+MachineTranslator <|.. ChromeTranslator : [R4、C3、C7]
+ChromeTranslator --> "1" Translator : [C7]
+JapaneseTokenizer <|.. KuromojiTokenizer : [R4、C4、C8]
+KuromojiTokenizer --> "1" Kuromoji : [C8]
+Dictionary <|.. EcdictDictionary : [R4]
+Dictionary <|.. WiktionaryDictionary : [R4]
+AiService <|.. ClaudeAiService : [R4、C2、C6]
+ClaudeAiService --> "1" AnthropicClient : [C6]
 Playback <|.. YouTube : [R5]
 CaptionFeed <|.. YouTube : [R5]
 SubtitleScreen <|.. PluginUi : [R5]
@@ -694,8 +721,10 @@ ExplanationDisplay <|.. Website : [S45-L1、R5]
 PointerPosition <|.. PluginUi : [R25]
 ShadowingStatus <|.. Shadowing : [R43]
 ShadowingScreen <|.. PluginUi : [R41]
-SpeechRecognizer <|.. WebSpeechRecognizer : [S148-P2、R40、C5]
-Microphone <|.. BrowserMicrophone : [S144-P1、R40]
+SpeechRecognizer <|.. WebSpeechRecognizer : [S148-P2、R40、C5、C9]
+WebSpeechRecognizer --> "1" SpeechRecognition : [C9]
+Microphone <|.. BrowserMicrophone : [S144-P1、R40、C10]
+BrowserMicrophone --> "1" MediaDevices : [C10]
 ShadowingSink <|.. UnsentShadowing : [R44]
 ShadowingStore <|.. LinguaFlowService : [R44]
 
@@ -742,7 +771,7 @@ BilingualSubtitle ..> Playback : 播廣告時不顯示 [S59、R3]
 BilingualSubtitle ..> PluginSwitch : 開關開啟才顯示 [S3-L1、R3]
 BilingualSubtitle ..> LanguagePreference : 顯示字幕 [S12-L1、R3、R6]
 BilingualSubtitle ..> MarkedWords : 套用網站的更改 [S63、R6]
-BilingualSubtitle --> MachineTranslator : 顯示母語翻譯 [S5-L4、S6-L1、R3、C3]
+BilingualSubtitle --> MachineTranslator : 顯示母語翻譯 [S5-L4、S6-L1、R3、C3、C7]
 BilingualSubtitle ..> ServiceStatus : 提示服務未啟動 [S61-L1、R6]
 HoverPause ..> Playback : 暫停與繼續播放 [S25-L1、R3、R5]
 HoverPause ..> PluginSwitch : 開關開啟才暫停 [S3、R3]
@@ -758,21 +787,21 @@ StudyTimer ..> LanguagePreference : 計時 [S48-L5、R6]
 StudyTimer ..> AudioTrack : 計時 [S48-L6]
 StudyTimer ..> StudyTimeSink : 計入時間 [S53-L1、R2、R6]
 UnsentStudyTime ..> StudyTimeStore : 補送 [S53-L2、R2、R6]
-SubtitleSentence --> JapaneseTokenizer : 切詞 [S19-L1、C4]
+SubtitleSentence --> JapaneseTokenizer : 切詞 [S19-L1、C4、C8]
 ExplanationView ..> PanelDisplay : 顯示與關閉面板 [S18-L5、R5、S97、R26]
 ExplanationView ..> ExplanationDisplay : 傳給查詢顯示結果 [S20-L5、R5]
 ExplanationView ..> ExplanationQuery : 查詢與請 AI [S20-L1、S20-L3、R2]
 ExplanationView ..> LanguagePreference : 以母語解釋 [S20-L6、R6]
-ExplanationQuery --> Dictionary : 查詢辭典 [S20-L1、S26-L1、S26-L2、R2、R4、C1]
-ExplanationQuery --> AiService : 請 AI 解釋 [S20-L3、R2、C2]
-ExplanationQuery --> MachineTranslator : 查詢時翻譯選取內容 [S1-L3、S10-L1、S21-L1、R2、C3]
+ExplanationQuery --> Dictionary : 查詢辭典 [S20-L1、S26-L1、S26-L2、R2、R4]
+ExplanationQuery --> AiService : 請 AI 解釋 [S20-L3、R2、C2、C6]
+ExplanationQuery --> MachineTranslator : 查詢時翻譯選取內容 [S1-L3、S10-L1、S21-L1、R2、C3、C7]
 ExplanationQuery ..> ExplanationDisplay : 顯示解釋 [S18-L5、S20-L5、R2、R5]
 VocabularyCollector ..> VocabularyBook : 加入、查詢是否已在單字庫 [S35-L1、R3]
 VocabularyCollector ..> VocabularyEntry : 切換狀態 [S38-L1、R3、R7]
 VocabularyCollector ..> VocabularyActionDisplay : 顯示加入的操作與結果 [S30-L1、R3、R5]
 VocabularyCollector ..> LanguagePreference : 母語與當前學習語言 [R3、R6]
 VocabularyBook ..> VocabularyCandidate : 加入 [S31-L1、S31-L3、R3]
-VocabularyBook --> JapaneseTokenizer : 依字面推得讀音 [S40、R10、C4]
+VocabularyBook --> JapaneseTokenizer : 依字面推得讀音 [S40、R10、C4、C8]
 VocabularyBook ..> VocabularySize : 算詞彙量 [S57-L1]
 StatisticsPeriod ..> StudyTimeRecord : 加總期間的時間 [S55-L1]
 PluginUi ..> PluginSwitch : 顯示、開啟或關閉開關 [S2-L2]
@@ -833,14 +862,14 @@ VocabularyCollector ..> ShadowingStatus : 加入單字庫 [S141-L2、R43]
 VocabularyMarker ..> ShadowingStatus : 標色 [S141-L3、R43]
 Shadowing ..> ExplanationView : 開啟跟讀 [S141-L4]
 Shadowing ..> BilingualSubtitle : 取得整份顯示句、藏住或恢復字幕、翻譯的提示 [S142-L1、S133、S135、R50、R56]
-Shadowing ..> Microphone : 開始錄音 [S144-L1、R40]
+Shadowing ..> Microphone : 開始錄音 [S144-L1、R40、C10]
 Shadowing "1" --> "0..1" Recording : [S145-L1]
-Shadowing --> SpeechRecognizer : 辨識 [S148-L1、R40、C5]
+Shadowing --> SpeechRecognizer : 辨識 [S148-L1、R40、C5、C9]
 SpeechRecognizer ..> Language : 辨識 [S148-L2]
 Shadowing ..> AnswerComparison : 對答案 [S148、R47]
 ShadowingResult "*" --> "*" Word : 沒辨識到的字 [S148-L4]
 AnswerComparison ..> Language : 比對 [S149-L1、R47]
-AnswerComparison --> JapaneseTokenizer : 判斷讀音相同 [S149-L2、R47、R59]
+AnswerComparison --> JapaneseTokenizer : 判斷讀音相同 [S149-L2、R47、R59、C8]
 Shadowing ..> ShadowingCounter : 對答案時計入 [S156、R46]
 ShadowingCounter ..> ShadowingSentence : 是否已計入 [S157、R46]
 ShadowingCounter ..> Recording : 有沒有聽到聲音 [S156、R46]
@@ -1098,7 +1127,7 @@ note left of BilingualSubtitle::start
   字幕切成字幕句再切成顯示句，後面的字幕句提前翻譯（S6、S93）
   IF 字幕未打開 →「請開啟 YouTube 字幕」；沒有內容 →「這部影片目前沒有字幕內容」（S8）
   隱藏 YouTube 原本的字幕（S5）
-  翻譯 → machineTranslator.translate(整句, 字幕語言, 母語)（S5、C3）
+  翻譯 → machineTranslator.translate(整句, 字幕語言, 母語)（S5、C7）
 end note
 note right of BilingualSubtitle::show
   IF 開關關閉、廣告或字幕未打開 → 不顯示；換語言或軌道隨之更換（S3、S5、S59、R3）
@@ -1211,7 +1240,7 @@ note left of SubtitleSentence::isTranslationReady
   翻譯尚未準備好（S9）
 end note
 note left of SubtitleSentence::splitIntoWords
-  IF 不以空白分隔單字 → tokenizer.tokenize(original)，否則依空白切開（S19、C4）
+  IF 不以空白分隔單字 → tokenizer.tokenize(original)，否則依空白切開（S19、C8）
   以有完整意思的詞為單位，動詞與詞尾變化是同一詞（S19、R11）
 end note
 note left of CaptionSegment::gapTo
@@ -1266,17 +1295,17 @@ note left of ExplanationQuery::lookUp
   字幕語言與母語相同時不顯示機器翻譯（S21）
   IF 無法機器翻譯 →「無法翻譯這個內容」並提供請 AI（S22、AC-29）
   IF 查詢失敗 →「查詢失敗」與「重試」（S26）
-  可用（isAvailable）的辭典 → dictionary.explain(…)（S20、S21、C1）
-  機器翻譯 → machineTranslator.translate(…)（S21、C3）
+  可用（isAvailable）的辭典 → dictionary.explain(…)（S20、S21）
+  機器翻譯 → machineTranslator.translate(…)（S21、C7）
 end note
 note right of ExplanationQuery::askAi
   顯示載入中，依顯示句並附上 ExplanationContext（所屬字幕句與前後各一）以母語解釋；不得自動執行（S20、S23、S24、S103、R2）
   網站單字庫仍依使用者選的一句例句（S103）
   IF 失敗或超過 15 秒 →「AI 解釋失敗」與「重試」，保留已顯示的解釋（S23）
-  aiService.explain(…)（S20、C2）
+  aiService.explain(…)（S20、C6）
 end note
 note left of Dictionary::explain
-  英文與日文的辭典（S20、S21、C1）
+  英文與日文的辭典（S20、S21）
 end note
 note left of Dictionary::isAvailable
   沒有可用的母語辭典（S21）
@@ -1335,7 +1364,7 @@ note right of VocabularyBook::add
   加入後 find 與 markedEntries 取得的是這一筆實際的內容（S100、R35）
   否則建立 VocabularyEntry，翻譯與母語照候選內容，不存機器翻譯（S31、S64）
   辭典詞條即畫面詞本身 → 文字用詞條大小寫，否則畫面寫法（AC-31、R10）
-  辭典詞條即畫面詞本身 → 讀音用詞條讀音，否則 tokenizer.readingOf(文字)（S40、AC-37、AC-40、R10、C4）
+  辭典詞條即畫面詞本身 → 讀音用詞條讀音，否則 tokenizer.readingOf(文字)（S40、AC-37、AC-40、R10、C8）
   原形記在項目上之後不變（AC-38、R10）
 end note
 note left of VocabularyBook::find
@@ -1697,7 +1726,7 @@ note left of Shadowing::startRecording
   IF 還沒有麥克風權限 → 先由瀏覽器要求，允許後直接開始；不另外說明聲音傳送或詢問同意（S144）
   IF 沒有權限、沒有麥克風、不支援當前學習語言或連不上 → 不錄音也不計時，改成自己核對，記下並說明原因（S151）
   IF 不支援當前學習語言 → 不能執行；其他原因可以再次執行來重試（S151）
-  否則建立 Recording，以 speechRecognizer.recognize(當前學習語言) 辨識；錄音時間沒有顯示時不錄音；重新錄音時捨棄之前聽到的內容，不重播影片（S147、S148、S150、R48、C5）
+  否則建立 Recording，以 speechRecognizer.recognize(當前學習語言) 辨識；錄音時間沒有顯示時不錄音；重新錄音時捨棄之前聽到的內容，不重播影片（S147、S148、S150、R48、C9）
 end note
 note left of Shadowing::recordingStatus
   這次停下後還沒錄音為 NOT_STARTED，錄音中為 RECORDING，已錄過音為 RECORDED（S145、R60）
@@ -1990,11 +2019,14 @@ end note
 note top of Website : 邊界：網站的頁面與操作（C-DREQ-01-6、R3）
 note top of PluginUi : 邊界：插件在播放器區域的畫面與滑鼠操作（C-DREQ-01-6、R3）
 note top of YouTube : 邊界：YouTube 播放器、字幕與音軌；原本的字幕在開關關閉時照常顯示（S3、C-DREQ-01-5、R3）
-note top of ChromeTranslator : 邊界：外部機器翻譯服務（S1、R4）
-note top of KuromojiTokenizer : 邊界：外部日文斷詞工具（S19、R4）
-note top of EcdictDictionary : 邊界：英文辭典來源（S21、R4）
-note top of WiktionaryDictionary : 邊界：日文辭典來源（S21、R4）
-note top of ClaudeAiService : 邊界：外部 AI 服務（S20、R4）
+note top of ChromeTranslator : 把 Chrome 內建的翻譯轉接成 MachineTranslator（S1、R4、C7）
+note top of Translator : 邊界：第三方依賴，Chrome 內建的機器翻譯；每一組來源語言與目標語言各用一個（S1、C7）
+note top of KuromojiTokenizer : 把 kuromoji 的斷詞結果轉接成 JapaneseTokenizer（S19、S40、R4、C8）
+note top of Kuromoji : 邊界：第三方依賴，日文斷詞工具 kuromoji 的 Tokenizer；給詞素、詞性與片假名讀音（S19、S40、C8）
+note top of EcdictDictionary : 邊界：英文辭典來源；匯入時才讀來源資料，查詢時只讀已匯入的內容（S21、S109、R4、R71）
+note top of WiktionaryDictionary : 邊界：日文辭典來源；匯入時才讀來源資料，查詢時只讀已匯入的內容（S21、S109、R4、R71）
+note top of ClaudeAiService : 把 Claude API 的訊息轉接成 AiService（S20、R4、C6）
+note top of AnthropicClient : 邊界：第三方依賴，外部 AI 服務 Claude API 的官方 SDK；收一則訊息，回一則訊息（S20、C6）
 note top of LinguaFlowService : 邊界：只有一個實例，保存設定、單字庫、學習時間與跟讀句數的本機服務；設定與單字庫由服務保管，插件與網站以 API 取得內容，不持有 VocabularyBook 與服務端的 Settings（S26、S79、S159、R66）
 
 note top of BilingualSubtitle : 主動物件：驅動插件字幕的讀取、翻譯與顯示（S5、R3）
@@ -2006,7 +2038,7 @@ note top of PluginSwitch : 只有一個實例；從未操作過時為關閉；�
 note top of VocabularyBook : 只有一個實例；筆數不設上限（S3、S46）
 note top of Selection : 一個單字，或同一句中相連的兩個以上單字組成的片語；片語在同一條顯示句內（S18、S96）
 note top of Word : 不以空白分隔單字的語言中，以有完整意思的詞為點選單位（S19）
-note top of Dictionary : 必須提供英文與日文的辭典（S21）
+note top of Dictionary : 必須提供英文與日文的辭典；查詢時只讀已匯入自己這邊的資料，不套模式，只以這個介面隔開之後會抽換或增加的來源（S21、S86、S109、R4、R71）
 note top of StudyTimeHistory : 只有一個實例；從第一筆到現在計入的全部學習時間紀錄（S130、R37）
 note top of StatisticsPeriod : 週從星期一開始；預設每天與今天；不提供每部影片的統計（S55、S56）
 note top of ExampleSentence : 單字庫項目的來源句（S84）
@@ -2018,70 +2050,105 @@ note top of ExplanationContext : 請 AI 解釋時附上的上下文：所屬字�
 note top of Script : 每行字數：CHINESE 16、KOREAN 16、JAPANESE 13、OTHER（英文與其他所有語言）42；每個語言都有一種（S93、Q15、R32）
 note top of StudyTimeRecord : 記錄一段計入的觀看時間（S85）
 note left of EcdictDictionary::explain
-  查英文辭典（S21、C1）
+  查英文辭典（S21）
 end note
 note left of EcdictDictionary::isAvailable
-  這套辭典能否以母語解釋這個字幕語言（S21、C1）
+  這套辭典能否以母語解釋這個字幕語言（S21）
 end note
 note left of WiktionaryDictionary::explain
-  查日文辭典（S21、C1）
+  查日文辭典（S21）
 end note
 note left of WiktionaryDictionary::isAvailable
-  這套辭典能否以母語解釋這個字幕語言（S21、C1）
+  這套辭典能否以母語解釋這個字幕語言（S21）
 end note
 note left of ClaudeAiService::explain
-  向目前的 AI 供應商取得依顯示句與 context.getSentences() 的解釋（S20、S87、S103、C2、R23）
+  把選取的內容、顯示句與 context.getSentences() 組成一則訊息，執行 anthropicClient.messages() 送出，再把回應的文字轉成 AiExplanation（S20、S87、S103、C6、R23）
 end note
 note left of EcdictDictionary::import
-  匯入英文辭典的來源資料，再次匯入時整批取代原本的英文辭典（S109、Q17、C1、R28、R34）
+  匯入英文辭典的來源資料，再次匯入時整批取代原本的英文辭典（S109、Q17、R28、R34）
 end note
 note left of EcdictDictionary::isImported
-  英文辭典是否已匯入（S109、C1、R28）
+  英文辭典是否已匯入（S109、R28）
 end note
 note left of WiktionaryDictionary::import
-  匯入日文辭典的來源資料，再次匯入時整批取代原本的日文辭典（S109、Q17、C1、R28、R34）
+  匯入日文辭典的來源資料，再次匯入時整批取代原本的日文辭典（S109、Q17、R28、R34）
 end note
 note left of WiktionaryDictionary::isImported
-  日文辭典是否已匯入（S109、C1、R28）
+  日文辭典是否已匯入（S109、R28）
 end note
 note left of ChromeTranslator::translate
-  以目前的翻譯服務翻譯（S1、S88、C3）
+  以這組來源語言與目標語言的翻譯器執行 translator.translate(text)（S1、S88、C7）
 end note
 note left of ChromeTranslator::canTranslate
-  目前的翻譯服務能否翻成母語（S10、C3）
+  執行 translator.availability(…)，把這組語言的可用狀態轉成能不能翻成母語（S10、C7）
 end note
 note left of KuromojiTokenizer::tokenize
-  以目前的斷詞工具切詞（S19、S89、C4）
+  執行 kuromoji.tokenize(text)，把傳回的詞素合併成有完整意思的詞（S19、S89、C8）
 end note
 note left of KuromojiTokenizer::readingOf
-  以目前的斷詞工具推得讀音，推不出為空（S40、C4）
+  執行 kuromoji.tokenize(text)，依序接起每個詞素的片假名讀音並轉成平假名，推不出為空（S40、C8）
 end note
 note left of WebSpeechRecognizer::recognize
-  以目前的辨識服務（瀏覽器的語音辨識）辨識（S148、S180、C5）
+  把學習語言換成辨識語言標籤，以麥克風的音軌執行 speechRecognition.start(audioTrack)，再把傳回的各段結果接成到目前為止聽到的內容（S148、S180、C9）
 end note
 note left of WebSpeechRecognizer::stop
-  結束目前的辨識服務的收音與辨識（S146、C5）
+  執行 speechRecognition.stop() 結束辨識，並結束收音（S146、C9）
 end note
 note left of WebSpeechRecognizer::isSupported
-  目前的辨識服務是否支援這個語言（S151、C5）
+  瀏覽器的語音辨識不會告知不支援的語言，依學習語言與辨識語言標籤的對照回答（S151、C9）
 end note
 note left of WebSpeechRecognizer::isReachable
-  能不能連上目前的辨識服務（S151、C5）
+  把瀏覽器的語音辨識傳回的錯誤轉成能不能連上（S151、C9）
 end note
-note top of ExplanationQuery : 辭典、AI 服務、翻譯服務由外部在建立時給定（S86、S87、S88、C1、C2、C3）
-note bottom of BilingualSubtitle : 翻譯服務由外部在建立時給定（S88、C3）
-note bottom of SubtitleSentence : 斷詞工具由外部在建立時給定（S89、C4）
-note bottom of VocabularyBook : 斷詞工具由外部在建立時給定（S89、C4）
-note bottom of Shadowing : 語音辨識服務由外部在建立時給定（S180、C5）
-note bottom of AnswerComparison : 斷詞工具由外部在建立時給定（S89、S149、R59）
+note left of BrowserMicrophone::hasPermission
+  把瀏覽器記下的麥克風權限轉成是否已允許（S144、C10）
+end note
+note left of BrowserMicrophone::requestPermission
+  執行 mediaDevices.getUserMedia(…) 由瀏覽器詢問，拿到聲音為允許，傳回錯誤為不允許（S144、C10）
+end note
+note left of BrowserMicrophone::isAvailable
+  執行 mediaDevices.enumerateDevices()，把裝置清單轉成有沒有可用的麥克風（S151、C10）
+end note
+note left of AnthropicClient::messages
+  取得送出訊息的入口，送出後回傳一則帶文字內容的訊息（S20、C6）
+end note
+note left of Translator::translate
+  把一段文字譯成建立時指定的目標語言（S1、S5、C7）
+end note
+note left of Translator::availability
+  回答一組語言的可用狀態：不能用、要先下載、可以用（S10、C7）
+end note
+note left of Kuromoji::tokenize
+  把文字切成詞素，每個詞素附詞性與片假名讀音（S19、S40、C8）
+end note
+note left of SpeechRecognition::start
+  以指定的音軌開始辨識，陸續傳回一段一段的結果；連不上時傳回錯誤（S148、S151、C9）
+end note
+note left of SpeechRecognition::stop
+  結束辨識，並送出最後的結果（S146、C9）
+end note
+note left of MediaDevices::getUserMedia
+  由瀏覽器詢問麥克風權限，允許時給聲音，不允許或沒有麥克風時傳回錯誤（S144、S151、C10）
+end note
+note left of MediaDevices::enumerateDevices
+  列出電腦上的裝置（S151、C10）
+end note
+note top of ExplanationQuery : 辭典、AI 服務、翻譯服務由外部在建立時給定（S86、S87、S88、C6、C7）
+note bottom of BilingualSubtitle : 翻譯服務由外部在建立時給定（S88、C7）
+note bottom of SubtitleSentence : 斷詞工具由外部在建立時給定（S89、C8）
+note bottom of VocabularyBook : 斷詞工具由外部在建立時給定（S89、C8）
+note bottom of Shadowing : 語音辨識服務由外部在建立時給定（S180、C9）
+note bottom of AnswerComparison : 斷詞工具由外部在建立時給定（S89、S149、R59、C8）
 note top of Shadowing : 主動物件：驅動逐句停下、錄音與對答案；只有開啟時才有跟讀的效果；初始與重新整理頁面後為關閉，換影片時維持原本的狀態；播放廣告時不顯示跟讀的內容；selfCheckReason 不是自己核對時沒有值，為使用者沒有錄音時不說明，其他原因說明原因與可以怎麼做（S131、S143、S151、R54）
 note top of ShadowingSentence : 被動物件：一條或相連的多條顯示句；是否已計入在離開這一句後不保留，再回到這一句時重新計算（S133、S157）
 note top of ShadowingResult : 只用於顯示，不保存（S178）
 note top of Recording : 一次錄音；duration 每次從 0 計（S144、S147）
 note top of ShadowingRecord : 計入跟讀句數的一句；除了識別碼只有語言與日期，日期取對答案時電腦的當地日期；不含停下的時間、原文、錄音與辨識到的文字；與學習時間分開保存（S156、S158、S179、R57）
 note top of ShadowingHistory : 從第一筆到現在計入的全部跟讀句數；只拿得到各期間的句數，逐筆的 ShadowingRecord 由服務保存與計數（S161、R67）
-note top of BrowserMicrophone : 邊界：使用者電腦的麥克風，包含瀏覽器的麥克風權限（S144、R40）
-note top of WebSpeechRecognizer : 邊界：外部語音辨識服務（S148、R40）
+note top of BrowserMicrophone : 把瀏覽器的麥克風轉接成 Microphone（S144、S151、R40、C10）
+note top of MediaDevices : 邊界：第三方依賴，瀏覽器提供的使用者電腦的麥克風，包含麥克風權限；語音辨識收音時也用同一個麥克風（S144、S148、C10）
+note top of WebSpeechRecognizer : 把瀏覽器的語音辨識轉接成 SpeechRecognizer；收音用的音軌向 MediaDevices 取得（S148、R40、C9）
+note top of SpeechRecognition : 邊界：第三方依賴，瀏覽器內建的語音辨識，會連到外部的語音辨識服務（S148、C9）
 note top of ShadowingButton : 停下時整排按鈕的其中一個：文字、按鍵、能不能按與按下時執行的操作；屬於插件的畫面（S139、S145、S152、C-DREQ-01-6、R52、R60）
 note top of ShadowingAction : 影片因跟讀而停下時使用者可以做的操作：重播、開始錄音、停止錄音、對答案、合併下一句、到下一句（S136–S138、S145、S152、R60）
 note top of RecordingStatus : 這次停下後的錄音狀態：還沒錄、錄音中、已錄過（S145、R60）

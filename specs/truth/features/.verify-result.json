@@ -1,19 +1,19 @@
 {
   "version": 2,
   "last_run": {
-    "run_id": "20261222T162539885414Z",
-    "started_at": "2026-12-22T16:02:49.612667+00:00",
-    "finished_at": "2026-12-22T16:25:39.885414+00:00",
+    "run_id": "20261223T060406042499Z",
+    "started_at": "2026-12-23T05:42:05.496104+00:00",
+    "finished_at": "2026-12-23T06:04:06.042499+00:00",
     "snapshot": {
-      "digest": "25558eea144b0c344924d81fec783e7ff351f7cdea3e984b191319579ed77b51",
-      "files": 851,
-      "taken_at_ns": 1797956739986636100
+      "digest": "47aff8cb45a1a1102547c74ef6e0e7d544e314a9a21e5a723f4b820d80368c30",
+      "files": 853,
+      "taken_at_ns": 1798005846138981900
     },
     "ran_scope": null,
     "commands": [
       "npm test -w e2e -- --reporter=json",
-      "mvn -q -f apps/backend/pom.xml test -Dtest=RunBackendFeaturesTest -Dcucumber.plugin=json:C:/Users/azooc/AppData/Local/Temp/claude/s/744840429638/scratchpad/final/backend.json",
-      "mvn -q -f apps/backend/pom.xml test -Dtest=RunDatabaseFeaturesTest -Dcucumber.plugin=json:C:/Users/azooc/AppData/Local/Temp/claude/s/744840429638/scratchpad/final/database.json",
+      "mvn -q -f apps/backend/pom.xml test -Dtest=RunBackendFeaturesTest -Dcucumber.plugin=json:C:/Users/azooc/AppData/Local/Temp/claude/s/744840429638/scratchpad/vd/backend.json",
+      "mvn -q -f apps/backend/pom.xml test -Dtest=RunDatabaseFeaturesTest -Dcucumber.plugin=json:C:/Users/azooc/AppData/Local/Temp/claude/s/744840429638/scratchpad/vd/database.json",
       "npm test -w e2e -- --last-failed --reporter=json"
     ]
   },
@@ -27,7 +27,7 @@
       "title": "在英文句子點選單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::加入的單字必須以選擇的狀態存進單字庫::以記憶中加入英文單字 apple",
@@ -38,7 +38,7 @@
       "title": "以記憶中加入英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::加入的單字必須以選擇的狀態存進單字庫::以記憶中加入片語 call it a day 後以已熟練加入同一句的單字 day",
@@ -49,7 +49,7 @@
       "title": "以記憶中加入片語 call it a day 後以已熟練加入同一句的單字 day",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::切換狀態後，單字庫項目必須改為新的狀態::以記憶中加入 apple 後切換為已熟練",
@@ -60,7 +60,7 @@
       "title": "以記憶中加入 apple 後切換為已熟練",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::切換狀態後，單字庫項目必須改為新的狀態::單字庫已有記憶中的 apple 時切換為已熟練",
@@ -71,7 +71,7 @@
       "title": "單字庫已有記憶中的 apple 時切換為已熟練",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::加入已在單字庫的內容時，狀態與例句都不能改變::apple 已熟練時從另一句以記憶中加入 Apple",
@@ -82,7 +82,7 @@
       "title": "apple 已熟練時從另一句以記憶中加入 Apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::同一學習語言中文字相同（不分大小寫）的單字只能有一筆::以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
@@ -93,7 +93,7 @@
       "title": "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::已熟練切回記憶中時，必須多存一句這次的例句::以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
@@ -104,7 +104,7 @@
       "title": "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::記憶中切換為已熟練時，不能多存例句::以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
@@ -115,7 +115,7 @@
       "title": "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::自動翻譯的字幕上切換狀態時，不能多存例句::apple 已熟練時在自動翻譯成英文的字幕上切換為記憶中",
@@ -126,7 +126,7 @@
       "title": "apple 已熟練時在自動翻譯成英文的字幕上切換為記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::在網站切換狀態時，不能多存例句::apple 已熟練時在單字庫切換為記憶中",
@@ -137,7 +137,7 @@
       "title": "apple 已熟練時在單字庫切換為記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::加入時，不論選擇的狀態都必須存下這次的例句::以已熟練加入 store、以記憶中加入 practice 後查看單字庫",
@@ -148,7 +148,7 @@
       "title": "以已熟練加入 store、以記憶中加入 practice 後查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::加入的單字必須以將存的翻譯存進單字庫::以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
@@ -159,7 +159,7 @@
       "title": "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::辭典沒有收錄的內容加入時，翻譯必須留空::以記憶中加入辭典沒有收錄的片語 long story short",
@@ -170,7 +170,7 @@
       "title": "以記憶中加入辭典沒有收錄的片語 long story short",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::切換狀態時，單字的翻譯必須維持原本的內容::把 apple 的翻譯改為 蘋果；蘋果樹 並切換為已熟練後，在解釋面板從另一句切換為記憶中",
@@ -181,7 +181,7 @@
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹 並切換為已熟練後，在解釋面板從另一句切換為記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::插件取得的整份單字庫必須是目前的內容::加入片語 call it a day 與單字 day 後插件重新取得單字庫",
@@ -192,7 +192,7 @@
       "title": "加入片語 call it a day 與單字 day 後插件重新取得單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::插件取得的整份單字庫必須是目前的內容::在單字庫把 apple 切換為已熟練後插件重新取得單字庫",
@@ -203,7 +203,7 @@
       "title": "在單字庫把 apple 切換為已熟練後插件重新取得單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::插件取得的整份單字庫必須是目前的內容::確認刪除 apple 後插件重新取得單字庫",
@@ -214,7 +214,7 @@
       "title": "確認刪除 apple 後插件重新取得單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::詞形不同的單字必須是不同的兩筆::加入 went 後再加入 go",
@@ -225,7 +225,7 @@
       "title": "加入 went 後再加入 go",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::原文完全相同的例句不能重複儲存::以已熟練加入 apple 後在解釋面板從同一句切換為記憶中",
@@ -236,7 +236,7 @@
       "title": "以已熟練加入 apple 後在解釋面板從同一句切換為記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::例句達到上限後再存新例句，必須刪除最舊的一句::apple 已熟練且已有 3 句例句時在解釋面板從新的一句切換為記憶中",
@@ -247,7 +247,7 @@
       "title": "apple 已熟練且已有 3 句例句時在解釋面板從新的一句切換為記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::地區不同的同一語言必須歸入同一種語言::以美國英文加入 apple 後以英國英文加入 Apple",
@@ -258,7 +258,7 @@
       "title": "以美國英文加入 apple 後以英國英文加入 Apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/加入單字庫.feature::加入的單字必須以辭典詞條的大小寫存入單字庫::以記憶中加入句首的單字 Apple 後查看單字庫",
@@ -269,7 +269,7 @@
       "title": "以記憶中加入句首的單字 Apple 後查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/匯入辭典.feature::辭典尚未匯入時，查詢辭典必須回覆沒有可用的辭典::辭典尚未匯入時在英文句子點選單字 apple",
@@ -280,7 +280,7 @@
       "title": "辭典尚未匯入時在英文句子點選單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/匯入辭典.feature::執行辭典匯入指令後，必須可以查到辭典解釋::辭典尚未匯入時執行辭典匯入指令後在英文句子點選單字 apple",
@@ -291,7 +291,7 @@
       "title": "辭典尚未匯入時執行辭典匯入指令後在英文句子點選單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/匯入辭典.feature::辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋::辭典尚未匯入時以記憶中加入 apple，執行辭典匯入指令後在單字庫查看 apple 的解釋",
@@ -302,7 +302,7 @@
       "title": "辭典尚未匯入時以記憶中加入 apple，執行辭典匯入指令後在單字庫查看 apple 的解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/匯入辭典.feature::再次匯入辭典時，必須以新的內容整批取代原本的辭典::已匯入辭典後以更新過 apple 解釋的辭典檔再次匯入，在英文句子點選單字 apple",
@@ -313,7 +313,7 @@
       "title": "已匯入辭典後以更新過 apple 解釋的辭典檔再次匯入，在英文句子點選單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/匯入辭典.feature::再次匯入辭典時，必須以新的內容整批取代原本的辭典::以沒有收錄 home 的更新過的辭典檔再次匯入後，在英文句子點選單字 home",
@@ -324,7 +324,7 @@
       "title": "以沒有收錄 home 的更新過的辭典檔再次匯入後，在英文句子點選單字 home",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::學習時間必須只加總當前學習語言的時間::插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文後查看每天的學習時間",
@@ -335,7 +335,7 @@
       "title": "插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文後查看每天的學習時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::學習時間必須只加總當前學習語言的時間::插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文再切換回英文後查看每週的學習時間",
@@ -346,7 +346,7 @@
       "title": "插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文再切換回英文後查看每週的學習時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::切換回原本的學習語言後，必須顯示該語言保留的學習時間::插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文再切換回英文後查看每天的學習時間",
@@ -357,7 +357,7 @@
       "title": "插件送出今天英文 10 分鐘與日文 5 分鐘的紀錄，把當前學習語言切換為日文再切換回英文後查看每天的學習時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::沒有紀錄的期間，必須回覆時間為零且沒有紀錄::插件沒有送出任何紀錄時查看每天的學習時間",
@@ -368,7 +368,7 @@
       "title": "插件沒有送出任何紀錄時查看每天的學習時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::補送的學習時間必須計入觀看當天::服務恢復連線後插件補送今天英文 10 分鐘的紀錄",
@@ -379,7 +379,7 @@
       "title": "服務恢復連線後插件補送今天英文 10 分鐘的紀錄",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::同一筆學習時間紀錄重送只能計入一次::插件重送今天英文 10 分鐘的紀錄一",
@@ -390,7 +390,7 @@
       "title": "插件重送今天英文 10 分鐘的紀錄一",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::總學習時數必須加總當前學習語言的所有學習紀錄::插件送出昨天英文 40 分鐘與今天英文 30 分鐘的紀錄後查看每天的學習時間",
@@ -401,7 +401,7 @@
       "title": "插件送出昨天英文 40 分鐘與今天英文 30 分鐘的紀錄後查看每天的學習時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::總學習時數不能隨查看的期間改變::插件送出今天英文 70 分鐘的紀錄，查看每天的學習時間後再查看前一個期間",
@@ -412,7 +412,7 @@
       "title": "插件送出今天英文 70 分鐘的紀錄，查看每天的學習時間後再查看前一個期間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::總學習時數必須只計入當前學習語言::插件送出今天英文 70 分鐘的紀錄，把當前學習語言切換為日文後查看每天的學習時間",
@@ -423,7 +423,7 @@
       "title": "插件送出今天英文 70 分鐘的紀錄，把當前學習語言切換為日文後查看每天的學習時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/學習時間.feature::總學習時數必須回覆沒有進位的加總時間::插件送出昨天英文 40 秒與今天英文 40 秒的紀錄後查看每天的學習時間",
@@ -434,7 +434,7 @@
       "title": "插件送出昨天英文 40 秒與今天英文 40 秒的紀錄後查看每天的學習時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/整體品質要求.feature::其他裝置不能存取 LinguaFlow 服務::其他裝置連線讀取<資料>",
@@ -445,7 +445,7 @@
       "title": "其他裝置連線讀取<資料>",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::查詢有收錄的單字時，必須回傳母語的辭典解釋::在英文句子點選單字 apple",
@@ -456,7 +456,7 @@
       "title": "在英文句子點選單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::查詢有收錄的單字時，必須回傳母語的辭典解釋::把 apple 的翻譯改為 蘋果；蘋果樹 後在單字庫查看 apple 的解釋",
@@ -467,7 +467,7 @@
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹 後在單字庫查看 apple 的解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::請 AI 解釋時，必須回傳依原句以母語寫的解釋::點選 apple 後請 AI 解釋",
@@ -478,7 +478,7 @@
       "title": "點選 apple 後請 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::請 AI 解釋時，必須回傳依原句以母語寫的解釋::AI 解釋恢復可用後重試片語 long story short 的 AI 解釋",
@@ -489,7 +489,7 @@
       "title": "AI 解釋恢復可用後重試片語 long story short 的 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::請 AI 解釋時，必須回傳依原句以母語寫的解釋::把 apple 的翻譯改為 蘋果；蘋果樹 並在單字庫查看 apple 的解釋後依例句請 AI 解釋",
@@ -500,7 +500,7 @@
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹 並在單字庫查看 apple 的解釋後依例句請 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::請 AI 解釋時，解釋必須參考原句前後的字幕句::點選 Store Story 中的 cheap 後附上前後的字幕句請 AI 解釋",
@@ -511,7 +511,7 @@
       "title": "點選 Store Story 中的 cheap 後附上前後的字幕句請 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::查詢辭典沒有收錄的內容時，必須回覆沒有收錄::AI 解釋暫時無法使用時選取片語 long story short",
@@ -522,7 +522,7 @@
       "title": "AI 解釋暫時無法使用時選取片語 long story short",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::AI 服務失敗時，請 AI 解釋必須回覆失敗::AI 解釋暫時無法使用時請 AI 解釋片語 long story short",
@@ -533,7 +533,7 @@
       "title": "AI 解釋暫時無法使用時請 AI 解釋片語 long story short",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::查詢有詞形變化的單字時，必須回傳原形與原形的辭典解釋::在日文句子點選動詞 行きました",
@@ -544,7 +544,7 @@
       "title": "在日文句子點選動詞 行きました",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::查詢沒有辭典的語言時，必須回覆沒有可用的辭典::在法文句子點選單字 café",
@@ -555,7 +555,7 @@
       "title": "在法文句子點選單字 café",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/查詢解釋.feature::母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典::母語改為<母語>後在英文句子點選單字 apple",
@@ -566,7 +566,7 @@
       "title": "母語改為<母語>後在英文句子點選單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::以狀態篩選時，必須只列出符合的項目::篩選記憶中",
@@ -577,7 +577,7 @@
       "title": "篩選記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::搜尋時必須列出含有該文字的項目::篩選記憶中後搜尋 app",
@@ -588,7 +588,7 @@
       "title": "篩選記憶中後搜尋 app",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::確認刪除後，該項目必須從單字庫移除::確認刪除 apple",
@@ -599,7 +599,7 @@
       "title": "確認刪除 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::修改後的翻譯必須取代單字原本的翻譯::把 apple 的翻譯改為 蘋果；蘋果樹",
@@ -610,7 +610,7 @@
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::單字的翻譯不能改成空白::把 apple 的翻譯改成空白",
@@ -621,7 +621,7 @@
       "title": "把 apple 的翻譯改成空白",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::單字庫必須分頁列出::單字庫有 2 個英文單字與 1 個英文片語時查看單字庫",
@@ -632,7 +632,7 @@
       "title": "單字庫有 2 個英文單字與 1 個英文片語時查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::單字庫必須分頁列出::單字庫有 51 個英文單字時查看單字分頁第 <頁次> 頁",
@@ -643,7 +643,7 @@
       "title": "單字庫有 51 個英文單字時查看單字分頁第 <頁次> 頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列::以已熟練加入 short 後篩選已熟練",
@@ -654,7 +654,7 @@
       "title": "以已熟練加入 short 後篩選已熟練",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::單字庫必須以單字與片語兩個分頁分開列出::單字庫有 2 個英文單字與 1 個英文片語時查看單字庫",
@@ -665,7 +665,7 @@
       "title": "單字庫有 2 個英文單字與 1 個英文片語時查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::每個分頁的筆數必須是符合目前條件的筆數::單字庫有 2 個英文單字與 1 個英文片語時查看單字庫",
@@ -676,7 +676,7 @@
       "title": "單字庫有 2 個英文單字與 1 個英文片語時查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::每個分頁的筆數必須是符合目前條件的筆數::篩選記憶中",
@@ -687,7 +687,7 @@
       "title": "篩選記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::每個分頁的筆數必須是符合目前條件的筆數::搜尋 day",
@@ -698,7 +698,7 @@
       "title": "搜尋 day",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::日文的單字庫項目必須依假名讀音的五十音排列::把當前學習語言切換為日文後以記憶中加入 映画",
@@ -709,7 +709,7 @@
       "title": "把當前學習語言切換為日文後以記憶中加入 映画",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::日文辭典有收錄的單字必須依辭典詞條的讀音排列::把當前學習語言切換為日文後以記憶中加入 明後日",
@@ -720,7 +720,7 @@
       "title": "把當前學習語言切換為日文後以記憶中加入 明後日",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::取不到讀音的日文單字必須排在所在分頁的最後::把當前學習語言切換為日文後以記憶中加入 YouTube",
@@ -731,7 +731,7 @@
       "title": "把當前學習語言切換為日文後以記憶中加入 YouTube",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列::把母語改為韓文、當前學習語言切換為日文後以記憶中加入 明後日",
@@ -742,7 +742,7 @@
       "title": "把母語改為韓文、當前學習語言切換為日文後以記憶中加入 明後日",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::在單字庫查看解釋時必須使用加入時辨識出的原形::以記憶中加入句子 He left the room. 中的 left 後在單字庫查看 left 的解釋",
@@ -753,7 +753,7 @@
       "title": "以記憶中加入句子 He left the room. 中的 left 後在單字庫查看 left 的解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/管理單字庫.feature::日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列::把當前學習語言切換為日文後以記憶中加入 生きた",
@@ -764,7 +764,7 @@
       "title": "把當前學習語言切換為日文後以記憶中加入 生きた",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/網站導覽.feature::網站取得的設定必須有目前的當前學習語言::當前學習語言是英文時查看設定",
@@ -775,7 +775,7 @@
       "title": "當前學習語言是英文時查看設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/網站導覽.feature::網站取得的設定必須有目前的當前學習語言::尚未選擇學習語言時查看設定",
@@ -786,7 +786,7 @@
       "title": "尚未選擇學習語言時查看設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/網站導覽.feature::網站取得的設定必須有目前的當前學習語言::尚未選擇學習語言時選擇英文後查看設定",
@@ -797,7 +797,7 @@
       "title": "尚未選擇學習語言時選擇英文後查看設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::尚未選擇學習語言時，查詢辭典必須照常回傳辭典解釋::尚未選擇學習語言時在英文句子點選單字 apple",
@@ -808,7 +808,7 @@
       "title": "尚未選擇學習語言時在英文句子點選單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::尚未選擇學習語言時，單字庫必須沒有任何項目::尚未選擇學習語言時查看單字庫",
@@ -819,7 +819,7 @@
       "title": "尚未選擇學習語言時查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::尚未選擇學習語言時，學習時間必須回覆沒有當前學習語言::尚未選擇學習語言時查看每天的學習時間",
@@ -830,7 +830,7 @@
       "title": "尚未選擇學習語言時查看每天的學習時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::尚未選擇學習語言時，跟讀句數必須回覆沒有當前學習語言::尚未選擇學習語言時查看每天的跟讀句數",
@@ -841,7 +841,7 @@
       "title": "尚未選擇學習語言時查看每天的跟讀句數",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::尚未選擇學習語言時，詞彙量必須回覆沒有當前學習語言::尚未選擇學習語言時查看詞彙量",
@@ -852,7 +852,7 @@
       "title": "尚未選擇學習語言時查看詞彙量",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::學習語言不能與母語相同::母語是繁體中文且尚未選擇學習語言時選擇當前學習語言中文",
@@ -863,7 +863,7 @@
       "title": "母語是繁體中文且尚未選擇學習語言時選擇當前學習語言中文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::學習語言不能與母語相同::當前學習語言是英文時把母語改為英文",
@@ -874,7 +874,7 @@
       "title": "當前學習語言是英文時把母語改為英文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::選擇當前學習語言後，必須能加入該語言的單字::選擇中文被拒絕後選擇英文，再以記憶中加入 apple",
@@ -885,7 +885,7 @@
       "title": "選擇中文被拒絕後選擇英文，再以記憶中加入 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::選擇當前學習語言後，不能改回沒有學習語言::當前學習語言是英文時改回沒有學習語言",
@@ -896,7 +896,7 @@
       "title": "當前學習語言是英文時改回沒有學習語言",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::切換當前學習語言後，單字庫必須只列出新的學習語言的單字::把當前學習語言切換為日文後查看單字庫",
@@ -907,7 +907,7 @@
       "title": "把當前學習語言切換為日文後查看單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::切換當前學習語言後，插件取得的單字庫必須只有新的學習語言的單字::把當前學習語言切換為日文後插件重新取得單字庫",
@@ -918,7 +918,7 @@
       "title": "把當前學習語言切換為日文後插件重新取得單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::切換回原本的學習語言後，插件取得的單字庫必須恢復該語言保留的單字::把當前學習語言切換為日文再切換回英文後插件重新取得單字庫",
@@ -929,7 +929,7 @@
       "title": "把當前學習語言切換為日文再切換回英文後插件重新取得單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/設定.feature::尚未設定母語時，插件取得的設定必須沒有母語::尚未設定母語時插件重新取得設定",
@@ -940,7 +940,7 @@
       "title": "尚未設定母語時插件重新取得設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/詞彙量.feature::詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數::查看英文的詞彙量",
@@ -951,7 +951,7 @@
       "title": "查看英文的詞彙量",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/詞彙量.feature::詞彙量必須反映單字庫目前的內容::確認刪除 home 後查看詞彙量",
@@ -962,7 +962,7 @@
       "title": "確認刪除 home 後查看詞彙量",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/詞彙量.feature::詞彙量必須只顯示當前學習語言::把當前學習語言切換為法文後查看詞彙量",
@@ -973,7 +973,7 @@
       "title": "把當前學習語言切換為法文後查看詞彙量",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/詞彙量.feature::切換回原本的學習語言後，詞彙量必須計入該語言保留的單字::把當前學習語言切換為法文再切換回英文後查看詞彙量",
@@ -984,7 +984,7 @@
       "title": "把當前學習語言切換為法文再切換回英文後查看詞彙量",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數::插件送出今天英文 2 句的紀錄後查看每天的跟讀句數",
@@ -995,7 +995,7 @@
       "title": "插件送出今天英文 2 句的紀錄後查看每天的跟讀句數",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數::插件先後兩次各送出今天英文 1 句的紀錄後查看每天的跟讀句數",
@@ -1006,7 +1006,7 @@
       "title": "插件先後兩次各送出今天英文 1 句的紀錄後查看每天的跟讀句數",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數::插件只送出今天英文 1 句的紀錄後查看每天的跟讀句數",
@@ -1017,7 +1017,7 @@
       "title": "插件只送出今天英文 1 句的紀錄後查看每天的跟讀句數",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::跟讀句數必須是查看的期間內的總和::插件送出今天英文 2 句的紀錄後查看每週的跟讀句數",
@@ -1028,7 +1028,7 @@
       "title": "插件送出今天英文 2 句的紀錄後查看每週的跟讀句數",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::跟讀句數必須是查看的期間內的總和::插件送出今天英文 2 句的紀錄，查看每週的跟讀句數後再查看前一個期間",
@@ -1039,7 +1039,7 @@
       "title": "插件送出今天英文 2 句的紀錄，查看每週的跟讀句數後再查看前一個期間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::總跟讀句數不能隨查看的期間改變::插件送出今天英文 2 句的紀錄，查看每週的跟讀句數後再查看前一個期間",
@@ -1050,7 +1050,7 @@
       "title": "插件送出今天英文 2 句的紀錄，查看每週的跟讀句數後再查看前一個期間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::跟讀句數與總跟讀句數必須只計入當前學習語言::插件送出今天英文 2 句的紀錄，把當前學習語言切換為日文後查看每天的跟讀句數",
@@ -1061,7 +1061,7 @@
       "title": "插件送出今天英文 2 句的紀錄，把當前學習語言切換為日文後查看每天的跟讀句數",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::補送的跟讀紀錄必須計入跟讀當天::服務恢復連線後插件補送今天英文 2 句的紀錄",
@@ -1072,7 +1072,7 @@
       "title": "服務恢復連線後插件補送今天英文 2 句的紀錄",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::補送的跟讀紀錄必須計入跟讀當天::服務隔天才恢復連線，插件補送昨天英文 1 句的紀錄後查看每天的前一個期間",
@@ -1083,7 +1083,7 @@
       "title": "服務隔天才恢復連線，插件補送昨天英文 1 句的紀錄後查看每天的前一個期間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/跟讀句數.feature::同一筆跟讀紀錄重送只能計入一次::插件送出今天英文 2 句的紀錄後重送其中的紀錄一",
@@ -1094,7 +1094,7 @@
       "title": "插件送出今天英文 2 句的紀錄後重送其中的紀錄一",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/backend/雙語字幕.feature::插件取得的母語必須是網站上最新設定的母語::在網站把母語改為韓文後插件重新取得設定",
@@ -1105,7 +1105,7 @@
       "title": "在網站把母語改為韓文後插件重新取得設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/database/加入單字庫.feature::同一學習語言中文字相同（不分大小寫）的單字只能有一筆::已有英文單字 apple 時再寫入英文單字 Apple",
@@ -1116,7 +1116,7 @@
       "title": "已有英文單字 apple 時再寫入英文單字 Apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/database/加入單字庫.feature::原文完全相同的例句不能重複儲存::英文單字 apple 已有例句 I ate an apple. 時再寫入同一句例句",
@@ -1127,7 +1127,7 @@
       "title": "英文單字 apple 已有例句 I ate an apple. 時再寫入同一句例句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/database/學習時間.feature::同一筆學習時間紀錄只能存一次::再寫入一次學習時間紀錄 紀錄一",
@@ -1138,7 +1138,7 @@
       "title": "再寫入一次學習時間紀錄 紀錄一",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/database/管理單字庫.feature::刪除單字庫項目時，它的例句必須一併刪除::直接刪除有兩句例句的英文單字 apple",
@@ -1149,7 +1149,7 @@
       "title": "直接刪除有兩句例句的英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/database/跟讀句數.feature::同一筆跟讀紀錄只能存一次::再寫入一次跟讀紀錄 紀錄一",
@@ -1160,7 +1160,7 @@
       "title": "再寫入一次跟讀紀錄 紀錄一",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::加入前，解釋面板必須在加入的操作旁顯示將存的翻譯::點選 apple",
@@ -1171,7 +1171,7 @@
       "title": "點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::解釋面板不能修改將存的翻譯::點選 apple",
@@ -1182,7 +1182,7 @@
       "title": "點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::加入單字庫後，插件字幕必須立即依狀態標示該單字::以記憶中加入 apple",
@@ -1193,7 +1193,7 @@
       "title": "以記憶中加入 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::在解釋面板切換狀態後，插件字幕必須立即改為新狀態的標示::以記憶中加入 apple 後切換為已熟練",
@@ -1204,7 +1204,7 @@
       "title": "以記憶中加入 apple 後切換為已熟練",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::選取的內容已在單字庫時，解釋面板必須顯示它的狀態::apple 已熟練時在另一句點選 Apple",
@@ -1215,7 +1215,7 @@
       "title": "apple 已熟練時在另一句點選 Apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::同一學習語言中文字相同（不分大小寫）的單字只能有一筆::從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫",
@@ -1226,7 +1226,7 @@
       "title": "從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::加入的單字必須以將存的翻譯存進單字庫::從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫",
@@ -1237,7 +1237,7 @@
       "title": "從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::片語與單字的標示重疊時，兩者必須同時看得到::以記憶中加入片語 call it a day 後以已熟練加入同一句的 day",
@@ -1248,7 +1248,7 @@
       "title": "以記憶中加入片語 call it a day 後以已熟練加入同一句的 day",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::重新整理影片頁後，插件字幕必須依單字庫標示::加入 call it a day 與 day 後重新整理影片頁",
@@ -1259,7 +1259,7 @@
       "title": "加入 call it a day 與 day 後重新整理影片頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::沒有辭典的語言，解釋面板必須顯示標示過的機器翻譯::在法文影片 Bonjour Paris 點選 café",
@@ -1270,7 +1270,7 @@
       "title": "在法文影片 Bonjour Paris 點選 café",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::字幕語言不是學習語言時，解釋面板必須說明不能加入的原因::在法文影片 Bonjour Paris 點選 café",
@@ -1281,7 +1281,7 @@
       "title": "在法文影片 Bonjour Paris 點選 café",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::自動翻譯的字幕，解釋面板必須說明不能加入的原因::把 Bonjour Paris 的字幕切換為自動翻譯的英文後點選 like",
@@ -1292,7 +1292,7 @@
       "title": "把 Bonjour Paris 的字幕切換為自動翻譯的英文後點選 like",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::加入的單字必須以辭典詞條的大小寫存入單字庫::在句首點選 Apple 並以記憶中加入後開啟網站的單字庫",
@@ -1303,7 +1303,7 @@
       "title": "在句首點選 Apple 並以記憶中加入後開啟網站的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::長度相同的片語重疊時必須以句中先出現的片語標示::先以已熟練加入 by day 再以記憶中加入同一句的 day by",
@@ -1314,7 +1314,7 @@
       "title": "先以已熟練加入 by day 再以記憶中加入同一句的 day by",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::解釋面板的加入區只能有記憶中與已熟練兩個按鈕::點選 apple",
@@ -1325,7 +1325,7 @@
       "title": "點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::選取的內容已在單字庫時，目前狀態的按鈕必須標示為目前的狀態且不能按::點選 apple 後以記憶中加入",
@@ -1336,7 +1336,7 @@
       "title": "點選 apple 後以記憶中加入",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::已熟練切回記憶中時，必須多存一句這次的例句::從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫",
@@ -1347,7 +1347,7 @@
       "title": "從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::記憶中切換為已熟練時，不能多存例句::從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫",
@@ -1358,7 +1358,7 @@
       "title": "從第一句加入 apple、第二句切換為已熟練、第三句切換回記憶中後開啟網站的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::存進單字庫的例句必須是單字所在的顯示句::加入跨兩段字幕的句子中的 store 與長句第二條中的 practice 後開啟網站的單字庫",
@@ -1369,7 +1369,7 @@
       "title": "加入跨兩段字幕的句子中的 store 與長句第二條中的 practice 後開啟網站的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::加入時才發現內容已在單字庫，必須維持並顯示它實際的狀態::解釋面板開啟後 apple 已在另一個瀏覽器以已熟練加入，再按記憶中",
@@ -1380,7 +1380,7 @@
       "title": "解釋面板開啟後 apple 已在另一個瀏覽器以已熟練加入，再按記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::解釋面板自動關閉時，已送出的加入或切換必須照常完成並更新標色::服務較慢回覆時以記憶中加入 apple 後把滑鼠移到字幕與面板以外",
@@ -1391,7 +1391,7 @@
       "title": "服務較慢回覆時以記憶中加入 apple 後把滑鼠移到字幕與面板以外",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/加入單字庫.feature::解釋面板自動關閉時，已送出的加入或切換必須照常完成並更新標色::服務較慢回覆時把記憶中的 apple 切換為已熟練後把滑鼠移到字幕與面板以外",
@@ -1402,7 +1402,7 @@
       "title": "服務較慢回覆時把記憶中的 apple 切換為已熟練後把滑鼠移到字幕與面板以外",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/匯入辭典.feature::辭典尚未匯入時，解釋面板必須以標示過的機器翻譯代替辭典解釋::辭典尚未匯入時點選 apple",
@@ -1413,7 +1413,7 @@
       "title": "辭典尚未匯入時點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/匯入辭典.feature::執行辭典匯入指令後，必須可以查到辭典解釋::辭典尚未匯入時點選過 apple，執行辭典匯入指令後再點選 apple",
@@ -1424,7 +1424,7 @@
       "title": "辭典尚未匯入時點選過 apple，執行辭典匯入指令後再點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/匯入辭典.feature::辭典匯入前加入的單字，匯入後在網站必須查得到辭典解釋::辭典尚未匯入時以記憶中加入 apple，執行辭典匯入指令後在單字庫查看 apple 的解釋",
@@ -1435,7 +1435,7 @@
       "title": "辭典尚未匯入時以記憶中加入 apple，執行辭典匯入指令後在單字庫查看 apple 的解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/匯入辭典.feature::再次匯入辭典時，必須以新的內容整批取代原本的辭典::已匯入辭典後以內容更新過的辭典檔再執行一次辭典匯入指令並點選 apple",
@@ -1446,7 +1446,7 @@
       "title": "已匯入辭典後以內容更新過的辭典檔再執行一次辭典匯入指令並點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併下一句時，必須直接從併入的句子的開頭播放::停在 Harbor Walk 第一句時按 E",
@@ -1457,7 +1457,7 @@
       "title": "停在 Harbor Walk 第一句時按 E",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併下一句時，必須直接從併入的句子的開頭播放::合併第二句後再合併第三句",
@@ -1468,7 +1468,7 @@
       "title": "合併第二句後再合併第三句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::播放合併的句子時，不能顯示原文與翻譯::停在 Harbor Walk 第一句時按 E",
@@ -1479,7 +1479,7 @@
       "title": "停在 Harbor Walk 第一句時按 E",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::播放合併的句子時，不能顯示原文與翻譯::合併第二句後再合併第三句",
@@ -1490,7 +1490,7 @@
       "title": "合併第二句後再合併第三句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::播放合併的句子時，不能顯示原文與翻譯::對完合併的兩句的答案後重播",
@@ -1501,7 +1501,7 @@
       "title": "對完合併的兩句的答案後重播",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::併入的句子播完時，影片必須停下::合併第二句後播完第二句",
@@ -1512,7 +1512,7 @@
       "title": "合併第二句後播完第二句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::併入的句子播完時，影片必須停下::合併第二、三句後播完第三句",
@@ -1523,7 +1523,7 @@
       "title": "合併第二、三句後播完第三句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併到最後一句時，合併下一句與跳過這句必須不能按::合併第二、三句後播完第三句",
@@ -1534,7 +1534,7 @@
       "title": "合併第二、三句後播完第三句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後對答案必須依序顯示合併的每一句與它的翻譯::合併三句後把 ship 念成 sheep 並對答案",
@@ -1545,7 +1545,7 @@
       "title": "合併三句後把 ship 念成 sheep 並對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後對答案必須依序顯示合併的每一句與它的翻譯::重播合併的兩句後對答案",
@@ -1556,7 +1556,7 @@
       "title": "重播合併的兩句後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後必須以合併的全部句子比對念出的內容::合併三句後把 ship 念成 sheep 並對答案",
@@ -1567,7 +1567,7 @@
       "title": "合併三句後把 ship 念成 sheep 並對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::合併第一、二句後重播",
@@ -1578,7 +1578,7 @@
       "title": "合併第一、二句後重播",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::重播合併的兩句並播完第一句",
@@ -1589,7 +1589,7 @@
       "title": "重播合併的兩句並播完第一句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::重播合併的兩句並播完第二句",
@@ -1600,7 +1600,7 @@
       "title": "重播合併的兩句並播完第二句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::對完合併的兩句的答案後重播",
@@ -1611,7 +1611,7 @@
       "title": "對完合併的兩句的答案後重播",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::對完答案後重播合併的兩句並播完第一句",
@@ -1622,7 +1622,7 @@
       "title": "對完答案後重播合併的兩句並播完第一句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::對完答案後重播合併的兩句並播完第二句",
@@ -1633,7 +1633,7 @@
       "title": "對完答案後重播合併的兩句並播完第二句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::跳過合併的句子時，必須接著播放合併範圍之後的句子::合併 Dog Park 第一、二句後跳過",
@@ -1644,7 +1644,7 @@
       "title": "合併 Dog Park 第一、二句後跳過",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::離開合併的句子後，必須恢復成一句一停::跳過合併的第一、二句後播完第三句",
@@ -1655,7 +1655,7 @@
       "title": "跳過合併的第一、二句後播完第三句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::離開合併的句子後，必須恢復成一句一停::對完第三、四句的答案後播完第五句",
@@ -1666,7 +1666,7 @@
       "title": "對完第三、四句的答案後播完第五句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::離開合併的句子後，對答案不能包含之前合併的句子::跳過合併的第一、二句後，合併第三、四句並對答案",
@@ -1677,7 +1677,7 @@
       "title": "跳過合併的第一、二句後，合併第三、四句並對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/合併下一句.feature::離開合併的句子後，對答案不能包含之前合併的句子::停在第五句時對答案",
@@ -1688,7 +1688,7 @@
       "title": "停在第五句時對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::符合計時條件的播放時間必須依字幕語言計入::英文原音的影片看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘、切換日文字幕看 5 分鐘，把當前學習語言切換為日文後看日文原音影片的日文字幕 5 分鐘",
@@ -1699,7 +1699,7 @@
       "title": "英文原音的影片看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘、切換日文字幕看 5 分鐘，把當前學習語言切換為日文後看日文原音影片的日文字幕 5 分鐘",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::切換回原本的學習語言後，必須顯示該語言保留的學習時間::看完英文與日文影片並把當前學習語言切換為日文後，再切換回英文",
@@ -1710,7 +1710,7 @@
       "title": "看完英文與日文影片並把當前學習語言切換為日文後，再切換回英文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::切換統計期間時，必須顯示該期間的學習時間::看完英文與日文影片並切換回英文後，把統計期間切換為每週",
@@ -1721,7 +1721,7 @@
       "title": "看完英文與日文影片並切換回英文後，把統計期間切換為每週",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::不符合計時條件的播放不能計入學習時間::開關關閉、自動翻譯的字幕與非學習語言的字幕各播放 5 分鐘",
@@ -1732,7 +1732,7 @@
       "title": "開關關閉、自動翻譯的字幕與非學習語言的字幕各播放 5 分鐘",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::沒有學習紀錄的期間，首頁必須說明沒有紀錄::開關關閉、自動翻譯的字幕與非學習語言的字幕各播放 5 分鐘",
@@ -1743,7 +1743,7 @@
       "title": "開關關閉、自動翻譯的字幕與非學習語言的字幕各播放 5 分鐘",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::沒有學習紀錄的期間，首頁必須說明沒有紀錄::今天看英文原音影片 70 分鐘後查看前一天",
@@ -1754,7 +1754,7 @@
       "title": "今天看英文原音影片 70 分鐘後查看前一天",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::服務無法連線時，打開開關必須提示服務未啟動::LinguaFlow 服務無法連線時開啟影片 Morning Talk 並打開開關",
@@ -1765,7 +1765,7 @@
       "title": "LinguaFlow 服務無法連線時開啟影片 Morning Talk 並打開開關",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::服務恢復連線後，重新打開插件開關必須就能使用::LinguaFlow 服務無法連線時打開開關，恢復連線後關閉再打開開關並點選 apple",
@@ -1776,7 +1776,7 @@
       "title": "LinguaFlow 服務無法連線時打開開關，恢復連線後關閉再打開開關並點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::服務無法連線時的學習時間必須在恢復後補記::LinguaFlow 服務無法連線時看英文字幕 10 分鐘，之後恢復連線",
@@ -1787,7 +1787,7 @@
       "title": "LinguaFlow 服務無法連線時看英文字幕 10 分鐘，之後恢復連線",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::總學習時數必須加總當前學習語言的所有學習紀錄::看英文原音影片 70 分鐘後打開網站",
@@ -1798,7 +1798,7 @@
       "title": "看英文原音影片 70 分鐘後打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::總學習時數不能隨查看的期間改變::今天看英文原音影片 70 分鐘後查看前一天",
@@ -1809,7 +1809,7 @@
       "title": "今天看英文原音影片 70 分鐘後查看前一天",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::總學習時數不能隨查看的期間改變::8 天前與今天都有英文紀錄時把統計期間切換為每週",
@@ -1820,7 +1820,7 @@
       "title": "8 天前與今天都有英文紀錄時把統計期間切換為每週",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::總學習時數必須只計入當前學習語言::看英文原音影片 70 分鐘後把當前學習語言切換為日文",
@@ -1831,7 +1831,7 @@
       "title": "看英文原音影片 70 分鐘後把當前學習語言切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::總學習時數必須以小時與分鐘顯示::今天有英文紀錄 <紀錄的時間> 時打開網站",
@@ -1842,7 +1842,7 @@
       "title": "今天有英文紀錄 <紀錄的時間> 時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::總學習時數必須以小時與分鐘顯示::沒有任何學習紀錄時打開網站",
@@ -1853,7 +1853,7 @@
       "title": "沒有任何學習紀錄時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/學習時間.feature::總學習時數必須先加總再四捨五入到分鐘::昨天與今天各有英文紀錄 40 秒時打開網站",
@@ -1864,7 +1864,7 @@
       "title": "昨天與今天各有英文紀錄 40 秒時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋::點選英文單字 apple",
@@ -1875,7 +1875,7 @@
       "title": "點選英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板不能自動顯示 AI 解釋::點選英文單字 apple",
@@ -1886,7 +1886,7 @@
       "title": "點選英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板不能自動顯示 AI 解釋::AI 暫時無法使用時選取辭典沒有收錄的片語 long story short",
@@ -1897,7 +1897,7 @@
       "title": "AI 暫時無法使用時選取辭典沒有收錄的片語 long story short",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板不能自動顯示 AI 解釋::滑鼠停在 apple 上開啟面板",
@@ -1908,7 +1908,7 @@
       "title": "滑鼠停在 apple 上開啟面板",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋::點選 apple 後請 AI 解釋",
@@ -1919,7 +1919,7 @@
       "title": "點選 apple 後請 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋::long story short 的 AI 解釋失敗後恢復可用再重試",
@@ -1930,7 +1930,7 @@
       "title": "long story short 的 AI 解釋失敗後恢復可用再重試",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::請 AI 解釋時，解釋面板必須顯示依原句以母語寫的解釋::機器翻譯暫時無法使用時點選法文單字 café 後請 AI 解釋",
@@ -1941,7 +1941,7 @@
       "title": "機器翻譯暫時無法使用時點選法文單字 café 後請 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板開啟時，影片必須維持暫停::點選 apple 後把滑鼠往上移進解釋面板並停留",
@@ -1952,7 +1952,7 @@
       "title": "點選 apple 後把滑鼠往上移進解釋面板並停留",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::關閉解釋面板且滑鼠不在字幕上時，影片必須繼續播放::滑鼠在解釋面板上時關閉 apple 的解釋面板",
@@ -1963,7 +1963,7 @@
       "title": "滑鼠在解釋面板上時關閉 apple 的解釋面板",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::辭典沒有收錄時，解釋面板必須顯示沒有收錄與標示過的機器翻譯::AI 暫時無法使用時選取辭典沒有收錄的片語 long story short",
@@ -1974,7 +1974,7 @@
       "title": "AI 暫時無法使用時選取辭典沒有收錄的片語 long story short",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::AI 解釋失敗時，解釋面板必須提示失敗::AI 暫時無法使用時請 AI 解釋 long story short",
@@ -1985,7 +1985,7 @@
       "title": "AI 暫時無法使用時請 AI 解釋 long story short",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::AI 解釋失敗時，解釋面板必須保留已顯示的機器翻譯::AI 暫時無法使用時請 AI 解釋 long story short",
@@ -1996,7 +1996,7 @@
       "title": "AI 暫時無法使用時請 AI 解釋 long story short",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::點選日文動詞時，選取的內容必須包含它的詞尾變化::在日文字幕點選動詞 行きました",
@@ -2007,7 +2007,7 @@
       "title": "在日文字幕點選動詞 行きました",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::點選有詞形變化的單字時，解釋面板必須顯示原形與原形的辭典解釋::在日文字幕點選動詞 行きました",
@@ -2018,7 +2018,7 @@
       "title": "在日文字幕點選動詞 行きました",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::換到另一部影片時，解釋面板必須關閉::開著 apple 的解釋面板時換到影片 Tokyo Walk",
@@ -2029,7 +2029,7 @@
       "title": "開著 apple 的解釋面板時換到影片 Tokyo Walk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::服務無法連線而無法查詢辭典時，解釋面板必須提示查詢失敗::LinguaFlow 服務無法連線時點選英文單字 apple",
@@ -2040,7 +2040,7 @@
       "title": "LinguaFlow 服務無法連線時點選英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::母語沒有可用的辭典時，解釋面板必須以標示過的機器翻譯代替辭典解釋::把母語改為<母語>後點選英文單字 apple",
@@ -2051,7 +2051,7 @@
       "title": "把母語改為<母語>後點選英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::沒有可用的母語辭典又無法機器翻譯時，解釋面板必須提示無法翻譯::機器翻譯暫時無法使用時點選法文單字 café",
@@ -2062,7 +2062,7 @@
       "title": "機器翻譯暫時無法使用時點選法文單字 café",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::拖曳選取時，插件字幕必須即時標示目前選到的詞::按住滑鼠從 call 拖曳到 it",
@@ -2073,7 +2073,7 @@
       "title": "按住滑鼠從 call 拖曳到 it",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::拖曳選取放開滑鼠前，解釋面板不能開啟::按住滑鼠從 call 拖曳到 it",
@@ -2084,7 +2084,7 @@
       "title": "按住滑鼠從 call 拖曳到 it",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::拖曳選取放開滑鼠前，解釋面板不能開啟::按住滑鼠從 call 拖曳到 it 後停住不動",
@@ -2095,7 +2095,7 @@
       "title": "按住滑鼠從 call 拖曳到 it 後停住不動",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::拖曳選取放開後，解釋面板必須以選到的片語開啟::從 call 拖曳到 day 後放開",
@@ -2106,7 +2106,7 @@
       "title": "從 call 拖曳到 day 後放開",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板必須出現在插件字幕框的上方，並左右對齊選取的內容::從 call 拖曳到 day 後放開",
@@ -2117,7 +2117,7 @@
       "title": "從 call 拖曳到 day 後放開",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板必須出現在插件字幕框的上方，並左右對齊選取的內容::滑鼠停在 apple 上開啟面板",
@@ -2128,7 +2128,7 @@
       "title": "滑鼠停在 apple 上開啟面板",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板必須出現在插件字幕框的上方，並左右對齊選取的內容::點選兩行原文中第二行的 language",
@@ -2139,7 +2139,7 @@
       "title": "點選兩行原文中第二行的 language",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::在字幕上拖曳選取不能選到字幕以外的頁面文字::從 call 拖曳到 day 後放開",
@@ -2150,7 +2150,7 @@
       "title": "從 call 拖曳到 day 後放開",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::在字幕上拖曳選取不能改變影片的播放狀態::從 call 拖曳到 day 後放開",
@@ -2161,7 +2161,7 @@
       "title": "從 call 拖曳到 day 後放開",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠離開選取的內容與解釋面板一段時間後，解釋面板必須自動關閉::選取 call it a day 後把滑鼠移到字幕與面板以外",
@@ -2172,7 +2172,7 @@
       "title": "選取 call it a day 後把滑鼠移到字幕與面板以外",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠離開選取的內容與解釋面板一段時間後，解釋面板必須自動關閉::請 AI 解釋 morning 後在解釋回來之前把滑鼠移到字幕與面板以外",
@@ -2183,7 +2183,7 @@
       "title": "請 AI 解釋 morning 後在解釋回來之前把滑鼠移到字幕與面板以外",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放::選取 call it a day 後把滑鼠移到字幕與面板以外",
@@ -2194,7 +2194,7 @@
       "title": "選取 call it a day 後把滑鼠移到字幕與面板以外",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠從選取的內容移進解釋面板時，面板必須維持開啟::面板改以 morning 為對象後把滑鼠往上移進解釋面板",
@@ -2205,7 +2205,7 @@
       "title": "面板改以 morning 為對象後把滑鼠往上移進解釋面板",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠在自動關閉之前回到解釋面板時，面板不能關閉::滑鼠移出 morning 的解釋面板 0.1 秒後再移進面板",
@@ -2216,7 +2216,7 @@
       "title": "滑鼠移出 morning 的解釋面板 0.1 秒後再移進面板",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板自動關閉時，必須捨棄等待中的 AI 解釋::morning 的解釋面板自動關閉後等到 AI 解釋回來的時間",
@@ -2227,7 +2227,7 @@
       "title": "morning 的解釋面板自動關閉後等到 AI 解釋回來的時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板的原句必須是選取內容所在的顯示句::點選跨兩段字幕的句子中的 store",
@@ -2238,7 +2238,7 @@
       "title": "點選跨兩段字幕的句子中的 store",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板的原句必須是選取內容所在的顯示句::關閉 store 的解釋面板後點選下一句中的 cheap",
@@ -2249,7 +2249,7 @@
       "title": "關閉 store 的解釋面板後點選下一句中的 cheap",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::請 AI 解釋時，解釋必須參考原句前後的字幕句::點選 cheap 後請 AI 解釋",
@@ -2260,7 +2260,7 @@
       "title": "點選 cheap 後請 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::請 AI 解釋時，送出的上下文只能有所屬的字幕句與前後各一句::點選 cheap 後請 AI 解釋",
@@ -2271,7 +2271,7 @@
       "title": "點選 cheap 後請 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::顯示字幕翻譯關閉時，解釋面板仍必須顯示標示過的機器翻譯::關閉顯示字幕翻譯後選取辭典沒有收錄的片語 long story short",
@@ -2282,7 +2282,7 @@
       "title": "關閉顯示字幕翻譯後選取辭典沒有收錄的片語 long story short",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::由右往左拖曳時，必須選出兩個詞之間相連的片語::從 day 往左拖曳到 call 後放開",
@@ -2293,7 +2293,7 @@
       "title": "從 day 往左拖曳到 call 後放開",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::拖到字幕框外放開時，必須以拖曳中最後經過的詞為終點::從 call 拖曳到 day 再拖到字幕框外放開",
@@ -2304,7 +2304,7 @@
       "title": "從 call 拖曳到 day 再拖到字幕框外放開",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::選取內容靠近播放器邊緣時，解釋面板必須往內移到播放器內::播放器寬 600 像素時點選最左邊的 So",
@@ -2315,7 +2315,7 @@
       "title": "播放器寬 600 像素時點選最左邊的 So",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板自動關閉時滑鼠仍在字幕上，影片必須維持暫停::點選 apple 後把滑鼠移到字幕框內沒有單字的地方",
@@ -2326,7 +2326,7 @@
       "title": "點選 apple 後把滑鼠移到字幕框內沒有單字的地方",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::拖曳經過的詞必須在時限內標示為選取中::從 call 拖曳到 it 後繼續拖曳到 day",
@@ -2337,7 +2337,7 @@
       "title": "從 call 拖曳到 it 後繼續拖曳到 day",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠停在單字上不到開啟的時限時，解釋面板不能開啟::滑鼠停在 apple 上 0.1 秒",
@@ -2348,7 +2348,7 @@
       "title": "滑鼠停在 apple 上 0.1 秒",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠停在單字上不到開啟的時限時，解釋面板不能開啟::滑鼠停在 apple 上 0.1 秒後移到字幕以外",
@@ -2359,7 +2359,7 @@
       "title": "滑鼠停在 apple 上 0.1 秒後移到字幕以外",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠停在單字上達到開啟的時限時，解釋面板必須以該單字開啟::滑鼠停在 apple 上 0.1 秒後再停 0.3 秒",
@@ -2370,7 +2370,7 @@
       "title": "滑鼠停在 apple 上 0.1 秒後再停 0.3 秒",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板開啟時滑鼠停在另一個單字上，面板必須改以該單字為對象::apple 的面板開啟後滑鼠停到 morning 上",
@@ -2381,7 +2381,7 @@
       "title": "apple 的面板開啟後滑鼠停到 morning 上",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板改以另一個單字為對象時，必須捨棄等待中的 AI 解釋::apple 的 AI 解釋回來之前滑鼠停到 morning 上，再等到解釋回來的時間",
@@ -2392,7 +2392,7 @@
       "title": "apple 的 AI 解釋回來之前滑鼠停到 morning 上，再等到解釋回來的時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠停在選取片語中的單字上時，選取的內容不能改變::選取 call it a day 後滑鼠經過 it 再停在 day 上",
@@ -2403,7 +2403,7 @@
       "title": "選取 call it a day 後滑鼠經過 it 再停在 day 上",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板關閉後滑鼠沒有離開該單字時，面板不能再次開啟::滑鼠一直停在 apple 上時關閉解釋面板",
@@ -2414,7 +2414,7 @@
       "title": "滑鼠一直停在 apple 上時關閉解釋面板",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠離開單字後再停在該單字上，解釋面板必須再次開啟::關閉 apple 的解釋面板後滑鼠離開 apple 再停回 apple 上",
@@ -2425,7 +2425,7 @@
       "title": "關閉 apple 的解釋面板後滑鼠離開 apple 再停回 apple 上",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::字幕換句而滑鼠沒有移動時，解釋面板不能開啟::滑鼠移到 apple 上 0.1 秒後使用者播放影片，換句後滑鼠下面是 pie",
@@ -2436,7 +2436,7 @@
       "title": "滑鼠移到 apple 上 0.1 秒後使用者播放影片，換句後滑鼠下面是 pie",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠移進解釋面板途中短暫經過別的單字時，面板必須維持原本的內容::點選兩行原文中第二行的 language 後往上經過第一行移進解釋面板",
@@ -2447,7 +2447,7 @@
       "title": "點選兩行原文中第二行的 language 後往上經過第一行移進解釋面板",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::滑鼠停在單字上時，解釋面板必須在時限內開啟::滑鼠停在 apple 上",
@@ -2458,7 +2458,7 @@
       "title": "滑鼠停在 apple 上",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板的內容放不下時，必須能在面板內捲動看到全部內容::播放器寬 640 像素時點選有 12 個意思的 great",
@@ -2469,7 +2469,7 @@
       "title": "播放器寬 640 像素時點選有 12 個意思的 great",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/查詢解釋.feature::解釋面板的內容放不下時，加入單字庫的按鈕必須不必捲動就能按到::播放器寬 640 像素時點選有 12 個意思的 great",
@@ -2480,7 +2480,7 @@
       "title": "播放器寬 640 像素時點選有 12 個意思的 great",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/滑鼠暫停.feature::滑鼠移到插件字幕上時，播放中的影片必須暫停::播放到 I ate an apple this morning. 時滑鼠移到字幕上",
@@ -2491,7 +2491,7 @@
       "title": "播放到 I ate an apple this morning. 時滑鼠移到字幕上",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/滑鼠暫停.feature::影片因滑鼠暫停時，插件字幕必須停留在該句::播放到 I ate an apple this morning. 時滑鼠移到字幕上",
@@ -2502,7 +2502,7 @@
       "title": "播放到 I ate an apple this morning. 時滑鼠移到字幕上",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/滑鼠暫停.feature::滑鼠移開插件字幕時，由插件暫停的影片必須繼續播放::滑鼠移到 I ate an apple this morning. 上後移開",
@@ -2513,7 +2513,7 @@
       "title": "滑鼠移到 I ate an apple this morning. 上後移開",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/滑鼠暫停.feature::影片因滑鼠暫停時關閉開關，影片必須繼續播放::滑鼠第二次移到字幕上時關閉開關",
@@ -2524,7 +2524,7 @@
       "title": "滑鼠第二次移到字幕上時關閉開關",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/滑鼠暫停.feature::使用者暫停的影片，滑鼠移到字幕上時必須維持暫停::使用者暫停影片後滑鼠移到字幕上",
@@ -2535,7 +2535,7 @@
       "title": "使用者暫停影片後滑鼠移到字幕上",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/滑鼠暫停.feature::插件不能恢復由使用者暫停的影片::使用者暫停影片後滑鼠移到字幕上再移開",
@@ -2546,7 +2546,7 @@
       "title": "使用者暫停影片後滑鼠移到字幕上再移開",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/滑鼠暫停.feature::滑鼠停在字幕上時使用者手動播放後，插件不能再暫停影片::滑鼠停在字幕上時使用者播放影片並播放到 Apple pie is great.",
@@ -2557,7 +2557,7 @@
       "title": "滑鼠停在字幕上時使用者播放影片並播放到 Apple pie is great.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/滑鼠暫停.feature::滑鼠離開後再次移入字幕時，影片必須再次暫停::使用者在字幕上播放影片後滑鼠移開再移入",
@@ -2568,7 +2568,7 @@
       "title": "使用者在字幕上播放影片後滑鼠移開再移入",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::以狀態篩選時，必須只列出符合的項目::篩選記憶中",
@@ -2579,7 +2579,7 @@
       "title": "篩選記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::搜尋時必須列出含有該文字的項目::篩選記憶中後搜尋 app",
@@ -2590,7 +2590,7 @@
       "title": "篩選記憶中後搜尋 app",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::在網站切換狀態後，項目必須以新的狀態留在目前的列表::篩選記憶中並搜尋 app 後把 apple 切換為已熟練",
@@ -2601,7 +2601,7 @@
       "title": "篩選記憶中並搜尋 app 後把 apple 切換為已熟練",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::在網站更改的狀態必須在開啟影片後反映到插件字幕::在網站把 apple 切換為已熟練後開啟影片 Morning Talk",
@@ -2612,7 +2612,7 @@
       "title": "在網站把 apple 切換為已熟練後開啟影片 Morning Talk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::取消刪除時，單字庫不能改變::搜尋 apple 後刪除 apple 時取消",
@@ -2623,7 +2623,7 @@
       "title": "搜尋 apple 後刪除 apple 時取消",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::確認刪除後，該項目必須從單字庫移除::取消一次後再次刪除 apple 並確認",
@@ -2634,7 +2634,7 @@
       "title": "取消一次後再次刪除 apple 並確認",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::刪除的單字在插件字幕上不能再標色::在網站刪除 apple 後開啟影片 Morning Talk",
@@ -2645,7 +2645,7 @@
       "title": "在網站刪除 apple 後開啟影片 Morning Talk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::修改後的翻譯必須取代單字原本的翻譯::把 apple 的翻譯改為 蘋果；蘋果樹",
@@ -2656,7 +2656,7 @@
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::在單字庫查看解釋時，必須顯示母語的辭典解釋::把 apple 的翻譯改為 蘋果；蘋果樹 後查看 apple 的解釋",
@@ -2667,7 +2667,7 @@
       "title": "把 apple 的翻譯改為 蘋果；蘋果樹 後查看 apple 的解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋::查看 apple 的解釋後依例句 I ate an apple this morning. 請 AI 解釋",
@@ -2678,7 +2678,7 @@
       "title": "查看 apple 的解釋後依例句 I ate an apple this morning. 請 AI 解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::單字的翻譯不能改成空白::把 apple 的翻譯改成空白",
@@ -2689,7 +2689,7 @@
       "title": "把 apple 的翻譯改成空白",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::單字庫沒有內容時，必須顯示空狀態與加入單字的說明::單字庫是空的時開啟網站的單字庫",
@@ -2700,7 +2700,7 @@
       "title": "單字庫是空的時開啟網站的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::單字庫必須依文字由 A 到 Z 排列，不能依加入的先後排列::以已熟練加入 short 後篩選已熟練",
@@ -2711,7 +2711,7 @@
       "title": "以已熟練加入 short 後篩選已熟練",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::單字庫必須以單字與片語兩個分頁分開列出::單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
@@ -2722,7 +2722,7 @@
       "title": "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::單字庫必須以單字與片語兩個分頁分開列出::單字庫有 2 個英文單字與 1 個英文片語時切換到片語分頁",
@@ -2733,7 +2733,7 @@
       "title": "單字庫有 2 個英文單字與 1 個英文片語時切換到片語分頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::每個分頁必須各自顯示總筆數與目前頁次::單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
@@ -2744,7 +2744,7 @@
       "title": "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::日文的單字庫項目必須依假名讀音的五十音排列::切換為日文後以記憶中加入 映画",
@@ -2755,7 +2755,7 @@
       "title": "切換為日文後以記憶中加入 映画",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::日文辭典有收錄的單字必須依辭典詞條的讀音排列::切換為日文後以記憶中加入 明後日",
@@ -2766,7 +2766,7 @@
       "title": "切換為日文後以記憶中加入 明後日",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::取不到讀音的日文單字必須排在所在分頁的最後::切換為日文後以記憶中加入 YouTube",
@@ -2777,7 +2777,7 @@
       "title": "切換為日文後以記憶中加入 YouTube",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::母語沒有可用的辭典時，日文單字必須依字面推得的讀音排列::母語改為韓文、切換為日文後以記憶中加入 明後日",
@@ -2788,7 +2788,7 @@
       "title": "母語改為韓文、切換為日文後以記憶中加入 明後日",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::在單字庫查看解釋時必須使用加入時辨識出的原形::以記憶中加入 He left the room. 中的 left 後查看 left 的解釋",
@@ -2799,7 +2799,7 @@
       "title": "以記憶中加入 He left the room. 中的 left 後查看 left 的解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::單字庫同一時間只能顯示一筆單字的解釋::查看 apple 的解釋並依例句請 AI 解釋後查看 home 的解釋",
@@ -2810,7 +2810,7 @@
       "title": "查看 apple 的解釋並依例句請 AI 解釋後查看 home 的解釋",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::日文單字以原形的辭典解釋顯示時，必須依單字本身字面推得的讀音排列::切換為日文後以記憶中加入 生きた",
@@ -2821,7 +2821,7 @@
       "title": "切換為日文後以記憶中加入 生きた",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::打開單字庫時必須顯示單字分頁::單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
@@ -2832,7 +2832,7 @@
       "title": "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::每個分頁的筆數必須是符合目前條件的筆數::單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
@@ -2843,7 +2843,7 @@
       "title": "單字庫有 2 個英文單字與 1 個英文片語時開啟單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::每個分頁的筆數必須是符合目前條件的筆數::在片語分頁篩選記憶中後切換回單字分頁",
@@ -2854,7 +2854,7 @@
       "title": "在片語分頁篩選記憶中後切換回單字分頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::每個分頁的筆數必須是符合目前條件的筆數::搜尋 day",
@@ -2865,7 +2865,7 @@
       "title": "搜尋 day",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::切換分頁時，篩選與搜尋條件必須保留::在片語分頁篩選記憶中後切換回單字分頁",
@@ -2876,7 +2876,7 @@
       "title": "在片語分頁篩選記憶中後切換回單字分頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::目前的分頁沒有符合條件的內容時，必須提示沒有符合並提供清除條件的操作::在單字分頁搜尋 day",
@@ -2887,7 +2887,7 @@
       "title": "在單字分頁搜尋 day",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::目前的分頁沒有符合條件的內容時，必須提示沒有符合並提供清除條件的操作::在片語分頁搜尋 apple",
@@ -2898,7 +2898,7 @@
       "title": "在片語分頁搜尋 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::分頁沒有內容時，必須顯示該分頁的空狀態說明::搜尋 day 後在片語分頁刪除 call it a day 並清除搜尋條件",
@@ -2909,7 +2909,7 @@
       "title": "搜尋 day 後在片語分頁刪除 call it a day 並清除搜尋條件",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::切換分頁時，每個分頁必須保留各自的頁次::單字分頁在第 2 頁時切換到片語分頁再切換回單字分頁",
@@ -2920,7 +2920,7 @@
       "title": "單字分頁在第 2 頁時切換到片語分頁再切換回單字分頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::篩選或搜尋條件改變時，兩個分頁都必須回到第 1 頁::兩個分頁都在第 2 頁時篩選記憶中",
@@ -2931,7 +2931,7 @@
       "title": "兩個分頁都在第 2 頁時篩選記憶中",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::篩選或搜尋條件改變時，兩個分頁都必須回到第 1 頁::兩個分頁都在第 2 頁時搜尋 test",
@@ -2942,7 +2942,7 @@
       "title": "兩個分頁都在第 2 頁時搜尋 test",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/管理單字庫.feature::某頁的最後一筆刪除後，該分頁必須顯示前一頁::單字分頁的第 2 頁只有 testword49 時刪除它",
@@ -2953,7 +2953,7 @@
       "title": "單字分頁的第 2 頁只有 testword49 時刪除它",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::打開網站時必須顯示首頁::當前學習語言是英文時打開網站",
@@ -2964,7 +2964,7 @@
       "title": "當前學習語言是英文時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::側邊選單必須標示目前所在的頁::當前學習語言是英文時打開網站",
@@ -2975,7 +2975,7 @@
       "title": "當前學習語言是英文時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::側邊選單必須標示目前所在的頁::從首頁點選側邊選單的單字庫",
@@ -2986,7 +2986,7 @@
       "title": "從首頁點選側邊選單的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::側邊選單必須標示目前所在的頁::從單字庫點選側邊選單的設定",
@@ -2997,7 +2997,7 @@
       "title": "從單字庫點選側邊選單的設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::側邊選單必須標示目前所在的頁::從設定點選側邊選單的首頁",
@@ -3008,7 +3008,7 @@
       "title": "從設定點選側邊選單的首頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::側邊選單必須標示目前所在的頁::尚未選擇學習語言時從首頁的提示前往設定",
@@ -3019,7 +3019,7 @@
       "title": "尚未選擇學習語言時從首頁的提示前往設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::首頁的頁首必須顯示當前學習語言::當前學習語言是英文時打開網站",
@@ -3030,7 +3030,7 @@
       "title": "當前學習語言是英文時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::首頁的頁首必須顯示當前學習語言::尚未選擇學習語言時打開網站中不存在的網址",
@@ -3041,7 +3041,7 @@
       "title": "尚未選擇學習語言時打開網站中不存在的網址",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::首頁的頁首必須顯示當前學習語言::從首頁的提示前往設定並選擇英文後回到首頁",
@@ -3052,7 +3052,7 @@
       "title": "從首頁的提示前往設定並選擇英文後回到首頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::首頁必須以卡片顯示當前學習語言的學習時間與詞彙量::當前學習語言是英文時打開網站",
@@ -3063,7 +3063,7 @@
       "title": "當前學習語言是英文時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::首頁必須以卡片顯示當前學習語言的學習時間與詞彙量::從首頁的提示前往設定並選擇英文後回到首頁",
@@ -3074,7 +3074,7 @@
       "title": "從首頁的提示前往設定並選擇英文後回到首頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::首頁的總學習時數與總跟讀句數必須顯示在計數器窗裡::當前學習語言是英文時打開網站",
@@ -3085,7 +3085,7 @@
       "title": "當前學習語言是英文時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::首頁的卡片頂端必須有標籤條紋::當前學習語言是英文時打開網站",
@@ -3096,7 +3096,7 @@
       "title": "當前學習語言是英文時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::網站必須以設計系統的字型顯示標題與內文::當前學習語言是英文時打開網站",
@@ -3107,7 +3107,7 @@
       "title": "當前學習語言是英文時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::點選側邊選單時必須切換到該頁::從首頁點選側邊選單的單字庫",
@@ -3118,7 +3118,7 @@
       "title": "從首頁點選側邊選單的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::點選側邊選單時必須切換到該頁::從單字庫點選側邊選單的設定",
@@ -3129,7 +3129,7 @@
       "title": "從單字庫點選側邊選單的設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::點選側邊選單時必須切換到該頁::從設定點選側邊選單的首頁",
@@ -3140,7 +3140,7 @@
       "title": "從設定點選側邊選單的首頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::網站中不存在的網址必須顯示首頁::尚未選擇學習語言時打開網站中不存在的網址",
@@ -3151,7 +3151,7 @@
       "title": "尚未選擇學習語言時打開網站中不存在的網址",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::側邊選單必須能只用鍵盤操作::在首頁只用鍵盤選擇單字庫",
@@ -3162,7 +3162,7 @@
       "title": "在首頁只用鍵盤選擇單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::視窗較窄時，側邊選單必須排在內容上方且不遮住內容::網站的視窗寬 720 像素時打開網站並點選側邊選單的單字庫",
@@ -3173,7 +3173,7 @@
       "title": "網站的視窗寬 720 像素時打開網站並點選側邊選單的單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/網站導覽.feature::首頁的卡片不能重複顯示學習語言的名稱::當前學習語言是英文時打開網站",
@@ -3184,7 +3184,7 @@
       "title": "當前學習語言是英文時打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋::尚未選擇學習語言時點選 apple",
@@ -3195,7 +3195,7 @@
       "title": "尚未選擇學習語言時點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未選擇學習語言時，解釋面板必須說明不能加入的原因::尚未選擇學習語言時點選 apple",
@@ -3206,7 +3206,7 @@
       "title": "尚未選擇學習語言時點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未選擇學習語言時，單字庫必須提示先選擇學習語言並提供前往設定的操作::尚未選擇學習語言時點選 apple 後關閉解釋面板並開啟單字庫",
@@ -3217,7 +3217,7 @@
       "title": "尚未選擇學習語言時點選 apple 後關閉解釋面板並開啟單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作::尚未選擇學習語言時看過單字庫後打開首頁",
@@ -3228,7 +3228,7 @@
       "title": "尚未選擇學習語言時看過單字庫後打開首頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作::尚未選擇學習語言時打開網站中不存在的網址後從首頁的提示前往設定",
@@ -3239,7 +3239,7 @@
       "title": "尚未選擇學習語言時打開網站中不存在的網址後從首頁的提示前往設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::學習語言不能與母語相同::尚未選擇學習語言時從首頁的提示前往設定並選擇中文",
@@ -3250,7 +3250,7 @@
       "title": "尚未選擇學習語言時從首頁的提示前往設定並選擇中文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::學習語言不能與母語相同::英文是學習語言時把母語改為英文",
@@ -3261,7 +3261,7 @@
       "title": "英文是學習語言時把母語改為英文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::選擇當前學習語言後，重新整理的影片頁必須能加入該語言的單字::選擇中文被拒絕後選擇英文，重新整理影片頁並以記憶中加入 apple",
@@ -3272,7 +3272,7 @@
       "title": "選擇中文被拒絕後選擇英文，重新整理影片頁並以記憶中加入 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::選擇當前學習語言後，不能改回沒有學習語言::尚未選擇學習語言時在網站選擇英文",
@@ -3283,7 +3283,7 @@
       "title": "尚未選擇學習語言時在網站選擇英文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未選擇學習語言時，播放不能計入學習時間::尚未選擇學習語言時播放 Morning Talk 10 分鐘後在網站選擇英文",
@@ -3294,7 +3294,7 @@
       "title": "尚未選擇學習語言時播放 Morning Talk 10 分鐘後在網站選擇英文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::切換當前學習語言後，單字庫必須只列出新的學習語言的單字::把當前學習語言切換為日文後開啟單字庫",
@@ -3305,7 +3305,7 @@
       "title": "把當前學習語言切換為日文後開啟單字庫",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::切換當前學習語言後，其他語言的單字在插件字幕上不能標色::切換為日文並開啟單字庫後開啟英文影片 Morning Talk",
@@ -3316,7 +3316,7 @@
       "title": "切換為日文並開啟單字庫後開啟英文影片 Morning Talk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::切換回原本的學習語言後，插件字幕必須恢復標示該語言保留的單字::切換為日文並在英文影片點選 apple 後，把當前學習語言切換回英文並重新整理影片頁",
@@ -3327,7 +3327,7 @@
       "title": "切換為日文並在英文影片點選 apple 後，把當前學習語言切換回英文並重新整理影片頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未設定母語時點選單字，解釋面板必須開啟並提示設定母語::尚未設定母語時點選英文單字 apple",
@@ -3338,7 +3338,7 @@
       "title": "尚未設定母語時點選英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未設定母語時不能查詢解釋::尚未設定母語時點選英文單字 apple",
@@ -3349,7 +3349,7 @@
       "title": "尚未設定母語時點選英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::尚未設定母語時不能請 AI 解釋::尚未設定母語時點選英文單字 apple",
@@ -3360,7 +3360,7 @@
       "title": "尚未設定母語時點選英文單字 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子::在 Tokyo Walk 以日文跟讀並播完 はい。",
@@ -3371,7 +3371,7 @@
       "title": "在 Tokyo Walk 以日文跟讀並播完 はい。",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子::播過 はい。 後播完 映画を見に行きました。",
@@ -3382,7 +3382,7 @@
       "title": "播過 はい。 後播完 映画を見に行きました。",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子::只念到 映画を 後對答案",
@@ -3393,7 +3393,7 @@
       "title": "只念到 映画を 後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::學習語言不以空格分隔單字時，對答案必須逐詞標出沒辨識到的內容::只念到 映画を 後對答案",
@@ -3404,7 +3404,7 @@
       "title": "只念到 映画を 後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::音軌或字幕不是當前學習語言時，跟讀不能開啟::學習語言是英文時把音軌切換為日文",
@@ -3415,7 +3415,7 @@
       "title": "學習語言是英文時把音軌切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::音軌或字幕不是當前學習語言時，跟讀不能開啟::學習語言是英文時開啟日文影片 Tokyo Walk",
@@ -3426,7 +3426,7 @@
       "title": "學習語言是英文時開啟日文影片 Tokyo Walk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::音軌或字幕不是當前學習語言時，跟讀不能開啟::學習語言與音軌都是英文時把字幕切換為日文",
@@ -3437,7 +3437,7 @@
       "title": "學習語言與音軌都是英文時把字幕切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::跟讀不能使用時，必須說明不成立的條件::學習語言是英文時把音軌切換為日文",
@@ -3448,7 +3448,7 @@
       "title": "學習語言是英文時把音軌切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::跟讀不能使用時，必須說明不成立的條件::學習語言是英文時開啟日文影片 Tokyo Walk",
@@ -3459,7 +3459,7 @@
       "title": "學習語言是英文時開啟日文影片 Tokyo Walk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::音軌與字幕都是當前學習語言時，跟讀必須可以開啟::開啟 Tokyo Walk 後把當前學習語言換成日文並重新整理影片頁",
@@ -3470,7 +3470,7 @@
       "title": "開啟 Tokyo Walk 後把當前學習語言換成日文並重新整理影片頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/設定.feature::同時有好幾個條件不成立時，「跟讀」只能說明條件順序中最前面的一個::學習語言與音軌都是英文時把字幕切換為日文",
@@ -3481,7 +3481,7 @@
       "title": "學習語言與音軌都是英文時把字幕切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/詞彙量.feature::詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數::查看英文的詞彙量",
@@ -3492,7 +3492,7 @@
       "title": "查看英文的詞彙量",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/詞彙量.feature::詞彙量必須反映單字庫目前的內容::查看詞彙量後刪除 home 再次查看",
@@ -3503,7 +3503,7 @@
       "title": "查看詞彙量後刪除 home 再次查看",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/詞彙量.feature::詞彙量必須只顯示當前學習語言::把當前學習語言切換為法文後查看詞彙量",
@@ -3514,7 +3514,7 @@
       "title": "把當前學習語言切換為法文後查看詞彙量",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/詞彙量.feature::切換回原本的學習語言後，詞彙量必須計入該語言保留的單字::切換為法文並查看詞彙量後，把當前學習語言切換回英文再查看",
@@ -3525,7 +3525,7 @@
       "title": "切換為法文並查看詞彙量後，把當前學習語言切換回英文再查看",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::打開跟讀時，影片必須從目前這一句的開頭播放::I ate an apple this morning. 播到一半時打開跟讀",
@@ -3536,7 +3536,7 @@
       "title": "I ate an apple this morning. 播到一半時打開跟讀",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::對答案之前不能顯示原文與翻譯::I ate an apple this morning. 播到一半時打開跟讀",
@@ -3547,7 +3547,7 @@
       "title": "I ate an apple this morning. 播到一半時打開跟讀",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::對答案之前不能顯示原文與翻譯::打開跟讀後播完 I ate an apple this morning.",
@@ -3558,7 +3558,7 @@
       "title": "打開跟讀後播完 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::對答案之前不能顯示原文與翻譯::對完 I ate an apple this morning. 的答案後按 Space",
@@ -3569,7 +3569,7 @@
       "title": "對完 I ate an apple this morning. 的答案後按 Space",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::對答案之前不能顯示原文與翻譯::把字幕切換為日文後再切換回英文",
@@ -3580,7 +3580,7 @@
       "title": "把字幕切換為日文後再切換回英文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::每播完一句，影片必須停下::打開跟讀後播完 I ate an apple this morning.",
@@ -3591,7 +3591,7 @@
       "title": "打開跟讀後播完 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::每播完一句，影片必須停下::播過 [Music] 後播完最後一句 Thank you.",
@@ -3602,7 +3602,7 @@
       "title": "播過 [Music] 後播完最後一句 Thank you.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::影片因跟讀停下時，必須在字幕的位置提示使用者憑記憶複誦::打開跟讀後播完 I ate an apple this morning.",
@@ -3613,7 +3613,7 @@
       "title": "打開跟讀後播完 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::影片因跟讀停下時，必須由左到右列出跟讀的按鈕與對應的按鍵::打開跟讀後播完 I ate an apple this morning.",
@@ -3624,7 +3624,7 @@
       "title": "打開跟讀後播完 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::對答案時必須顯示這一句的原文與翻譯::停在 I ate an apple this morning. 時按 R",
@@ -3635,7 +3635,7 @@
       "title": "停在 I ate an apple this morning. 時按 R",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::對答案後，重播與下一句以外的跟讀按鈕必須不能按::停在 I ate an apple this morning. 時按 R",
@@ -3646,7 +3646,7 @@
       "title": "停在 I ate an apple this morning. 時按 R",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::重播時必須從這一句的開頭播放::對完 I ate an apple this morning. 的答案後按 Space",
@@ -3657,7 +3657,7 @@
       "title": "對完 I ate an apple this morning. 的答案後按 Space",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::重播時必須從這一句的開頭播放::對完 I ate an apple this morning. 的答案後重播",
@@ -3668,7 +3668,7 @@
       "title": "對完 I ate an apple this morning. 的答案後重播",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::顯示結果後重播時，提示與按鈕必須等播完再次停下才出現::對完 I ate an apple this morning. 的答案後重播",
@@ -3679,7 +3679,7 @@
       "title": "對完 I ate an apple this morning. 的答案後重播",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::顯示結果後重播時，提示與按鈕必須等播完再次停下才出現::對完答案後重播並播完 I ate an apple this morning.",
@@ -3690,7 +3690,7 @@
       "title": "對完答案後重播並播完 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::到下一句時，必須播完下一句才停下::重播 I ate an apple this morning. 後按 S，再播完 Apple pie is great.",
@@ -3701,7 +3701,7 @@
       "title": "重播 I ate an apple this morning. 後按 S，再播完 Apple pie is great.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::停下後直接播放影片時，必須接著播完下一句才停下::停在 I ate an apple this morning. 時使用者直接播放影片",
@@ -3712,7 +3712,7 @@
       "title": "停在 I ate an apple this morning. 時使用者直接播放影片",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::關閉跟讀時，影片必須停在原處::停在 Apple pie is great. 時關閉跟讀",
@@ -3723,7 +3723,7 @@
       "title": "停在 Apple pie is great. 時關閉跟讀",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::關閉跟讀時，跟讀的提示、按鈕與結果必須立刻消失::停在 Apple pie is great. 時關閉跟讀",
@@ -3734,7 +3734,7 @@
       "title": "停在 Apple pie is great. 時關閉跟讀",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::關閉跟讀後，插件字幕必須恢復平常的顯示::停在 Apple pie is great. 時關閉跟讀",
@@ -3745,7 +3745,7 @@
       "title": "停在 Apple pie is great. 時關閉跟讀",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::太短的句子必須和下一句一起播完才停下::在 Store Story 打開跟讀並播完 Okay.",
@@ -3756,7 +3756,7 @@
       "title": "在 Store Story 打開跟讀並播完 Okay.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::太短的句子必須和下一句一起播完才停下::播過 Okay. 後播完 So I went to the store, and I bought some apples.",
@@ -3767,7 +3767,7 @@
       "title": "播過 Okay. 後播完 So I went to the store, and I bought some apples.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::太短的句子併入下一句後，對答案必須一起顯示併入的句子::停在 So I went to the store, and I bought some apples. 時對答案",
@@ -3778,7 +3778,7 @@
       "title": "停在 So I went to the store, and I bought some apples. 時對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子::在 Music Break 打開跟讀並播完 Okay.",
@@ -3789,7 +3789,7 @@
       "title": "在 Music Break 打開跟讀並播完 Okay.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子::播完 Okay. 後播完 [Music]",
@@ -3800,7 +3800,7 @@
       "title": "播完 Okay. 後播完 [Music]",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子::播過 [Music] 後播完 Let's begin the lesson today.",
@@ -3811,7 +3811,7 @@
       "title": "播過 [Music] 後播完 Let's begin the lesson today.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子::停在 Let's begin the lesson today. 時對答案",
@@ -3822,7 +3822,7 @@
       "title": "停在 Let's begin the lesson today. 時對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::太短的句子與下一句間隔過久時，必須在這一句結束時停下::在 Quiet Morning 播完只有兩個單字、過 4 秒才接下一句的 Good morning.",
@@ -3833,7 +3833,7 @@
       "title": "在 Quiet Morning 播完只有兩個單字、過 4 秒才接下一句的 Good morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::被切成多條的長句必須每條各停一次::跳過 They were cheap. 後播完長句的第一條",
@@ -3844,7 +3844,7 @@
       "title": "跳過 They were cheap. 後播完長句的第一條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::被切成多條的長句必須每條各停一次::跳過長句的第一條後播完第二條",
@@ -3855,7 +3855,7 @@
       "title": "跳過長句的第一條後播完第二條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::停在被切開的長句時，對答案必須顯示停下的那一條與整句的翻譯::停在長句的第二條時對答案",
@@ -3866,7 +3866,7 @@
       "title": "停在長句的第二條時對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::沒有對白的字幕必須直接播過去，不能停下::對完長句的答案後播完只有音樂說明的 [Music]",
@@ -3877,7 +3877,7 @@
       "title": "對完長句的答案後播完只有音樂說明的 [Music]",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::停在最後一句時，合併下一句與跳過這句必須不能按::播過 [Music] 後播完最後一句 Thank you.",
@@ -3888,7 +3888,7 @@
       "title": "播過 [Music] 後播完最後一句 Thank you.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::顯示字幕翻譯關閉時，對答案只能顯示原文::關閉顯示字幕翻譯後對 I ate an apple this morning. 的答案",
@@ -3899,7 +3899,7 @@
       "title": "關閉顯示字幕翻譯後對 I ate an apple this morning. 的答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::對答案時翻譯失敗，結果必須和平常的字幕一樣顯示原文與翻譯失敗的提示::機器翻譯暫時無法使用時對 I ate an apple this morning. 的答案",
@@ -3910,7 +3910,7 @@
       "title": "機器翻譯暫時無法使用時對 I ate an apple this morning. 的答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀停下時，滑鼠停在結果的單字上不能開啟解釋面板::對完答案後把滑鼠停在結果的 apple 上 0.3 秒",
@@ -3921,7 +3921,7 @@
       "title": "對完答案後把滑鼠停在結果的 apple 上 0.3 秒",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀停下時，滑鼠移出結果不能讓影片繼續播放::滑鼠停在結果的 apple 上之後移開結果",
@@ -3932,7 +3932,7 @@
       "title": "滑鼠停在結果的 apple 上之後移開結果",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::打開跟讀時，已開啟的解釋面板必須關閉::點選 apple 開啟解釋面板後打開跟讀",
@@ -3943,7 +3943,7 @@
       "title": "點選 apple 開啟解釋面板後打開跟讀",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::關閉跟讀後，必須能照常查詢解釋::停在 I ate an apple this morning. 時關閉跟讀並點選 apple",
@@ -3954,7 +3954,7 @@
       "title": "停在 I ate an apple this morning. 時關閉跟讀並點選 apple",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀暫停作用時，提示、按鈕與結果必須消失::停在 I ate an apple this morning. 時把字幕切換為日文",
@@ -3965,7 +3965,7 @@
       "title": "停在 I ate an apple this morning. 時把字幕切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀暫停作用時，必須說明原因::停在 I ate an apple this morning. 時把字幕切換為日文",
@@ -3976,7 +3976,7 @@
       "title": "停在 I ate an apple this morning. 時把字幕切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::影片因跟讀停下時跟讀暫停作用，影片必須停在原處::停在 I ate an apple this morning. 時把字幕切換為日文",
@@ -3987,7 +3987,7 @@
       "title": "停在 I ate an apple this morning. 時把字幕切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀暫停作用時，跟讀必須維持開啟且可以關閉::停在 I ate an apple this morning. 時把字幕切換為日文",
@@ -3998,7 +3998,7 @@
       "title": "停在 I ate an apple this morning. 時把字幕切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀的條件恢復後，必須從停下的那一句的開頭重播::把字幕切換為日文後再切換回英文",
@@ -4009,7 +4009,7 @@
       "title": "把字幕切換為日文後再切換回英文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀的條件恢復後重播完這一句時，必須回到剛停下時的樣子::字幕切換回英文後播完 I ate an apple this morning.",
@@ -4020,7 +4020,7 @@
       "title": "字幕切換回英文後播完 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::播放廣告時，跟讀不能停下廣告::I ate an apple this morning. 播到一半時播放廣告 4 秒",
@@ -4031,7 +4031,7 @@
       "title": "I ate an apple this morning. 播到一半時播放廣告 4 秒",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::播放廣告時，不能顯示跟讀的提示、按鈕與結果::I ate an apple this morning. 播到一半時播放廣告 4 秒",
@@ -4042,7 +4042,7 @@
       "title": "I ate an apple this morning. 播到一半時播放廣告 4 秒",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::廣告結束後，跟讀必須接著進行::廣告播放 4 秒後結束，再播完 I ate an apple this morning.",
@@ -4053,7 +4053,7 @@
       "title": "廣告播放 4 秒後結束，再播完 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀停下時，按 A 或 D 不能有任何作用::停在 Apple pie is great. 時按 <按鍵>",
@@ -4064,7 +4064,7 @@
       "title": "停在 Apple pie is great. 時按 <按鍵>",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::正在輸入文字時，跟讀的按鍵不能有作用::停在 I ate an apple this morning. 時在搜尋框輸入含有每個跟讀按鍵的文字",
@@ -4075,7 +4075,7 @@
       "title": "停在 I ate an apple this morning. 時在搜尋框輸入含有每個跟讀按鍵的文字",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀播放中按 Space 必須照 YouTube 原本的功能暫停，不能出現跟讀的提示與按鈕::I ate an apple this morning. 播放中以滑鼠打開跟讀後接著按 Space",
@@ -4086,7 +4086,7 @@
       "title": "I ate an apple this morning. 播放中以滑鼠打開跟讀後接著按 Space",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀播放中按 Space 必須照 YouTube 原本的功能暫停，不能出現跟讀的提示與按鈕::停在 I ate an apple this morning. 時以滑鼠重播後接著按 Space",
@@ -4097,7 +4097,7 @@
       "title": "停在 I ate an apple this morning. 時以滑鼠重播後接著按 Space",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::換影片時，跟讀必須維持原本的狀態::在 Morning Talk 打開跟讀後開啟影片 Harbor Walk",
@@ -4108,7 +4108,7 @@
       "title": "在 Morning Talk 打開跟讀後開啟影片 Harbor Walk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::關閉插件開關時，跟讀必須一併關閉::停在 I ate an apple this morning. 時關閉再打開插件開關",
@@ -4119,7 +4119,7 @@
       "title": "停在 I ate an apple this morning. 時關閉再打開插件開關",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀的按鈕必須有含功能名稱與按鍵的文字標示::停在 I ate an apple this morning. 時查看跟讀的按鈕",
@@ -4130,7 +4130,7 @@
       "title": "停在 I ate an apple this morning. 時查看跟讀的按鈕",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀的按鈕必須能只用鍵盤操作::I ate an apple this morning. 播放中只用鍵盤按控制列的跟讀",
@@ -4141,7 +4141,7 @@
       "title": "I ate an apple this morning. 播放中只用鍵盤按控制列的跟讀",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀的按鈕必須能只用鍵盤操作::停在 I ate an apple this morning. 時只用鍵盤按<按鈕>",
@@ -4152,7 +4152,7 @@
       "title": "停在 I ate an apple this morning. 時只用鍵盤按<按鈕>",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀的按鈕必須能只用鍵盤操作::停在 I ate an apple this morning. 時只用鍵盤按對答案",
@@ -4163,7 +4163,7 @@
       "title": "停在 I ate an apple this morning. 時只用鍵盤按對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::跟讀的按鈕必須能只用鍵盤操作::停在 I ate an apple this morning. 時只用鍵盤按開始錄音",
@@ -4174,7 +4174,7 @@
       "title": "停在 I ate an apple this morning. 時只用鍵盤按開始錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀.feature::不能按的跟讀按鈕必須以顏色以外的方式也看得出來::對完 I ate an apple this morning. 的答案後查看不能按的按鈕",
@@ -4185,7 +4185,7 @@
       "title": "對完 I ate an apple this morning. 的答案後查看不能按的按鈕",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::跟讀句數必須只計入念出聲並對過答案的句子::看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
@@ -4196,7 +4196,7 @@
       "title": "看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::總跟讀句數必須加總當前學習語言的所有跟讀紀錄::看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
@@ -4207,7 +4207,7 @@
       "title": "看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::跟讀停下的時間不能計入學習時間::看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
@@ -4218,7 +4218,7 @@
       "title": "看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::跟讀句數必須是查看的期間內的總和::今天跟讀三句並計入兩句後，把統計期間切換為每週",
@@ -4229,7 +4229,7 @@
       "title": "今天跟讀三句並計入兩句後，把統計期間切換為每週",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::跟讀句數必須是查看的期間內的總和::在每週查看前一週",
@@ -4240,7 +4240,7 @@
       "title": "在每週查看前一週",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::總跟讀句數不能隨查看的期間改變::在每週查看前一週",
@@ -4251,7 +4251,7 @@
       "title": "在每週查看前一週",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::跟讀句數與總跟讀句數必須只計入當前學習語言::今天跟讀英文後把當前學習語言切換為日文",
@@ -4262,7 +4262,7 @@
       "title": "今天跟讀英文後把當前學習語言切換為日文",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::離開之前的同一句，包括合併的句子，只能計入一次跟讀句數::第一句練習兩次並都對答案，第二、三句合併後一起對答案",
@@ -4273,7 +4273,7 @@
       "title": "第一句練習兩次並都對答案，第二、三句合併後一起對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::合併的句子計入後，拖到合併範圍內的另一句不算離開，再對答案也不能重複計入::合併第一、二句念出聲並對答案後，拖到第二句再念一次並對答案",
@@ -4284,7 +4284,7 @@
       "title": "合併第一、二句念出聲並對答案後，拖到第二句再念一次並對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::LinguaFlow 服務無法連線時的跟讀句數，必須在恢復後補記::LinguaFlow 服務無法連線時跟讀兩句，恢復連線後打開網站",
@@ -4295,7 +4295,7 @@
       "title": "LinguaFlow 服務無法連線時跟讀兩句，恢復連線後打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::補記過的跟讀句數不能重複計入::跟讀句數補記後重新開啟瀏覽器再打開網站",
@@ -4306,7 +4306,7 @@
       "title": "跟讀句數補記後重新開啟瀏覽器再打開網站",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀句數.feature::辨識服務中斷前已聽到聲音的句子，對答案後仍必須計入跟讀句數::念到 I ate an apple 時語音辨識服務連線中斷，再對答案",
@@ -4317,7 +4317,7 @@
       "title": "念到 I ate an apple 時語音辨識服務連線中斷，再對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::使用者按下錄音按鈕之前不能錄音::在 Harbor Walk 播完 I saw a ship near the beach.",
@@ -4328,7 +4328,7 @@
       "title": "在 Harbor Walk 播完 I saw a ship near the beach.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::使用者按下錄音按鈕之前不能錄音::對完錄音的答案後重播並播完同一句",
@@ -4339,7 +4339,7 @@
       "title": "對完錄音的答案後重播並播完同一句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::還沒有麥克風權限時，開始錄音必須由瀏覽器要求麥克風權限::還沒有回答過權限要求時按 Q",
@@ -4350,7 +4350,7 @@
       "title": "還沒有回答過權限要求時按 Q",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::使用者允許麥克風後，必須直接開始錄音::按 Q 後在瀏覽器允許使用麥克風",
@@ -4361,7 +4361,7 @@
       "title": "按 Q 後在瀏覽器允許使用麥克風",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音中，除了停止錄音以外的跟讀按鈕都不能按::按 Q 後在瀏覽器允許使用麥克風",
@@ -4372,7 +4372,7 @@
       "title": "按 Q 後在瀏覽器允許使用麥克風",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音中必須顯示已錄音的時間::開始錄音後過 2 秒",
@@ -4383,7 +4383,7 @@
       "title": "開始錄音後過 2 秒",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::停止錄音後，紅點與錄音時間必須消失::念出 I saw a sheep near the beach 後停止錄音",
@@ -4394,7 +4394,7 @@
       "title": "念出 I saw a sheep near the beach 後停止錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::停止錄音後，紅點與錄音時間必須消失::過 20 秒才念出 I saw a ship 後停止錄音",
@@ -4405,7 +4405,7 @@
       "title": "過 20 秒才念出 I saw a ship 後停止錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::停止錄音後，對答案之前不能顯示原文與翻譯::念出 I saw a sheep near the beach 後停止錄音",
@@ -4416,7 +4416,7 @@
       "title": "念出 I saw a sheep near the beach 後停止錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音後對答案，必須照樣顯示原文與翻譯::把 ship 念成 sheep 後對答案",
@@ -4427,7 +4427,7 @@
       "title": "把 ship 念成 sheep 後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::對答案時必須只標出沒辨識到的字::把 ship 念成 sheep 後對答案",
@@ -4438,7 +4438,7 @@
       "title": "把 ship 念成 sheep 後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音後對答案，必須顯示聽到的內容::把 ship 念成 sheep 後對答案",
@@ -4449,7 +4449,7 @@
       "title": "把 ship 念成 sheep 後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::寫法不同但意思相同的字不能標為沒辨識到::照著念 twenty-five dollars，辨識為 $25",
@@ -4460,7 +4460,7 @@
       "title": "照著念 twenty-five dollars，辨識為 $25",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::寫法不同但意思相同的字不能標為沒辨識到::照著念 I'm gonna go there every day at seven thirty.，辨識為完整寫法、合寫與數字的時間",
@@ -4471,7 +4471,7 @@
       "title": "照著念 I'm gonna go there every day at seven thirty.，辨識為完整寫法、合寫與數字的時間",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::寫法不同但意思相同的字不能標為沒辨識到::照著念 私にも出来る。，辨識為 私にもできる",
@@ -4482,7 +4482,7 @@
       "title": "照著念 私にも出来る。，辨識為 私にもできる",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::日文讀音相同的字不能標為沒辨識到::照著念 橋の前で待っています。，橋辨識為同音的箸",
@@ -4493,7 +4493,7 @@
       "title": "照著念 橋の前で待っています。，橋辨識為同音的箸",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::原文中同一個字出現兩次而只辨識到一次時，只能有一個標為沒辨識到::原文 She learns day by day. 有兩個 day，只念出一個",
@@ -4504,7 +4504,7 @@
       "title": "原文 She learns day by day. 有兩個 day，只念出一個",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::原文中的音效說明不能列入比對::原文 [laughs] I love this old song. 只念出說話的部分",
@@ -4515,7 +4515,7 @@
       "title": "原文 [laughs] I love this old song. 只念出說話的部分",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音中沒有出聲時，不能自動停止錄音::開始錄音後 20 秒都沒有出聲",
@@ -4526,7 +4526,7 @@
       "title": "開始錄音後 20 秒都沒有出聲",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::停止錄音後，跟讀的按鈕必須恢復可以按::過 20 秒才念出 I saw a ship 後停止錄音",
@@ -4537,7 +4537,7 @@
       "title": "過 20 秒才念出 I saw a ship 後停止錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::重新錄音時不能重播影片::錄完 I saw a ship 後重新錄音",
@@ -4548,7 +4548,7 @@
       "title": "錄完 I saw a ship 後重新錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::重新錄音時，錄音時間必須從頭計算::錄完 I saw a ship 後重新錄音",
@@ -4559,7 +4559,7 @@
       "title": "錄完 I saw a ship 後重新錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::重新錄音後，必須只比對最後一次錄的內容::先念 I saw a ship，重新錄音念出 I saw a sheep near the beach 後對答案",
@@ -4570,7 +4570,7 @@
       "title": "先念 I saw a ship，重新錄音念出 I saw a sheep near the beach 後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音達到時間上限時必須自動停止::重播後開始錄音，60 秒都沒有出聲",
@@ -4581,7 +4581,7 @@
       "title": "重播後開始錄音，60 秒都沒有出聲",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音停止時完全沒有聽到內容，必須提示沒有聽到聲音::重播後開始錄音，60 秒都沒有出聲",
@@ -4592,7 +4592,7 @@
       "title": "重播後開始錄音，60 秒都沒有出聲",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音中關閉跟讀時，必須立刻停止錄音::正在錄 I ate an apple this morning. 時關閉跟讀",
@@ -4603,7 +4603,7 @@
       "title": "正在錄 I ate an apple this morning. 時關閉跟讀",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::使用者拒絕麥克風時不能錄音::第一次錄音時在瀏覽器拒絕使用麥克風",
@@ -4614,7 +4614,7 @@
       "title": "第一次錄音時在瀏覽器拒絕使用麥克風",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音中麥克風或語音辨識服務中斷時，必須立刻停止錄音::到下一句改為允許麥克風，念出 She bought three books 時語音辨識服務連線中斷",
@@ -4625,7 +4625,7 @@
       "title": "到下一句改為允許麥克風，念出 She bought three books 時語音辨識服務連線中斷",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音中麥克風或語音辨識服務中斷時，必須立刻停止錄音::念到 I saw a ship 時拔掉麥克風",
@@ -4636,7 +4636,7 @@
       "title": "念到 I saw a ship 時拔掉麥克風",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::不能錄音或辨識時，必須說明改成自己核對的原因::第一次錄音時在瀏覽器拒絕使用麥克風",
@@ -4647,7 +4647,7 @@
       "title": "第一次錄音時在瀏覽器拒絕使用麥克風",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::不能錄音或辨識時，必須說明改成自己核對的原因::到下一句改為允許麥克風，念出 She bought three books 時語音辨識服務連線中斷",
@@ -4658,7 +4658,7 @@
       "title": "到下一句改為允許麥克風，念出 She bought three books 時語音辨識服務連線中斷",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::改成自己核對時，對答案必須只顯示原文與翻譯::拒絕使用麥克風後對答案",
@@ -4669,7 +4669,7 @@
       "title": "拒絕使用麥克風後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::改成自己核對時，對答案必須只顯示原文與翻譯::學習語言是阿拉伯文時對 Cairo Morning 第一句的答案",
@@ -4680,7 +4680,7 @@
       "title": "學習語言是阿拉伯文時對 Cairo Morning 第一句的答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::念到一半麥克風中斷時，必須改成自己核對，不比對已聽到的內容::念到 I saw a ship 時拔掉麥克風",
@@ -4691,7 +4691,7 @@
       "title": "念到 I saw a ship 時拔掉麥克風",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::念到一半麥克風中斷時，必須改成自己核對，不比對已聽到的內容::念到 I saw a ship 時拔掉麥克風後對答案",
@@ -4702,7 +4702,7 @@
       "title": "念到 I saw a ship 時拔掉麥克風後對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::語音辨識服務恢復後，必須能重新錄音::語音辨識服務恢復連線後重新錄音",
@@ -4713,7 +4713,7 @@
       "title": "語音辨識服務恢復連線後重新錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::語音辨識服務恢復後重新錄音，必須恢復比對念出的內容::語音辨識服務恢復連線後重新錄音念完整句並對答案",
@@ -4724,7 +4724,7 @@
       "title": "語音辨識服務恢復連線後重新錄音念完整句並對答案",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::辨識服務不支援當前學習語言時，錄音按鈕必須留在原位但不能按::學習語言是阿拉伯文時在 Cairo Morning 播完第一句",
@@ -4735,7 +4735,7 @@
       "title": "學習語言是阿拉伯文時在 Cairo Morning 播完第一句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::辨識服務不支援當前學習語言時，必須說明只能自己核對::學習語言是阿拉伯文時在 Cairo Morning 播完第一句",
@@ -4746,7 +4746,7 @@
       "title": "學習語言是阿拉伯文時在 Cairo Morning 播完第一句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音與辨識到的文字不能傳送給 LinguaFlow 服務::把 ship 念成 sheep，停止錄音並對答案後送出跟讀紀錄",
@@ -4757,7 +4757,7 @@
       "title": "把 ship 念成 sheep，停止錄音並對答案後送出跟讀紀錄",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音的開始與停止必須能由螢幕閱讀器得知::停在 I ate an apple this morning. 時開始錄音",
@@ -4768,7 +4768,7 @@
       "title": "停在 I ate an apple this morning. 時開始錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/跟讀錄音.feature::錄音的開始與停止必須能由螢幕閱讀器得知::念出 I ate an apple this morning 後停止錄音",
@@ -4779,7 +4779,7 @@
       "title": "念出 I ate an apple this morning 後停止錄音",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::使用者從未操作過時，插件開關必須為關閉::第一次使用時開啟影片 Morning Talk",
@@ -4790,7 +4790,7 @@
       "title": "第一次使用時開啟影片 Morning Talk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::開關關閉時，畫面必須只顯示 YouTube 原本的字幕::第一次使用時開啟影片 Morning Talk",
@@ -4801,7 +4801,7 @@
       "title": "第一次使用時開啟影片 Morning Talk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::開關關閉時，畫面必須只顯示 YouTube 原本的字幕::打開開關並把字幕切換為日文後關閉開關",
@@ -4812,7 +4812,7 @@
       "title": "打開開關並把字幕切換為日文後關閉開關",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::開關關閉時，畫面必須只顯示 YouTube 原本的字幕::滑鼠第二次移到字幕上時關閉開關",
@@ -4823,7 +4823,7 @@
       "title": "滑鼠第二次移到字幕上時關閉開關",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::開關開啟時，插件字幕必須同時顯示原文與母語翻譯::打開開關後播放到 I ate an apple this morning.",
@@ -4834,7 +4834,7 @@
       "title": "打開開關後播放到 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::開關開啟時，YouTube 原本的字幕不能顯示::打開開關後播放到 I ate an apple this morning.",
@@ -4845,7 +4845,7 @@
       "title": "打開開關後播放到 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::切換 YouTube 字幕語言後，插件字幕必須改顯示該語言的原文與翻譯::開關開啟時把字幕切換為日文並播放到 映画を見に行きました。",
@@ -4856,7 +4856,7 @@
       "title": "開關開啟時把字幕切換為日文並播放到 映画を見に行きました。",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::開關的狀態必須在重新開啟瀏覽器後保留::打開開關後重新開啟瀏覽器並開啟影片 Morning Talk",
@@ -4867,7 +4867,7 @@
       "title": "打開開關後重新開啟瀏覽器並開啟影片 Morning Talk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::在網站更改母語後，重新整理的影片頁必須以新的母語翻譯字幕::重新開啟瀏覽器後把母語改為韓文並重新整理影片頁",
@@ -4878,7 +4878,7 @@
       "title": "重新開啟瀏覽器後把母語改為韓文並重新整理影片頁",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::YouTube 字幕未打開時，必須提示開啟字幕::開關開啟時關閉 YouTube 字幕",
@@ -4889,7 +4889,7 @@
       "title": "開關開啟時關閉 YouTube 字幕",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::沒有字幕可讀取時，影片必須照常播放::開關開啟時關閉 YouTube 字幕",
@@ -4900,7 +4900,7 @@
       "title": "開關開啟時關閉 YouTube 字幕",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::沒有字幕可讀取時，影片必須照常播放::開關開啟時換到沒有字幕內容的影片 Silent Walk",
@@ -4911,7 +4911,7 @@
       "title": "開關開啟時換到沒有字幕內容的影片 Silent Walk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::重新打開 YouTube 字幕後，插件字幕必須恢復顯示原文與翻譯::關閉再打開 YouTube 字幕後播放到 Apple pie is great.",
@@ -4922,7 +4922,7 @@
       "title": "關閉再打開 YouTube 字幕後播放到 Apple pie is great.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::字幕沒有內容時，必須提示影片沒有字幕內容::開關開啟時換到沒有字幕內容的影片 Silent Walk",
@@ -4933,7 +4933,7 @@
       "title": "開關開啟時換到沒有字幕內容的影片 Silent Walk",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現::播放 Store Story 到說出第一句的 Okay",
@@ -4944,7 +4944,7 @@
       "title": "播放 Store Story 到說出第一句的 Okay",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現::說過 Okay 後播放到說出第二句的 So",
@@ -4955,7 +4955,7 @@
       "title": "說過 Okay 後播放到說出第二句的 So",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::插件字幕必須一次只顯示一句，並在這句的第一個字說出時出現::說過第二句後播放到說出第三句的 They",
@@ -4966,7 +4966,7 @@
       "title": "說過第二句後播放到說出第三句的 They",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::超過兩行的句子必須切成多條依序顯示::播放 Store Story 到超過兩行的長句的第一條",
@@ -4977,7 +4977,7 @@
       "title": "播放 Store Story 到超過兩行的長句的第一條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::超過兩行的句子必須切成多條依序顯示::播放 Store Story 到超過兩行的長句的第二條",
@@ -4988,7 +4988,7 @@
       "title": "播放 Store Story 到超過兩行的長句的第二條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::超過兩行的句子必須切成多條依序顯示::播放 <影片> 到超過兩行的<語言>長句的第一條",
@@ -4999,7 +4999,7 @@
       "title": "播放 <影片> 到超過兩行的<語言>長句的第一條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::同一句切成多條時，翻譯列必須持續顯示整句的翻譯::播放 Store Story 到超過兩行的長句的第一條",
@@ -5010,7 +5010,7 @@
       "title": "播放 Store Story 到超過兩行的長句的第一條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::同一句切成多條時，翻譯列必須持續顯示整句的翻譯::播放 Store Story 到超過兩行的長句的第二條",
@@ -5021,7 +5021,7 @@
       "title": "播放 Store Story 到超過兩行的長句的第二條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::沒有標點的自動產生字幕必須依說話的停頓切句::看完 Store Story 的長句後播放 Daily English 到說出停頓前的 today",
@@ -5032,7 +5032,7 @@
       "title": "看完 Store Story 的長句後播放 Daily English 到說出停頓前的 today",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::沒有標點的自動產生字幕必須依說話的停頓切句::播放 Daily English 到說出停頓後的 how",
@@ -5043,7 +5043,7 @@
       "title": "播放 Daily English 到說出停頓後的 how",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::縮寫與小數點不能視為句末::播放含有縮寫 Mr. 與小數 3.5 的一句",
@@ -5054,7 +5054,7 @@
       "title": "播放含有縮寫 Mr. 與小數 3.5 的一句",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::插件開關、跟讀與設定按鈕必須依序顯示在播放器控制列右側的同一組::開啟影片 Morning Talk 並把滑鼠移到播放器上",
@@ -5065,7 +5065,7 @@
       "title": "開啟影片 Morning Talk 並把滑鼠移到播放器上",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::使用者從未操作過時，顯示字幕翻譯必須為開啟::第一次打開插件開關並開啟插件的設定",
@@ -5076,7 +5076,7 @@
       "title": "第一次打開插件開關並開啟插件的設定",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::關閉顯示字幕翻譯後，插件字幕必須只顯示原文::關閉顯示字幕翻譯後播放到 I ate an apple this morning.",
@@ -5087,7 +5087,7 @@
       "title": "關閉顯示字幕翻譯後播放到 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::顯示字幕翻譯的設定必須在重新開啟瀏覽器後保留::關閉顯示字幕翻譯後重新開啟瀏覽器並播放到 Apple pie is great.",
@@ -5098,7 +5098,7 @@
       "title": "關閉顯示字幕翻譯後重新開啟瀏覽器並播放到 Apple pie is great.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::重新打開顯示字幕翻譯後，插件字幕必須立即顯示翻譯::重新開啟瀏覽器後在插件的設定打開顯示字幕翻譯",
@@ -5109,7 +5109,7 @@
       "title": "重新開啟瀏覽器後在插件的設定打開顯示字幕翻譯",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變::關閉顯示字幕翻譯後按 Esc",
@@ -5120,7 +5120,7 @@
       "title": "關閉顯示字幕翻譯後按 Esc",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變::關閉顯示字幕翻譯後點設定面板以外的地方",
@@ -5131,7 +5131,7 @@
       "title": "關閉顯示字幕翻譯後點設定面板以外的地方",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示::機器翻譯暫時無法使用且關閉顯示字幕翻譯時播放到 I ate an apple this morning.",
@@ -5142,7 +5142,7 @@
       "title": "機器翻譯暫時無法使用且關閉顯示字幕翻譯時播放到 I ate an apple this morning.",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開::播放 Funny Animals 到長句的第一條",
@@ -5153,7 +5153,7 @@
       "title": "播放 Funny Animals 到長句的第一條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     },
     {
       "key": "specs/truth/features/frontend/雙語字幕.feature::超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開::播放 Funny Animals 到長句的第二條",
@@ -5164,7 +5164,7 @@
       "title": "播放 Funny Animals 到長句的第二條",
       "status": "passed",
       "baseline": "passed",
-      "run": "20261222T162539885414Z"
+      "run": "20261223T060406042499Z"
     }
   ]
 }

@@ -5,11 +5,16 @@ classDiagram
     class ClaudeAiService {
       +explain(text: string, sentence: string, context: ExplanationContext, language: Language) AiExplanation
     }
+    class AnthropicClient {
+      +messages() MessageService
+    }
   }
   class AiService["«interface»<br>AiService"]
   class ExplanationContext
   AiService <|.. ClaudeAiService
+  ClaudeAiService --> "1" AnthropicClient
   ClaudeAiService ..> ExplanationContext : 讀出上下文
   style ClaudeAiService fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style AnthropicClient fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style AiService fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ExplanationContext fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

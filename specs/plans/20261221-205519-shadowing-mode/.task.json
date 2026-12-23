@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T15:38:25+00:00",
+ "generated_at": "2026-12-23T05:40:13+00:00",
  "base": "24cf82ace268c969cc88f8baa898f0b82c70cc36",
  "truth": {
   "features": {
@@ -3116,7 +3116,7 @@
   },
   "37": {
    "title": "修正 frontend/跟讀.feature",
-   "started": false,
+   "started": true,
    "tasks": [
     "T110",
     "T111",
@@ -3125,7 +3125,7 @@
   },
   "38": {
    "title": "技術項",
-   "started": false,
+   "started": true,
    "tasks": [
     "T113",
     "T114",
@@ -3140,7 +3140,7 @@
   },
   "39": {
    "title": "Verify",
-   "started": false,
+   "started": true,
    "tasks": [
     "T122"
    ]
@@ -5282,7 +5282,7 @@
   },
   "T110": {
    "stage": "紅燈",
-   "checked": false,
+   "checked": true,
    "phase": 37,
    "key": "frontend/跟讀.feature",
    "scope": "specs/truth/features/frontend/跟讀.feature ＞ Rule「廣告結束後，跟讀必須接著進行」",
@@ -5293,7 +5293,7 @@
   },
   "T111": {
    "stage": "綠燈",
-   "checked": false,
+   "checked": true,
    "phase": 37,
    "key": "frontend/跟讀.feature",
    "scope": "specs/truth/features/frontend/跟讀.feature ＞ Rule「廣告結束後，跟讀必須接著進行」",
@@ -5304,7 +5304,7 @@
   },
   "T112": {
    "stage": "重構",
-   "checked": false,
+   "checked": true,
    "phase": 37,
    "key": "frontend/跟讀.feature",
    "scope": "specs/truth/features/frontend/跟讀.feature ＞ Rule「廣告結束後，跟讀必須接著進行」",

@@ -638,6 +638,8 @@ description: "LinguaFlow 跟讀模式的實作任務清單"
 - 主圖的 `AnswerComparison → Word`、`AnswerComparison → ShadowingSentence` 與技術研究不一致：domain-design 已改成以文字與詞的位置傳遞，程式原本就是這個形式，不用改
 - 主圖的 `VocabularyMarker → JapaneseTokenizer` 找不到需要它的行為：domain-design 已移除這條線，標色原本就只比對已切好的詞，不用改
 - 主圖的 `DisplaySentence → CaptionSegment` 找不到需要它的行為：domain-design 已移除這條線，顯示句的時間原本就由 `SubtitleTrack` 推算，不用改
+- 主圖的 C1～C5 都標成 Strategy，但換一家供應商後使用者感覺不出不同：domain-design 已改正標籤並補上第三方類別，四個 Adapter 原本就負責轉接第三方，辭典原本就只查自己的資料庫，不用改
+- 主圖的 `Microphone` 與 `BrowserMicrophone` 沒有標出模式：domain-design 已標成 Adapter 並補上 `MediaDevices`，`BrowserMicrophone` 原本就負責轉接瀏覽器的麥克風，不用改
 
 - [X] T113 讓前端端點的測試可以分多個 worker 執行：新增 `tests/e2e/support/workers.ts` 決定數量（預設 3，`E2E_WORKERS` 可覆寫），`tests/e2e/playwright.config.ts` 採用它，`tests/e2e/support/env.ts`、`tests/e2e/support/globalSetup.ts`、`tests/e2e/support/globalTeardown.ts`、`tests/e2e/support/backendPort.ts`、`tests/e2e/support/db.ts` 依 worker 編號各給一套後端連接埠、測試資料庫、辭典資料庫、轉送器與假 Claude；`tests/e2e/playwright.perf.config.ts` 維持 1 個 worker；完成後以 3 個 worker 執行全部前端端點，失敗的以 1 個 worker 重跑後全部通過，結果與改之前相同
   - 📎 必讀：`技術項.md › 前端端點的測試只有一套環境` — 要拆開的環境、預設數量與重跑方式以此為準
