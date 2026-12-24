@@ -1,0 +1,36 @@
+{
+  "id": "music-break",
+  "videoId": "music-break",
+  "title": "Music Break",
+  "durationMs": 60000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 1000,
+        "text": "Okay."
+      },
+      {
+        "startMs": 1200,
+        "durationMs": 1500,
+        "text": "[Music]"
+      },
+      {
+        "startMs": 3800,
+        "durationMs": 3000,
+        "text": "Let's begin the lesson today."
+      }
+    ]
+  }
+}

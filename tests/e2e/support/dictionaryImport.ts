@@ -1,7 +1,7 @@
-import { execFile, execFileSync } from 'node:child_process'
+import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { ROOT_DIR } from './env'
+import { environment, ROOT_DIR, type WorkerEnvironment } from './env'
 
 export const BACKEND_DIR = join(ROOT_DIR, 'apps', 'backend')
 export const JAR = join(BACKEND_DIR, 'target', 'backend-0.0.1-SNAPSHOT.jar')
@@ -11,22 +11,32 @@ export const ECDICT = join(DICTIONARY_DIR, 'ecdict.csv')
 export const ECDICT_UPDATED = join(DICTIONARY_DIR, 'ecdict-updated.csv')
 export const JAPANESE = join(DICTIONARY_DIR, 'ja-wiktextract.jsonl')
 
-/** 測試用的資料庫結構：測試設定檔在後端的測試資源中，不在可執行檔內，所以以命令列參數指定（clearUserData 清的就是這兩個結構）。 */
-export const TEST_SCHEMA_ARGS = [
-  '--spring.flyway.schemas=linguaflow_test,linguaflow_dict_test',
-  '--spring.flyway.placeholders.user_schema=linguaflow_test',
-  '--spring.flyway.placeholders.dict_schema=linguaflow_dict_test',
-]
+/** 同時有好幾個後端：限制各自的記憶體，JVM 預設的上限是整台電腦的四分之一。 */
+export const JVM_ARGS = ['-Xmx384m', '-XX:+UseSerialGC']
 
-function arguments_(language: string, source: string): string[] {
+/** 測試用的資料庫結構：測試設定檔在後端的測試資源中，不在可執行檔內，所以以命令列參數指定（clearUserData 清的就是這兩個結構）。 */
+export function schemaArgs(target: WorkerEnvironment): string[] {
+  return [
+    `--spring.flyway.schemas=${target.userSchema},${target.dictSchema}`,
+    `--spring.flyway.placeholders.user_schema=${target.userSchema}`,
+    `--spring.flyway.placeholders.dict_schema=${target.dictSchema}`,
+  ]
+}
+
+function arguments_(
+  language: string,
+  source: string,
+  target: WorkerEnvironment,
+): string[] {
   if (!existsSync(source)) {
     throw new Error(`找不到小型辭典檔 ${source}`)
   }
   return [
+    ...JVM_ARGS,
     '-jar',
     JAR,
     '--spring.profiles.active=test',
-    ...TEST_SCHEMA_ARGS,
+    ...schemaArgs(target),
     // 一次性命令不需要網頁服務，也不能與測試中的後端搶連接埠
     '--server.port=0',
     `--import-dictionary=${language}`,
@@ -34,24 +44,19 @@ function arguments_(language: string, source: string): string[] {
   ]
 }
 
-/** 同步執行辭典匯入命令（globalSetup 使用）；後端的 application.yml 以相對於後端資料夾的路徑讀檔，所以在後端資料夾執行。 */
-export function importDictionarySync(language: string, source: string): void {
-  execFileSync('java', arguments_(language, source), {
-    cwd: BACKEND_DIR,
-    stdio: 'inherit',
-    shell: false,
-  })
-}
-
-/** 另開行程執行辭典匯入命令；60 秒內沒結束或結束代碼不是 0 時失敗。 */
+/**
+ * 另開行程執行辭典匯入命令，寫入 `target`（預設為目前 worker）的辭典；60 秒內沒結束或結束代碼不是 0 時失敗。
+ * 後端的 application.yml 以相對於後端資料夾的路徑讀檔，所以在後端資料夾執行。
+ */
 export async function importDictionary(
   language: string,
   source: string,
+  target: WorkerEnvironment = environment,
 ): Promise<void> {
   await new Promise<void>((resolve, reject) => {
     execFile(
       'java',
-      arguments_(language, source),
+      arguments_(language, source, target),
       { cwd: BACKEND_DIR, timeout: 60_000, encoding: 'utf8' },
       (error, _stdout, stderr) => {
         if (error) {

@@ -10,12 +10,18 @@ const frameworkImports = [
   'wxt/*',
   '#imports',
 ]
-const restrictedGlobals = ['chrome', 'browser', 'window', 'document'].map(
-  (name) => ({
-    name,
-    message: '領域層與應用層不得使用瀏覽器全域物件，請改由 port 取得',
-  }),
-)
+const restrictedGlobals = [
+  'chrome',
+  'browser',
+  'window',
+  'document',
+  'navigator',
+  'SpeechRecognition',
+  'webkitSpeechRecognition',
+].map((name) => ({
+  name,
+  message: '領域層與應用層不得使用瀏覽器全域物件，請改由 port 取得',
+}))
 const domTypeSelector =
   'TSTypeReference > Identifier[name=/^(Document|Window|Element|Node|Event|HTML.*Element)$/]'
 const restrictedSyntax = [

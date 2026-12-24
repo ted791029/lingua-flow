@@ -10,6 +10,7 @@ process.env.PLAYWRIGHT_BROWSERS_PATH = join(
 
 export default defineConfig({
   testDir: './perf',
+  // 量測時間，同時執行會互相影響結果
   workers: 1,
   fullyParallel: false,
   retries: 0,

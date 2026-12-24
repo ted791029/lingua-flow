@@ -2,11 +2,11 @@
 
 ## 整體方向
 
-像一卷英文課的錄音帶：淺色主題是錄音帶標籤的奶油色紙，深色主題是煙灰色的透明塑膠殼；標籤頂端一道橘紅加黃的條紋，標題與標籤用打字機字，首頁的學習時間顯示在像隨身聽計數器的黑色小窗裡。「記憶中」橘、「已熟練」綠只用在單字狀態；其餘是石墨色與紙色，影片與字幕永遠是主角。
+像一卷英文課的錄音帶：淺色主題是錄音帶標籤的奶油色紙，深色主題是煙灰色的透明塑膠殼；標籤頂端一道橘紅加黃的條紋，標題與標籤用打字機字，首頁的總學習時數與總跟讀句數顯示在像隨身聽計數器的黑色小窗裡。「記憶中」橘、「已熟練」綠只用在單字狀態；其餘是石墨色與紙色，影片與字幕永遠是主角。
 
 - 插件的字幕疊在半透明的深色底上，不分淺色或深色主題；一次只顯示一條顯示句，原文在上、整句翻譯小一號在下；使用者關閉「顯示字幕翻譯」時只顯示原文。
 - 插件的解釋面板、設定面板與提示，以及整個網站，跟著電腦的淺色或深色設定切換（`prefers-color-scheme`）；插件放在 YouTube 控制列上的開關與設定按鈕跟著控制列的深色底，不分主題。
-- 招牌細節有兩個：「標籤條紋」畫在網站的內容區塊與插件解釋面板的頂端；「計數器」用在首頁學習時間卡片中當前學習語言的時間。條紋只是裝飾，不當文字色，也不用在按鈕與狀態上。
+- 招牌細節有兩個：「標籤條紋」畫在網站的內容區塊與插件解釋面板的頂端；「計數器」用在首頁「學習時間與跟讀」卡片中當前學習語言的總學習時數與總跟讀句數。條紋只是裝飾，不當文字色，也不用在按鈕與狀態上。
 - 打字機字（Courier Prime）只用在頁面標題、區段標題、標籤、單字庫的單字與數字；字幕、例句、解釋與說明一律用好讀的黑體（Source Sans 3），長時間閱讀不吃力。
 - 插件與網站都是操作型畫面：導覽、按鈕、輸入框、選單、對話框都用標準元件，主要按鈕像錄音機的黑色按鍵。
 
@@ -26,16 +26,18 @@
 | `--color-on-primary` | `oklch(0.98 0.01 85)` | `oklch(0.25 0.01 260)` | 疊在 `--color-primary` 上的文字與圖示 |
 | `--color-memorizing` | `oklch(0.52 0.14 48)` | `oklch(0.80 0.13 65)` | **橘色**：網站中「記憶中」的狀態文字與底線 |
 | `--color-mastered` | `oklch(0.48 0.11 155)` | `oklch(0.80 0.13 155)` | **綠色**：網站中「已熟練」的狀態文字與底線 |
-| `--color-danger` | `oklch(0.50 0.19 25)` | `oklch(0.77 0.15 25)` | **錄音紅**：錯誤標題、刪除按鈕、「確認刪除」；一定搭配文字 |
-| `--color-counter-bg` | `oklch(0.18 0.005 260)` | — | **計數器窗**：首頁學習時間卡片中當前學習語言時間的黑色小窗，兩種主題相同 |
+| `--color-danger` | `oklch(0.50 0.19 25)` | `oklch(0.77 0.15 25)` | **錄音紅**：錯誤標題、刪除按鈕、「確認刪除」；一定搭配文字。疊在影片上的跟讀畫面不跟主題切換，改用 `--color-caption-record` 與 `--color-caption-danger`（20261221-205519） |
+| `--color-counter-bg` | `oklch(0.18 0.005 260)` | — | **計數器窗**：首頁「學習時間與跟讀」卡片中總學習時數與總跟讀句數的黑色小窗，兩種主題相同 |
 | `--color-counter-digit` | `oklch(0.86 0.15 92)` | — | **計數器數字**：計數器窗中的數字 |
 | `--color-caption-scrim` | `oklch(0.20 0.008 260 / 0.85)` | — | **字幕底**：插件字幕框的半透明深色底，兩種主題相同 |
 | `--color-caption-text` | `oklch(0.98 0.01 85)` | — | **字幕原文**：字幕原文的文字色 |
 | `--color-caption-translation` | `oklch(0.88 0.05 90)` | — | **字幕翻譯**：字幕翻譯與字幕中的「正在準備翻譯」等提示，帶一點標籤紙的暖黃 |
 | `--color-caption-memorizing` | `oklch(0.80 0.15 55)` | — | **字幕橘**：字幕中「記憶中」的單字文字色與片語底線色 |
 | `--color-caption-mastered` | `oklch(0.83 0.15 155)` | — | **字幕綠**：字幕中「已熟練」的單字文字色與片語底線色 |
+| `--color-caption-record` | `oklch(0.50 0.19 25)` | — | **字幕錄音紅**：跟讀「對答案」主按鈕的底色，與淺色主題的錄音紅同值，兩種主題相同（20261221-205519/FR-005） |
+| `--color-caption-danger` | `oklch(0.77 0.15 25)` | — | **字幕紅**：跟讀結果中「沒辨識到」的字的文字色與底線色、錄音指示的紅點，兩種主題相同（20261221-205519/FR-018、20261221-205519/FR-019） |
 
-對比（以 ui-design 的 對比檢查.py 計算）：`--color-ink` 對 `--color-paper` 13.82:1（暗色 11.03:1）；`--color-ink-muted` 對 `--color-surface` 6.84:1（暗色 5.42:1）；`--color-on-primary` 對 `--color-primary` 12.87:1（暗色 11.86:1）；`--color-primary` 當連結文字對 `--color-surface` 13.05:1（暗色 8.05:1）；`--color-memorizing`、`--color-mastered`、`--color-danger` 對 `--color-surface` 5.58:1、5.93:1、6.35:1（暗色 5.66:1、6.11:1、4.78:1）；`--color-border-control` 對 `--color-surface` 4.11:1（暗色 3.22:1）；`--color-counter-digit` 對 `--color-counter-bg` 12.27:1；字幕原文、翻譯、橘、綠對 `--color-caption-scrim`（以不透明計算）17.08:1、12.62:1、9.05:1、11.35:1。
+對比（以 ui-design 的 對比檢查.py 計算）：`--color-ink` 對 `--color-paper` 13.82:1（暗色 11.03:1）；`--color-ink-muted` 對 `--color-surface` 6.84:1（暗色 5.42:1）；`--color-on-primary` 對 `--color-primary` 12.87:1（暗色 11.86:1）；`--color-primary` 當連結文字對 `--color-surface` 13.05:1（暗色 8.05:1）；`--color-memorizing`、`--color-mastered`、`--color-danger` 對 `--color-surface` 5.58:1、5.93:1、6.35:1（暗色 5.66:1、6.11:1、4.78:1）；`--color-border-control` 對 `--color-surface` 4.11:1（暗色 3.22:1）；`--color-counter-digit` 對 `--color-counter-bg` 12.27:1；字幕原文、翻譯、橘、綠對 `--color-caption-scrim`（以不透明計算）17.08:1、12.62:1、9.05:1、11.35:1；`--color-caption-danger` 對 `--color-caption-scrim` 7.98:1；`--color-caption-text` 對 `--color-caption-record` 6.25:1。
 
 ## 字體
 
@@ -45,7 +47,7 @@
 | `--text-section` | 區段標題 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `1.125rem` | 700 | 1.4 | 網站的區段標題、確認視窗標題、單字庫的單字或片語 |
 | `--text-body` | 內文 | `"Source Sans 3", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` | `1rem` | 400 | 1.6 | 網站的列表文字、例句、說明，閱讀欄最寬 `70ch` |
 | `--text-label` | 標籤 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `0.875rem` | 700 | 1.4 | 網站的按鈕、狀態標記、側邊選單、分頁標籤、篩選標籤與單字庫的欄名 |
-| `--text-stat` | 統計數字 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `2rem` | 700 | 1.1 | 首頁計數器窗中的學習時間數字與詞彙量卡片的總數 |
+| `--text-stat` | 統計數字 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `2rem` | 700 | 1.1 | 首頁計數器窗中的總學習時數、總跟讀句數與詞彙量卡片的總數 |
 | `--text-caption-original` | 字幕原文 | `"Source Sans 3", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` | `clamp(18px, 2.6cqi, 36px)` | 600 | 1.35 | 插件字幕的原文；`cqi` 以播放器寬度為準 |
 | `--text-caption-translation` | 字幕翻譯 | `"Source Sans 3", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` | `clamp(15px, 2cqi, 28px)` | 400 | 1.4 | 插件字幕的翻譯與字幕中的提示 |
 | `--text-panel-term` | 面板詞條 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `20px` | 700 | 1.3 | 插件解釋面板中選取的單字或片語 |
@@ -71,7 +73,7 @@
 | `--panel-width` | `360px` | 插件解釋面板的寬度，播放器寬度不足時縮為播放器寬度的 45% |
 | `--control-height` | `40px` | 網站按鈕、輸入框、選單的高度；插件面板按鈕為 `32px` |
 
-斷點：網站在 `960px` 以下時，首頁的兩張統計卡片由並排改為上下排，單字庫列表由四欄改為上下排（第一行是原文、翻譯與狀態，例句在下方），因為左側選單佔去 `--sidebar-width`；在 `720px` 以下時，左側選單改為排在內容上方的一列，篩選列由一列改為兩列；插件依播放器寬度（container query）縮放字幕字級，不另設斷點。
+斷點：首頁的兩張統計卡片不論寬度都上下排（20261221-205519/FR-032）。網站在 `960px` 以下時，單字庫列表由四欄改為上下排（第一行是原文、翻譯與狀態，例句在下方），因為左側選單佔去 `--sidebar-width`；在 `720px` 以下時，左側選單改為排在內容上方的一列，篩選列由一列改為兩列；在 `600px` 以下時，「學習時間與跟讀」卡片的兩個總數改為上下排，期間區的欄名排到內容上方。插件依播放器寬度（container query）縮放字幕字級；播放器寬度 `640px` 以下時，跟讀的提示與按鈕列、錄音指示改用窄版的排法（見各元件）。
 
 ## 圓角
 
@@ -80,7 +82,7 @@
 | `--radius-control` | `3px` | 按鈕、輸入框、選單 |
 | `--radius-surface` | `4px` | 網站的區塊、確認視窗、插件解釋面板、插件提示、計數器窗 |
 | `--radius-caption` | `4px` | 插件字幕框 |
-| `--radius-pill` | `999px` | 插件開關的軌道與圓鈕 |
+| `--radius-pill` | `999px` | 插件開關、插件按鈕組、錄音指示，以及分段按鈕選中時的圈線 |
 
 ## 陰影
 
@@ -114,12 +116,27 @@
 
 ### 插件開關
 
-- **外觀**：放在 YouTube 播放器下方控制列的右側、YouTube 自己的按鈕左邊，右邊緊接插件設定按鈕，兩者相隔 `6px`，隨控制列一起出現與隱藏；與 YouTube 控制列按鈕同高（`34px`）的膠囊形按鈕（`--radius-pill`），顯示介面文件規定的字樣（`--text-panel-label`），左側是 `8px` 的圓點表示開啟與否。
+- **外觀**：放在 YouTube 播放器下方控制列的右側、YouTube 自己的按鈕左邊，右邊依序是「跟讀」與插件設定按鈕，彼此相隔 `6px`，隨控制列一起出現與隱藏；三個按鈕包在同一個外框中，看得出是同一組（見「插件按鈕組」，20261221-205519/FR-034）；「跟讀」見「跟讀開關」。放在插件按鈕組內、高 `28px` 的膠囊形按鈕（`--radius-pill`），顯示介面文件規定的字樣（`--text-panel-label`），左側是 `8px` 的圓點表示開啟與否。
 - **狀態**：關閉（透明底、`1.5px` 的 `--color-caption-text` 邊框、`--color-caption-text` 字，圓點為空心）、開啟（底色與邊框為 `oklch(0.90 0.03 85)`，字與圓點為 `oklch(0.25 0.01 260)`，圓點為實心）、鍵盤焦點（`2px` 的 `--color-caption-text` 外框，位移 `2px`）。
+
+### 跟讀開關
+
+- **外觀**：控制列上插件開關與插件設定按鈕之間的「跟讀」，`28px` 見方的圓形圖示按鈕（`border-radius: 50%`），中間是 16px 的 Lucide `speech`（說話的人），不顯示「跟讀」字樣；`role="switch"`，名稱依介面文件，以 `aria-checked` 表示開啟與否，滑鼠移入或聚焦時顯示「插件說明文字」（20261221-205519/FR-001、20261221-205519/FR-034）。
+- **狀態**：關閉（透明底、`1.5px` 的 `--color-caption-text` 邊框與圖示）、開啟（底色與邊框為 `oklch(0.90 0.03 85)`，圖示為 `oklch(0.25 0.01 260)`）、鍵盤焦點（`2px` 的 `--color-caption-text` 外框，位移 `2px`）、不能按（邊框改為虛線、不透明度 0.5、游標為 `not-allowed`，以 `aria-disabled="true"` 標示，不只靠顏色）。對比：關閉時圖示對 YouTube 控制列（以 `#1d1d1d` 計算）15.91:1，開啟時圖示對底色 11.86:1。
+
+### 插件按鈕組
+
+- **外觀**：把插件開關、「跟讀」與插件設定按鈕包在一起的外框，與 YouTube 控制列按鈕同高（`34px`），`1px` 的 `--color-caption-translation` 邊框、`--radius-pill` 圓角、透明底、內距 `2px`，三個按鈕彼此相隔 `6px`；外框內的插件開關高 `28px`，「跟讀」與插件設定按鈕為 `28px` 見方；三個按鈕高度相同，外觀不必相同（20261221-205519/FR-034）。
+- **狀態**：只有一般；各按鈕的狀態依各自的元件。
+
+### 插件說明文字
+
+- **外觀**：滑鼠移到插件按鈕組中的按鈕上或以鍵盤聚焦時，顯示在按鈕上方、相隔 `8px`，水平置中於按鈕，靠近播放器邊緣時往內移；控制列上方放不下而改用控制列備援位置時，改在按鈕下方。`--color-caption-scrim` 底、`--color-caption-text` 字、`--text-panel-label`、`--radius-control` 圓角、上下 `--space-1` 左右 `--space-2` 內距、最寬 `300px`，可換行；以 `role="tooltip"` 標示，按鈕以 `aria-describedby` 指向它。文字依介面文件，寫出 LinguaFlow 與按鈕的功能（20261221-205519/FR-034）。
+- **狀態**：顯示（滑鼠移入或聚焦）、隱藏（滑鼠移出、失去焦點或按 `Esc`）；不加淡入淡出。
 
 ### 插件設定按鈕
 
-- **外觀**：控制列上緊接在插件開關右邊的圖示按鈕，`34px` 見方、透明底、`--radius-control` 圓角，中間是 20px 的 Lucide `sliders-horizontal` 圖示，顏色為 `--color-caption-text`；`aria-label="LinguaFlow 設定"`，以 `aria-expanded` 表示設定面板是否開啟。
+- **外觀**：控制列上插件按鈕組最右邊的圖示按鈕，`28px` 見方、透明底、`--radius-control` 圓角，中間是 20px 的 Lucide `sliders-horizontal` 圖示，顏色為 `--color-caption-text`；`aria-label="LinguaFlow 設定"`，以 `aria-expanded` 表示設定面板是否開啟。
 - **狀態**：一般、滑鼠移入（底色 `oklch(0.98 0 0 / 0.16)`）、設定面板開啟中（底色 `oklch(0.98 0 0 / 0.16)`）、鍵盤焦點（`2px` 的 `--color-caption-text` 外框，位移 `2px`）。
 
 ### 插件設定面板
@@ -144,18 +161,33 @@
 
 ### 按鈕
 
-- **外觀**：高 `--control-height`、`--radius-control` 圓角、左右 `--space-3` 內距、`--text-label`。主要按鈕像錄音機的按鍵，`--color-primary` 底、`--color-on-primary` 字；次要按鈕為透明底、`1px` 的 `--color-border-control` 邊框、石墨色字；危險按鈕為 `--color-danger` 底、`--color-on-primary` 字，只用於「確認刪除」；列表中的「刪除」是 `--color-danger` 字的次要按鈕。
+- **外觀**：高 `--control-height`、`--radius-control` 圓角、左右 `--space-3` 內距、`--text-label`。主要按鈕像錄音機的按鍵，`--color-primary` 底、`--color-on-primary` 字；次要按鈕為透明底、`1px` 的 `--color-border-control` 邊框、石墨色字；危險按鈕為 `--color-danger` 底、`--color-on-primary` 字，只用於「確認刪除」；跟讀的「對答案」是唯一用紅底的主要操作，見「跟讀的提示與按鈕列」；列表中的「刪除」是 `--color-danger` 字的次要按鈕。
 - **狀態**：一般、滑鼠移入（主要按鈕底色為 `color-mix(in oklch, var(--color-primary), var(--color-paper) 15%)`，次要按鈕底色為 `--color-paper`）、按下、停用（不透明度 0.5，游標為 `not-allowed`）、等待中（停用，文字依介面文件換成等待中的說法）、鍵盤焦點（`2px` 的 `--color-primary` 外框，位移 `2px`）。
 
 ### 分段按鈕
 
-- **外觀**：首頁學習時間卡片中「每天」「每週」「每月」這類互斥的選項，以相連的次要按鈕呈現，相鄰邊框重疊，只有兩端有 `--radius-control` 圓角。
-- **狀態**：一般、選取中（`aria-pressed="true"`，`--color-primary` 底、`--color-on-primary` 字）、滑鼠移入、鍵盤焦點。
+- **外觀**：首頁「學習時間與跟讀」卡片中「每天」「每週」「每月」這類互斥的選項，像在標籤上用筆圈選：一排文字按鈕，彼此以鉛筆色的「／」分隔；每個按鈕高 `--control-height`、左右 `--space-2` 內距、透明底、無邊框、`--text-label`。
+- **狀態**：一般（鉛筆色字）、選取中（`aria-pressed="true"`，石墨色字，加 `1.5px` 的 `--color-ink` 膠囊外框（`--radius-pill`），像用筆圈起來）、滑鼠移入（石墨色字）、鍵盤焦點（`2px` 的 `--color-primary` 外框，位移 `2px`）；字色與圈線以 `--duration-feedback` 轉換。
 
 ### 圖示按鈕
 
-- **外觀**：只有一個 Lucide 圖示、沒有文字的按鈕，必須有 `aria-label`。網站的「上一個期間」「下一個期間」為 `--control-height` 見方的次要按鈕、20px 圖示；插件的關閉按鈕為 `32px` 見方、透明底、`--color-ink-muted` 圖示，滑鼠移入時底色為 `--color-paper`、圖示為石墨色。
+- **外觀**：只有一個 Lucide 圖示、沒有文字的按鈕，必須有 `aria-label`。網站的「上一個期間」「下一個期間」為 `--control-height` 見方、透明底、無邊框、`--radius-control` 圓角、20px 的 Lucide `chevron-left`、`chevron-right`，石墨色圖示，滑鼠移入時出現 `1px` 的 `--color-border-control` 邊框，停用時不透明度 0.35；插件的關閉按鈕為 `32px` 見方、透明底、`--color-ink-muted` 圖示，滑鼠移入時底色為 `--color-paper`、圖示為石墨色。
 - **狀態**：一般、滑鼠移入、停用、鍵盤焦點。
+
+### 跟讀的提示與按鈕列
+
+- **外觀**：影片因跟讀停下時取代插件字幕，位置與字幕框相同，同樣是 `--color-caption-scrim` 底、`--radius-caption` 圓角、上下 `--space-2` 左右 `--space-3` 內距、置中；上方是提示（`--text-caption-translation`、`--color-caption-translation`），下方相隔 `--space-2` 是一排由左到右固定的按鈕，彼此相隔 `--space-2`（20261221-205519/FR-005、20261221-205519/FR-038）。每個按鈕是「字幕中的按鈕」，標籤左側相隔 `--space-1` 是按鍵標示：寬至少 `20px`、高 `18px`、`1px` 的 `--color-caption-translation` 邊框、`--radius-control` 圓角、`--text-panel-label`、`--color-caption-text`；按鈕的 `aria-label` 寫成「{按鍵} {標籤}」，與看得到的文字順序一致，另以 `aria-keyshortcuts` 標出按鍵（20261221-205519/NFR-002）。「對答案」是主要按鈕：`--color-caption-record` 底、無邊框、`--color-caption-text` 字，按鍵標示的邊框改為 `--color-caption-text`。播放器寬度 `640px` 以下時，左右各距播放器邊緣 `8px`，上緣與播放器頂端至少留 `40px` 給錄音指示，內容超過時在框內捲動，按鈕列可換行。
+- **狀態**：一般、滑鼠移入（次要按鈕底色 `oklch(0.98 0 0 / 0.16)`；「對答案」底色為 `color-mix(in oklch, var(--color-caption-record), var(--color-caption-text) 12%)`）、不能按（邊框改為虛線、不透明度 0.5、游標為 `not-allowed`，以 `aria-disabled="true"` 標示，位置不變）、鍵盤焦點（`2px` 的 `--color-caption-text` 外框，位移 `2px`）、自己核對（提示下方多一行原因說明，`--text-caption-translation`、`--color-caption-translation`）。
+
+### 錄音指示
+
+- **外觀**：錄音期間在影片畫面的右下角，距播放器右緣與控制列上緣各 `--space-3`；`--color-caption-scrim` 底、`--radius-pill` 圓角、上下 `--space-1` 左右 `--space-2` 內距；左側 `8px` 的 `--color-caption-danger` 圓點，相隔 `--space-1` 是已錄時間（`--text-panel-label`、`--color-caption-text`、`tabular-nums`，例如「0:02」）（20261221-205519/FR-018）。錄音開始與停止以 `aria-live="polite"` 告知螢幕閱讀器（20261221-205519/NFR-004）。播放器寬度 `640px` 以下時改到影片畫面的右上角，距播放器上緣與右緣各 `8px`，不壓到跟讀框。
+- **狀態**：只有錄音中；停止後整個移除，不加淡出。
+
+### 跟讀結果
+
+- **外觀**：按「對答案」後取代提示，位置與樣式同插件字幕：原文（`--text-caption-original`、`--color-caption-text`，不依單字庫標色）、翻譯（`--text-caption-translation`、`--color-caption-translation`）；有錄音時，翻譯下方相隔 `--space-2` 是「聽到的內容：」與辨識到的文字（`--text-caption-translation`、`--color-caption-translation`）；按鈕列留在下方，位置不變（20261221-205519/FR-007、20261221-205519/FR-019）。
+- **狀態**：一般、沒辨識到（該字改為 `--color-caption-danger` 文字色並加 `2px` 同色底線，位移 `4px`，不只靠顏色，20261221-205519/NFR-004）、只顯示原文（「顯示字幕翻譯」關閉時不畫翻譯列）、翻譯尚未準備好或失敗（翻譯列改為提示文字，同插件字幕）。
 
 ### 字幕中的按鈕
 
@@ -194,7 +226,13 @@
 
 ### 統計卡片
 
-- **外觀**：首頁的「學習時間」與「詞彙量」兩張卡片，寬度 `960px` 以上時兩欄並排、相隔 `--space-6`，以下時上下排；每張是 `--color-surface` 底、頂端是標籤條紋、`--radius-surface` 圓角、`--space-6` 內距，不加陰影與外框，學習語言只寫在頁首、卡片內不重複。卡片標題 `--text-section`，下方相隔 `--space-4` 是內容：學習時間卡片由上而下是「總學習時數」一列（標籤以 `--text-label`、鉛筆色，數值以 `--text-stat`、`tabular-nums`、石墨色，不放計數器窗，下方相隔 `--space-4` 是一條 `--color-line` 虛線）、分段按鈕、上一個與下一個期間的圖示按鈕夾著期間文字（`--text-label`）、計數器；詞彙量卡片是總數（`--text-stat`、`tabular-nums`，不放計數器窗），下方依序是「記憶中」「已熟練」各一行，以狀態標記寫出狀態，後面是數字（`--text-label`、`tabular-nums`）。
+- **外觀**：首頁的「學習時間與跟讀」與「詞彙量」兩張卡片，不論寬度都上下排、各佔滿內容寬度，相隔 `--space-6`（20261221-205519/FR-032）；每張是 `--color-surface` 底、頂端是標籤條紋、`--radius-surface` 圓角、`--space-6` 內距，不加陰影與外框，學習語言只寫在頁首、卡片內不重複。卡片標題 `--text-section`。
+  - **學習時間與跟讀**：以兩個總數為主（20261221-205519/FR-037）。標題下方相隔 `--space-6` 是左右兩區「總學習時數」「總跟讀句數」，中間以 `1px` 的 `--color-line` 虛線分隔；區名 `--text-section`，下方相隔 `--space-3` 是計數器：總學習時數為「{時}」小時「{分}」分鐘兩個計數器窗（不足 1 小時只有分鐘），總跟讀句數為「{N}」句一個計數器窗。視窗 `600px` 以下兩區改為上下排，中間是橫向虛線。下半部是期間區，上方一條 `1px` 的 `--color-line` 虛線、上內距 `--space-4`，排成像錄音帶標籤的三行手寫欄，每行最低 `48px`，行間 `1px` 的 `--color-line` 虛線，最後一行沒有線；左欄是 `6em` 寬的欄名（`--text-label`、鉛筆色），視窗 `600px` 以下欄名排到內容上方：
+    - **期間**：分段按鈕「每天／每週／每月」。
+    - **日期**：期間的標題（`--text-label`、石墨色，文字依介面文件；每個日期不換行，只在「～」之後、「（星期」之前換行）靠左，上一個與下一個期間的圖示按鈕排在行尾。
+    - **這段期間**：「學習時間 {N} 分鐘」「跟讀 {N} 句」，標籤 `--text-label`、鉛筆色，數字 `--text-section`、石墨色、`tabular-nums`，不放計數器窗（20261221-205519/FR-032）。
+    - 切換期間只改變「日期」與「這段期間」兩行，兩個總數不變。
+  - **詞彙量**：標題下方一行三項，項目間 `--space-8`、換行時 `--space-4`：「單字與片語」與總數（`--text-stat`、`tabular-nums`，不放計數器窗）、「記憶中」「已熟練」（狀態標記，下方是數字，`--text-section`、`tabular-nums`）。
 - **狀態**：一般、載入中（卡片內容區顯示鉛筆色的「載入中…」）、尚未選擇學習語言（卡片內容改為「請先選擇學習語言」與「到設定頁」次要按鈕）、錯誤（卡片內容改為 `--color-danger` 標題、鉛筆色說明與「重試」次要按鈕，另一張卡片與側邊選單不受影響）。
 
 ### 分頁標籤
@@ -209,8 +247,8 @@
 
 ### 計數器
 
-- **外觀**：首頁學習時間卡片中當前學習語言的時間像隨身聽的計數器：數字（`--text-stat`、`tabular-nums`、`--color-counter-digit`）放在 `--color-counter-bg` 的小窗裡，小窗左右 `--space-3`、上下 `--space-1` 內距、`--radius-surface` 圓角；單位「分鐘」等文字留在小窗外，用 `--text-label`；顯示的文字依介面文件，不補零。
-- **狀態**：一般、沒有紀錄（小窗顯示 `0`，旁邊依介面文件寫出沒有紀錄的說明）。
+- **外觀**：首頁「學習時間與跟讀」卡片中當前學習語言的總學習時數與總跟讀句數像隨身聽的計數器：數字（`--text-stat`、`tabular-nums`、`--color-counter-digit`）放在 `--color-counter-bg` 的小窗裡，小窗左右 `--space-3`、上下 `--space-1` 內距、`--radius-surface` 圓角；單位「小時」「分鐘」「句」留在小窗外，用 `--text-label`，與小窗相隔 `--space-1`；顯示的文字依介面文件，不補零。這段期間的數字不放計數器窗。
+- **狀態**：一般、沒有紀錄（小窗顯示 `0`）。
 
 ### 載入、空狀態與錯誤
 
@@ -218,11 +256,11 @@
 
 ## 要做與不要做
 
-- 要：按鍵黑只用在操作與目前位置；橘與綠只用在單字狀態；條紋的橘紅與黃只用在標籤條紋。這些顏色都不用於其他裝飾。
+- 要：按鍵黑只用在操作與目前位置；橘與綠只用在單字狀態；條紋的橘紅與黃只用在標籤條紋；錄音紅只用在錯誤、刪除、跟讀的「對答案」與錄音中，跟讀結果的「沒辨識到」一律同時加底線。這些顏色都不用於其他裝飾。
 - 要：網站中的狀態一律同時寫出狀態文字，不只靠顏色。
 - 要：打字機字只用在標題、標籤、單字與數字；字幕、例句、解釋與說明用黑體。
 - 要：插件的字級用 `px` 與 `cqi`，不用 `rem`。
 - 不要：在字幕上加動畫、陰影、外框或標籤條紋，字幕的位置與大小由介面文件固定。
-- 不要：用鼓勵性的裝飾，例如連續天數、徽章、進度環或彩帶；計數器只顯示時間，不做跳動或達標提示。
+- 不要：用鼓勵性的裝飾，例如連續天數、徽章、進度環或彩帶；計數器只顯示總數，不做跳動或達標提示。
 - 不要：把單字庫項目包成卡片，或在列表區塊外再加一層外框。
 - 不要：加錄音帶的齒輪、轉盤、磁帶紋理或懷舊雜訊；錄音帶的感覺只來自標籤紙、條紋、打字機字與計數器。

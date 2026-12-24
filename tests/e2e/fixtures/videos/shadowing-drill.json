@@ -1,0 +1,704 @@
+{
+  "id": "shadowing-drill",
+  "videoId": "shadowing-drill",
+  "title": "Shadowing Drill",
+  "durationMs": 60000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English (auto-generated)",
+      "kind": "asr"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 2000,
+        "text": "we walk to the old park.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " park."
+          }
+        ]
+      },
+      {
+        "startMs": 2500,
+        "durationMs": 2000,
+        "text": "we walk to the old bank.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " bank."
+          }
+        ]
+      },
+      {
+        "startMs": 5000,
+        "durationMs": 2000,
+        "text": "we walk to the old shop.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " shop."
+          }
+        ]
+      },
+      {
+        "startMs": 7500,
+        "durationMs": 2000,
+        "text": "we walk to the old lake.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " lake."
+          }
+        ]
+      },
+      {
+        "startMs": 10000,
+        "durationMs": 2000,
+        "text": "we walk to the old farm.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " farm."
+          }
+        ]
+      },
+      {
+        "startMs": 12500,
+        "durationMs": 2000,
+        "text": "we walk to the old pier.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " pier."
+          }
+        ]
+      },
+      {
+        "startMs": 15000,
+        "durationMs": 2000,
+        "text": "we walk to the old hall.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " hall."
+          }
+        ]
+      },
+      {
+        "startMs": 17500,
+        "durationMs": 2000,
+        "text": "we walk to the old zoo.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " zoo."
+          }
+        ]
+      },
+      {
+        "startMs": 20000,
+        "durationMs": 2000,
+        "text": "we walk to the old gate.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " gate."
+          }
+        ]
+      },
+      {
+        "startMs": 22500,
+        "durationMs": 2000,
+        "text": "we walk to the old road.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " road."
+          }
+        ]
+      },
+      {
+        "startMs": 25000,
+        "durationMs": 2000,
+        "text": "we walk to the old hill.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " hill."
+          }
+        ]
+      },
+      {
+        "startMs": 27500,
+        "durationMs": 2000,
+        "text": "we walk to the old mall.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " mall."
+          }
+        ]
+      },
+      {
+        "startMs": 30000,
+        "durationMs": 2000,
+        "text": "we walk to the old cafe.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " cafe."
+          }
+        ]
+      },
+      {
+        "startMs": 32500,
+        "durationMs": 2000,
+        "text": "we walk to the old port.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " port."
+          }
+        ]
+      },
+      {
+        "startMs": 35000,
+        "durationMs": 2000,
+        "text": "we walk to the old yard.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " yard."
+          }
+        ]
+      },
+      {
+        "startMs": 37500,
+        "durationMs": 2000,
+        "text": "we walk to the old barn.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " barn."
+          }
+        ]
+      },
+      {
+        "startMs": 40000,
+        "durationMs": 2000,
+        "text": "we walk to the old dock.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " dock."
+          }
+        ]
+      },
+      {
+        "startMs": 42500,
+        "durationMs": 2000,
+        "text": "we walk to the old club.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " club."
+          }
+        ]
+      },
+      {
+        "startMs": 45000,
+        "durationMs": 2000,
+        "text": "we walk to the old camp.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " camp."
+          }
+        ]
+      },
+      {
+        "startMs": 47500,
+        "durationMs": 2000,
+        "text": "we walk to the old fair.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " fair."
+          }
+        ]
+      },
+      {
+        "startMs": 50000,
+        "durationMs": 2000,
+        "text": "we walk to the old inn.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " inn."
+          }
+        ]
+      },
+      {
+        "startMs": 52500,
+        "durationMs": 2000,
+        "text": "we walk to the old spa.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "we"
+          },
+          {
+            "offsetMs": 300,
+            "text": " walk"
+          },
+          {
+            "offsetMs": 600,
+            "text": " to"
+          },
+          {
+            "offsetMs": 900,
+            "text": " the"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " old"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " spa."
+          }
+        ]
+      }
+    ]
+  }
+}

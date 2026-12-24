@@ -4,7 +4,7 @@ import {
   assertCardsWithoutLanguageName,
   assertFontsNotInstalled,
   assertSiteFonts,
-  assertTimeInCounter,
+  assertTotalsInCounter,
   disconnectInternet,
   setWebsiteWidth,
 } from '../../../drivers/modules/網站導覽/AppearanceDriver'
@@ -29,8 +29,8 @@ Then('側邊選單排在內容上方，內容沒有被遮住', async ({ world })
   await assertNavAbove(world)
 })
 
-Then('首頁的學習時間顯示在計數器窗裡', async ({ world }) => {
-  await assertTimeInCounter(world)
+Then('首頁的總學習時數與總跟讀句數顯示在計數器窗裡', async ({ world }) => {
+  await assertTotalsInCounter(world)
 })
 
 Then('首頁的學習時間與詞彙量卡片頂端都有標籤條紋', async ({ world }) => {

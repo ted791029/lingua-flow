@@ -5,22 +5,21 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
-import type { BilingualSubtitle } from '../application/BilingualSubtitle'
 import { SubtitleOverlay, wordIndexOf } from './SubtitleOverlay'
 import { ExplanationPanel } from './ExplanationPanel'
 import { usePluginView, type PluginUi, type ScreenPosition } from './PluginUi'
 import { SettingsPanel } from './SettingsPanel'
+import { ShadowingBox } from './ShadowingBox'
+import {
+  conditionText,
+  recordingTimeText,
+  shadowingStrings,
+} from './shadowingStrings'
 import { CONTROLS_HOST_ID } from '../adapter/youtube/controlBar'
 import { YouTube } from '../adapter/youtube/YouTube'
 import { strings } from './strings'
 
-export function App({
-  session,
-  ui,
-}: {
-  readonly session: BilingualSubtitle
-  readonly ui: PluginUi
-}) {
+export function App({ ui }: { readonly ui: PluginUi }) {
   const view = usePluginView(ui)
   const settingsOpen = view.settingsPanel !== null
   const rootRef = useRef<HTMLDivElement>(null)
@@ -36,25 +35,25 @@ export function App({
       return
     }
     let frame = requestAnimationFrame(function update() {
-      session.refresh()
+      ui.refresh()
       frame = requestAnimationFrame(update)
     })
     return () => cancelAnimationFrame(frame)
-  }, [session, view.switchOn])
+  }, [ui, view.switchOn])
 
   // 翻譯等待使用者操作時，在頁面任何地方點擊或按鍵就開始
   useEffect(() => {
     if (!view.switchOn) {
       return
     }
-    const acted = () => session.userActed()
+    const acted = () => ui.userActed()
     document.addEventListener('click', acted, true)
     document.addEventListener('keydown', acted, true)
     return () => {
       document.removeEventListener('click', acted, true)
       document.removeEventListener('keydown', acted, true)
     }
-  }, [session, view.switchOn])
+  }, [ui, view.switchOn])
 
   // 插件已有目前字幕軌的內容時才隱藏 YouTube 原本的字幕
   useEffect(() => {
@@ -221,23 +220,16 @@ export function App({
       const changed =
         last === null || last.x !== event.clientX || last.y !== event.clientY
       last = { x: event.clientX, y: event.clientY }
-      session.pointerMoved(
-        ui.pointerAt(position),
-        (event.buttons & 1) === 1,
-        changed,
-      )
+      ui.pointerMoved(position, (event.buttons & 1) === 1, changed)
     }
-    const left = () => {
-      ui.pointerAt({ kind: 'outside' })
-      session.pointerLeft()
-    }
+    const left = () => ui.pointerLeft()
     document.addEventListener('mousemove', moved, true)
     document.documentElement.addEventListener('mouseleave', left)
     return () => {
       document.removeEventListener('mousemove', moved, true)
       document.documentElement.removeEventListener('mouseleave', left)
     }
-  }, [session, ui])
+  }, [ui])
 
   return (
     <div className="lf-root" lang="zh-Hant" ref={rootRef}>
@@ -253,7 +245,7 @@ export function App({
               className="lf-notice-close"
               data-testid="ext-service-notice-close"
               aria-label={strings.serviceNoticeCloseName}
-              onClick={() => session.dismissServiceNotice()}
+              onClick={() => ui.dismissServiceNotice()}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -305,6 +297,27 @@ export function App({
             </div>
           </div>
         )}
+        {view.shadowing.suspended !== null && (
+          <div
+            className="lf-notice"
+            data-testid="ext-shadowing-notice"
+            role="status"
+          >
+            <div
+              className="lf-notice-title"
+              data-testid="ext-shadowing-notice-title"
+            >
+              {shadowingStrings.noticeTitle}
+            </div>
+            <div data-testid="ext-shadowing-notice-detail">
+              <span data-testid="ext-shadowing-paused-reason">
+                {conditionText(view.shadowing.suspended)[0]}
+              </span>
+              。{conditionText(view.shadowing.suspended)[1]}
+              {shadowingStrings.noticeSuffix}
+            </div>
+          </div>
+        )}
       </div>
       {view.subtitle !== null && (
         <SubtitleOverlay
@@ -312,15 +325,42 @@ export function App({
           subtitle={view.subtitle}
           dragSelection={view.dragSelection}
           ui={ui}
-          onSelect={(from, to) => session.selectPhrase(from, to)}
         />
       )}
+      {view.shadowing.box !== null && (
+        <ShadowingBox
+          box={view.shadowing.box}
+          onPress={(button) => ui.pressShadowingButton(button)}
+        />
+      )}
+      {view.shadowing.recordingSeconds !== null && (
+        <div className="lf-recording" data-testid="ext-recording">
+          <span className="lf-visually-hidden">
+            {shadowingStrings.recordingPrefix}
+          </span>
+          <span
+            className="lf-recording-dot"
+            data-testid="ext-recording-dot"
+            aria-hidden="true"
+          />
+          <span data-testid="ext-recording-time">
+            {recordingTimeText(view.shadowing.recordingSeconds)}
+          </span>
+        </div>
+      )}
+      <div
+        className="lf-visually-hidden"
+        data-testid="ext-shadowing-announcement"
+        aria-live="polite"
+      >
+        {view.shadowing.announcement}
+      </div>
       {view.settingsPanel !== null && (
         <div className="lf-settings-anchor" style={settingsStyle}>
           <SettingsPanel
             ref={settingsRef}
             showTranslation={view.settingsPanel.showTranslation}
-            onShowTranslation={(on) => void session.setShowTranslation(on)}
+            onShowTranslation={(on) => void ui.setShowTranslation(on)}
           />
         </div>
       )}
@@ -329,7 +369,7 @@ export function App({
           ref={panelRef}
           style={panelStyle}
           view={view.panel}
-          actions={session}
+          actions={ui}
         />
       )}
     </div>

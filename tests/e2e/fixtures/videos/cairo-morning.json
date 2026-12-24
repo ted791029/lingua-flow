@@ -1,0 +1,31 @@
+{
+  "id": "cairo-morning",
+  "videoId": "cairo-morning",
+  "title": "Cairo Morning",
+  "durationMs": 60000,
+  "audioTrack": {
+    "id": "ar.4",
+    "languageCode": "ar",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "ar",
+      "name": "العربية"
+    }
+  ],
+  "captions": {
+    "ar": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "أكلت تفاحة هذا الصباح."
+      },
+      {
+        "startMs": 3500,
+        "durationMs": 3000,
+        "text": "فطيرة التفاح لذيذة جدا."
+      }
+    ]
+  }
+}

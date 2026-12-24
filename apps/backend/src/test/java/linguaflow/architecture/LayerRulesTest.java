@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 class LayerRulesTest {
 
-    private static final List<String> CONTEXTS = List.of("settings", "lookup", "vocabulary", "studytime");
+    private static final List<String> CONTEXTS = List.of("settings", "lookup", "vocabulary", "studytime", "shadowing");
 
     private static JavaClasses classes;
 

@@ -20,6 +20,8 @@
   --color-caption-translation: oklch(0.88 0.05 90);
   --color-caption-memorizing: oklch(0.80 0.15 55);
   --color-caption-mastered: oklch(0.83 0.15 155);
+  --color-caption-record: oklch(0.50 0.19 25);
+  --color-caption-danger: oklch(0.77 0.15 25);
   --text-page-title-font-family: "Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace;
   --text-page-title-font-size: 1.5rem;
   --text-page-title-font-weight: 700;

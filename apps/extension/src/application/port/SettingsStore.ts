@@ -1,10 +1,7 @@
-import type { VocabularyItem } from 'core'
+import type { LanguageSettings, VocabularyItem } from 'core'
 
 /** 設定（契約的 Settings）：母語與當前學習語言，尚未設定或選擇時為 null。 */
-export interface SettingsData {
-  readonly nativeLanguage: string | null
-  readonly learningLanguage: string | null
-}
+export type SettingsData = LanguageSettings
 
 /** 取得設定的結果。 */
 export type SettingsResult =

@@ -1,4 +1,4 @@
-import { Language } from 'core'
+import { Language, type ShadowingStatus, type VocabularyItem } from 'core'
 import { isSameLanguage } from '../domain/captionTrack'
 import type { DisplaySentence } from '../domain/DisplaySentence'
 import type { SubtitleSentence } from '../domain/SubtitleSentence'
@@ -18,7 +18,13 @@ export class VocabularyMarker {
     private readonly settings: LanguagePreference,
     private readonly vocabulary: MarkedWords,
     private readonly screen: MarkScreen,
+    private readonly shadowing: ShadowingStatus,
   ) {}
+
+  /** 加入或切換成功：之後的標示改用服務回傳的項目。 */
+  update(item: VocabularyItem): void {
+    this.vocabulary.store(item)
+  }
 
   /** 標示字幕句中屬於這條顯示句的部分；字幕句還沒切好詞（日文分詞中）時不標示。 */
   highlight(
@@ -27,7 +33,7 @@ export class VocabularyMarker {
     language: string,
   ): void {
     const sentenceSegments = sentence.readySegments(language)
-    if (sentenceSegments === null) {
+    if (sentenceSegments === null || this.shadowing.isActive()) {
       return
     }
     const learning = this.settings.getLearningLanguage()

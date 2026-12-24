@@ -1,0 +1,11 @@
+Table shadowing_records {
+  id binary(16) [pk, note: '紀錄的識別碼（UUID），由插件產生，用於去重']
+  language varchar(3) [not null, note: '跟讀的字幕語言，主語言子標籤']
+  local_date date [not null, note: '按「對答案」當天的當地日期']
+
+  indexes {
+    (language, local_date) [name: 'ix_shadowing_records_language_date', note: '供依語言與期間計數，也供計數一種語言的全部紀錄']
+  }
+
+  Note: '每一句計入跟讀句數的紀錄；不存放原文、錄音與辨識到的文字。'
+}

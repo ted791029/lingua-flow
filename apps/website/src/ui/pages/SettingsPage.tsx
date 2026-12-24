@@ -1,22 +1,12 @@
 import { useCallback, useState } from 'react'
-import {
-  settingsApi,
-  type Settings,
-  type SettingsReply,
-} from '../../adapter/api/settingsApi'
+import { settingsApi, type Settings } from '../../adapter/api/settingsApi'
 import { ResourceState } from '../components/ResourceState'
 import { useApiResource } from '../hooks/useApiResource'
 import { languageName, LANGUAGES, LEARNING_LANGUAGES } from '../languages'
 import { settingsStrings as text } from '../strings'
-import { useWebsite, type ErrorNotice } from '../Website'
+import { useWebsite, type SaveError } from '../Website'
 import shared from '../styles/shared.module.css'
 import styles from './SettingsPage.module.css'
-
-/** 一個設定區的錯誤；`retryLanguage` 為儲存失敗時可以重試的語言，語言衝突時為 null。 */
-interface SaveError {
-  readonly notice: ErrorNotice
-  readonly retryLanguage: string | null
-}
 
 /** 母語與學習語言相同：選單標為不合格並指向說明。 */
 function isConflict(error: SaveError | null): boolean {
@@ -34,12 +24,14 @@ export function SettingsPage() {
     replace: setSettings,
   } = useApiResource(async () => {
     const reply = await settingsApi.get()
-    return reply.status === 'ok'
-      ? { ok: true as const, value: reply.settings }
-      : {
-          ok: false as const,
-          reason: reply.status === 'failed' ? reply.reason : '',
-        }
+    if (reply.status !== 'ok') {
+      return {
+        ok: false as const,
+        reason: reply.status === 'failed' ? reply.reason : '',
+      }
+    }
+    website.applySettings(reply.settings)
+    return { ok: true as const, value: reply.settings }
   }, [])
   const [selected, setSelected] = useState('')
   const [saving, setSaving] = useState(false)
@@ -50,67 +42,38 @@ export function SettingsPage() {
   const [learningError, setLearningError] = useState<SaveError | null>(null)
 
   const saveNative = useCallback(
-    async (language: string, current: Settings) => {
+    async (language: string) => {
       setSaving(true)
       setError(null)
       setLearningError(null)
       setMessage(null)
-      const reply: SettingsReply = await settingsApi.setNativeLanguage(language)
+      const outcome = await website.saveNativeLanguage(language)
       setSaving(false)
-      if (reply.status === 'ok') {
-        setSettings(reply.settings)
+      if (outcome.status === 'saved') {
+        setSettings(outcome.settings)
         setSelected('')
-        setMessage(text.nativeChanged(languageName(language)))
-      } else if (reply.status === 'conflict') {
-        setError({
-          notice: website.showSameLanguageError(
-            text.nativeConflictDetail(
-              languageName(current.learningLanguage ?? ''),
-            ),
-          ),
-          retryLanguage: null,
-        })
+        setMessage(outcome.message)
       } else {
-        setError({
-          notice: website.showFailure(text.saveFailed, reply.reason),
-          retryLanguage: language,
-        })
+        setError(outcome.error)
       }
     },
     [setSettings, website],
   )
 
   const saveLearning = useCallback(
-    async (language: string, current: Settings) => {
+    async (language: string) => {
       setSavingLearning(true)
       setLearningError(null)
       setError(null)
       setMessage(null)
-      const reply: SettingsReply =
-        await settingsApi.setLearningLanguage(language)
+      const outcome = await website.saveLearningLanguage(language)
       setSavingLearning(false)
-      if (reply.status === 'ok') {
-        setSettings(reply.settings)
+      if (outcome.status === 'saved') {
+        setSettings(outcome.settings)
         setLearningChoice(null)
-        setMessage(
-          current.learningLanguage === null
-            ? text.learningChosen(languageName(language))
-            : text.learningSwitched(languageName(language)),
-        )
-      } else if (reply.status === 'conflict') {
-        setLearningError({
-          notice: website.showSameLanguageError(
-            text.learningConflictDetail(
-              languageName(current.nativeLanguage ?? ''),
-            ),
-          ),
-          retryLanguage: null,
-        })
+        setMessage(outcome.message)
       } else {
-        setLearningError({
-          notice: website.showFailure(text.saveFailed, reply.reason),
-          retryLanguage: language,
-        })
+        setLearningError(outcome.error)
       }
     },
     [setSettings, website],
@@ -193,7 +156,7 @@ export function SettingsPage() {
                 selected === '' ||
                 selected === load.value.nativeLanguage
               }
-              onClick={() => void saveNative(selected, load.value)}
+              onClick={() => void saveNative(selected)}
             >
               {saving ? text.saving : text.nativeSave}
             </button>
@@ -215,9 +178,7 @@ export function SettingsPage() {
                     type="button"
                     data-testid="web-native-retry"
                     aria-label={text.nativeRetryName}
-                    onClick={() =>
-                      void saveNative(error.retryLanguage ?? '', load.value)
-                    }
+                    onClick={() => void saveNative(error.retryLanguage ?? '')}
                   >
                     {text.nativeRetry}
                   </button>
@@ -234,7 +195,7 @@ export function SettingsPage() {
           saving={savingLearning}
           error={learningError}
           onChoose={setLearningChoice}
-          onSave={(language) => void saveLearning(language, load.value)}
+          onSave={(language) => void saveLearning(language)}
         />
       )}
     </main>

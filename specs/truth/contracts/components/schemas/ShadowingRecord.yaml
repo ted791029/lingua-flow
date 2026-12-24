@@ -1,0 +1,17 @@
+type: object
+description: 一筆跟讀紀錄，即計入跟讀句數的一句
+required:
+  - id
+  - language
+  - localDate
+properties:
+  id:
+    type: string
+    format: uuid
+    description: 紀錄的識別碼，重送時不變
+  language:
+    $ref: ./LanguageCode.yaml
+  localDate:
+    type: string
+    format: date
+    description: 按「對答案」當天的當地日期

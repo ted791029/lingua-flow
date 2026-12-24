@@ -55,6 +55,7 @@ public class DatabaseDriver {
         execute("DELETE FROM " + userSchema + ".example_sentences");
         execute("DELETE FROM " + userSchema + ".vocabulary_entries");
         execute("DELETE FROM " + userSchema + ".study_time_records");
+        execute("DELETE FROM " + userSchema + ".shadowing_records");
         execute("UPDATE " + userSchema + ".settings SET native_language = NULL, learning_language = NULL WHERE id = 1");
     }
 

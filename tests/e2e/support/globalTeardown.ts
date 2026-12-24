@@ -1,24 +1,34 @@
 import { execFileSync } from 'node:child_process'
-import { closeDb } from './db'
-import { fakeClaude, relay, running } from './state'
+import { running, type WorkerServices } from './state'
 
-export default async function globalTeardown(): Promise<void> {
-  const backend = running.backend
-  if (backend?.pid !== undefined && backend.exitCode === null) {
-    if (process.platform === 'win32') {
+function stopBackend({ backend }: WorkerServices): void {
+  if (backend?.pid === undefined || backend.exitCode !== null) {
+    return
+  }
+  if (process.platform === 'win32') {
+    try {
       execFileSync('taskkill', ['/PID', String(backend.pid), '/T', '/F'], {
         stdio: 'ignore',
       })
-    } else {
-      backend.kill('SIGTERM')
+    } catch {
+      // 剛好自行結束時找不到這個程序
     }
+  } else {
+    backend.kill('SIGTERM')
   }
-  await relay.stop()
-  await fakeClaude.stop()
-  if (running.control !== undefined) {
-    const control = running.control
+}
+
+async function stop(services: WorkerServices): Promise<void> {
+  stopBackend(services)
+  await services.relay.stop()
+  await services.fakeClaude.stop()
+  const { control } = services
+  if (control !== undefined) {
     control.closeAllConnections()
     await new Promise<void>((resolve) => control.close(() => resolve()))
   }
-  await closeDb()
+}
+
+export default async function globalTeardown(): Promise<void> {
+  await Promise.all(running.splice(0).map(stop))
 }

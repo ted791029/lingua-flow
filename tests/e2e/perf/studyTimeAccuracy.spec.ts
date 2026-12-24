@@ -96,3 +96,28 @@ test('服務恢復連線後 1 分鐘內看得到計入的時間', async ({ world
   report('NFR-017 恢復連線後 1 分鐘的結果 (ms)', { counted, expected: 300_000 })
   expect(Math.abs(counted - 300_000)).toBeLessThanOrEqual(ACCURACY_LIMIT_MS)
 })
+
+test('關閉所有影片分頁後，背景服務仍在 30 秒內送出暫存的時間', async ({
+  world,
+}) => {
+  await startFrom(world, '觀看英文影片')
+  await control.stopService()
+  try {
+    await playForMinutes(world, 1)
+    const page = videoPageOf(world)
+    // 等排隊的暫存寫完再關閉
+    await page.waitForTimeout(2000)
+    await page.close()
+  } finally {
+    await control.startService()
+  }
+  const closedAt = Date.now()
+  // 鬧鐘每 30 秒一次；多留幾秒給送出本身
+  await expect
+    .poll(() => studyTimeMs().catch(() => 0), { timeout: 40_000 })
+    .toBeGreaterThanOrEqual(60_000 - LOSS_LIMIT_MS)
+  report('FR-033 沒有影片分頁時的補送 (ms)', {
+    waited: Date.now() - closedAt,
+    counted: await studyTimeMs(),
+  })
+})

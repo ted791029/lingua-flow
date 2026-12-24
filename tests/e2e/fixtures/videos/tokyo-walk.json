@@ -18,13 +18,18 @@
     "ja": [
       {
         "startMs": 0,
+        "durationMs": 1000,
+        "text": "はい。"
+      },
+      {
+        "startMs": 1000,
         "durationMs": 3000,
         "text": "映画を見に行きました。"
       },
       {
-        "startMs": 4000,
-        "durationMs": 2000,
-        "text": "明後日また会いましょう。"
+        "startMs": 4500,
+        "durationMs": 2500,
+        "text": "私にも出来る。"
       },
       {
         "startMs": 20000,

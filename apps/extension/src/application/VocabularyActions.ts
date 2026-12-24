@@ -2,10 +2,8 @@ import {
   EntryType,
   VocabularyCandidate,
   type DictionaryExplanation,
-  type ExplanationDisplay,
   type Selection,
   type VocabularyCollector,
-  type VocabularyItem,
   type VocabularyStatus,
 } from 'core'
 import { canChooseStatus, type AddArea } from '../domain/addEligibility'
@@ -13,17 +11,23 @@ import { primaryLanguage } from '../domain/captionTrack'
 
 export interface VocabularyActionsPorts {
   readonly collector: VocabularyCollector
-  readonly display: Pick<ExplanationDisplay, 'showLoading'>
   /** 依目前的設定與單字庫判定選取的內容能做的操作；設定還在取得中時為 null。 */
   readonly areaOf: (
     selection: Selection,
     autoTranslated: boolean,
   ) => AddArea | null
-  /** 加入或切換成功後，服務回傳的單字庫項目。 */
-  readonly onSaved: (item: VocabularyItem) => void
 }
 
-/** 解釋面板的加入區：以選取的內容提出候選，依按下的狀態加入或切換，失敗時可以重試。 */
+/** 一次加入或切換：以哪個狀態、選取的內容是否已在單字庫。 */
+export interface SaveRequest {
+  readonly status: VocabularyStatus
+  /** 已在單字庫：切換狀態；否則加入。 */
+  readonly existing: boolean
+  /** 選取其他內容、關閉面板或再按一次後為 false，結果不再更新面板（單字庫仍更新）。 */
+  readonly isCurrent: () => boolean
+}
+
+/** 解釋面板的加入區：以選取的內容提出候選，並判定按下的狀態要加入還是切換、能不能重試。 */
 export class VocabularyActions {
   private target: {
     readonly selection: Selection
@@ -89,11 +93,14 @@ export class VocabularyActions {
     )
   }
 
-  /** 按下加入區的按鈕：選取的內容不在單字庫時以該狀態加入，已在單字庫時切換為該狀態。 */
-  choose(status: VocabularyStatus): void {
+  /**
+   * 按下加入區的按鈕：選取的內容不在單字庫時以該狀態加入，已在單字庫時切換為該狀態；
+   * 不能加入或已經是該狀態時為 null。
+   */
+  choose(status: VocabularyStatus): SaveRequest | null {
     const { target } = this
     if (target === null) {
-      return
+      return null
     }
     const area = this.ports.areaOf(target.selection, target.autoTranslated)
     if (
@@ -101,29 +108,20 @@ export class VocabularyActions {
       !canChooseStatus(area) ||
       area.entry?.status === status
     ) {
-      return
+      return null
     }
     this.lastStatus = status
     this.generation += 1
     const generation = this.generation
-    const isCurrent = () => generation === this.generation
-    this.ports.display.showLoading('save')
-    void (
-      area.entry === null
-        ? this.ports.collector.add(status, isCurrent)
-        : this.ports.collector.switchStatus(status, isCurrent)
-    ).then((outcome) => {
-      if (outcome.status === 'ok') {
-        // 先前已送出的操作仍會完成並更新標色
-        this.ports.onSaved(outcome.value)
-      }
-    })
+    return {
+      status,
+      existing: area.entry !== null,
+      isCurrent: () => generation === this.generation,
+    }
   }
 
-  /** 加入或切換失敗時按「重試」。 */
-  retrySaving(): void {
-    if (this.lastStatus !== null) {
-      this.choose(this.lastStatus)
-    }
+  /** 加入或切換失敗時按「重試」：以同一個狀態再做一次。 */
+  retry(): SaveRequest | null {
+    return this.lastStatus === null ? null : this.choose(this.lastStatus)
   }
 }

@@ -7,54 +7,48 @@ import {
   type DictionaryLookup,
   type ExplanationDisplay,
   type MachineTranslator,
-  type NativeLanguageState,
   type PanelDisplay,
   type PointerPosition,
-  type PointerTarget,
   type Selection,
+  type ShadowingStatus,
   type VocabularyActionDisplay,
   type VocabularyItem,
-  type VocabularyStatus,
   type Word,
 } from 'core'
-import { addAreaOf } from '../domain/addEligibility'
-import {
-  displayLanguageOf,
-  isSameLanguage,
-  sentenceAt,
-  sourceTypeOf,
-  trackKeyOf,
-  type CaptionTrackRef,
-} from '../domain/captionTrack'
+import { addAreaOf, type LearningLanguageState } from '../domain/addEligibility'
+import { isSameLanguage, sentenceAt } from '../domain/captionTrack'
 import type { DisplaySentence } from '../domain/DisplaySentence'
 import { ExplanationContext } from '../domain/ExplanationContext'
-import { PluginDisplaySettings } from '../domain/PluginDisplaySettings'
-import { PluginSwitch } from '../domain/PluginSwitch'
-import { SubtitleTrack } from '../domain/SubtitleTrack'
+import type { PluginDisplaySettings } from '../domain/PluginDisplaySettings'
+import type { PluginSwitch } from '../domain/PluginSwitch'
+import type { SubtitleTrack } from '../domain/SubtitleTrack'
 import type { SubtitleSentence } from '../domain/SubtitleSentence'
 import type { TextSegment } from '../domain/textSegment'
-import { HoverPause } from './HoverPause'
-import { Settings } from './Settings'
-import { SyncedVocabulary } from './SyncedVocabulary'
+import { TranslationStatus } from '../domain/TranslationStatus'
+import type { HoverPause } from './HoverPause'
+import type {
+  SentenceTranslation,
+  ShadowingContent,
+  ShadowingSubtitles,
+} from './Shadowing'
 import { VocabularyActions } from './VocabularyActions'
-import { VocabularyMarker } from './VocabularyMarker'
+import type { VocabularyMarker } from './VocabularyMarker'
+import type { CaptionFeed } from './port/CaptionFeed'
 import type { Clock } from './port/Clock'
 import type { LanguagePreference } from './port/LanguagePreference'
 import type { JapaneseTokenizer } from './port/JapaneseTokenizer'
+import type { MarkedWords } from './port/MarkedWords'
 import type { MarkScreen } from './port/MarkScreen'
+import type { Playback } from './port/Playback'
+import type { ServiceStatus } from './port/ServiceStatus'
 import type { VocabularyService } from './port/VocabularyService'
-import type { Player } from './port/Player'
 import type {
   DisplaySettingsStore,
   SettingsResult,
   SettingsSync,
   SwitchStore,
 } from './port/SettingsStore'
-import type {
-  CaptionData,
-  PlayerState,
-  SubtitleSource,
-} from './port/SubtitleSource'
+import type { SubtitleSource } from './port/SubtitleSource'
 import type {
   ServiceNotice,
   ShownSentence,
@@ -67,6 +61,8 @@ import { SubtitleTranslation } from './subtitleTranslation'
 
 /** 字幕已打開但沒有取得該語言的內容時，等這麼久才提示沒有字幕內容（UI-02「空狀態」）。 */
 const NO_CONTENT_WAIT_MS = 5000
+/** 影片位置在這個差距內視為沒有移動（毫秒）。 */
+const HELD_TOLERANCE_MS = 50
 
 /** 影片頁的畫面：字幕與標示、解釋面板，以及滑鼠所在的位置。 */
 export type VideoPageScreen = SubtitleScreen &
@@ -100,17 +96,29 @@ interface SubtitleState {
 
 export interface BilingualSubtitlePorts {
   readonly screen: VideoPageScreen
+  /** 字幕、播放器狀態與換影片的通知；內容由 `captions` 讀取。 */
   readonly source: SubtitleSource
-  readonly player: Player
+  readonly captions: CaptionFeed
+  readonly playback: Playback
+  readonly serviceStatus: ServiceStatus
   readonly clock: Clock
   readonly translator: MachineTranslator
   readonly switchStore: SwitchStore
-  readonly displaySettings: DisplaySettingsStore
+  readonly displaySettingsStore: DisplaySettingsStore
+  readonly pluginSwitch: PluginSwitch
+  readonly displaySettings: PluginDisplaySettings
+  readonly preference: LanguagePreference
+  /** 當前學習語言的整份單字庫。 */
+  readonly markedWords: MarkedWords
+  readonly marker: VocabularyMarker
+  readonly hover: HoverPause
+  /** 跟讀開啟時不顯示原文與翻譯、不能開解釋面板（20261221-205519/FR-004、FR-013）。 */
+  readonly shadowing: ShadowingStatus
   readonly settingsSync: SettingsSync
   readonly dictionary: DictionaryLookup
   readonly aiExplainer: AiExplainer
   readonly tokenizer: JapaneseTokenizer
-  readonly vocabulary: VocabularyService
+  readonly vocabularyService: VocabularyService
   /** 其他分頁加入或切換單字成功時通知這個分頁（沒有時只更新自己）。 */
   readonly vocabularyElsewhere?: {
     onSavedElsewhere(listener: (item: VocabularyItem) => void): void
@@ -118,9 +126,8 @@ export interface BilingualSubtitlePorts {
 }
 
 interface TrackContent {
-  readonly track: CaptionTrackRef
   /** 字幕軌：內容、來源與語言。 */
-  readonly subtitleTrack: SubtitleTrack
+  readonly track: SubtitleTrack
   /** 字幕句：翻譯、快取與解釋的單位。 */
   readonly sentences: readonly SubtitleSentence[]
   /** 顯示句：依時間排列，畫面一次顯示一條。 */
@@ -131,17 +138,14 @@ interface TrackContent {
  * 影片頁的雙語字幕：開關、字幕軌的內容與合併斷句、目前句的原文與母語翻譯、字幕提示與滑鼠暫停。
  * 內容改變時更新到畫面（VideoPageScreen）。
  */
-export class BilingualSubtitle {
-  private readonly pluginSwitch: PluginSwitch
-  private readonly display: PluginDisplaySettings
-  private readonly settings = new Settings()
-  /** 當前學習語言的整份單字庫。 */
-  private readonly vocabulary = new SyncedVocabulary()
-  private readonly marker: VocabularyMarker
-  /** 滑鼠目前在字幕上（字幕的詞或字幕框內沒有詞的地方）。 */
-  private pointerOnSubtitle = false
-  private playerState: PlayerState = { captionsOn: false, adShowing: false }
-  private readonly contents = new Map<string, TrackContent>()
+export class BilingualSubtitle implements ShadowingSubtitles {
+  /** 停下時關閉跟讀後，影片位置沒變之前顯示停下的那一條。 */
+  private held: {
+    readonly display: DisplaySentence
+    readonly positionMs: number | null
+  } | null = null
+  /** 每份字幕切好的句子；換影片或重新取得內容時是另一份字幕。 */
+  private readonly contents = new WeakMap<SubtitleTrack, TrackContent>()
   private serviceNotice: ServiceNotice | null = null
   private noContentElapsed = false
   private cancelNoContent: (() => void) | undefined
@@ -161,7 +165,6 @@ export class BilingualSubtitle {
   /** 畫面上目前顯示的顯示句原文；沒有字幕時為 null。 */
   private presentedOriginal: string | null = null
   private readonly translation: SubtitleTranslation
-  private readonly hover: HoverPause
   /** 目前畫面上的顯示句與它所屬的字幕句，標色以字幕句比對。 */
   /** 已經開始分詞的字幕句（日文分詞是非同步的，每句只送一次）。 */
   private readonly segmenting = new WeakSet<SubtitleSentence>()
@@ -170,45 +173,34 @@ export class BilingualSubtitle {
     readonly display: DisplaySentence
   } | null = null
   /** 解釋面板：選取字幕中的詞後開啟並查詢（UI-03）。 */
-  private readonly explanationView: ExplanationView
+  readonly explanation: ExplanationView
+  /** 單字庫的加入與切換。 */
+  readonly collector: VocabularyCollector
   /** 解釋面板的加入區。 */
-  private readonly actions: VocabularyActions
+  readonly addArea: VocabularyActions
 
   constructor(private readonly ports: BilingualSubtitlePorts) {
     this.translation = new SubtitleTranslation(ports.translator)
-    this.hover = new HoverPause(ports.player)
-    this.pluginSwitch = new PluginSwitch({
-      write: (on) => ports.switchStore.write(on),
-    })
-    this.display = new PluginDisplaySettings(true, {
-      writeShowTranslation: (on) =>
-        ports.displaySettings.writeShowTranslation(on),
-    })
-    this.marker = new VocabularyMarker(
-      this.pluginSwitch,
-      this.settings,
-      this.vocabulary,
+    this.collector = new VocabularyCollector(
+      {
+        add: async (request) =>
+          this.serviceAnswered(await ports.vocabularyService.add(request)),
+        setStatus: async (id, status, example) =>
+          this.serviceAnswered(
+            await ports.vocabularyService.setStatus(id, status, example),
+          ),
+      },
       ports.screen,
+      ports.shadowing,
     )
-    this.actions = new VocabularyActions({
-      collector: new VocabularyCollector(
-        {
-          add: async (request) =>
-            this.serviceAnswered(await ports.vocabulary.add(request)),
-          setStatus: async (id, status, example) =>
-            this.serviceAnswered(
-              await ports.vocabulary.setStatus(id, status, example),
-            ),
-        },
-        ports.screen,
-      ),
-      display: ports.screen,
+    this.addArea = new VocabularyActions({
+      collector: this.collector,
       areaOf: (selection, autoTranslated) => {
         const state = this.settingsState()
         return addAreaOf(
           state,
           state.kind === 'ready' && state.learningLanguage !== null
-            ? this.vocabulary.markedEntries(
+            ? ports.markedWords.markedEntries(
                 new Language(state.learningLanguage),
               )
             : [],
@@ -216,9 +208,8 @@ export class BilingualSubtitle {
           autoTranslated,
         )
       },
-      onSaved: (item) => this.saved(item),
     })
-    this.explanationView = new ExplanationView({
+    this.explanation = new ExplanationView({
       query: new ExplanationQuery({
         dictionary: {
           lookUp: async (request) =>
@@ -231,9 +222,10 @@ export class BilingualSubtitle {
         },
       }),
       display: ports.screen,
-      nativeLanguage: () => this.settingsState(),
+      preference: ports.preference,
       onOpenChange: (open) => this.panelOpenChanged(open),
-      onLookedUp: (explanation) => this.actions.lookedUp(explanation),
+      onLookedUp: (explanation) => this.addArea.lookedUp(explanation),
+      shadowing: ports.shadowing,
       pointer: {
         clock: ports.clock,
         position: ports.screen,
@@ -246,29 +238,169 @@ export class BilingualSubtitle {
             to,
           ),
         opened: () => {
-          this.actions.offer()
+          this.addArea.offer()
           this.refresh()
         },
       },
     })
     this.translation.onChange(() => this.refresh())
-    ports.source.onCaptions((data) => this.receiveCaptions(data))
-    ports.source.onPlayerState((state) => {
-      this.playerState = state
+    ports.source.onCaptions(() => {
+      this.marksOutdated = true
       this.refresh()
     })
+    ports.source.onPlayerState(() => this.refresh())
     ports.source.onNavigate(() => this.navigated())
     ports.vocabularyElsewhere?.onSavedElsewhere((item) => this.saved(item))
     ports.switchStore.onChange((on) => this.applySwitch(on))
-    ports.displaySettings.onShowTranslationChange((on) =>
-      this.applyDisplaySettings(on),
+    ports.displaySettingsStore.onShowTranslationChange((on) => {
+      ports.displaySettings.setShowTranslation(on)
+      this.applyDisplaySettings()
+    })
+  }
+
+  /** 目前畫面上的顯示句；沒有字幕或跟讀作用中時為 null。 */
+  shownDisplay(): DisplaySentence | null {
+    return this.shown?.display ?? null
+  }
+
+  /** 字幕已打開 5 秒仍沒有取得內容。 */
+  isContentMissing(): boolean {
+    return this.noContentElapsed
+  }
+
+  shadowingContent(): ShadowingContent | null {
+    const content = this.currentContent()
+    if (content === undefined || !content.track.hasContent()) {
+      return null
+    }
+    const language = content.track.getLanguage()
+    // 日文要分詞完成才知道每條有幾個詞
+    let segmenting = false
+    for (const sentence of content.sentences) {
+      if (sentence.readySegments(language) === null) {
+        segmenting = true
+        void sentence.splitIntoSegments(language, this.ports.tokenizer)
+      }
+    }
+    return segmenting
+      ? null
+      : { key: content, language, displays: this.displaySentences() }
+  }
+
+  /** 整份字幕的顯示句；所屬字幕句附有已準備好的翻譯。 */
+  displaySentences(): readonly DisplaySentence[] {
+    return this.currentContent()?.displays ?? []
+  }
+
+  segmentsOf(display: DisplaySentence): readonly TextSegment[] {
+    const sentence = this.currentContent()?.sentences[display.sentenceIndex]
+    const ready = sentence?.readySegments(display.getLanguageTag())
+    return ready == null ? [] : display.projectSegments(ready).segments
+  }
+
+  /** 對答案時：失敗過的句子再試一次，從最前面的一句開始翻譯。 */
+  prepareTranslations(sentenceIndexes: readonly number[]): void {
+    const content = this.currentContent()
+    const native = this.ports.preference.getNativeLanguage()
+    if (content === undefined || native === null) {
+      return
+    }
+    const language = content.track.getLanguage()
+    if (isSameLanguage(language, native) || sentenceIndexes.length === 0) {
+      return
+    }
+    const texts = content.sentences.map((sentence) => sentence.text)
+    for (const index of sentenceIndexes) {
+      this.translation.retry(texts[index] ?? '', language, native)
+    }
+    const first = Math.min(...sentenceIndexes)
+    this.scheduledKey = `${this.trackKey()}|${first}|${language}>${native}`
+    this.translation.schedule(texts, first, language, native)
+  }
+
+  translationOf(sentenceIndex: number): SentenceTranslation {
+    const content = this.currentContent()
+    if (content === undefined) {
+      return null
+    }
+    const language = content.track.getLanguage()
+    const row = this.translationFor(
+      content.sentences,
+      sentenceIndex,
+      language,
+      content.sentences[sentenceIndex],
+      false,
     )
+    const of = (status: TranslationStatus, text: string | null = null) => ({
+      status,
+      text,
+      sourceLanguage: language,
+      nativeLanguage: this.ports.preference.getNativeLanguage(),
+    })
+    switch (row.kind) {
+      case 'none':
+      case 'noSettings':
+        return null
+      case 'text':
+        return of(TranslationStatus.READY, row.text)
+      case 'preparing':
+      case 'awaitingGesture':
+        return of(TranslationStatus.PREPARING)
+      case 'noNative':
+        return of(TranslationStatus.NATIVE_LANGUAGE_UNSET)
+      case 'unavailable':
+        return of(TranslationStatus.UNSUPPORTED)
+      case 'failed':
+        return of(TranslationStatus.FAILED)
+    }
+  }
+
+  shadowingChanged(active: boolean): void {
+    // 插件暫停的影片由跟讀接手，不再由滑鼠暫停放開
+    this.ports.hover.reset()
+    if (active) {
+      this.held = null
+    }
+    this.marksOutdated = true
+    this.refresh()
+  }
+
+  holdDisplay(display: DisplaySentence): void {
+    this.held = { display, positionMs: this.ports.playback.positionMs() }
+  }
+
+  /** 目前字幕軌的內容；字幕沒有打開或還沒取得時為 undefined。 */
+  private currentContent(): TrackContent | undefined {
+    const track = this.ports.captions.readSubtitle()
+    if (track === null) {
+      return undefined
+    }
+    let content = this.contents.get(track)
+    if (content === undefined) {
+      const language = track.getLanguage()
+      const sentences = track.splitIntoSentences()
+      content = {
+        track,
+        sentences,
+        displays: sentences.flatMap((sentence, index) =>
+          sentence.splitIntoDisplaySentences(language, index),
+        ),
+      }
+      this.contents.set(track, content)
+    }
+    return content
+  }
+
+  private trackKey(): string {
+    return this.ports.captions.trackKey() ?? ''
   }
 
   /** 載入影片頁：讀開關並取得設定。 */
   async start(): Promise<void> {
-    this.display.setShowTranslation(
-      await this.ports.displaySettings.readShowTranslation().catch(() => true),
+    this.ports.displaySettings.setShowTranslation(
+      await this.ports.displaySettingsStore
+        .readShowTranslation()
+        .catch(() => true),
     )
     this.applySwitch(await this.ports.switchStore.read().catch(() => false))
     await this.syncSettings()
@@ -277,14 +409,6 @@ export class BilingualSubtitle {
   /** 關閉開關：立即套用，不寫入儲存空間（其他分頁與下次載入的開關狀態不變）。 */
   stop(): void {
     this.applySwitch(false)
-  }
-
-  /** 學習時間的計時依開關與取得的設定判定（StudyTimer 使用同一份）。 */
-  timingState(): {
-    readonly pluginSwitch: PluginSwitch
-    readonly preference: LanguagePreference
-  } {
-    return { pluginSwitch: this.pluginSwitch, preference: this.settings }
   }
 
   /** 使用者按服務提示的關閉鈕：提示消失，直到下一次取得又失敗。 */
@@ -303,102 +427,16 @@ export class BilingualSubtitle {
     return outcome
   }
 
-  /** 使用者按下開關：立即套用並存下，打開時取得設定。 */
-  async toggleSwitch(): Promise<void> {
-    const on = !this.pluginSwitch.isEnabled()
-    this.applySwitch(on)
-    await (on ? this.pluginSwitch.turnOn() : this.pluginSwitch.turnOff())
-    if (on) {
-      await this.syncSettings()
-    }
-  }
-
-  /** 插件設定的「顯示字幕翻譯」目前是否打開。 */
-  isTranslationShown(): boolean {
-    return this.display.isTranslationShown()
-  }
-
-  /** 使用者切換「顯示字幕翻譯」：立即套用並存下，所有分頁同步。 */
-  async setShowTranslation(on: boolean): Promise<void> {
-    this.applyDisplaySettings(on)
-    await this.display.remember()
-  }
-
-  /** 套用「顯示字幕翻譯」（使用者切換或其他分頁同步）並更新畫面。 */
-  applyDisplaySettings(showTranslation: boolean): void {
-    this.display.setShowTranslation(showTranslation)
-    this.ports.screen.showTranslationSetting(showTranslation)
+  /** 「顯示字幕翻譯」改變（使用者切換或其他分頁同步）：更新畫面。 */
+  applyDisplaySettings(): void {
+    const { screen, displaySettings } = this.ports
+    screen.showTranslationSetting(displaySettings.isTranslationShown())
     this.refresh()
   }
 
-  /**
-   * 滑鼠移動後所在的位置：影片暫停依字幕框內外判斷；位置有改變（座標改變）時另依停留與離開處理解釋面板。
-   * 停在單字上達時限就開啟或改以該單字為對象；離開選取的內容與面板達時限就自動關閉。
-   */
-  pointerMoved(target: PointerTarget, pressed: boolean, moved: boolean): void {
-    if (!this.pluginSwitch.isEnabled()) {
-      return
-    }
-    // 滑鼠在解釋面板上不算在字幕上；面板開啟期間影片本來就維持暫停
-    this.pointerOnSubtitle =
-      target.kind === 'word' || target.kind === 'subtitle'
-    if (this.pointerOnSubtitle) {
-      this.hover.pointerEntered(moved)
-    } else {
-      this.hover.pointerLeft(this.explanationView.isOpen())
-    }
-    this.explanationView.pointerMoved(target, pressed, moved)
-  }
-
-  /** 滑鼠離開頁面：視為在字幕與面板以外。 */
-  pointerLeft(): void {
-    this.pointerMoved({ kind: 'outside' }, false, true)
-  }
-
-  /** 使用者放開滑鼠：選取拖曳涵蓋的詞，或點選的一個詞（`from` 與 `to` 相同）。 */
-  selectPhrase(from: number, to: number): void {
-    const display = this.shown?.display
-    const first = display?.partAt(from)
-    const last = display?.partAt(to)
-    if (
-      !this.pluginSwitch.isEnabled() ||
-      display === undefined ||
-      first === undefined ||
-      last === undefined
-    ) {
-      return
-    }
-    this.explanationView.selectPhrase(display, first, last)
-  }
-
-  /** 按關閉鈕。 */
-  closePanel(): void {
-    this.explanationView.close()
-  }
-
-  /** 查詢失敗時按「重試」。 */
-  retryLookUp(): void {
-    if (this.settings.isAvailable()) {
-      this.explanationView.retryLookUp()
-      return
-    }
-    // 從未取得過設定：先重新取得設定，取得後依新的設定查詢
-    void this.syncSettings()
-  }
-
-  /** 按「請 AI 解釋」或「重試」。 */
-  askAi(): void {
-    this.explanationView.askAi()
-  }
-
-  /** 按下加入區的「記憶中」或「已熟練」。 */
-  chooseStatus(status: VocabularyStatus): void {
-    this.actions.choose(status)
-  }
-
-  /** 加入或切換失敗時按「重試」。 */
-  retrySaving(): void {
-    this.actions.retrySaving()
+  /** 已取得設定；從未取得過時，查詢前要先重新取得。 */
+  hasSettings(): boolean {
+    return this.ports.preference.isAvailable()
   }
 
   /**
@@ -415,7 +453,7 @@ export class BilingualSubtitle {
     const a = display.partIndex(from)
     const b = display.partIndex(to)
     if (
-      !this.pluginSwitch.isEnabled() ||
+      !this.ports.pluginSwitch.isEnabled() ||
       subtitle === null ||
       subtitle.segments === null ||
       a < 0 ||
@@ -427,7 +465,7 @@ export class BilingualSubtitle {
     const last = Math.max(a, b)
     const { selected } = this
     if (
-      this.explanationView.isOpen() &&
+      this.explanation.isOpen() &&
       selected !== null &&
       selected.original === subtitle.original &&
       selected.first === first &&
@@ -436,36 +474,28 @@ export class BilingualSubtitle {
       return null
     }
     this.selected = { first, last, original: subtitle.original }
-    this.actions.select(selection, subtitle.autoTranslated)
+    this.addArea.select(selection, subtitle.autoTranslated)
     return { context: this.contextOf(subtitle) }
   }
 
+  /** 解釋面板開啟或關閉；滑鼠暫停的影片由畫面端轉達。 */
   private panelOpenChanged(open: boolean): void {
     if (open) {
-      this.hover.panelOpened()
       return
     }
     this.selected = null
-    this.actions.clear()
-    this.hover.panelClosed(this.pointerOnSubtitle)
+    this.addArea.clear()
     this.refresh()
   }
 
-  /** 設定的取得狀況與兩個語言。 */
-  private settingsState(): NativeLanguageState &
-    (
-      | { readonly kind: 'ready'; readonly learningLanguage: string | null }
-      | { readonly kind: 'none' | 'loading' }
-    ) {
-    if (!this.settings.isLoaded()) {
+  /** 設定的取得狀況與學習語言。 */
+  private settingsState(): LearningLanguageState {
+    const { preference } = this.ports
+    if (!preference.isLoaded()) {
       return { kind: 'loading' }
     }
-    return this.settings.isAvailable()
-      ? {
-          kind: 'ready',
-          nativeLanguage: this.settings.getNativeLanguage(),
-          learningLanguage: this.settings.getLearningLanguage(),
-        }
+    return preference.isAvailable()
+      ? { kind: 'ready', learningLanguage: preference.getLearningLanguage() }
       : { kind: 'none' }
   }
 
@@ -474,11 +504,7 @@ export class BilingualSubtitle {
     displaySentence: Pick<DisplaySentence, 'sentenceIndex'>,
   ): ExplanationContext | undefined {
     const { sentenceIndex } = displaySentence
-    const track = this.playerState.track
-    const sentences =
-      track === undefined
-        ? undefined
-        : this.contents.get(trackKeyOf(track))?.sentences
+    const sentences = this.currentContent()?.sentences
     const own = sentences?.[sentenceIndex]
     if (sentences === undefined || own === undefined) {
       return undefined
@@ -512,7 +538,11 @@ export class BilingualSubtitle {
     screen.showServiceNotRunning(state.serviceNotice)
     screen.replaceOriginalCaption(state.hideOriginalCaption)
     if (subtitle === null) {
-      screen.showSubtitle(null, { kind: 'none' })
+      if (this.ports.shadowing.isActive()) {
+        screen.hideSubtitle()
+      } else {
+        screen.showSubtitle(null, { kind: 'none' })
+      }
       this.displayChanged(null)
       return
     }
@@ -524,7 +554,7 @@ export class BilingualSubtitle {
     }
     this.displayChanged(subtitle.original)
     if (subtitle.segments !== null && this.shown !== null) {
-      this.marker.highlight(
+      this.ports.marker.highlight(
         this.shown.sentence,
         this.shown.display,
         subtitle.language,
@@ -538,7 +568,7 @@ export class BilingualSubtitle {
       return
     }
     this.presentedOriginal = original
-    this.explanationView.displayChanged()
+    this.explanation.displayChanged()
   }
 
   /** 使用者在頁面上點擊或按鍵：翻譯正在等使用者操作時，從目前句重新開始（R-10）。 */
@@ -549,75 +579,72 @@ export class BilingualSubtitle {
     }
   }
 
+  /** 套用儲存空間或其他分頁的開關狀態，不寫入儲存空間。 */
   private applySwitch(on: boolean): void {
-    if (on === this.pluginSwitch.isEnabled()) {
+    if (on === this.ports.pluginSwitch.isEnabled()) {
       return
     }
-    this.pluginSwitch.apply(on)
-    if (!on) {
-      this.explanationView.close()
-      this.hover.switchedOff()
+    this.ports.pluginSwitch.apply(on)
+    this.switchChanged()
+  }
+
+  /** 開關改變：關閉時收起面板、放開插件暫停的影片，並更新畫面。 */
+  switchChanged(): void {
+    if (!this.ports.pluginSwitch.isEnabled()) {
+      this.explanation.close()
+      this.ports.hover.switchedOff()
     }
     this.refresh()
   }
 
-  private async syncSettings(): Promise<void> {
+  /** 取得設定與單字庫；連不上時提示服務未啟動，並使用上次的內容。 */
+  async syncSettings(): Promise<void> {
     let result: SettingsResult
     try {
       result = await this.ports.settingsSync.sync()
     } catch {
       result = { status: 'unreachable' }
     }
-    this.serviceNotice = result.status === 'ok' ? null : result.status
-    this.settings.apply(result.settings)
+    this.serviceNotice =
+      result.status === 'ok'
+        ? null
+        : (await this.ports.serviceStatus.isReachable())
+          ? 'error'
+          : 'unreachable'
+    this.ports.preference.apply(result.settings)
     this.applyVocabulary(result.vocabulary ?? [])
     this.refresh()
-    this.explanationView.settingsChanged()
-    this.actions.offer()
+    this.explanation.settingsChanged()
+    this.addArea.offer()
   }
 
   /** 換單字庫：字幕的標示改用新的單字庫。 */
   private applyVocabulary(items: readonly VocabularyItem[]): void {
-    this.vocabulary.apply(items)
+    this.ports.markedWords.apply(items)
     this.marksOutdated = true
   }
 
-  /** 加入或切換成功：以服務回傳的項目更新單字庫，字幕立即重新標示。 */
+  /** 其他分頁加入或切換成功：以服務回傳的項目更新標示。 */
   private saved(item: VocabularyItem): void {
-    this.vocabulary.store(item)
-    this.marksOutdated = true
-    this.refresh()
-    this.actions.offer()
+    this.ports.marker.update(item)
+    this.vocabularyChanged()
   }
 
-  private receiveCaptions(data: CaptionData): void {
-    const language = displayLanguageOf(data.track)
-    const subtitleTrack = new SubtitleTrack(
-      data.segments,
-      language,
-      sourceTypeOf(data.track),
-    )
-    const sentences = subtitleTrack.splitIntoSentences()
-    this.contents.set(trackKeyOf(data.track), {
-      track: data.track,
-      subtitleTrack,
-      sentences,
-      displays: sentences.flatMap((sentence, index) =>
-        sentence.splitIntoDisplaySentences(language, index),
-      ),
-    })
+  /** 單字庫的項目改變：字幕立即重新標示，加入區改顯示新的狀態。 */
+  vocabularyChanged(): void {
     this.marksOutdated = true
     this.refresh()
+    this.addArea.offer()
   }
 
-  /** 換影片：清除字幕內容，放開插件暫停的影片，重新取得設定。 */
+  /** 換影片：放開插件暫停的影片，重新取得設定；前一支影片的字幕已由字幕來源清除。 */
   private navigated(): void {
-    this.contents.clear()
     this.scheduledKey = undefined
+    this.held = null
     // 先放掉滑鼠暫停的狀態：面板關閉時不得對新的影片呼叫播放
-    this.hover.reset()
-    this.explanationView.close()
-    this.explanationView.reset()
+    this.ports.hover.reset()
+    this.explanation.close()
+    this.explanation.reset()
     this.resetNoContentWait()
     // 重新取得設定前，上一支影片頁取得的單字庫可能屬於已經切換掉的學習語言，不能繼續標色
     this.applyVocabulary([])
@@ -633,11 +660,8 @@ export class BilingualSubtitle {
   }
 
   /** 字幕已打開而目前字幕軌沒有內容時開始等待，換軌時重新起算。 */
-  private watchForContent(
-    trackKey: string | undefined,
-    hasContent: boolean,
-  ): void {
-    if (trackKey === undefined || hasContent) {
+  private watchForContent(trackKey: string, hasContent: boolean): void {
+    if (hasContent) {
       this.resetNoContentWait()
       return
     }
@@ -653,7 +677,8 @@ export class BilingualSubtitle {
   }
 
   private compute(): SubtitleState {
-    if (!this.pluginSwitch.isEnabled()) {
+    const { captions, playback, pluginSwitch, shadowing } = this.ports
+    if (!pluginSwitch.isEnabled()) {
       this.resetNoContentWait()
       return {
         switchOn: false,
@@ -663,8 +688,9 @@ export class BilingualSubtitle {
         hideOriginalCaption: false,
       }
     }
-    const { captionsOn, track, adShowing } = this.playerState
-    if (!captionsOn || track === undefined) {
+    // 廣告剛結束時字幕狀態還是廣告期間讀到的，等下一次讀取才判斷，避免閃出字幕的提示
+    const adShowing = playback.isAdPlaying() || captions.isReadDuringAd()
+    if (!captions.isSubtitleOn()) {
       this.resetNoContentWait()
       return {
         switchOn: true,
@@ -674,12 +700,10 @@ export class BilingualSubtitle {
         hideOriginalCaption: false,
       }
     }
-    const trackKey = trackKeyOf(track)
-    const content = this.contents.get(trackKey)
-    const hasContent =
-      content !== undefined && content.subtitleTrack.hasContent()
-    this.watchForContent(trackKey, hasContent)
-    if (!hasContent) {
+    const content = this.currentContent()
+    const hasContent = content?.track.hasContent() === true
+    this.watchForContent(this.trackKey(), hasContent)
+    if (content === undefined || !hasContent) {
       return {
         switchOn: true,
         notice: this.noContentElapsed && !adShowing ? 'noContent' : null,
@@ -697,10 +721,45 @@ export class BilingualSubtitle {
         hideOriginalCaption: true,
       }
     }
-    const positionMs = this.ports.player.positionMs()
+    const positionMs = playback.positionMs()
+    const language = content.track.getLanguage()
+    if (shadowing.isActive()) {
+      this.shown = null
+      // 播放時照常提前翻譯，對答案時才能立即顯示
+      if (positionMs !== null && !playback.isPaused()) {
+        const playing = sentenceAt(content.displays, positionMs)
+        if (playing !== undefined) {
+          const index = playing.sentence.sentenceIndex
+          this.translationFor(
+            content.sentences,
+            index,
+            language,
+            content.sentences[index],
+          )
+        }
+      }
+      return {
+        switchOn: true,
+        notice: null,
+        serviceNotice: this.serviceNotice,
+        subtitle: null,
+        hideOriginalCaption: true,
+      }
+    }
+    if (
+      this.held !== null &&
+      (positionMs === null ||
+        this.held.positionMs === null ||
+        Math.abs(positionMs - this.held.positionMs) > HELD_TOLERANCE_MS)
+    ) {
+      this.held = null
+    }
     const found =
-      positionMs === null ? undefined : sentenceAt(content.displays, positionMs)
-    const language = displayLanguageOf(track)
+      positionMs === null
+        ? undefined
+        : this.held === null
+          ? sentenceAt(content.displays, positionMs)
+          : { sentence: this.held.display }
     if (found === undefined) {
       this.shown = null
       return {
@@ -708,9 +767,7 @@ export class BilingualSubtitle {
         notice: null,
         serviceNotice: this.serviceNotice,
         subtitle:
-          positionMs === null
-            ? null
-            : this.gap(trackKey, content, positionMs, language),
+          positionMs === null ? null : this.gap(content, positionMs, language),
         hideOriginalCaption: true,
       }
     }
@@ -719,7 +776,6 @@ export class BilingualSubtitle {
       notice: null,
       serviceNotice: this.serviceNotice,
       subtitle: this.show(
-        trackKey,
         content,
         content.sentences[found.sentence.sentenceIndex],
         found.sentence,
@@ -734,7 +790,6 @@ export class BilingualSubtitle {
    * 關閉「顯示字幕翻譯」或沒有翻譯列時不顯示字幕框（20261218-234241/UI-02）。
    */
   private gap(
-    trackKey: string,
     content: TrackContent,
     positionMs: number,
     language: string,
@@ -746,7 +801,6 @@ export class BilingualSubtitle {
     const index = content.sentences.indexOf(inSentence.sentence)
     const translation = this.visibleTranslation(
       this.translationFor(
-        trackKey,
         content.sentences,
         index,
         language,
@@ -763,7 +817,7 @@ export class BilingualSubtitle {
       translation,
       segments: null,
       parts: [],
-      autoTranslated: content.subtitleTrack.isAutoTranslated(),
+      autoTranslated: content.track.isAutoTranslated(),
       sentenceIndex: index,
       selected: null,
     }
@@ -771,7 +825,6 @@ export class BilingualSubtitle {
 
   /** 目前顯示句的畫面內容：原文的詞、母語翻譯與解釋面板選取的範圍。 */
   private show(
-    trackKey: string,
     content: TrackContent,
     sentence: SubtitleSentence | undefined,
     displaySentence: DisplaySentence,
@@ -788,7 +841,6 @@ export class BilingualSubtitle {
       original: displaySentence.text,
       translation: this.visibleTranslation(
         this.translationFor(
-          trackKey,
           content.sentences,
           displaySentence.sentenceIndex,
           language,
@@ -797,7 +849,7 @@ export class BilingualSubtitle {
       ),
       segments,
       parts: segments === null ? [] : displaySentence.getParts(),
-      autoTranslated: content.subtitleTrack.isAutoTranslated(),
+      autoTranslated: content.track.isAutoTranslated(),
       sentenceIndex: displaySentence.sentenceIndex,
       selected:
         this.selected !== null &&
@@ -840,25 +892,26 @@ export class BilingualSubtitle {
   private visibleTranslation(translation: TranslationRow): TranslationRow {
     const isSettingsPrompt =
       translation.kind === 'noNative' || translation.kind === 'noSettings'
-    return this.display.showTranslation || isSettingsPrompt
+    return this.ports.displaySettings.isTranslationShown() || isSettingsPrompt
       ? translation
       : { kind: 'none' }
   }
 
   private translationFor(
-    trackKey: string,
     sentences: readonly SubtitleSentence[],
     index: number,
     language: string,
     sentence: SubtitleSentence | undefined,
+    schedule = true,
   ): TranslationRow {
-    if (!this.settings.isLoaded()) {
+    const { preference } = this.ports
+    if (!preference.isLoaded()) {
       return { kind: 'none' }
     }
-    if (!this.settings.isAvailable()) {
+    if (!preference.isAvailable()) {
       return { kind: 'noSettings' }
     }
-    const native = this.settings.getNativeLanguage()
+    const native = preference.getNativeLanguage()
     if (native === null) {
       return { kind: 'noNative' }
     }
@@ -867,8 +920,8 @@ export class BilingualSubtitle {
     }
     const texts = sentences.map((sentence) => sentence.text)
     // 只在目前句或語言對改變時排程，避免每次更新畫面都捨棄進行中的翻譯
-    const scheduleKey = `${trackKey}|${index}|${language}>${native}`
-    if (scheduleKey !== this.scheduledKey) {
+    const scheduleKey = `${this.trackKey()}|${index}|${language}>${native}`
+    if (schedule && scheduleKey !== this.scheduledKey) {
       this.scheduledKey = scheduleKey
       this.translation.schedule(texts, index, language, native)
     }

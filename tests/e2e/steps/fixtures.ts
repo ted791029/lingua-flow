@@ -9,6 +9,11 @@ export const test = base.extend<{ world: World }>({
     const world = new World()
     try {
       await provide(world)
+      if (testInfo.status === 'passed' && world.nextHeard !== undefined) {
+        throw new Error(
+          `「下一次念的內容會辨識為」沒有用到：${world.nextHeard}`,
+        )
+      }
       const state = capturedStateOf(testInfo.titlePath)
       if (
         testInfo.status === 'passed' &&

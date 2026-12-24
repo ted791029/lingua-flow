@@ -1,8 +1,10 @@
 import { Language } from 'core'
+import type { AudioTrack } from '../domain/AudioTrack'
 import { isSameLanguage, primaryLanguage } from '../domain/captionTrack'
 import type { PluginSwitch } from '../domain/PluginSwitch'
 import { StudyTimeCounter, type StudyChunk } from '../domain/StudyTimeCounter'
 import { toRecord } from '../domain/studyRecord'
+import type { SubtitleTrack } from '../domain/SubtitleTrack'
 import type { TimingMode } from '../domain/TabArbiter'
 import type { CaptionFeed } from './port/CaptionFeed'
 import type { Clock } from './port/Clock'
@@ -11,14 +13,12 @@ import type { MediaSampler } from './port/MediaSampler'
 import type { Playback } from './port/Playback'
 import type { StudyTimeSink } from './port/StudyTimeSink'
 import type { TabCoordinator } from './port/TabCoordinator'
-import type { UnsentStudyTime } from './UnsentStudyTime'
 
-/** 取樣與交給暫存、補送的間隔（R-13）：每秒取樣、每 5 秒暫存、每 30 秒補送。 */
+/** 取樣與交給暫存的間隔（R-13）：每秒取樣、每 5 秒暫存。定時補送由背景服務負責。 */
 const SAMPLE_MS = 1000
 const STORE_MS = 5000
 /** 離開暫記模式後等結果的上限：暫記最多 10 秒，加上訊息傳遞的餘裕。 */
 const SHADOW_WAIT_MS = 15000
-const FLUSH_MS = 30_000
 
 /** 目前的計時狀況：不計時、音軌語言未定而暫記，或計時。 */
 type Timing =
@@ -29,7 +29,8 @@ export interface StudyTimerPorts {
   readonly clock: Clock
   readonly sampler: MediaSampler
   readonly sink: StudyTimeSink
-  readonly unsent: UnsentStudyTime
+  /** 請背景服務立即補送暫存的紀錄。 */
+  readonly unsent: { resend(): Promise<void> }
   readonly newId: () => string
   readonly pluginSwitch: PluginSwitch
   readonly preference: LanguagePreference
@@ -40,7 +41,7 @@ export interface StudyTimerPorts {
 
 /**
  * 內容腳本的學習時間計時：每秒取樣（count）、判定計時條件（20261125-220826/UI-04 的 T1～T8）、
- * 音軌語言未定時暫記（hold）、多個分頁只計一次，並定時交給收納處與補送。
+ * 音軌語言未定時暫記（hold）、多個分頁只計一次，並定時交給收納處。
  */
 export class StudyTimer {
   /** 計時中的累計。 */
@@ -70,10 +71,6 @@ export class StudyTimer {
     this.ports.tabs.onShadowResult((counted) => this.shadowResolved(counted))
     this.ports.clock.setInterval(() => this.count(), SAMPLE_MS)
     this.ports.clock.setInterval(() => this.store(), STORE_MS)
-    this.ports.clock.setInterval(
-      () => void this.ports.unsent.resend(),
-      FLUSH_MS,
-    )
     // 載入頁面時先補送上次留下的紀錄
     void this.ports.unsent.resend()
   }
@@ -139,7 +136,7 @@ export class StudyTimer {
     ) {
       return { kind: 'none' }
     }
-    const track = captions.readSubtitle()
+    const track: SubtitleTrack | null = captions.readSubtitle()
     if (track === null || !track.hasContent() || track.isAutoTranslated()) {
       return { kind: 'none' }
     }
@@ -162,7 +159,7 @@ export class StudyTimer {
 
   /** T7、T8：目前音軌不是自動配音，語言與字幕語言相同；讀不到音軌時不符合。 */
   private audioMatches(subtitleLanguage: string): boolean {
-    const audio = this.ports.captions.currentAudioTrack()
+    const audio: AudioTrack | null = this.ports.captions.currentAudioTrack()
     return (
       audio !== null &&
       !audio.isAutoDubbed() &&

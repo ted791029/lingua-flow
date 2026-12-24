@@ -11,6 +11,7 @@ const STATES: Readonly<Record<string, string>> = {
   '學習時間／看英文原音影片 70 分鐘後打開網站': 'home@default',
   '學習時間／今天看英文原音影片 70 分鐘後查看前一天': 'home@empty-period',
   '網站導覽／當前學習語言是英文時打開網站': 'home@empty-time',
+  '跟讀句數／今天跟讀英文後把當前學習語言切換為日文': 'home@no-shadowing',
   '網站導覽／從首頁的提示前往設定並選擇英文後回到首頁': 'home@empty',
   '網站導覽／尚未選擇學習語言時打開網站中不存在的網址': 'home@no-learning',
   '網站導覽／從單字庫點選側邊選單的設定': 'settings@default',

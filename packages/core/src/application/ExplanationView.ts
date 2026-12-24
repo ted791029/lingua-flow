@@ -1,10 +1,15 @@
-import type { DictionaryExplanation } from '../domain/explanation'
+import type { ShadowingStatus } from './port/ShadowingStatus'
+import type {
+  AiExplanation,
+  DictionaryExplanation,
+} from '../domain/explanation'
 import type { DisplaySentence } from '../domain/DisplaySentence'
 import type { ExplanationContext } from '../domain/ExplanationContext'
 import { Selection } from '../domain/selection'
 import type { Word } from '../domain/Word'
 import type { ExplanationQuery } from './ExplanationQuery'
 import type { ExplanationDisplay } from './port/ExplanationDisplay'
+import type { LanguagePreference } from './port/LanguagePreference'
 import type { PanelDisplay } from './port/PanelDisplay'
 import type { PointerPosition } from './port/PointerPosition'
 
@@ -24,17 +29,13 @@ export interface ExplanationTimer {
   setTimeout(callback: () => void, delayMs: number): CancelTimer
 }
 
-/** 查詢時母語的狀況：已取得設定（母語可能尚未設定），或從未取得過設定。 */
-export type NativeLanguageState =
-  | { readonly kind: 'ready'; readonly nativeLanguage: string | null }
-  | { readonly kind: 'none' }
-  /** 設定還在取得中。 */
-  | { readonly kind: 'loading' }
-
 export interface ExplanationViewPorts {
+  /** 跟讀開啟時不能開啟面板（20261221-205519/FR-013）；沒有跟讀的畫面省略。 */
+  readonly shadowing?: ShadowingStatus
   readonly query: ExplanationQuery
   readonly display: PanelDisplay & ExplanationDisplay
-  readonly nativeLanguage: () => NativeLanguageState
+  /** 以母語解釋：設定還在取得、從未取得過，或已取得（母語可能尚未設定）。 */
+  readonly preference: LanguagePreference
   /** 面板由關閉變成開啟，或由開啟變成關閉。 */
   readonly onOpenChange?: (open: boolean) => void
   /** 查到辭典的結果（沒有收錄也算）；不必查詢時為 null。 */
@@ -74,6 +75,8 @@ export class ExplanationView {
   private selection: Selection | null = null
   /** 選取內容所屬的字幕句與前後各一句，請 AI 解釋時一併送出。 */
   private context: ExplanationContext | undefined
+  /** 目前內容的 AI 解釋；還沒請過、還沒回來或失敗時為 null。 */
+  private aiExplanation: AiExplanation | null = null
   /** 辭典的結果還沒回來，或設定還在取得中而還沒查詢：設定改變時由 settingsChanged 重新查詢。 */
   private lookingUp = false
   /** 上一次查詢因為設定從未取得過而失敗；設定取得後要重新查詢。 */
@@ -102,15 +105,17 @@ export class ExplanationView {
 
   /** 以選取的內容開啟面板（已開啟時改以它為對象）並查詢辭典；尚未設定母語時只提示到網站設定母語。 */
   lookUp(selection: Selection, context?: ExplanationContext): void {
+    if (this.ports.shadowing?.isActive() === true) {
+      return
+    }
     const wasOpen = this.isOpen()
     this.cancelTimers()
     this.selection = selection
     this.context = context
-    this.aiGeneration += 1
-    const native = this.ports.nativeLanguage()
+    this.discardAiExplanation()
     this.ports.display.showPanel(
       selection,
-      native.kind === 'ready' ? native.nativeLanguage : null,
+      this.ports.preference.getNativeLanguage(),
     )
     if (!wasOpen) {
       this.ports.onOpenChange?.(true)
@@ -132,25 +137,28 @@ export class ExplanationView {
 
   /** 使用者按下「請 AI 解釋」或「重試」；單字庫依使用者選的例句（`sentence`）。 */
   askAi(sentence?: string): void {
-    const native = this.ports.nativeLanguage()
-    if (
-      this.selection === null ||
-      native.kind !== 'ready' ||
-      native.nativeLanguage === null
-    ) {
+    const native = this.ports.preference.getNativeLanguage()
+    if (this.selection === null || native === null) {
       return
     }
-    this.aiGeneration += 1
+    this.discardAiExplanation()
     const generation = this.aiGeneration
-    void this.ports.query.askAi(
-      sentence === undefined
-        ? this.selection
-        : new Selection({ ...this.selection, sentence }),
-      native.nativeLanguage,
-      this.ports.display,
-      () => generation === this.aiGeneration,
-      this.context,
-    )
+    void this.ports.query
+      .askAi(
+        sentence === undefined
+          ? this.selection
+          : new Selection({ ...this.selection, sentence }),
+        native,
+        this.ports.display,
+        () => generation === this.aiGeneration,
+        this.context,
+      )
+      .then((explanation) => {
+        if (explanation !== null && generation === this.aiGeneration) {
+          this.aiExplanation = explanation
+          this.ports.display.showAiExplanation(this.aiExplanation)
+        }
+      })
   }
 
   /** 按關閉鈕、換影片或關閉開關時關閉。 */
@@ -162,7 +170,7 @@ export class ExplanationView {
     this.context = undefined
     this.lookingUp = false
     this.lookUpGeneration += 1
-    this.aiGeneration += 1
+    this.discardAiExplanation()
     this.cancelTimers()
     this.ports.display.closePanel()
     this.ports.onOpenChange?.(false)
@@ -175,7 +183,11 @@ export class ExplanationView {
   selectPhrase(displaySentence: DisplaySentence, from: Word, to: Word): void {
     const pointer = this.ports.pointer
     const words = displaySentence.wordsBetween(from, to)
-    if (pointer === undefined || words.length === 0) {
+    if (
+      pointer === undefined ||
+      words.length === 0 ||
+      this.ports.shadowing?.isActive() === true
+    ) {
       return
     }
     const single = from === to
@@ -270,21 +282,22 @@ export class ExplanationView {
     if (selection === null) {
       return
     }
-    const { display } = this.ports
-    const native = this.ports.nativeLanguage()
+    const { display, preference } = this.ports
+    const loading = !preference.isLoaded()
     this.lookUpGeneration += 1
-    this.lookingUp = native.kind === 'loading'
-    this.settingsFailed = native.kind === 'none'
-    if (native.kind === 'loading') {
+    this.lookingUp = loading
+    this.settingsFailed = !loading && !preference.isAvailable()
+    if (loading) {
       display.showLoading('dictionary')
       return
     }
-    if (native.kind === 'none') {
+    if (this.settingsFailed) {
       display.showLookUpFailure('unreachable')
       return
     }
-    display.showPanel(selection, native.nativeLanguage)
-    if (native.nativeLanguage === null) {
+    const native = preference.getNativeLanguage()
+    display.showPanel(selection, native)
+    if (native === null) {
       display.showSetNativeLanguagePrompt()
       this.ports.onLookedUp?.(null)
       return
@@ -294,7 +307,7 @@ export class ExplanationView {
     void this.ports.query
       .lookUp(
         selection,
-        native.nativeLanguage,
+        native,
         display,
         () => generation === this.lookUpGeneration,
       )
@@ -310,6 +323,12 @@ export class ExplanationView {
           this.ports.onLookedUp?.(null)
         }
       })
+  }
+
+  /** 目前的 AI 解釋與還沒回來的結果都不再使用。 */
+  private discardAiExplanation(): void {
+    this.aiGeneration += 1
+    this.aiExplanation = null
   }
 
   private isPointerOnPanel(): boolean {

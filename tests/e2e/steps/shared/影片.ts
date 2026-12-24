@@ -1,6 +1,12 @@
 import { createBdd } from 'playwright-bdd'
 import {
   closeCaptions,
+  dragToSentence,
+  endAd,
+  playAd,
+  playToMiddle,
+  switchAudioTrack,
+  typeInSearchBox,
   moveMouseToPlayer,
   openCaptions,
   openVideo,
@@ -63,4 +69,28 @@ Then('影片為 {string}', async ({ world }, 播放狀態: string) => {
 
 Step('影片播放 {int} 分鐘', async ({ world }, 分鐘: number) => {
   await playForMinutes(world, 分鐘)
+})
+
+Step('影片播放到句子 {string} 的中間', async ({ world }, 句子: string) => {
+  await playToMiddle(world, 句子)
+})
+
+Step('把進度條拖到句子 {string} 的開頭', async ({ world }, 句子: string) => {
+  await dragToSentence(world, 句子)
+})
+
+Step('把影片的音軌切換為 {string}', async ({ world }, 語言: string) => {
+  await switchAudioTrack(world, 語言)
+})
+
+Step('在 YouTube 的搜尋框輸入 {string}', async ({ world }, 文字: string) => {
+  await typeInSearchBox(world, 文字)
+})
+
+Step('影片播放廣告 {float} 秒', async ({ world }, 秒數: number) => {
+  await playAd(world, 秒數)
+})
+
+Step('廣告結束', async ({ world }) => {
+  await endAd(world)
 })

@@ -33,8 +33,8 @@ Feature: 雙語字幕
       Then 畫面只顯示 YouTube 原本的字幕
 
     Example: 滑鼠第二次移到字幕上時關閉開關
-      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
-      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
       Given 系統處於 "觀看英文影片"
       And 影片播放到句子 "I ate an apple this morning."
       And 滑鼠移到插件字幕上
@@ -342,7 +342,7 @@ Feature: 雙語字幕
         | 原文                                  | 翻譯                            |
         | Mr. Smith bought 3.5 kilos of apples. | 史密斯先生買了 3.5 公斤的蘋果。 |
 
-  Rule: 插件開關與設定按鈕必須依序顯示在播放器控制列右側
+  Rule: 插件開關、跟讀與設定按鈕必須依序顯示在播放器控制列右側的同一組
 
     Example: 開啟影片 Morning Talk 並把滑鼠移到播放器上
       # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關與插件設定的「顯示字幕翻譯」都從未操作過
@@ -350,7 +350,7 @@ Feature: 雙語字幕
       Given 系統處於 "設定完成"
       When 開啟影片 "Morning Talk"
       And 滑鼠移到播放器上
-      Then 播放器控制列右側、YouTube 自己的按鈕左邊依序顯示插件開關與設定按鈕
+      Then 播放器控制列右側、YouTube 自己的按鈕左邊依序顯示插件開關、跟讀與設定按鈕，且是同一組
 
   Rule: 使用者從未操作過時，顯示字幕翻譯必須為開啟
 

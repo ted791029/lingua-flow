@@ -17,3 +17,11 @@ LinguaFlow 的辭典資料在本機以匯入命令寫入資料庫（`--import-di
 | ------------- | --------------------------- | ----- | ------------------------------------------------------- | ------- | ---------------------------------------------------- |
 | Courier Prime | `@fontsource/courier-prime` | 5.3.1 | https://www.npmjs.com/package/@fontsource/courier-prime | OFL-1.1 | 標題與標籤；字重 400、700；`latin`、`latin-ext` 子集 |
 | Source Sans 3 | `@fontsource/source-sans-3` | 5.3.2 | https://www.npmjs.com/package/@fontsource/source-sans-3 | OFL-1.1 | 內文；字重 400、600、700；`latin`、`latin-ext` 子集  |
+
+## 函式庫
+
+跟讀比對時，插件以下列套件把阿拉伯數字寫成學習語言的文字寫法（20261221-205519/R-04）。
+
+| 函式庫   | 版本  | 來源                                   | 授權 | 使用的內容           |
+| -------- | ----- | -------------------------------------- | ---- | -------------------- |
+| to-words | 7.7.x | https://github.com/mastermunj/to-words | MIT  | 各語言的數字文字寫法 |

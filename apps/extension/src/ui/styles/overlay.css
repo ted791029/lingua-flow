@@ -587,3 +587,166 @@
     transition: none;
   }
 }
+
+/* 跟讀框（20261221-205519/UI-04）：在字幕框的位置，左右讓出錄音指示的寬度 */
+.lf-subtitle.lf-shadowing {
+  max-width: min(80%, calc(100% - 160px));
+}
+
+.lf-shadow-prompt,
+.lf-shadow-note {
+  margin: 0;
+  color: var(--color-caption-translation, #ee9);
+  font-family: var(--text-caption-translation-font-family, sans-serif);
+  font-size: var(--text-caption-translation-font-size, 18px);
+  font-weight: var(--text-caption-translation-font-weight, 400);
+  line-height: var(--text-caption-translation-line-height, 1.4);
+}
+
+.lf-shadow-note {
+  margin-top: var(--space-2, 8px);
+}
+
+.lf-shadow-note strong {
+  margin-right: var(--space-1, 4px);
+  color: var(--color-caption-text, #fff);
+  font-weight: 600;
+}
+
+.lf-result-original {
+  cursor: default;
+}
+
+.lf-result-original + .lf-result-original,
+.lf-shadowing .lf-translation + .lf-translation {
+  margin-top: 2px;
+}
+
+.lf-result-word[data-missed='true'] {
+  color: var(--color-caption-danger);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.lf-shadow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-2, 8px);
+}
+
+.lf-caption-button.lf-shadow-button {
+  gap: var(--space-1, 4px);
+  margin: 0;
+  padding: 0 var(--space-2, 8px);
+  white-space: nowrap;
+  transition: background-color var(--duration-feedback, 120ms)
+    var(--ease-out, ease-out);
+}
+
+.lf-shadow-button kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 3px;
+  border: 1px solid var(--color-caption-translation, #ee9);
+  border-radius: var(--radius-control, 3px);
+  color: var(--color-caption-text, #fff);
+  font-family: var(--text-panel-label-font-family, sans-serif);
+  font-size: var(--text-panel-label-font-size, 13px);
+  font-weight: var(--text-panel-label-font-weight, 700);
+  line-height: 1;
+}
+
+.lf-shadow-button:not([aria-disabled='true']):hover {
+  background: oklch(0.98 0 0 / 0.16);
+}
+
+/* 「對答案」是唯一紅底的主要按鈕 */
+.lf-shadow-button.lf-primary {
+  border-color: var(--color-caption-record);
+  background: var(--color-caption-record);
+}
+
+.lf-shadow-button.lf-primary kbd {
+  border-color: var(--color-caption-text, #fff);
+}
+
+.lf-shadow-button.lf-primary:not([aria-disabled='true']):hover {
+  background: color-mix(
+    in oklch,
+    var(--color-caption-record),
+    var(--color-caption-text, #fff) 12%
+  );
+}
+
+.lf-shadow-button[aria-disabled='true'] {
+  border-style: dashed;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lf-shadow-button.lf-primary[aria-disabled='true'] {
+  border-color: var(--color-caption-text, #fff);
+}
+
+/* 錄音指示（UI-05）：影片畫面右下角，距播放器右緣與控制列上緣各 12px */
+.lf-recording {
+  position: absolute;
+  right: var(--space-3, 12px);
+  bottom: calc(48px + var(--space-3, 12px));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  padding: var(--space-1, 4px) var(--space-2, 8px);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-caption-scrim, rgb(30 30 30 / 0.85));
+  color: var(--color-caption-text, #fff);
+  font-family: var(--text-panel-label-font-family, monospace);
+  font-size: var(--text-panel-label-font-size, 13px);
+  font-weight: var(--text-panel-label-font-weight, 700);
+  line-height: var(--text-panel-label-line-height, 1.4);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.lf-recording-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-caption-danger);
+}
+
+/* 播放器寬度 640px 以下：跟讀框加寬並限制高度，錄音指示移到右上角 */
+@container (max-width: 640px) {
+  .lf-subtitle.lf-shadowing {
+    bottom: 52px;
+    max-width: calc(100% - 16px);
+    max-height: calc(100% - 92px);
+    overflow-y: auto;
+    padding: var(--space-1, 4px) var(--space-2, 8px);
+  }
+
+  .lf-shadow-actions {
+    gap: var(--space-1, 4px);
+    margin-top: var(--space-1, 4px);
+  }
+
+  .lf-shadow-button.lf-caption-button {
+    padding: 0 6px;
+  }
+
+  .lf-recording {
+    top: var(--space-2, 8px);
+    right: var(--space-2, 8px);
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-shadow-button {
+    transition: none;
+  }
+}

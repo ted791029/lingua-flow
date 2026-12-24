@@ -16,7 +16,7 @@ import { languageName, statusName, strings } from './strings'
 
 /** 面板上的按鈕轉達給流程的操作。 */
 export interface PanelActions {
-  closePanel(): void
+  dismissPanel(): void
   retryLookUp(): void
   askAi(): void
   chooseStatus(status: VocabularyStatus): void
@@ -537,7 +537,7 @@ export const ExplanationPanel = forwardRef<
           className="lf-panel-close"
           data-testid="ext-panel-close"
           aria-label={strings.panelCloseName}
-          onClick={() => actions.closePanel()}
+          onClick={() => actions.dismissPanel()}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

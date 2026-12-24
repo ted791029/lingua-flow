@@ -2,6 +2,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { defineConfig } from '@playwright/test'
 import { defineBddConfig } from 'playwright-bdd'
+import { workerCount } from './support/workers'
 
 // R-17：使用 %LOCALAPPDATA%\ms-playwright 的內建 Chromium（能載入插件的完整版）
 process.env.PLAYWRIGHT_BROWSERS_PATH = join(
@@ -20,8 +21,9 @@ const testDir = defineBddConfig({
 
 export default defineConfig({
   testDir,
-  workers: 1,
-  fullyParallel: false,
+  // 每個 worker 有自己的 schema、後端與假服務（support/env.ts），Example 之間可以同時執行
+  workers: workerCount(),
+  fullyParallel: true,
   retries: 0,
   timeout: 60_000,
   use: {

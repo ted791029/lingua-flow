@@ -71,7 +71,9 @@ export async function assertHomeNoLearning(
   await expect(page.getByTestId('web-count-open-settings')).toBeVisible()
   for (const testId of [
     'web-time-total',
+    'web-shadowing-total',
     'web-time-item',
+    'web-shadowing-count',
     'web-count-summary',
     'web-period-day',
     'web-period-week',
@@ -88,6 +90,9 @@ export async function assertHomeNoLearning(
   const time = await api.get(`/api/study-time?from=${today}&to=${today}`)
   expect(time.status).toBe(200)
   expect(time.body).toMatchObject({ language: null, hasRecords: false })
+  const shadowing = await api.get(`/api/shadowing?from=${today}&to=${today}`)
+  expect(shadowing.status).toBe(200)
+  expect(shadowing.body).toMatchObject({ language: null })
   const counts = await api.get('/api/vocabulary-counts')
   expect(counts.status).toBe(200)
   expect((counts.body as { language: string | null }).language).toBeNull()

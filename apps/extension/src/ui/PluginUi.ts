@@ -6,6 +6,7 @@ import {
   type AiState,
   type DictionaryExplanation,
   type ExplanationDisplay,
+  type ExplanationView,
   type LoadingArea,
   type LookupState,
   type MasteryStatus,
@@ -17,9 +18,17 @@ import {
   type Selection,
   type TranslationState,
   type VocabularyActionDisplay,
+  type VocabularyCollector,
   type VocabularyStatus,
 } from 'core'
+import type { BilingualSubtitle } from '../application/BilingualSubtitle'
+import type { HoverPause } from '../application/HoverPause'
 import type { MarkScreen } from '../application/port/MarkScreen'
+import type { Shadowing } from '../application/Shadowing'
+import type {
+  ShadowingAnnouncement,
+  ShadowingScreen,
+} from '../application/port/ShadowingScreen'
 import type {
   ServiceNotice,
   ShownSentence,
@@ -28,7 +37,27 @@ import type {
   TranslationView,
 } from '../application/port/SubtitleScreen'
 import type { WordRange } from '../application/selectWord'
+import type {
+  SaveRequest,
+  VocabularyActions,
+} from '../application/VocabularyActions'
+import type { VocabularyMarker } from '../application/VocabularyMarker'
+import type { DisplaySentence } from '../domain/DisplaySentence'
 import type { HighlightMark, HighlightRange } from '../domain/highlightMatcher'
+import type { PluginDisplaySettings } from '../domain/PluginDisplaySettings'
+import type { PluginSwitch } from '../domain/PluginSwitch'
+import { RecordingStatus } from '../domain/RecordingStatus'
+import type { SelfCheckReason } from '../domain/SelfCheckReason'
+import { ShadowingAction } from '../domain/ShadowingAction'
+import type {
+  ConditionDetail,
+  ShadowingCondition,
+  UnmetCondition,
+} from '../domain/ShadowingCondition'
+import type { ShadowingResult } from '../domain/ShadowingResult'
+import type { TranslationStatus } from '../domain/TranslationStatus'
+import { ShadowingButton } from './ShadowingButton'
+import { announcementText, shadowingStrings } from './shadowingStrings'
 
 /** 畫面上的顯示句，連同翻譯列與單字庫的標示。 */
 export interface SubtitleView extends ShownSentence {
@@ -80,6 +109,48 @@ export interface PanelView {
   } | null
 }
 
+/** 跟讀框：影片因跟讀停下時在字幕的位置（20261221-205519/UI-04）。 */
+export interface ShadowingBoxView {
+  /** 結果；還沒按「對答案」時為 null，顯示提示。 */
+  readonly result: ShadowingResult | null
+  /** 翻譯還不能顯示時的狀況。 */
+  readonly translationStatus: {
+    readonly status: TranslationStatus
+    readonly sourceLanguage: string
+    readonly nativeLanguage: string | null
+  } | null
+  readonly nothingHeard: boolean
+  /** 改成自己核對的原因。 */
+  readonly selfCheck: {
+    readonly reason: SelfCheckReason
+    readonly language: string
+  } | null
+  /** 由左到右的按鈕列。 */
+  readonly buttons: readonly ShadowingButton[]
+}
+
+/** 插件在影片頁的跟讀畫面。 */
+export interface ShadowingView {
+  readonly on: boolean
+  /** 跟讀關閉且不能使用的原因。 */
+  readonly unavailable: UnmetCondition | null
+  /** 跟讀暫停作用的原因。 */
+  readonly suspended: UnmetCondition | null
+  readonly box: ShadowingBoxView | null
+  /** 錄音中已錄的秒數；沒有在錄音時為 null。 */
+  readonly recordingSeconds: number | null
+  /** 供讀螢幕軟體讀出的文字。 */
+  readonly announcement: string
+}
+
+const EMPTY_BOX: ShadowingBoxView = {
+  result: null,
+  translationStatus: null,
+  nothingHeard: false,
+  selfCheck: null,
+  buttons: [],
+}
+
 /** 插件在影片頁的整個畫面。 */
 export interface PluginView {
   readonly switchOn: boolean
@@ -94,6 +165,7 @@ export interface PluginView {
   /** 插件的字幕取代 YouTube 原本的字幕。 */
   readonly replacesOriginalCaption: boolean
   readonly panel: PanelView | null
+  readonly shadowing: ShadowingView
 }
 
 /** 滑鼠在畫面上的位置；詞以它在顯示句片段清單中的序號表示。 */
@@ -108,9 +180,23 @@ const EMPTY_ADD_AREA: AddAreaView = {
   translationToSave: null,
 }
 
+/** 使用者在畫面上的操作轉達的對象。 */
+export interface PluginControls {
+  readonly subtitle: BilingualSubtitle
+  readonly shadowing: Shadowing
+  readonly pluginSwitch: PluginSwitch
+  readonly displaySettings: PluginDisplaySettings
+  readonly hover: HoverPause
+  readonly explanation: ExplanationView
+  readonly collector: VocabularyCollector
+  readonly addArea: VocabularyActions
+  readonly marker: VocabularyMarker
+}
+
 /**
  * 插件在影片頁的畫面：控制列的開關與設定按鈕、設定面板、字幕與標示、拖曳中的選取、解釋面板。
- * 持有目前的畫面內容，React 元件以 {@link usePluginView} 讀取並在改變時重新渲染。
+ * 持有目前的畫面內容，React 元件以 {@link usePluginView} 讀取並在改變時重新渲染；
+ * 元件上的操作也由它轉達給 {@link PluginControls}。
  */
 export class PluginUi
   implements
@@ -119,8 +205,12 @@ export class PluginUi
     PanelDisplay,
     ExplanationDisplay,
     VocabularyActionDisplay,
-    PointerPosition
+    PointerPosition,
+    ShadowingScreen
 {
+  private controls: PluginControls | null = null
+  /** 這次按下的按鍵是否由跟讀處理。 */
+  private shadowingKeyHeld = false
   private current: PluginView = {
     switchOn: false,
     settingsButtonShown: false,
@@ -131,6 +221,14 @@ export class PluginUi
     dragSelection: null,
     replacesOriginalCaption: false,
     panel: null,
+    shadowing: {
+      on: false,
+      unavailable: null,
+      suspended: null,
+      box: null,
+      recordingSeconds: null,
+      announcement: '',
+    },
   }
   private readonly listeners = new Set<() => void>()
   /** 目前顯示句的詞，序號與片段清單相同；換成另一條顯示句後是另一批詞。 */
@@ -148,7 +246,65 @@ export class PluginUi
     return () => this.listeners.delete(listener)
   }
 
+  /** 給定操作的對象；用例需要這個畫面，所以在它們建立之後才給定。 */
+  connect(controls: PluginControls): void {
+    this.controls = controls
+  }
+
+  /** 影片播放時依位置更新目前的字幕。 */
+  refresh(): void {
+    this.controls?.subtitle.refresh()
+  }
+
+  /** 使用者在頁面上點擊或按鍵：等使用者操作的翻譯可以開始。 */
+  userActed(): void {
+    this.controls?.subtitle.userActed()
+  }
+
   // 控制列與設定面板
+
+  /** 按下插件開關：立即套用並存下，打開時取得設定。 */
+  async toggleSwitch(): Promise<void> {
+    if (this.controls === null) {
+      return
+    }
+    const { pluginSwitch, subtitle } = this.controls
+    const on = !pluginSwitch.isEnabled()
+    const saved = on ? pluginSwitch.turnOn() : pluginSwitch.turnOff()
+    subtitle.switchChanged()
+    await saved
+    if (on) {
+      await subtitle.syncSettings()
+    }
+  }
+
+  /** 按下「跟讀」。 */
+  toggleShadowing(): void {
+    this.controls?.shadowing.toggle()
+  }
+
+  /** 按下設定按鈕：打開或關閉設定面板。 */
+  toggleSettingsPanel(): void {
+    if (this.controls === null) {
+      return
+    }
+    if (this.current.settingsPanel === null) {
+      this.showSettingsPanel(this.controls.displaySettings.isTranslationShown())
+    } else {
+      this.closeSettingsPanel()
+    }
+  }
+
+  /** 切換「顯示字幕翻譯」：立即套用並存下，所有分頁同步。 */
+  async setShowTranslation(on: boolean): Promise<void> {
+    if (this.controls === null) {
+      return
+    }
+    const { displaySettings, subtitle } = this.controls
+    displaySettings.setShowTranslation(on)
+    subtitle.applyDisplaySettings()
+    await displaySettings.remember()
+  }
 
   showSwitch(enabled: boolean): void {
     this.update({ switchOn: enabled })
@@ -171,6 +327,8 @@ export class PluginUi
     if (this.current.settingsPanel !== null) {
       this.showSettingsPanel(showTranslation)
     }
+    // 顯示結果期間，跟讀的翻譯跟著新設定更新
+    this.controls?.shadowing.applyDisplaySettings()
   }
 
   // 字幕、提示與標示
@@ -181,6 +339,11 @@ export class PluginUi
 
   showServiceNotRunning(reason: ServiceNotice | null): void {
     this.update({ serviceNotice: reason })
+  }
+
+  /** 按下服務提示的關閉鈕。 */
+  dismissServiceNotice(): void {
+    this.controls?.subtitle.dismissServiceNotice()
   }
 
   replaceOriginalCaption(replaced: boolean): void {
@@ -208,6 +371,11 @@ export class PluginUi
     })
   }
 
+  /** 藏住畫面上的原文與翻譯（跟讀作用中）。 */
+  hideSubtitle(): void {
+    this.showSubtitle(null, { kind: 'none' })
+  }
+
   showSettingsUnreadable(): void {
     const { subtitle } = this.current
     if (subtitle !== null) {
@@ -233,24 +401,92 @@ export class PluginUi
     }
   }
 
-  /** 標示拖曳中涵蓋的詞：從按下的詞 `from` 到滑鼠所在的詞 `to`（不分先後）。 */
-  showDragSelection(from: number, to: number): void {
-    this.update({
-      dragSelection: { first: Math.min(from, to), last: Math.max(from, to) },
-    })
+  /** 拖曳到片段清單中第 `to` 個的詞；`from` 為按下的詞。 */
+  dragOver(from: number, to: number): void {
+    const display = this.controls?.subtitle.shownDisplay()
+    const first = display?.partAt(from)
+    const last = display?.partAt(to)
+    if (display != null && first !== undefined && last !== undefined) {
+      this.showDragSelection(display, first, last)
+    }
   }
 
-  /** 放開滑鼠：拖曳的標示消失；拖曳中換成另一條顯示句而取消時回傳 null。 */
-  endDragSelection(): WordRange | null {
+  /** 標示拖曳中涵蓋的詞：從按下的詞 `from` 到滑鼠所在的詞 `to`（不分先後）。 */
+  showDragSelection(
+    displaySentence: DisplaySentence,
+    from: Word,
+    to: Word,
+  ): void {
+    const words = displaySentence.wordsBetween(from, to)
+    const first = words.at(0)
+    const last = words.at(-1)
+    if (first !== undefined && last !== undefined) {
+      this.update({
+        dragSelection: {
+          first: displaySentence.partIndex(first),
+          last: displaySentence.partIndex(last),
+        },
+      })
+    }
+  }
+
+  /** 放開滑鼠：拖曳的標示消失，選取涵蓋的詞；拖曳中換成另一條顯示句時已取消，不選取。 */
+  endDragSelection(): void {
     const { dragSelection } = this.current
     this.update({ dragSelection: null })
-    return dragSelection
+    if (dragSelection === null || this.controls === null) {
+      return
+    }
+    const { explanation, pluginSwitch, subtitle } = this.controls
+    const display = subtitle.shownDisplay()
+    const first = display?.partAt(dragSelection.first)
+    const last = display?.partAt(dragSelection.last)
+    if (
+      pluginSwitch.isEnabled() &&
+      display !== null &&
+      first !== undefined &&
+      last !== undefined
+    ) {
+      explanation.selectPhrase(display, first, last)
+    }
   }
 
   // 滑鼠的位置
 
+  /**
+   * 滑鼠移動後所在的位置：影片暫停依字幕框內外判斷；位置有改變（座標改變）時另依停留與離開處理解釋面板。
+   * 停在單字上達時限就開啟或改以該單字為對象；離開選取的內容與面板達時限就自動關閉。
+   */
+  pointerMoved(
+    position: ScreenPosition,
+    pressed: boolean,
+    moved: boolean,
+  ): void {
+    const target = this.pointerAt(position)
+    if (this.controls === null || !this.controls.pluginSwitch.isEnabled()) {
+      return
+    }
+    const { explanation, hover } = this.controls
+    if (this.isPointerOnSubtitle()) {
+      hover.pointerEntered(moved)
+    } else {
+      hover.pointerLeft(explanation.isOpen())
+    }
+    explanation.pointerMoved(target, pressed, moved)
+  }
+
+  /** 滑鼠離開頁面：視為在字幕與面板以外。 */
+  pointerLeft(): void {
+    this.pointerMoved({ kind: 'outside' }, false, true)
+  }
+
+  /** 滑鼠在字幕框內；在解釋面板上不算，面板開啟期間影片本來就維持暫停。 */
+  private isPointerOnSubtitle(): boolean {
+    return this.pointer.kind === 'word' || this.pointer.kind === 'subtitle'
+  }
+
   /** 記下滑鼠所在，回傳它在目前畫面上指的詞或區域。 */
-  pointerAt(position: ScreenPosition): PointerTarget {
+  private pointerAt(position: ScreenPosition): PointerTarget {
     if (position.kind === 'word') {
       const { index } = position
       const word = this.words.at(index)
@@ -311,10 +547,37 @@ export class PluginUi
               completion: null,
             },
     })
+    if (panel === null) {
+      this.controls?.hover.panelOpened()
+    }
   }
 
   closePanel(): void {
     this.update({ panel: null })
+    this.controls?.hover.panelClosed(this.isPointerOnSubtitle())
+  }
+
+  /** 按下面板的關閉鈕。 */
+  dismissPanel(): void {
+    this.controls?.explanation.close()
+  }
+
+  /** 查詢失敗時按「重試」；從未取得過設定時先重新取得，取得後依新的設定查詢。 */
+  retryLookUp(): void {
+    if (this.controls === null) {
+      return
+    }
+    const { explanation, subtitle } = this.controls
+    if (subtitle.hasSettings()) {
+      explanation.retryLookUp()
+    } else {
+      void subtitle.syncSettings()
+    }
+  }
+
+  /** 按「請 AI 解釋」或「重試」。 */
+  askAi(): void {
+    this.controls?.explanation.askAi()
   }
 
   showSetNativeLanguagePrompt(): void {
@@ -384,6 +647,32 @@ export class PluginUi
 
   // 解釋面板的加入區
 
+  /** 按下「記憶中」或「已熟練」。 */
+  chooseStatus(status: VocabularyStatus): void {
+    void this.save(this.controls?.addArea.choose(status) ?? null)
+  }
+
+  /** 加入或切換失敗時按「重試」。 */
+  retrySaving(): void {
+    void this.save(this.controls?.addArea.retry() ?? null)
+  }
+
+  /** 加入或切換；成功時字幕立即依服務回傳的項目重新標示，面板已關閉時也一樣。 */
+  private async save(request: SaveRequest | null): Promise<void> {
+    if (this.controls === null || request === null) {
+      return
+    }
+    const { collector, marker, subtitle } = this.controls
+    this.showLoading('save')
+    const outcome = await (request.existing
+      ? collector.switchStatus(request.status, request.isCurrent)
+      : collector.add(request.status, request.isCurrent))
+    if (outcome.status === 'ok') {
+      marker.update(outcome.value)
+      subtitle.vocabularyChanged()
+    }
+  }
+
   showAddUnavailable(reasons: readonly AddUnavailableReason[]): void {
     this.updatePanel({ add: { ...EMPTY_ADD_AREA, reasons } })
   }
@@ -408,6 +697,197 @@ export class PluginUi
     code?: string,
   ): void {
     this.updatePanel({ save: { kind: 'failed', operation, reason, code } })
+  }
+
+  // 跟讀
+
+  showShadowingSwitch(enabled: boolean): void {
+    this.updateShadowing({ on: enabled })
+  }
+
+  showShadowingAvailable(): void {
+    this.updateShadowing({ unavailable: null })
+  }
+
+  showShadowingUnavailable(
+    condition: ShadowingCondition,
+    detail: ConditionDetail,
+  ): void {
+    this.updateShadowing({ unavailable: { ...detail, condition } })
+  }
+
+  showShadowingSuspended(
+    condition: ShadowingCondition,
+    detail: ConditionDetail,
+  ): void {
+    this.updateShadowing({ suspended: { ...detail, condition }, box: null })
+  }
+
+  /** 停下時的提示：清掉結果與說明，按鈕維持原本的狀態。 */
+  showShadowingPrompt(): void {
+    this.showBox({
+      result: null,
+      translationStatus: null,
+      nothingHeard: false,
+      selfCheck: null,
+    })
+  }
+
+  showShadowingActions(
+    available: readonly ShadowingAction[],
+    recordingStatus: RecordingStatus,
+    answerShown: boolean,
+  ): void {
+    this.updateBox({
+      buttons: this.shadowingButtons(available, recordingStatus, answerShown),
+    })
+  }
+
+  /** 按下跟讀框的按鈕。 */
+  pressShadowingButton(button: ShadowingButton): void {
+    if (this.controls !== null) {
+      button.press(this.controls.shadowing)
+    }
+  }
+
+  /**
+   * 處理一次按鍵，回傳是否不再交給 YouTube（20261221-205519/R-06）：
+   * 影片因跟讀停下時攔下；按住不放時不重複執行，正在輸入文字或按著修飾鍵時照原本的用途。
+   */
+  pressShadowingKey(
+    key: string,
+    typing: boolean,
+    modifierDown: boolean,
+    repeated: boolean,
+  ): boolean {
+    if (this.controls === null) {
+      return false
+    }
+    const { shadowing } = this.controls
+    let taken = false
+    shadowing.guard(() => {
+      const shown = this.current.shadowing.box?.buttons ?? []
+      const buttons =
+        shown.length > 0
+          ? shown
+          : this.shadowingButtons([], RecordingStatus.NOT_STARTED, false)
+      const button = buttons.find(
+        (candidate) => candidate.getKey().toLowerCase() === key.toLowerCase(),
+      )
+      if (button === undefined) {
+        return
+      }
+      const passThrough = typing || modifierDown
+      if (repeated) {
+        taken =
+          !passThrough &&
+          (this.shadowingKeyHeld || shadowing.isPausedByShadowing())
+        return
+      }
+      this.shadowingKeyHeld = !passThrough && shadowing.isPausedByShadowing()
+      taken = this.shadowingKeyHeld
+      if (taken) {
+        button.press(shadowing)
+      }
+    })
+    return taken
+  }
+
+  private shadowingButtons(
+    available: readonly ShadowingAction[],
+    recordingStatus: RecordingStatus,
+    answerShown: boolean,
+  ): ShadowingButton[] {
+    const button = (action: ShadowingAction, label: string, key: string) =>
+      new ShadowingButton(action, label, key, available.includes(action))
+    const record =
+      recordingStatus === RecordingStatus.RECORDING
+        ? button(
+            ShadowingAction.STOP_RECORDING,
+            shadowingStrings.stopRecording,
+            'Q',
+          )
+        : button(
+            ShadowingAction.START_RECORDING,
+            recordingStatus === RecordingStatus.RECORDED
+              ? shadowingStrings.recordAgain
+              : shadowingStrings.startRecording,
+            'Q',
+          )
+    return [
+      button(ShadowingAction.REPLAY, shadowingStrings.replay, 'Space'),
+      record,
+      button(ShadowingAction.SHOW_ANSWER, shadowingStrings.check, 'R'),
+      button(ShadowingAction.MERGE_NEXT, shadowingStrings.merge, 'E'),
+      button(
+        ShadowingAction.GO_TO_NEXT,
+        answerShown ? shadowingStrings.next : shadowingStrings.skip,
+        'S',
+      ),
+    ]
+  }
+
+  showShadowingResult(result: ShadowingResult): void {
+    this.showBox({
+      result,
+      translationStatus: null,
+      nothingHeard: false,
+      selfCheck: null,
+    })
+  }
+
+  hideShadowingResult(): void {
+    this.updateBox({ result: null, translationStatus: null })
+  }
+
+  hideShadowing(): void {
+    this.updateShadowing({ box: null, suspended: null })
+  }
+
+  showRecordingTime(seconds: number): void {
+    this.updateShadowing({ recordingSeconds: seconds })
+  }
+
+  hideRecordingTime(): void {
+    this.updateShadowing({ recordingSeconds: null })
+  }
+
+  showNothingHeard(): void {
+    this.updateBox({ nothingHeard: true })
+  }
+
+  showSelfCheckReason(reason: SelfCheckReason, language: string): void {
+    this.updateBox({ selfCheck: { reason, language } })
+  }
+
+  showTranslationStatus(
+    status: TranslationStatus,
+    sourceLanguage: string,
+    nativeLanguage: string | null,
+  ): void {
+    this.updateBox({
+      translationStatus: { status, sourceLanguage, nativeLanguage },
+    })
+  }
+
+  announceShadowing(announcement: ShadowingAnnouncement): void {
+    this.updateShadowing({ announcement: announcementText(announcement) })
+  }
+
+  private showBox(change: Partial<ShadowingBoxView>): void {
+    this.updateShadowing({
+      box: { ...(this.current.shadowing.box ?? EMPTY_BOX), ...change },
+    })
+  }
+
+  private updateBox(change: Partial<ShadowingBoxView>): void {
+    if (this.current.shadowing.box !== null) {
+      this.showBox(change)
+    }
+  }
+
+  private updateShadowing(change: Partial<ShadowingView>): void {
+    this.update({ shadowing: { ...this.current.shadowing, ...change } })
   }
 
   private updateAddArea(change: Partial<AddAreaView>): void {

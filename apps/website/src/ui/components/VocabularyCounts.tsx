@@ -38,7 +38,7 @@ export function VocabularyCounts({ website }: { readonly website: Website }) {
               <dt data-testid="web-count-total-label">{total.label}</dt>
               <dd data-testid="web-count-total">{total.count}</dd>
             </div>
-            <div className={styles.row}>
+            <div className={styles.item}>
               <dt>
                 <span
                   className={`${styles.status} ${styles.memorizing}`}
@@ -49,7 +49,7 @@ export function VocabularyCounts({ website }: { readonly website: Website }) {
               </dt>
               <dd data-testid="web-count-memorizing">{memorizing.count}</dd>
             </div>
-            <div className={styles.row}>
+            <div className={styles.item}>
               <dt>
                 <span
                   className={`${styles.status} ${styles.mastered}`}

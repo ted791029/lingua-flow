@@ -15,7 +15,6 @@ export class SyncedVocabulary implements MarkedWords {
     this.entries = items.map((item) => new VocabularyEntry(item))
   }
 
-  /** 以服務回傳的項目更新或新增一筆。 */
   store(item: VocabularyItem): void {
     const entry = new VocabularyEntry(item)
     this.entries = this.entries.some((other) => other.item.id === item.id)

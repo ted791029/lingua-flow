@@ -3,7 +3,19 @@ import {
   Word,
   type DisplaySentence as CoreDisplaySentence,
 } from 'core'
+import type { SubtitleSentence } from './SubtitleSentence'
 import { segmentByIntl, type TextSegment } from './textSegment'
+import type { WordTiming } from './WordTiming'
+
+/** 括號內的音效說明與音符：跟讀判定有沒有對白、比對聽到的內容時都不算。 */
+export const SOUND_DESCRIPTIONS =
+  /\([^)]*\)|\[[^\]]*\]|（[^）]*）|【[^】]*】|[♩♪♫♬]/gu
+
+/** 最後一個字的估計長度：每個字元的毫秒數與下限（20261221-205519/R-05）。 */
+const WORD_MS_PER_CHAR = 100
+const CJK_WORD_MS_PER_CHAR = 200
+const MIN_WORD_MS = 400
+const CJK_CODES = new Set(['ja', 'zh', 'ko'])
 
 /**
  * 顯示句：字幕句依兩行與 7 秒上限切成的一條，在第一個字說出時出現（R-01）。
@@ -15,6 +27,8 @@ export class DisplaySentence implements CoreDisplaySentence {
   private segments: readonly TextSegment[] | undefined
   /** 每個片段各一個 Word，順序與片段相同；畫面上滑鼠下的詞就是其中的一個。 */
   private parts: readonly Word[] = []
+  /** 說完的時間；原文與最後一個字的時間都不會變，只算一次。 */
+  private speechEnd: number | undefined
 
   constructor(
     readonly text: string,
@@ -23,9 +37,59 @@ export class DisplaySentence implements CoreDisplaySentence {
     /** 所屬字幕句在字幕軌中的順序；翻譯以字幕句為單位。 */
     readonly sentenceIndex: number,
     private readonly language: string,
+    private readonly subtitleSentence: SubtitleSentence,
     /** 這條在所屬字幕句原文中的起始位置（字元）。 */
     private readonly offset: number = 0,
+    /** 有每個字時間的字幕中，最後一個字的時間；`char` 為它在這條原文中的位置。 */
+    private readonly lastWord: WordTiming | null = null,
   ) {}
+
+  getSubtitleSentence(): SubtitleSentence {
+    return this.subtitleSentence
+  }
+
+  /** 這一條結束到下一條開始的秒數。 */
+  gapTo(next: DisplaySentence): number {
+    return (next.startMs - this.endMs) / 1000
+  }
+
+  /** 去掉音效說明與音符後還有文字或數字。 */
+  hasDialogue(): boolean {
+    return /[\p{L}\p{N}]/u.test(this.text.replace(SOUND_DESCRIPTIONS, ' '))
+  }
+
+  /** 這條說完的時間（毫秒）：有最後一個字的開始時間時，以它加上估計長度，不超過結束時間。 */
+  speechEndMs(): number {
+    this.speechEnd ??=
+      this.lastWord === null ? this.endMs : this.estimatedEndOf(this.lastWord)
+    return this.speechEnd
+  }
+
+  private estimatedEndOf(lastWord: WordTiming): number {
+    const perChar = CJK_CODES.has(this.getLanguage().getCode())
+      ? CJK_WORD_MS_PER_CHAR
+      : WORD_MS_PER_CHAR
+    const length = this.wordTextAt(lastWord.char).replace(
+      /[^\p{L}\p{N}]/gu,
+      '',
+    ).length
+    return Math.min(
+      this.endMs,
+      lastWord.getStartTime() + Math.max(MIN_WORD_MS, length * perChar),
+    )
+  }
+
+  /** 原文中從 `char` 開始的那個字。 */
+  private wordTextAt(char: number): string {
+    let at = 0
+    for (const segment of segmentByIntl(this.text, this.language)) {
+      if (at === char) {
+        return segment.text
+      }
+      at += segment.text.length
+    }
+    return ''
+  }
 
   startTime(): number {
     return this.startMs

@@ -43,3 +43,6 @@ Thumbs.db
 # WXT 建置產物與產生的型別
 .output/
 .wxt/
+
+# feature-diff 產生的核對副本（重跑 /feature-diff 會重新產生）
+/specs/plans/*/feature-diff/

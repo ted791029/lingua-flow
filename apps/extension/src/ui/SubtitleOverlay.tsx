@@ -108,9 +108,8 @@ interface SubtitleOverlayProps {
   readonly subtitle: SubtitleView
   /** 拖曳中涵蓋的詞：即時標示為選取中。 */
   readonly dragSelection: WordRange | null
+  /** 點選一個詞或拖曳選取相連的詞時轉達。 */
   readonly ui: PluginUi
-  /** 點選一個詞或拖曳選取相連的詞（位置為片段清單中的順序）。 */
-  readonly onSelect: (first: number, last: number) => void
 }
 
 /** 滑鼠事件經過的詞在片段清單中的順序；不在詞上時為 null。 */
@@ -148,12 +147,7 @@ function lineBreakIndex(
 }
 
 /** 原文：詞是可點選的元素，其餘（空白與標點）維持純文字，整句的文字內容仍等於原文。 */
-function OriginalText({
-  subtitle,
-  dragSelection,
-  ui,
-  onSelect,
-}: SubtitleOverlayProps) {
+function OriginalText({ subtitle, dragSelection, ui }: SubtitleOverlayProps) {
   const anchor = useRef(0)
   const segments = subtitle.segments
   if (segments === null) {
@@ -166,21 +160,18 @@ function OriginalText({
     // 不讓瀏覽器選取頁面上的文字
     event.preventDefault()
     anchor.current = index
-    ui.showDragSelection(index, index)
+    ui.dragOver(index, index)
     const move = (moveEvent: MouseEvent) => {
       const over = wordIndexOf(moveEvent)
       // 拖曳中換成另一條顯示句時已取消，不再標示
       if (over !== null && ui.view().dragSelection !== null) {
-        ui.showDragSelection(anchor.current, over)
+        ui.dragOver(anchor.current, over)
       }
     }
     const up = () => {
       document.removeEventListener('mousemove', move, true)
       document.removeEventListener('mouseup', up, true)
-      const range = ui.endDragSelection()
-      if (range !== null) {
-        onSelect(range.first, range.last)
-      }
+      ui.endDragSelection()
     }
     document.addEventListener('mousemove', move, true)
     document.addEventListener('mouseup', up, true)

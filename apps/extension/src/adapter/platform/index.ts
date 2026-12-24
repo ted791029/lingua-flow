@@ -1,7 +1,11 @@
 // 以別名 `#platform` 取用；建置模式 `test` 時換成 adapter/platform-test/index.ts（R-17、R-20）
 import type { Clock } from '../../application/port/Clock'
 import type { MediaSampler } from '../../application/port/MediaSampler'
+import type { Microphone } from '../../application/port/Microphone'
+import type { SpeechRecognizer } from '../../application/port/SpeechRecognizer'
 import type { ServiceEndpoint } from '../../application/port/ServiceEndpoint'
+import { BrowserMicrophone } from '../microphone/BrowserMicrophone'
+import { WebSpeechRecognizer } from '../speech/webspeech/WebSpeechRecognizer'
 import { FixedServiceEndpoint } from './serviceEndpoint'
 import { SystemClock } from './systemClock'
 import { VideoMediaSampler } from './videoMediaSampler'
@@ -24,4 +28,18 @@ export function createServiceEndpoint(): ServiceEndpoint {
 export function reportFlushing(busy: boolean): void {
   void busy
   // 正式版沒有觀察者
+}
+
+export function createMicrophone(): Microphone {
+  return new BrowserMicrophone()
+}
+
+export function createSpeechRecognizer(): SpeechRecognizer {
+  return new WebSpeechRecognizer()
+}
+
+/** 正式版由背景服務的 `chrome.alarms` 定時補送，內容腳本不另外排程（R-07）。 */
+export function scheduleResend(clock: Clock, resend: () => void): void {
+  void clock
+  void resend
 }

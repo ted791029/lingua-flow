@@ -76,6 +76,13 @@ class JoinedTrack implements TrackTimeline {
     return segment.timeAt(local)
   }
 
+  wordStartAt(charIndex: number): number | null {
+    const current = this.placed[this.lastAtOrBefore(charIndex)]
+    return current?.segment.hasWordTimes === true
+      ? current.segment.timeAt(charIndex - current.charStart)
+      : null
+  }
+
   endAt(charIndex: number): number {
     const index = this.lastAtOrBefore(charIndex - 1)
     if (index < 0) {

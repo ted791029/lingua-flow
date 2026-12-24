@@ -1,0 +1,36 @@
+{
+ "confirmed": {
+  "AC-15": {
+   "digest": "ea68d5d1948f351f",
+   "replaces": [],
+   "confirmed_at": "2026-12-22T03:54:46+00:00"
+  },
+  "AC-16": {
+   "digest": "5916c4314bc32ab4",
+   "replaces": [],
+   "confirmed_at": "2026-12-22T03:54:46+00:00"
+  },
+  "AC-17": {
+   "digest": "4281991175d1fa0e",
+   "replaces": [],
+   "confirmed_at": "2026-12-22T03:54:46+00:00"
+  },
+  "AC-18": {
+   "digest": "4cd7432deafcbbd7",
+   "replaces": [],
+   "confirmed_at": "2026-12-22T03:54:46+00:00"
+  },
+  "AC-19": {
+   "digest": "900f5684e097977a",
+   "replaces": [
+    "FR-022"
+   ],
+   "confirmed_at": "2026-12-22T03:54:46+00:00"
+  },
+  "AC-20": {
+   "digest": "72cd3bce70e80566",
+   "replaces": [],
+   "confirmed_at": "2026-12-22T03:54:46+00:00"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "20261221-205519-shadowing-mode",
+  "status": "進行中",
+  "kind": "需求",
+  "base": "24cf82ace268c969cc88f8baa898f0b82c70cc36",
+  "opened": "2026-12-21",
+  "head": "b54093c5842309786fc3a434108a14d3f973e07f",
+  "deliveries": 3,
+  "delivered": "2026-12-23"
+}

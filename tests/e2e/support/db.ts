@@ -20,16 +20,12 @@ export function db(): mysql.Pool {
   return pool
 }
 
-export async function closeDb(): Promise<void> {
-  await pool?.end()
-  pool = undefined
-}
-
 /** 使用者資料表（每個案例前清除；辭典是固定資料，不清除）。 */
 const USER_TABLES = [
   'example_sentences',
   'vocabulary_entries',
   'study_time_records',
+  'shadowing_records',
 ]
 
 export async function clearUserData(): Promise<void> {

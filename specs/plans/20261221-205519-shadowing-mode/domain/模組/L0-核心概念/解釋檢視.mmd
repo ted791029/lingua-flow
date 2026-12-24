@@ -1,0 +1,65 @@
+classDiagram
+  %% Level 0 核心概念模組：插件與網站共用的解釋檢視（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_插件與網站共用的解釋檢視 {
+    class ExplanationView {
+      -open: bool
+      +lookUp(content: string, sentence: string, language: Language, baseForm: string)
+      +askAi(content: string, sentence: string, context: ExplanationContext)
+      +close()
+      +selectPhrase(displaySentence: DisplaySentence, from: Word, to: Word)
+      +pointerMoved(displaySentence: DisplaySentence, word: Word, leftButtonDown: bool)
+      -openDwelledWord(displaySentence: DisplaySentence, word: Word)
+      +autoClose()
+      +isOpen() bool
+    }
+    class Selection {
+      -text: string
+    }
+    class PanelDisplay["«interface»<br>PanelDisplay"] {
+      +showPanel(content: string, sentence: string)
+      +showSetNativeLanguagePrompt()
+      +closePanel()
+    }
+    class PointerPosition["«interface»<br>PointerPosition"] {
+      +isPointerOnSelectionOrPanel(selection: Selection) bool
+      +isPointerOnWord(word: Word) bool
+    }
+  }
+  class Word
+  class DictionaryExplanation
+  class AiExplanation
+  class DisplaySentence
+  class ExplanationDisplay["«interface»<br>ExplanationDisplay"]
+  class ExplanationQuery
+  class LanguagePreference["«interface»<br>LanguagePreference"]
+  class ExplanationContext
+  class ShadowingStatus["«interface»<br>ShadowingStatus"]
+  Selection "*" --> "1..*" Word
+  ExplanationView "1" --> "0..1" Selection
+  ExplanationView "*" --> "0..1" Word : 滑鼠下的詞
+  ExplanationView "*" --> "0..1" DictionaryExplanation
+  ExplanationView "*" --> "0..1" AiExplanation
+  Selection "*" --> "1" DisplaySentence
+  ExplanationView ..> PanelDisplay : 顯示與關閉面板
+  ExplanationView ..> ExplanationDisplay : 傳給查詢顯示結果
+  ExplanationView ..> ExplanationQuery : 查詢與請 AI
+  ExplanationView ..> LanguagePreference : 以母語解釋
+  ExplanationView ..> Word : 拖曳選取片語
+  ExplanationView ..> DisplaySentence : 拖曳選取片語、停留
+  ExplanationView ..> PointerPosition : 自動關閉、停留
+  ExplanationView ..> ExplanationContext : 請 AI 時附上
+  ExplanationView ..> ShadowingStatus : 開啟解釋面板
+  style ExplanationView fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Selection fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style PanelDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PointerPosition fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Word fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style DictionaryExplanation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style AiExplanation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style DisplaySentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExplanationDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ExplanationQuery fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ExplanationContext fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827

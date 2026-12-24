@@ -23,6 +23,8 @@ import org.springframework.test.context.ActiveProfiles;
 @Import({FakeClaudeConfiguration.class, ApiDriver.class, TestDatabaseDriver.class, SettingsDriver.class,
         VocabularyDriver.class, DictionaryDriver.class, AiExplanationDriver.class,
         StudyTimeDriver.class, VocabularyCountsDriver.class, AccessDriver.class,
-        linguaflow.backend.drivers.modules.服務.DictionaryImportDriver.class})
+        linguaflow.backend.drivers.modules.服務.DictionaryImportDriver.class,
+        linguaflow.backend.drivers.modules.跟讀句數.ShadowingDriver.class,
+        linguaflow.backend.drivers.shared.PeriodViews.class})
 public class CucumberSpringConfiguration {
 }

@@ -34,6 +34,7 @@ public class 資料庫約束 {
             case "同一語言已有這個單字" -> "uk_vocabulary_entries_language_key";
             case "這句例句已存在" -> "uk_example_sentences_entry_original";
             case "這筆學習時間紀錄已存在" -> "PRIMARY";
+            case "這筆跟讀紀錄已存在" -> "PRIMARY";
             default -> throw new IllegalArgumentException("尚未支援的原因：" + 原因);
         };
     }

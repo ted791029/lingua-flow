@@ -5,4 +5,6 @@ export interface MarkedWords {
   markedEntries(language: Language): readonly VocabularyEntry[]
   /** 套用最新的單字庫：取得設定時由服務提供，網站的更改在這時套用。 */
   apply(items: readonly VocabularyItem[]): void
+  /** 以服務回傳的項目更新或新增一筆。 */
+  store(item: VocabularyItem): void
 }

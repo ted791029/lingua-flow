@@ -1,0 +1,66 @@
+classDiagram
+  %% Level 3 插件畫面（C-DREQ-01-6：呈現方式會變）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_3_插件畫面 {
+    class PluginUi {
+      +showSettingsButton()
+      +showSettingsPanel(showTranslation: bool)
+      +closeSettingsPanel()
+      +showDragSelection(displaySentence: DisplaySentence, from: Word, to: Word)
+    }
+  }
+  class SubtitleScreen["«interface»<br>SubtitleScreen"]
+  class MarkScreen["«interface»<br>MarkScreen"]
+  class VocabularyActionDisplay["«interface»<br>VocabularyActionDisplay"]
+  class PanelDisplay["«interface»<br>PanelDisplay"]
+  class ExplanationDisplay["«interface»<br>ExplanationDisplay"]
+  class PointerPosition["«interface»<br>PointerPosition"]
+  class ShadowingScreen["«interface»<br>ShadowingScreen"]
+  class PluginSwitch
+  class BilingualSubtitle
+  class HoverPause
+  class ExplanationView
+  class VocabularyCollector
+  class VocabularyMarker
+  class PluginDisplaySettings
+  class DisplaySentence
+  class Shadowing
+  class ShadowingResult
+  class ShadowingButton
+  SubtitleScreen <|.. PluginUi
+  MarkScreen <|.. PluginUi
+  VocabularyActionDisplay <|.. PluginUi
+  PanelDisplay <|.. PluginUi
+  ExplanationDisplay <|.. PluginUi
+  PointerPosition <|.. PluginUi
+  ShadowingScreen <|.. PluginUi
+  PluginUi ..> PluginSwitch : 顯示、開啟或關閉開關
+  PluginUi ..> BilingualSubtitle : 轉達開關、播放與設定改變，取得上下文
+  PluginUi ..> HoverPause : 轉達滑鼠與面板事件，含自動關閉
+  PluginUi ..> ExplanationView : 查詢、轉達滑鼠下的詞與拖曳、關閉面板
+  PluginUi ..> VocabularyCollector : 加入與切換狀態
+  PluginUi ..> VocabularyMarker : 加入或切換後更新標示
+  PluginUi ..> PluginDisplaySettings : 打開或關閉顯示字幕翻譯
+  PluginUi ..> DisplaySentence : 標示拖曳中涵蓋的詞
+  PluginUi ..> Shadowing : 轉達跟讀的開關、按鈕與按鍵，以及使用條件、播放、影片與設定的改變
+  PluginUi ..> ShadowingResult : 顯示結果
+  PluginUi ..> ShadowingButton : 顯示按鈕
+  style PluginUi fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SubtitleScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MarkScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VocabularyActionDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PanelDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ExplanationDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PointerPosition fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ShadowingScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PluginSwitch fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style BilingualSubtitle fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style HoverPause fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExplanationView fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyCollector fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyMarker fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style PluginDisplaySettings fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style DisplaySentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Shadowing fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingResult fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingButton fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

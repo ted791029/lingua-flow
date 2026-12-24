@@ -17,6 +17,7 @@ import io.cucumber.spring.ScenarioScope;
 import linguaflow.backend.drivers.shared.ApiDriver;
 import linguaflow.backend.drivers.shared.ApiResponse;
 import linguaflow.backend.drivers.shared.LanguageTags;
+import linguaflow.backend.drivers.shared.PeriodViews;
 
 /** 學習時間模組的 API 呼叫，並保存最近一次查看的起訖日期與回應。 */
 @TestComponent
@@ -24,6 +25,7 @@ import linguaflow.backend.drivers.shared.LanguageTags;
 public class StudyTimeDriver {
 
     private final ApiDriver api;
+    private final PeriodViews periodViews;
     private LocalDate from;
     private LocalDate to;
     private ApiResponse last;
@@ -31,8 +33,9 @@ public class StudyTimeDriver {
     private final Map<String, Map<String, Object>> submitted = new LinkedHashMap<>();
     private int nextOffsetSeconds;
 
-    public StudyTimeDriver(ApiDriver api) {
+    public StudyTimeDriver(ApiDriver api, PeriodViews periodViews) {
         this.api = api;
+        this.periodViews = periodViews;
     }
 
     /** 每天為今天，每週為本週（星期一到星期日），日期以測試主機的當地日期為準。 */
@@ -53,6 +56,7 @@ public class StudyTimeDriver {
         query.put("from", from.toString());
         query.put("to", to.toString());
         last = api.get(ApiDriver.withQuery("/api/study-time", query));
+        periodViews.viewed(this::viewPrevious);
     }
 
     /** 插件送出一批紀錄：每列一筆，名稱沒寫時產生新的識別碼，開始時間為當地日期 09:00 起依列的順序接續。 */
@@ -98,7 +102,7 @@ public class StudyTimeDriver {
         throw new IllegalArgumentException("尚未支援的時間：" + text);
     }
 
-    /** 取最近一次查看的起訖日期，兩者都往前移動這個期間的天數，再查一次。 */
+    /** 取最近一次查看學習時間的起訖日期，兩者都往前移動這個期間的天數，再查一次。 */
     public void viewPrevious() {
         if (from == null || to == null) {
             throw new IllegalStateException("先前沒有查看過學習時間");

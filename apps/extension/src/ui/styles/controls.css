@@ -97,3 +97,105 @@
     transition: none;
   }
 }
+
+/* 插件按鈕組與「跟讀」（20261221-205519/UI-01），移植自原型 extension-video.html */
+.lf-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--color-caption-translation, #ee9);
+  border-radius: var(--radius-pill, 999px);
+  box-sizing: border-box;
+}
+
+.lf-group .lf-switch {
+  height: 28px;
+  padding: 0 10px;
+}
+
+.lf-group .lf-settings-button {
+  width: 28px;
+  height: 28px;
+}
+
+.lf-shadow {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1.5px solid var(--color-caption-text, #fff);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-caption-text, #fff);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color var(--duration-feedback, 120ms) var(--ease-out, ease-out),
+    border-color var(--duration-feedback, 120ms) var(--ease-out, ease-out),
+    color var(--duration-feedback, 120ms) var(--ease-out, ease-out);
+}
+
+.lf-shadow svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.lf-shadow:hover {
+  background: oklch(0.98 0 0 / 0.16);
+}
+
+.lf-shadow[aria-checked='true'] {
+  background: oklch(0.9 0.03 85);
+  border-color: oklch(0.9 0.03 85);
+  color: oklch(0.25 0.01 260);
+}
+
+.lf-shadow[aria-checked='true']:hover {
+  background: color-mix(in oklch, oklch(0.9 0.03 85), white 12%);
+}
+
+.lf-shadow:focus-visible {
+  outline: 2px solid var(--color-caption-text, #fff);
+  outline-offset: 2px;
+}
+
+.lf-shadow[aria-disabled='true'] {
+  border-style: dashed;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lf-shadow[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+/* 說明文字：popover 疊在最上層，位置由元件計算 */
+.lf-tip {
+  position: fixed;
+  inset: auto;
+  width: max-content;
+  max-width: 300px;
+  margin: 0;
+  padding: var(--space-1, 4px) var(--space-2, 8px);
+  border: 0;
+  border-radius: var(--radius-control, 3px);
+  background: var(--color-caption-scrim, rgb(30 30 30 / 0.85));
+  color: var(--color-caption-text, #fff);
+  font-family: var(--text-panel-label-font-family, monospace);
+  font-size: var(--text-panel-label-font-size, 13px);
+  font-weight: var(--text-panel-label-font-weight, 700);
+  line-height: var(--text-panel-label-line-height, 1.4);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-shadow {
+    transition: none;
+  }
+}

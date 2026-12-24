@@ -49,17 +49,16 @@ export class FakeTranslator implements MachineTranslator {
     sourceLanguage: string,
     targetLanguage: string,
   ): Promise<boolean> {
-    return !(
-      this.allUnavailable ||
-      this.unavailablePairs.has(pairKey(sourceLanguage, targetLanguage))
-    )
+    return !this.unavailablePairs.has(pairKey(sourceLanguage, targetLanguage))
   }
 
   async translate(
     request: MachineTranslationRequest,
   ): Promise<MachineTranslation> {
+    if (this.allUnavailable) {
+      return { status: 'failed' }
+    }
     if (
-      this.allUnavailable ||
       this.unavailablePairs.has(
         pairKey(request.sourceLanguage, request.targetLanguage),
       )

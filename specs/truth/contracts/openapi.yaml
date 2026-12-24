@@ -3,7 +3,7 @@ info:
   title: LinguaFlow API
   version: 1.0.0
   description: >-
-    設定、單字庫、查詢解釋、學習時間與詞彙量，供本機的網站與插件使用。
+    設定、單字庫、查詢解釋、學習時間、詞彙量與跟讀句數，供本機的網站與插件使用。
     只接受 Host 的主機為 127.0.0.1 或 localhost 的請求；帶 Origin 時必須是與 Host 相同主機與連接埠的 http 來源（網站），
     或 chrome-extension://{插件識別碼}（插件，識別碼由服務的設定指定）；其他請求一律回應 403（code 為 forbidden_origin）。
 servers:
@@ -15,6 +15,7 @@ tags:
   - name: 查詢解釋
   - name: 學習時間
   - name: 詞彙量
+  - name: 跟讀句數
 paths:
   /api/settings:
     $ref: paths/設定/api_settings.yaml
@@ -44,6 +45,10 @@ paths:
     $ref: paths/學習時間/api_study-time_records.yaml
   /api/vocabulary-counts:
     $ref: paths/詞彙量/api_vocabulary-counts.yaml
+  /api/shadowing:
+    $ref: paths/跟讀句數/api_shadowing.yaml
+  /api/shadowing/records:
+    $ref: paths/跟讀句數/api_shadowing_records.yaml
 components:
   parameters:
     entryId:
@@ -69,6 +74,12 @@ components:
       $ref: components/schemas/NewExampleSentence.yaml
     Settings:
       $ref: components/schemas/Settings.yaml
+    ShadowingReceipts:
+      $ref: components/schemas/ShadowingReceipts.yaml
+    ShadowingRecord:
+      $ref: components/schemas/ShadowingRecord.yaml
+    ShadowingSummary:
+      $ref: components/schemas/ShadowingSummary.yaml
     StudyTimeReceipts:
       $ref: components/schemas/StudyTimeReceipts.yaml
     StudyTimeRecord:

@@ -54,6 +54,11 @@ export class SubtitleTranslation {
     return { status: 'pending' }
   }
 
+  /** 翻譯失敗過的句子下次排程時再試。 */
+  retry(text: string, sourceLanguage: string, targetLanguage: string): void {
+    this.failed.delete(`${sourceLanguage}>${targetLanguage}|${text}`)
+  }
+
   /** 使用者在頁面上操作了：等待中的語言對可以再試，回傳原本有沒有在等待。 */
   userActed(): boolean {
     const wasAwaiting = this.awaitingPairs.size > 0

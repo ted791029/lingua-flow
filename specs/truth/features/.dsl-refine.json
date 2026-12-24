@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-21T06:32:48+00:00",
+  "generated_at": "2026-12-22T11:40:29+00:00",
   "examples": {
     "backend/加入單字庫.feature::加入前，查詢辭典必須回傳加入時將存的翻譯::在英文句子點選單字 apple": {
       "file": "backend/加入單字庫.feature",
       "rule": "加入前，查詢辭典必須回傳加入時將存的翻譯",
       "title": "在英文句子點選單字 apple",
-      "hash": "a7e5acddeac88f6baeae34fb3ae0b5b519e5275dd2c26705b9bac92793251a13"
+      "hash": "1363cb39b2199f0748b6ae19bbedfdac526dd2a0e4a6587a468cf4596945dc2a"
     },
     "backend/加入單字庫.feature::加入的單字必須以選擇的狀態存進單字庫::以記憶中加入英文單字 apple": {
       "file": "backend/加入單字庫.feature",
       "rule": "加入的單字必須以選擇的狀態存進單字庫",
       "title": "以記憶中加入英文單字 apple",
-      "hash": "5fcaa178d7bee97abbf1b7b43ebafe8c0c9d7801b10296414ac59c5233d2bd3e"
+      "hash": "5238dbf21e0ec9f2e592b9e479e8770fb4eb86c80405f8331c1ff3b75b0d76a0"
     },
     "backend/加入單字庫.feature::加入的單字必須以選擇的狀態存進單字庫::以記憶中加入片語 call it a day 後以已熟練加入同一句的單字 day": {
       "file": "backend/加入單字庫.feature",
       "rule": "加入的單字必須以選擇的狀態存進單字庫",
       "title": "以記憶中加入片語 call it a day 後以已熟練加入同一句的單字 day",
-      "hash": "3ec8afc2cac9aa5188f1609fa2f64763b20437d84781dcbb575989c81770e442"
+      "hash": "7ea6a9b44b0f848502136d829be713a4676457e4c11b0b6e0350fe187981552b"
     },
     "backend/加入單字庫.feature::切換狀態後，單字庫項目必須改為新的狀態::以記憶中加入 apple 後切換為已熟練": {
       "file": "backend/加入單字庫.feature",
       "rule": "切換狀態後，單字庫項目必須改為新的狀態",
       "title": "以記憶中加入 apple 後切換為已熟練",
-      "hash": "9ed588bdd66314c998390997eced4c6006585c7458cda4dcb6845eed4046b2ca"
+      "hash": "e625fadb00d5199410fe57774243baa22a73fd3a101f1c4a03a3c743aa546664"
     },
     "backend/加入單字庫.feature::切換狀態後，單字庫項目必須改為新的狀態::單字庫已有記憶中的 apple 時切換為已熟練": {
       "file": "backend/加入單字庫.feature",
@@ -35,25 +35,25 @@
       "file": "backend/加入單字庫.feature",
       "rule": "加入已在單字庫的內容時，狀態與例句都不能改變",
       "title": "apple 已熟練時從另一句以記憶中加入 Apple",
-      "hash": "3ed594cdf773f88dd0b0d4a1060605bb1e2489e91148e8f8285e1765e60d3b9a"
+      "hash": "bfd0acdca98f207c08a00c9f1f6e930e798047abe4f67f7dc6037c0ce443d377"
     },
     "backend/加入單字庫.feature::同一學習語言中文字相同（不分大小寫）的單字只能有一筆::以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫": {
       "file": "backend/加入單字庫.feature",
       "rule": "同一學習語言中文字相同（不分大小寫）的單字只能有一筆",
       "title": "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
-      "hash": "94035c8d3d84db6d0b56850fc41a9dbd7cd51668a7af72a83ac17e66921bae0f"
+      "hash": "d01a4430d87b2f719bfaa0764cf9d518489ead82faaf96851fedca0c05278b44"
     },
     "backend/加入單字庫.feature::已熟練切回記憶中時，必須多存一句這次的例句::以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫": {
       "file": "backend/加入單字庫.feature",
       "rule": "已熟練切回記憶中時，必須多存一句這次的例句",
       "title": "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
-      "hash": "94035c8d3d84db6d0b56850fc41a9dbd7cd51668a7af72a83ac17e66921bae0f"
+      "hash": "d01a4430d87b2f719bfaa0764cf9d518489ead82faaf96851fedca0c05278b44"
     },
     "backend/加入單字庫.feature::記憶中切換為已熟練時，不能多存例句::以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫": {
       "file": "backend/加入單字庫.feature",
       "rule": "記憶中切換為已熟練時，不能多存例句",
       "title": "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
-      "hash": "94035c8d3d84db6d0b56850fc41a9dbd7cd51668a7af72a83ac17e66921bae0f"
+      "hash": "d01a4430d87b2f719bfaa0764cf9d518489ead82faaf96851fedca0c05278b44"
     },
     "backend/加入單字庫.feature::自動翻譯的字幕上切換狀態時，不能多存例句::apple 已熟練時在自動翻譯成英文的字幕上切換為記憶中": {
       "file": "backend/加入單字庫.feature",
@@ -71,19 +71,19 @@
       "file": "backend/加入單字庫.feature",
       "rule": "加入時，不論選擇的狀態都必須存下這次的例句",
       "title": "以已熟練加入 store、以記憶中加入 practice 後查看單字庫",
-      "hash": "11fde8ebd2a3a848c0ac5ea9a31c5555e948c376abad1ee9c7623b054bdd005f"
+      "hash": "e868b98b4847e55bc58c71cdd08aaf2e562659dd1ea9f6c27890d6bf35a1f9ff"
     },
     "backend/加入單字庫.feature::加入的單字必須以將存的翻譯存進單字庫::以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫": {
       "file": "backend/加入單字庫.feature",
       "rule": "加入的單字必須以將存的翻譯存進單字庫",
       "title": "以記憶中加入 apple、從第二句切換為已熟練、再從第三句切換回記憶中後查看單字庫",
-      "hash": "def05a8b50cade9cc30fb8600c0e92194973261336438d6d82096f3e9accbc9c"
+      "hash": "c8acd40d55def3a2ca0ff5818ac0ddc160a57e39335e3abbab553715abeccb51"
     },
     "backend/加入單字庫.feature::辭典沒有收錄的內容加入時，翻譯必須留空::以記憶中加入辭典沒有收錄的片語 long story short": {
       "file": "backend/加入單字庫.feature",
       "rule": "辭典沒有收錄的內容加入時，翻譯必須留空",
       "title": "以記憶中加入辭典沒有收錄的片語 long story short",
-      "hash": "bb2a56c32a7fd7465d83ee53f41e6fc39b854ba37ddd88e280315826fb2e390e"
+      "hash": "a80d3160131d1666a3afbe32dac8453088ce8d3f75919f25f193821c6118e800"
     },
     "backend/加入單字庫.feature::切換狀態時，單字的翻譯必須維持原本的內容::把 apple 的翻譯改為 蘋果；蘋果樹 並切換為已熟練後，在解釋面板從另一句切換為記憶中": {
       "file": "backend/加入單字庫.feature",
@@ -95,7 +95,7 @@
       "file": "backend/加入單字庫.feature",
       "rule": "插件取得的整份單字庫必須是目前的內容",
       "title": "加入片語 call it a day 與單字 day 後插件重新取得單字庫",
-      "hash": "bed9f917282ea55c5e041402eebbf0dde1cc831e29fe6b81ed19e2dfa806b26b"
+      "hash": "56ba33dee24587039834351e2fa2eaf586c0cd49f23107291e598148c2076997"
     },
     "backend/加入單字庫.feature::插件取得的整份單字庫必須是目前的內容::在單字庫把 apple 切換為已熟練後插件重新取得單字庫": {
       "file": "backend/加入單字庫.feature",
@@ -113,13 +113,13 @@
       "file": "backend/加入單字庫.feature",
       "rule": "詞形不同的單字必須是不同的兩筆",
       "title": "加入 went 後再加入 go",
-      "hash": "1eb4d6ab3f6a1a5e16f326507a20315fc833146ea5f0a0f1171f1d5f22d62bb9"
+      "hash": "ac0a9bcdd646b6f112879bf16506a824198adeca8108ca84993b7d22c9ed138e"
     },
     "backend/加入單字庫.feature::原文完全相同的例句不能重複儲存::以已熟練加入 apple 後在解釋面板從同一句切換為記憶中": {
       "file": "backend/加入單字庫.feature",
       "rule": "原文完全相同的例句不能重複儲存",
       "title": "以已熟練加入 apple 後在解釋面板從同一句切換為記憶中",
-      "hash": "f5650af49e55eeae06519c0daa10bfe9b4fd56ecb2da8083e8376045c9cd1b4e"
+      "hash": "0701e6601a2976d4768474e9d5e147829472d833a1fbf5ad9903fe0d25ff1cfe"
     },
     "backend/加入單字庫.feature::例句達到上限後再存新例句，必須刪除最舊的一句::apple 已熟練且已有 3 句例句時在解釋面板從新的一句切換為記憶中": {
       "file": "backend/加入單字庫.feature",
@@ -131,13 +131,13 @@
       "file": "backend/加入單字庫.feature",
       "rule": "地區不同的同一語言必須歸入同一種語言",
       "title": "以美國英文加入 apple 後以英國英文加入 Apple",
-      "hash": "b77970d4994ec14c12a7c0241917e71cf1a4a2ce61ea18ce5513a7d6a20bd697"
+      "hash": "3e9b2507306344a7e17a0b9afc341c663c6fd9b749f03852dc7126c69a88e441"
     },
     "backend/加入單字庫.feature::加入的單字必須以辭典詞條的大小寫存入單字庫::以記憶中加入句首的單字 Apple 後查看單字庫": {
       "file": "backend/加入單字庫.feature",
       "rule": "加入的單字必須以辭典詞條的大小寫存入單字庫",
       "title": "以記憶中加入句首的單字 Apple 後查看單字庫",
-      "hash": "34b8fd08c94073247e018f6366b5a7537eb39fecb76ac2fad8c37a84db6fcd43"
+      "hash": "36cecdd69358d1f86ee81cbe516ca9e34facd5fca40ec84469eb82ddbebd0882"
     },
     "backend/匯入辭典.feature::辭典尚未匯入時，查詢辭典必須回覆沒有可用的辭典::辭典尚未匯入時在英文句子點選單字 apple": {
       "file": "backend/匯入辭典.feature",
@@ -233,13 +233,13 @@
       "file": "backend/整體品質要求.feature",
       "rule": "其他裝置不能存取 LinguaFlow 服務",
       "title": "其他裝置連線讀取<資料>",
-      "hash": "2a8429df21c40bb2a8b13146a97e10f6742175e6cb8f2e688154c6aad2e3301a"
+      "hash": "5970681c9ad00ed6802ccc87fce097ecb81e706f60b68a0ac1480224d6782e51"
     },
     "backend/查詢解釋.feature::查詢有收錄的單字時，必須回傳母語的辭典解釋::在英文句子點選單字 apple": {
       "file": "backend/查詢解釋.feature",
       "rule": "查詢有收錄的單字時，必須回傳母語的辭典解釋",
       "title": "在英文句子點選單字 apple",
-      "hash": "1b20653c9707c569b81ce365a9d306fb7a4aecb7fac1369ff5fbd96fbfc42c55"
+      "hash": "c0d074afd75d538e5761f7b5811679a91550df3863b786a5db8f9a9baeeb0a36"
     },
     "backend/查詢解釋.feature::查詢有收錄的單字時，必須回傳母語的辭典解釋::把 apple 的翻譯改為 蘋果；蘋果樹 後在單字庫查看 apple 的解釋": {
       "file": "backend/查詢解釋.feature",
@@ -251,13 +251,13 @@
       "file": "backend/查詢解釋.feature",
       "rule": "請 AI 解釋時，必須回傳依原句以母語寫的解釋",
       "title": "點選 apple 後請 AI 解釋",
-      "hash": "96f185698ec78b31caa09e6b7326640f56ca60d928c15631a171d6f12d9c1ac0"
+      "hash": "c0888ab08d1fb3a973db3245cb27fbc90caf5e943ea87e2d36dc7a717fe0134a"
     },
     "backend/查詢解釋.feature::請 AI 解釋時，必須回傳依原句以母語寫的解釋::AI 解釋恢復可用後重試片語 long story short 的 AI 解釋": {
       "file": "backend/查詢解釋.feature",
       "rule": "請 AI 解釋時，必須回傳依原句以母語寫的解釋",
       "title": "AI 解釋恢復可用後重試片語 long story short 的 AI 解釋",
-      "hash": "d8109f38a8e48e021dc42862839aca4bd893a20bd5a78cf5f6e63ed67ff6a9d5"
+      "hash": "a63f04d1a1d4f60ae7c303fbfb322294d955c06ea809c010471b8d0045197ba4"
     },
     "backend/查詢解釋.feature::請 AI 解釋時，必須回傳依原句以母語寫的解釋::把 apple 的翻譯改為 蘋果；蘋果樹 並在單字庫查看 apple 的解釋後依例句請 AI 解釋": {
       "file": "backend/查詢解釋.feature",
@@ -269,37 +269,37 @@
       "file": "backend/查詢解釋.feature",
       "rule": "請 AI 解釋時，解釋必須參考原句前後的字幕句",
       "title": "點選 Store Story 中的 cheap 後附上前後的字幕句請 AI 解釋",
-      "hash": "8008ece192e26bcda08308d770289a66122d404d8168e4c565c5c2fa84f219f7"
+      "hash": "e051e8e89eac55d55719ed7c20bee074317877150d66739da30697b214839006"
     },
     "backend/查詢解釋.feature::查詢辭典沒有收錄的內容時，必須回覆沒有收錄::AI 解釋暫時無法使用時選取片語 long story short": {
       "file": "backend/查詢解釋.feature",
       "rule": "查詢辭典沒有收錄的內容時，必須回覆沒有收錄",
       "title": "AI 解釋暫時無法使用時選取片語 long story short",
-      "hash": "9c75b82aa6e0be26242f3026f51fa662d815976710ac066509870f29c4d47deb"
+      "hash": "b9b5afc73986205925f83f03f8bdf10e35bc266bbfd896900b60e2c89026da43"
     },
     "backend/查詢解釋.feature::AI 服務失敗時，請 AI 解釋必須回覆失敗::AI 解釋暫時無法使用時請 AI 解釋片語 long story short": {
       "file": "backend/查詢解釋.feature",
       "rule": "AI 服務失敗時，請 AI 解釋必須回覆失敗",
       "title": "AI 解釋暫時無法使用時請 AI 解釋片語 long story short",
-      "hash": "7765d3966a4c5c170a0d501c38fed3b637b1ce67f2ef897744d93ba45e6ab149"
+      "hash": "37766dc2f4a375bdd81fbc1d8b130ba49ab610669fd37f2d6fe0dace1fe88463"
     },
     "backend/查詢解釋.feature::查詢有詞形變化的單字時，必須回傳原形與原形的辭典解釋::在日文句子點選動詞 行きました": {
       "file": "backend/查詢解釋.feature",
       "rule": "查詢有詞形變化的單字時，必須回傳原形與原形的辭典解釋",
       "title": "在日文句子點選動詞 行きました",
-      "hash": "960a578b340665a269d5f0d3f92757361b484e0fe655013a2fe679ed97186fa8"
+      "hash": "28eb426470bd18b1e4574d4f9aae3aec0d842e02e23f602751f16767dc1f9628"
     },
     "backend/查詢解釋.feature::查詢沒有辭典的語言時，必須回覆沒有可用的辭典::在法文句子點選單字 café": {
       "file": "backend/查詢解釋.feature",
       "rule": "查詢沒有辭典的語言時，必須回覆沒有可用的辭典",
       "title": "在法文句子點選單字 café",
-      "hash": "456cce89b1aaa6f279d9b7ddb69f9d4cec2a3f547d4d002740dba4c405dc2a28"
+      "hash": "216285f22610e4b3c41ad6016c502b44c1e715c8b923cd876fdd49da6b070467"
     },
     "backend/查詢解釋.feature::母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典::母語改為<母語>後在英文句子點選單字 apple": {
       "file": "backend/查詢解釋.feature",
       "rule": "母語沒有可用的辭典時，查詢辭典必須回覆沒有可用的辭典",
       "title": "母語改為<母語>後在英文句子點選單字 apple",
-      "hash": "4805ebf4c33dffa57caa01e403bfdff0ed995b6ec34d12c39018d75d42f78fcd"
+      "hash": "a8565ade5b1caa31f387f31fb19a4c9ccffa4684c83c988b7ef71befb6ccdc7c"
     },
     "backend/管理單字庫.feature::以狀態篩選時，必須只列出符合的項目::篩選記憶中": {
       "file": "backend/管理單字庫.feature",
@@ -445,6 +445,12 @@
       "title": "尚未選擇學習語言時查看每天的學習時間",
       "hash": "e0886ffc22ab77d4a31b58d0b3b69d5fc793aa455973eb24671df91588c99864"
     },
+    "backend/設定.feature::尚未選擇學習語言時，跟讀句數必須回覆沒有當前學習語言::尚未選擇學習語言時查看每天的跟讀句數": {
+      "file": "backend/設定.feature",
+      "rule": "尚未選擇學習語言時，跟讀句數必須回覆沒有當前學習語言",
+      "title": "尚未選擇學習語言時查看每天的跟讀句數",
+      "hash": "d6dec0cc0ae33c23cbb491a5dc04c38f5eb97730326357419018c66953426219"
+    },
     "backend/設定.feature::尚未選擇學習語言時，詞彙量必須回覆沒有當前學習語言::尚未選擇學習語言時查看詞彙量": {
       "file": "backend/設定.feature",
       "rule": "尚未選擇學習語言時，詞彙量必須回覆沒有當前學習語言",
@@ -523,6 +529,66 @@
       "title": "把當前學習語言切換為法文再切換回英文後查看詞彙量",
       "hash": "b4ae38a4c752217ec2c01781ac65ee556ba6ace362e1d074e18623a125c99528"
     },
+    "backend/跟讀句數.feature::插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數::插件送出今天英文 2 句的紀錄後查看每天的跟讀句數": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數",
+      "title": "插件送出今天英文 2 句的紀錄後查看每天的跟讀句數",
+      "hash": "7b192d3de80604608d0fa942e0094c020a129d7b44f501984c08034cde273ade"
+    },
+    "backend/跟讀句數.feature::插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數::插件先後兩次各送出今天英文 1 句的紀錄後查看每天的跟讀句數": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數",
+      "title": "插件先後兩次各送出今天英文 1 句的紀錄後查看每天的跟讀句數",
+      "hash": "33fe9879447f0ae8e49ff82d7c9d66c0a70696c6194461ec730e2befeae427bd"
+    },
+    "backend/跟讀句數.feature::插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數::插件只送出今天英文 1 句的紀錄後查看每天的跟讀句數": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "插件送出的跟讀紀錄必須計入當天的跟讀句數與總跟讀句數",
+      "title": "插件只送出今天英文 1 句的紀錄後查看每天的跟讀句數",
+      "hash": "8222f69d4823ac65078eb496be22c87292e9db3b173818e67ba905562fbd603c"
+    },
+    "backend/跟讀句數.feature::跟讀句數必須是查看的期間內的總和::插件送出今天英文 2 句的紀錄後查看每週的跟讀句數": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "跟讀句數必須是查看的期間內的總和",
+      "title": "插件送出今天英文 2 句的紀錄後查看每週的跟讀句數",
+      "hash": "209f13839dd6743cf5de84f35dfd0eb0e552030fd09bf1255566966973ee5cad"
+    },
+    "backend/跟讀句數.feature::跟讀句數必須是查看的期間內的總和::插件送出今天英文 2 句的紀錄，查看每週的跟讀句數後再查看前一個期間": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "跟讀句數必須是查看的期間內的總和",
+      "title": "插件送出今天英文 2 句的紀錄，查看每週的跟讀句數後再查看前一個期間",
+      "hash": "1bbed7e0c9fcfa27e5dff2567049513e914e27e685f0b46766de731cbae5780a"
+    },
+    "backend/跟讀句數.feature::總跟讀句數不能隨查看的期間改變::插件送出今天英文 2 句的紀錄，查看每週的跟讀句數後再查看前一個期間": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "總跟讀句數不能隨查看的期間改變",
+      "title": "插件送出今天英文 2 句的紀錄，查看每週的跟讀句數後再查看前一個期間",
+      "hash": "c3bf29cb28c8b521221a1d202dd9b37b21fce55a84153f2bd93e0d65459e855f"
+    },
+    "backend/跟讀句數.feature::跟讀句數與總跟讀句數必須只計入當前學習語言::插件送出今天英文 2 句的紀錄，把當前學習語言切換為日文後查看每天的跟讀句數": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "跟讀句數與總跟讀句數必須只計入當前學習語言",
+      "title": "插件送出今天英文 2 句的紀錄，把當前學習語言切換為日文後查看每天的跟讀句數",
+      "hash": "1497c5dc1131215ed4704a942b843cdbd31ed7629b1c3cf07e38026a270cd510"
+    },
+    "backend/跟讀句數.feature::補送的跟讀紀錄必須計入跟讀當天::服務恢復連線後插件補送今天英文 2 句的紀錄": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "補送的跟讀紀錄必須計入跟讀當天",
+      "title": "服務恢復連線後插件補送今天英文 2 句的紀錄",
+      "hash": "42ab7972d17caf819718ca3085a5b860d12aeff0f9debd84c7a2b71eba19b418"
+    },
+    "backend/跟讀句數.feature::補送的跟讀紀錄必須計入跟讀當天::服務隔天才恢復連線，插件補送昨天英文 1 句的紀錄後查看每天的前一個期間": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "補送的跟讀紀錄必須計入跟讀當天",
+      "title": "服務隔天才恢復連線，插件補送昨天英文 1 句的紀錄後查看每天的前一個期間",
+      "hash": "81224af5e563b047b20256d3af5a8be1003722b8d5a1da0d23ca53a133220508"
+    },
+    "backend/跟讀句數.feature::同一筆跟讀紀錄重送只能計入一次::插件送出今天英文 2 句的紀錄後重送其中的紀錄一": {
+      "file": "backend/跟讀句數.feature",
+      "rule": "同一筆跟讀紀錄重送只能計入一次",
+      "title": "插件送出今天英文 2 句的紀錄後重送其中的紀錄一",
+      "hash": "792bf5477dc172ef52e3974c5b8b254f13aa19c776bfc6449bf2696ef004516f"
+    },
     "backend/雙語字幕.feature::插件取得的母語必須是網站上最新設定的母語::在網站把母語改為韓文後插件重新取得設定": {
       "file": "backend/雙語字幕.feature",
       "rule": "插件取得的母語必須是網站上最新設定的母語",
@@ -552,6 +618,12 @@
       "rule": "刪除單字庫項目時，它的例句必須一併刪除",
       "title": "直接刪除有兩句例句的英文單字 apple",
       "hash": "2ec014090596816582ad18e2085c327105a082272cb379fb4792adb8430544c8"
+    },
+    "database/跟讀句數.feature::同一筆跟讀紀錄只能存一次::再寫入一次跟讀紀錄 紀錄一": {
+      "file": "database/跟讀句數.feature",
+      "rule": "同一筆跟讀紀錄只能存一次",
+      "title": "再寫入一次跟讀紀錄 紀錄一",
+      "hash": "b42164a17bc8e2ec9b92572b5c921b26a3de6f492331568e9fb1b30b1b25ad15"
     },
     "frontend/加入單字庫.feature::加入前，解釋面板必須在加入的操作旁顯示將存的翻譯::點選 apple": {
       "file": "frontend/加入單字庫.feature",
@@ -708,6 +780,138 @@
       "rule": "再次匯入辭典時，必須以新的內容整批取代原本的辭典",
       "title": "已匯入辭典後以內容更新過的辭典檔再執行一次辭典匯入指令並點選 apple",
       "hash": "8e6201547f0e756c1ac627857d0cb837bd9e7efb94471bfd5b03a67dd46dec1a"
+    },
+    "frontend/合併下一句.feature::合併下一句時，必須直接從併入的句子的開頭播放::停在 Harbor Walk 第一句時按 E": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併下一句時，必須直接從併入的句子的開頭播放",
+      "title": "停在 Harbor Walk 第一句時按 E",
+      "hash": "92045b9de0dc80116d8ff0446b6ffa86994ff176b6456461cc361f5a45507cbe"
+    },
+    "frontend/合併下一句.feature::合併下一句時，必須直接從併入的句子的開頭播放::合併第二句後再合併第三句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併下一句時，必須直接從併入的句子的開頭播放",
+      "title": "合併第二句後再合併第三句",
+      "hash": "929477e2940fbbc0c20a92bb927206e8543856660dc304199797a3c22d9cf5cf"
+    },
+    "frontend/合併下一句.feature::播放合併的句子時，不能顯示原文與翻譯::停在 Harbor Walk 第一句時按 E": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "播放合併的句子時，不能顯示原文與翻譯",
+      "title": "停在 Harbor Walk 第一句時按 E",
+      "hash": "39aa4dcfafb1217dcd52391b0db179c8fd2746e9d535ea2450b1d8b454e160f6"
+    },
+    "frontend/合併下一句.feature::播放合併的句子時，不能顯示原文與翻譯::合併第二句後再合併第三句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "播放合併的句子時，不能顯示原文與翻譯",
+      "title": "合併第二句後再合併第三句",
+      "hash": "ac76437fab1d4a0181349de88d7e47d9130dc27188f87dd7531e47ea0a20cd05"
+    },
+    "frontend/合併下一句.feature::播放合併的句子時，不能顯示原文與翻譯::對完合併的兩句的答案後重播": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "播放合併的句子時，不能顯示原文與翻譯",
+      "title": "對完合併的兩句的答案後重播",
+      "hash": "8e769d9cb185e1dfa5a2d66a289f74e891f44713239c77967659a012ebe5f3b3"
+    },
+    "frontend/合併下一句.feature::併入的句子播完時，影片必須停下::合併第二句後播完第二句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "併入的句子播完時，影片必須停下",
+      "title": "合併第二句後播完第二句",
+      "hash": "3e30e52f7863fc0371783bc3f0433f17c3243d9d4a3531967782d10e1a2da1e4"
+    },
+    "frontend/合併下一句.feature::併入的句子播完時，影片必須停下::合併第二、三句後播完第三句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "併入的句子播完時，影片必須停下",
+      "title": "合併第二、三句後播完第三句",
+      "hash": "363fa6d44c58b4eca50bce9927152bc8f9a7cfbc340b5d8c8b219bdd6ad7a898"
+    },
+    "frontend/合併下一句.feature::合併到最後一句時，合併下一句與跳過這句必須不能按::合併第二、三句後播完第三句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併到最後一句時，合併下一句與跳過這句必須不能按",
+      "title": "合併第二、三句後播完第三句",
+      "hash": "de22cfee94d203bd08d48eb8d14a4282bf49c4f7e19c6e0b37edd74b68aad9ad"
+    },
+    "frontend/合併下一句.feature::合併後對答案必須依序顯示合併的每一句與它的翻譯::合併三句後把 ship 念成 sheep 並對答案": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後對答案必須依序顯示合併的每一句與它的翻譯",
+      "title": "合併三句後把 ship 念成 sheep 並對答案",
+      "hash": "cb2734d67deeb9b892ad9e32ed249ee446936d5eb05ae0918aa583de3e19b6cf"
+    },
+    "frontend/合併下一句.feature::合併後對答案必須依序顯示合併的每一句與它的翻譯::重播合併的兩句後對答案": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後對答案必須依序顯示合併的每一句與它的翻譯",
+      "title": "重播合併的兩句後對答案",
+      "hash": "336644230eaf2f0f1ccac5756ace48562b894e59cf38ab2eadde545c8d5fa8e3"
+    },
+    "frontend/合併下一句.feature::合併後必須以合併的全部句子比對念出的內容::合併三句後把 ship 念成 sheep 並對答案": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後必須以合併的全部句子比對念出的內容",
+      "title": "合併三句後把 ship 念成 sheep 並對答案",
+      "hash": "7bcdbb38c0633ced01c01237fdb49f262a563481ba1e44414190325ec056ebf0"
+    },
+    "frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::合併第一、二句後重播": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "title": "合併第一、二句後重播",
+      "hash": "28f06d7e488344484d7fae1612919779b1081981c404b6b27333e594ee3eb390"
+    },
+    "frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::重播合併的兩句並播完第一句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "title": "重播合併的兩句並播完第一句",
+      "hash": "5857829364ed938f550803aba937fee2d17cbe5ecf82bfce05673c84b3fa1627"
+    },
+    "frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::重播合併的兩句並播完第二句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "title": "重播合併的兩句並播完第二句",
+      "hash": "49b0875617a406c28667761bb42a9a60cc66b4958f31a1764d8c55f65c3f1d79"
+    },
+    "frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::對完合併的兩句的答案後重播": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "title": "對完合併的兩句的答案後重播",
+      "hash": "d0fdcb58f01f704a1a8fbaba62fb54e73adbf8233b7a13b883a3a616edf65b27"
+    },
+    "frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::對完答案後重播合併的兩句並播完第一句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "title": "對完答案後重播合併的兩句並播完第一句",
+      "hash": "d323b65b6e7f633a91bc5c6b0df0b96ee33b9ca48bb327cb4e5a1841578b7045"
+    },
+    "frontend/合併下一句.feature::合併後重播必須從第一句連續播到最後一句::對完答案後重播合併的兩句並播完第二句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後重播必須從第一句連續播到最後一句",
+      "title": "對完答案後重播合併的兩句並播完第二句",
+      "hash": "9dc8cfb8c45e246588cf0dec81d926c15bc9e11fafefc094bb86518496a3faf2"
+    },
+    "frontend/合併下一句.feature::跳過合併的句子時，必須接著播放合併範圍之後的句子::合併 Dog Park 第一、二句後跳過": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "跳過合併的句子時，必須接著播放合併範圍之後的句子",
+      "title": "合併 Dog Park 第一、二句後跳過",
+      "hash": "ec9e64614aeac9fdf0d59dd5d725b78f1946f354ec1309e0ebd0f1068fb9499c"
+    },
+    "frontend/合併下一句.feature::離開合併的句子後，必須恢復成一句一停::跳過合併的第一、二句後播完第三句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "離開合併的句子後，必須恢復成一句一停",
+      "title": "跳過合併的第一、二句後播完第三句",
+      "hash": "6a6e673ec28c0c2641d5986827c3fa475b4fd955ed992eb6a25d6e6ea68c69a4"
+    },
+    "frontend/合併下一句.feature::離開合併的句子後，必須恢復成一句一停::對完第三、四句的答案後播完第五句": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "離開合併的句子後，必須恢復成一句一停",
+      "title": "對完第三、四句的答案後播完第五句",
+      "hash": "d3af875bf6483b64fcf51382d2329ae2bafc300f656e400021b60b1e34066333"
+    },
+    "frontend/合併下一句.feature::離開合併的句子後，對答案不能包含之前合併的句子::跳過合併的第一、二句後，合併第三、四句並對答案": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "離開合併的句子後，對答案不能包含之前合併的句子",
+      "title": "跳過合併的第一、二句後，合併第三、四句並對答案",
+      "hash": "b40c73725ea629163df09cc153d4e02a1076e25e04878be6348aa8b5a3d0f4e9"
+    },
+    "frontend/合併下一句.feature::離開合併的句子後，對答案不能包含之前合併的句子::停在第五句時對答案": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "離開合併的句子後，對答案不能包含之前合併的句子",
+      "title": "停在第五句時對答案",
+      "hash": "f7b10341e244c1ecc8c44497d2f767c852bf64626c3d187f219663485a2366d5"
     },
     "frontend/學習時間.feature::符合計時條件的播放時間必須依字幕語言計入::英文原音的影片看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘、切換日文字幕看 5 分鐘，把當前學習語言切換為日文後看日文原音影片的日文字幕 5 分鐘": {
       "file": "frontend/學習時間.feature",
@@ -1465,11 +1669,11 @@
       "title": "從首頁的提示前往設定並選擇英文後回到首頁",
       "hash": "2b94ff7bae21c656c96c9cb223168722cfbd6d1b57a057d86840444435455ba2"
     },
-    "frontend/網站導覽.feature::首頁的學習時間必須顯示在計數器窗裡::當前學習語言是英文時打開網站": {
+    "frontend/網站導覽.feature::首頁的總學習時數與總跟讀句數必須顯示在計數器窗裡::當前學習語言是英文時打開網站": {
       "file": "frontend/網站導覽.feature",
-      "rule": "首頁的學習時間必須顯示在計數器窗裡",
+      "rule": "首頁的總學習時數與總跟讀句數必須顯示在計數器窗裡",
       "title": "當前學習語言是英文時打開網站",
-      "hash": "d25160860be7e4f81c078ffd69a8e4b34f6c5d8aa7f7018b218877b018f87e1e"
+      "hash": "a956fab7f0bfff634a02d65d4fc95edb2ddf8acba0e02857e96d248262384009"
     },
     "frontend/網站導覽.feature::首頁的卡片頂端必須有標籤條紋::當前學習語言是英文時打開網站": {
       "file": "frontend/網站導覽.feature",
@@ -1621,6 +1825,72 @@
       "title": "尚未設定母語時點選英文單字 apple",
       "hash": "a0e14ea43b7637958fc387959ac3896e53b90ff5acaff68cf0a622c6f169fb50"
     },
+    "frontend/設定.feature::學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子::在 Tokyo Walk 以日文跟讀並播完 はい。": {
+      "file": "frontend/設定.feature",
+      "rule": "學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子",
+      "title": "在 Tokyo Walk 以日文跟讀並播完 はい。",
+      "hash": "30583334b89067e16c1cb4411d22c9de0f43079d8635a3238eb2efe5106148c2"
+    },
+    "frontend/設定.feature::學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子::播過 はい。 後播完 映画を見に行きました。": {
+      "file": "frontend/設定.feature",
+      "rule": "學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子",
+      "title": "播過 はい。 後播完 映画を見に行きました。",
+      "hash": "006c40a5a1e04bf190e80a8fc7c8e9278b04e9b5297f6c340deb42550abe2c72"
+    },
+    "frontend/設定.feature::學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子::只念到 映画を 後對答案": {
+      "file": "frontend/設定.feature",
+      "rule": "學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子",
+      "title": "只念到 映画を 後對答案",
+      "hash": "8251bba059166ba774fde9c3edd62197a7e988a315e0b5a0bbee0e716d6571be"
+    },
+    "frontend/設定.feature::學習語言不以空格分隔單字時，對答案必須逐詞標出沒辨識到的內容::只念到 映画を 後對答案": {
+      "file": "frontend/設定.feature",
+      "rule": "學習語言不以空格分隔單字時，對答案必須逐詞標出沒辨識到的內容",
+      "title": "只念到 映画を 後對答案",
+      "hash": "b1d8ac907c880ce56a002d649cd560506d8d20e4f01add54f622d9b4255df352"
+    },
+    "frontend/設定.feature::音軌或字幕不是當前學習語言時，跟讀不能開啟::學習語言是英文時把音軌切換為日文": {
+      "file": "frontend/設定.feature",
+      "rule": "音軌或字幕不是當前學習語言時，跟讀不能開啟",
+      "title": "學習語言是英文時把音軌切換為日文",
+      "hash": "e86669999ab4ac03c10775fbe09af16b563b05348005fd96d020d83b4718f806"
+    },
+    "frontend/設定.feature::音軌或字幕不是當前學習語言時，跟讀不能開啟::學習語言是英文時開啟日文影片 Tokyo Walk": {
+      "file": "frontend/設定.feature",
+      "rule": "音軌或字幕不是當前學習語言時，跟讀不能開啟",
+      "title": "學習語言是英文時開啟日文影片 Tokyo Walk",
+      "hash": "3858458242bae64aab174dda529e3814037e4038ae35f1078144743d831ecbf3"
+    },
+    "frontend/設定.feature::音軌或字幕不是當前學習語言時，跟讀不能開啟::學習語言與音軌都是英文時把字幕切換為日文": {
+      "file": "frontend/設定.feature",
+      "rule": "音軌或字幕不是當前學習語言時，跟讀不能開啟",
+      "title": "學習語言與音軌都是英文時把字幕切換為日文",
+      "hash": "c391e6fedfb7997556625db1c2a799fc22d46a78b4812b8c818f6be7d5cb4708"
+    },
+    "frontend/設定.feature::跟讀不能使用時，必須說明不成立的條件::學習語言是英文時把音軌切換為日文": {
+      "file": "frontend/設定.feature",
+      "rule": "跟讀不能使用時，必須說明不成立的條件",
+      "title": "學習語言是英文時把音軌切換為日文",
+      "hash": "a936b41f507766c00348b207f2cac45970b9baa0c7f61d11d2066854d4b89a27"
+    },
+    "frontend/設定.feature::跟讀不能使用時，必須說明不成立的條件::學習語言是英文時開啟日文影片 Tokyo Walk": {
+      "file": "frontend/設定.feature",
+      "rule": "跟讀不能使用時，必須說明不成立的條件",
+      "title": "學習語言是英文時開啟日文影片 Tokyo Walk",
+      "hash": "9955a67c4fa2b99f1c6ad5f8c52446c560f4c42e92eaccaa937e69e1e67d30ad"
+    },
+    "frontend/設定.feature::音軌與字幕都是當前學習語言時，跟讀必須可以開啟::開啟 Tokyo Walk 後把當前學習語言換成日文並重新整理影片頁": {
+      "file": "frontend/設定.feature",
+      "rule": "音軌與字幕都是當前學習語言時，跟讀必須可以開啟",
+      "title": "開啟 Tokyo Walk 後把當前學習語言換成日文並重新整理影片頁",
+      "hash": "83ccd1b19e77f5e4d2fc5b2e6c71a919276678a347cf1146049555967d171a93"
+    },
+    "frontend/設定.feature::同時有好幾個條件不成立時，「跟讀」只能說明條件順序中最前面的一個::學習語言與音軌都是英文時把字幕切換為日文": {
+      "file": "frontend/設定.feature",
+      "rule": "同時有好幾個條件不成立時，「跟讀」只能說明條件順序中最前面的一個",
+      "title": "學習語言與音軌都是英文時把字幕切換為日文",
+      "hash": "99425ed7b7dfcde849264fcc39f0cf6fcb2edc1e29405c046c63ad94537ed4fd"
+    },
     "frontend/詞彙量.feature::詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數::查看英文的詞彙量": {
       "file": "frontend/詞彙量.feature",
       "rule": "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數",
@@ -1645,6 +1915,690 @@
       "title": "切換為法文並查看詞彙量後，把當前學習語言切換回英文再查看",
       "hash": "04d6883e552ccc95a62979d2fc6477e2730589f26ff3523b157f84a601ca3061"
     },
+    "frontend/跟讀.feature::打開跟讀時，影片必須從目前這一句的開頭播放::I ate an apple this morning. 播到一半時打開跟讀": {
+      "file": "frontend/跟讀.feature",
+      "rule": "打開跟讀時，影片必須從目前這一句的開頭播放",
+      "title": "I ate an apple this morning. 播到一半時打開跟讀",
+      "hash": "2fa4ac25994e45162a614937d0b765d22e7794822e7f993db3e96f5c2adf2cac"
+    },
+    "frontend/跟讀.feature::對答案之前不能顯示原文與翻譯::I ate an apple this morning. 播到一半時打開跟讀": {
+      "file": "frontend/跟讀.feature",
+      "rule": "對答案之前不能顯示原文與翻譯",
+      "title": "I ate an apple this morning. 播到一半時打開跟讀",
+      "hash": "9ba5134d775b03765e18db33a73e82b2c9e2f7bd62fb23eb1664f44d36ddeb1c"
+    },
+    "frontend/跟讀.feature::對答案之前不能顯示原文與翻譯::打開跟讀後播完 I ate an apple this morning.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "對答案之前不能顯示原文與翻譯",
+      "title": "打開跟讀後播完 I ate an apple this morning.",
+      "hash": "bd645a4f7494a2f65dc64d6e9f840a1494c72d4b5129b6f0627cbc502cc7a991"
+    },
+    "frontend/跟讀.feature::對答案之前不能顯示原文與翻譯::對完 I ate an apple this morning. 的答案後按 Space": {
+      "file": "frontend/跟讀.feature",
+      "rule": "對答案之前不能顯示原文與翻譯",
+      "title": "對完 I ate an apple this morning. 的答案後按 Space",
+      "hash": "6d0b0eb3dec79dd9b379989daec35970277875eafb8d93727658ac2a29fe69c6"
+    },
+    "frontend/跟讀.feature::對答案之前不能顯示原文與翻譯::把字幕切換為日文後再切換回英文": {
+      "file": "frontend/跟讀.feature",
+      "rule": "對答案之前不能顯示原文與翻譯",
+      "title": "把字幕切換為日文後再切換回英文",
+      "hash": "e9bd3af286f4adda83610ac36eca735395cf38796e0b26fc9c97dfe1742c60f7"
+    },
+    "frontend/跟讀.feature::每播完一句，影片必須停下::打開跟讀後播完 I ate an apple this morning.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "每播完一句，影片必須停下",
+      "title": "打開跟讀後播完 I ate an apple this morning.",
+      "hash": "299e3782c4a386ec5a289132201078f8e65b058567e4cdd4d82cabbac9d5e46d"
+    },
+    "frontend/跟讀.feature::每播完一句，影片必須停下::播過 [Music] 後播完最後一句 Thank you.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "每播完一句，影片必須停下",
+      "title": "播過 [Music] 後播完最後一句 Thank you.",
+      "hash": "669fa06cce64ddad88f631db44bdc235ca116c7d0e8856ff6706f0d2965da4f9"
+    },
+    "frontend/跟讀.feature::影片因跟讀停下時，必須在字幕的位置提示使用者憑記憶複誦::打開跟讀後播完 I ate an apple this morning.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "影片因跟讀停下時，必須在字幕的位置提示使用者憑記憶複誦",
+      "title": "打開跟讀後播完 I ate an apple this morning.",
+      "hash": "4ea312816fa42bf6278554496c92d47092fa51a46c1c1031b329a80b04953564"
+    },
+    "frontend/跟讀.feature::影片因跟讀停下時，必須由左到右列出跟讀的按鈕與對應的按鍵::打開跟讀後播完 I ate an apple this morning.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "影片因跟讀停下時，必須由左到右列出跟讀的按鈕與對應的按鍵",
+      "title": "打開跟讀後播完 I ate an apple this morning.",
+      "hash": "e884e8b6feb12480a879a96dad8882d8887106378fb51cf0f289bb96343baa04"
+    },
+    "frontend/跟讀.feature::對答案時必須顯示這一句的原文與翻譯::停在 I ate an apple this morning. 時按 R": {
+      "file": "frontend/跟讀.feature",
+      "rule": "對答案時必須顯示這一句的原文與翻譯",
+      "title": "停在 I ate an apple this morning. 時按 R",
+      "hash": "5d08e226e331d887ec23dda206f755905cc1dc2428002e86f5a704d10afa179a"
+    },
+    "frontend/跟讀.feature::對答案後，重播與下一句以外的跟讀按鈕必須不能按::停在 I ate an apple this morning. 時按 R": {
+      "file": "frontend/跟讀.feature",
+      "rule": "對答案後，重播與下一句以外的跟讀按鈕必須不能按",
+      "title": "停在 I ate an apple this morning. 時按 R",
+      "hash": "da6c3bc81a06b507f57522359de506a23d83fb738dbae0f8805de51baaa12012"
+    },
+    "frontend/跟讀.feature::重播時必須從這一句的開頭播放::對完 I ate an apple this morning. 的答案後按 Space": {
+      "file": "frontend/跟讀.feature",
+      "rule": "重播時必須從這一句的開頭播放",
+      "title": "對完 I ate an apple this morning. 的答案後按 Space",
+      "hash": "dd72af6e5514e1e8721c6c5186cffb41006603558a48eed32dc2fd125b380cda"
+    },
+    "frontend/跟讀.feature::重播時必須從這一句的開頭播放::對完 I ate an apple this morning. 的答案後重播": {
+      "file": "frontend/跟讀.feature",
+      "rule": "重播時必須從這一句的開頭播放",
+      "title": "對完 I ate an apple this morning. 的答案後重播",
+      "hash": "7537667d03bae78cab067d8e2273b25784e1f7b9a5055b201e04a1578126bb14"
+    },
+    "frontend/跟讀.feature::顯示結果後重播時，提示與按鈕必須等播完再次停下才出現::對完 I ate an apple this morning. 的答案後重播": {
+      "file": "frontend/跟讀.feature",
+      "rule": "顯示結果後重播時，提示與按鈕必須等播完再次停下才出現",
+      "title": "對完 I ate an apple this morning. 的答案後重播",
+      "hash": "e369b8385d0994e3f5228e8b97b99c84e6a4ef10dd77d53863d9e3ff8db06121"
+    },
+    "frontend/跟讀.feature::顯示結果後重播時，提示與按鈕必須等播完再次停下才出現::對完答案後重播並播完 I ate an apple this morning.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "顯示結果後重播時，提示與按鈕必須等播完再次停下才出現",
+      "title": "對完答案後重播並播完 I ate an apple this morning.",
+      "hash": "fc6bb16b1c88c27a9d6b9e0230c81c6166d6e4e70d452670d7ce52efdf5a8ccb"
+    },
+    "frontend/跟讀.feature::到下一句時，必須播完下一句才停下::重播 I ate an apple this morning. 後按 S，再播完 Apple pie is great.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "到下一句時，必須播完下一句才停下",
+      "title": "重播 I ate an apple this morning. 後按 S，再播完 Apple pie is great.",
+      "hash": "b5bddf756b6966392f629a3fb71048d9707adae254647776cd99ecfa035f9e7c"
+    },
+    "frontend/跟讀.feature::停下後直接播放影片時，必須接著播完下一句才停下::停在 I ate an apple this morning. 時使用者直接播放影片": {
+      "file": "frontend/跟讀.feature",
+      "rule": "停下後直接播放影片時，必須接著播完下一句才停下",
+      "title": "停在 I ate an apple this morning. 時使用者直接播放影片",
+      "hash": "6108123be342fbacd10c68d383800b9bede5a39dac458b80718ee9a697afb8c2"
+    },
+    "frontend/跟讀.feature::關閉跟讀時，影片必須停在原處::停在 Apple pie is great. 時關閉跟讀": {
+      "file": "frontend/跟讀.feature",
+      "rule": "關閉跟讀時，影片必須停在原處",
+      "title": "停在 Apple pie is great. 時關閉跟讀",
+      "hash": "e79f6e9bb061d749e977d49a1eff73c25c7487bfeb1003336ca00eb73d08fca0"
+    },
+    "frontend/跟讀.feature::關閉跟讀時，跟讀的提示、按鈕與結果必須立刻消失::停在 Apple pie is great. 時關閉跟讀": {
+      "file": "frontend/跟讀.feature",
+      "rule": "關閉跟讀時，跟讀的提示、按鈕與結果必須立刻消失",
+      "title": "停在 Apple pie is great. 時關閉跟讀",
+      "hash": "9df0bac9737557d26fdb2d503ca60b6ebc34daef9eff2927e064fa065c2147a7"
+    },
+    "frontend/跟讀.feature::關閉跟讀後，插件字幕必須恢復平常的顯示::停在 Apple pie is great. 時關閉跟讀": {
+      "file": "frontend/跟讀.feature",
+      "rule": "關閉跟讀後，插件字幕必須恢復平常的顯示",
+      "title": "停在 Apple pie is great. 時關閉跟讀",
+      "hash": "e4fb6b34ce843e90c6e9edd4871348a3f7bf8eeb16cc456178a90ee3e839e7e6"
+    },
+    "frontend/跟讀.feature::太短的句子必須和下一句一起播完才停下::在 Store Story 打開跟讀並播完 Okay.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "太短的句子必須和下一句一起播完才停下",
+      "title": "在 Store Story 打開跟讀並播完 Okay.",
+      "hash": "6447be839f277cbf5329d7f3f7095acb6251739742fd70309923e89342a85b6a"
+    },
+    "frontend/跟讀.feature::太短的句子必須和下一句一起播完才停下::播過 Okay. 後播完 So I went to the store, and I bought some apples.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "太短的句子必須和下一句一起播完才停下",
+      "title": "播過 Okay. 後播完 So I went to the store, and I bought some apples.",
+      "hash": "4bcd796c9e07a0039161415d9c385dc9e924b2c6752f99dc681d3d8c9e438285"
+    },
+    "frontend/跟讀.feature::太短的句子併入下一句後，對答案必須一起顯示併入的句子::停在 So I went to the store, and I bought some apples. 時對答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "太短的句子併入下一句後，對答案必須一起顯示併入的句子",
+      "title": "停在 So I went to the store, and I bought some apples. 時對答案",
+      "hash": "d019a89566c04201efdeb48c664102d2b9df454589f15e4e5503aaa6f846b0eb"
+    },
+    "frontend/跟讀.feature::太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子::在 Music Break 打開跟讀並播完 Okay.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子",
+      "title": "在 Music Break 打開跟讀並播完 Okay.",
+      "hash": "fb2b0407105816d4749c7c3fc11b8969ebfa9ab70f9c8f06fa74d870a4f6ae3c"
+    },
+    "frontend/跟讀.feature::太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子::播完 Okay. 後播完 [Music]": {
+      "file": "frontend/跟讀.feature",
+      "rule": "太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子",
+      "title": "播完 Okay. 後播完 [Music]",
+      "hash": "44121256a5bba3410fbd7087426daee2e05069992e300e67e8c52be7e392f570"
+    },
+    "frontend/跟讀.feature::太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子::播過 [Music] 後播完 Let's begin the lesson today.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子",
+      "title": "播過 [Music] 後播完 Let's begin the lesson today.",
+      "hash": "9b3e71a314a33adf9e545d4e3e1b36a7e020af3d96234a9fdc32669bae081120"
+    },
+    "frontend/跟讀.feature::太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子::停在 Let's begin the lesson today. 時對答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "太短的句子後面接著沒有對白的字幕時，必須跳過那條字幕，併入下一條有對白的句子",
+      "title": "停在 Let's begin the lesson today. 時對答案",
+      "hash": "c95ccfac538540dacbe22859b38930e15da0b654ed9d11a30a5dbc1fff57612c"
+    },
+    "frontend/跟讀.feature::太短的句子與下一句間隔過久時，必須在這一句結束時停下::在 Quiet Morning 播完只有兩個單字、過 4 秒才接下一句的 Good morning.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "太短的句子與下一句間隔過久時，必須在這一句結束時停下",
+      "title": "在 Quiet Morning 播完只有兩個單字、過 4 秒才接下一句的 Good morning.",
+      "hash": "faf948c000f280deecb067cf034308bc3e26c97e98ceb6883bca77fa21a91635"
+    },
+    "frontend/跟讀.feature::被切成多條的長句必須每條各停一次::跳過 They were cheap. 後播完長句的第一條": {
+      "file": "frontend/跟讀.feature",
+      "rule": "被切成多條的長句必須每條各停一次",
+      "title": "跳過 They were cheap. 後播完長句的第一條",
+      "hash": "3e99b59f4e3a612d934522e127ce9dfad6bc2a0a102997385bd29d26cfde6091"
+    },
+    "frontend/跟讀.feature::被切成多條的長句必須每條各停一次::跳過長句的第一條後播完第二條": {
+      "file": "frontend/跟讀.feature",
+      "rule": "被切成多條的長句必須每條各停一次",
+      "title": "跳過長句的第一條後播完第二條",
+      "hash": "e0dfec1bd8dbd8a8cd487a19a592b930f21f53d245df4432476626d170a441d2"
+    },
+    "frontend/跟讀.feature::停在被切開的長句時，對答案必須顯示停下的那一條與整句的翻譯::停在長句的第二條時對答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "停在被切開的長句時，對答案必須顯示停下的那一條與整句的翻譯",
+      "title": "停在長句的第二條時對答案",
+      "hash": "d3587f45b9422514fb807f69f099cd054abd86b4fad358a38d1c952adc8ab266"
+    },
+    "frontend/跟讀.feature::沒有對白的字幕必須直接播過去，不能停下::對完長句的答案後播完只有音樂說明的 [Music]": {
+      "file": "frontend/跟讀.feature",
+      "rule": "沒有對白的字幕必須直接播過去，不能停下",
+      "title": "對完長句的答案後播完只有音樂說明的 [Music]",
+      "hash": "c6c5e17b5cc643631f02f9cbdbbecc589d9a25b12fb85120545806ecdff5dd11"
+    },
+    "frontend/跟讀.feature::停在最後一句時，合併下一句與跳過這句必須不能按::播過 [Music] 後播完最後一句 Thank you.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "停在最後一句時，合併下一句與跳過這句必須不能按",
+      "title": "播過 [Music] 後播完最後一句 Thank you.",
+      "hash": "85f6bc144daf2d6800731ed5174522e0afb521b66de194306155f59cfb2666f9"
+    },
+    "frontend/跟讀.feature::顯示字幕翻譯關閉時，對答案只能顯示原文::關閉顯示字幕翻譯後對 I ate an apple this morning. 的答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "顯示字幕翻譯關閉時，對答案只能顯示原文",
+      "title": "關閉顯示字幕翻譯後對 I ate an apple this morning. 的答案",
+      "hash": "b0592b248fa9fd02e928c46c3e43d36a447d574f77ae78c1d3623a4cb10af6bf"
+    },
+    "frontend/跟讀.feature::對答案時翻譯失敗，結果必須和平常的字幕一樣顯示原文與翻譯失敗的提示::機器翻譯暫時無法使用時對 I ate an apple this morning. 的答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "對答案時翻譯失敗，結果必須和平常的字幕一樣顯示原文與翻譯失敗的提示",
+      "title": "機器翻譯暫時無法使用時對 I ate an apple this morning. 的答案",
+      "hash": "992322ae841624b785e8e49a7e3dda0ca8a0940cc6fd6352b55e536dda5c6b4d"
+    },
+    "frontend/跟讀.feature::跟讀停下時，滑鼠停在結果的單字上不能開啟解釋面板::對完答案後把滑鼠停在結果的 apple 上 0.3 秒": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀停下時，滑鼠停在結果的單字上不能開啟解釋面板",
+      "title": "對完答案後把滑鼠停在結果的 apple 上 0.3 秒",
+      "hash": "6812c487d92b96c8f2fe8736cde4d739b9a039029570fe9c1bbfe3316beb8da0"
+    },
+    "frontend/跟讀.feature::跟讀停下時，滑鼠移出結果不能讓影片繼續播放::滑鼠停在結果的 apple 上之後移開結果": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀停下時，滑鼠移出結果不能讓影片繼續播放",
+      "title": "滑鼠停在結果的 apple 上之後移開結果",
+      "hash": "baa5bf6c85af4eff991ff5b14894391977dbaaa8a18c303a75ca4a8fe6c7a3c0"
+    },
+    "frontend/跟讀.feature::打開跟讀時，已開啟的解釋面板必須關閉::點選 apple 開啟解釋面板後打開跟讀": {
+      "file": "frontend/跟讀.feature",
+      "rule": "打開跟讀時，已開啟的解釋面板必須關閉",
+      "title": "點選 apple 開啟解釋面板後打開跟讀",
+      "hash": "91b9becae5e3807f784fca490dee1aa1782d84583d2fcdb9c5cb5e1296befffc"
+    },
+    "frontend/跟讀.feature::關閉跟讀後，必須能照常查詢解釋::停在 I ate an apple this morning. 時關閉跟讀並點選 apple": {
+      "file": "frontend/跟讀.feature",
+      "rule": "關閉跟讀後，必須能照常查詢解釋",
+      "title": "停在 I ate an apple this morning. 時關閉跟讀並點選 apple",
+      "hash": "15f91bbce3ff3011b153c4ffc001203ed01c7c0e3cfc38936c43f9513027bc64"
+    },
+    "frontend/跟讀.feature::跟讀暫停作用時，提示、按鈕與結果必須消失::停在 I ate an apple this morning. 時把字幕切換為日文": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀暫停作用時，提示、按鈕與結果必須消失",
+      "title": "停在 I ate an apple this morning. 時把字幕切換為日文",
+      "hash": "331410c84824d83f670d3585d2b74d98093e59a8c58a5d73e8dd7c8c6741841c"
+    },
+    "frontend/跟讀.feature::跟讀暫停作用時，必須說明原因::停在 I ate an apple this morning. 時把字幕切換為日文": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀暫停作用時，必須說明原因",
+      "title": "停在 I ate an apple this morning. 時把字幕切換為日文",
+      "hash": "df6b7dea01679466b9ecbf1a1aa13e5323666f07dfe50d42318a12ed532a3078"
+    },
+    "frontend/跟讀.feature::影片因跟讀停下時跟讀暫停作用，影片必須停在原處::停在 I ate an apple this morning. 時把字幕切換為日文": {
+      "file": "frontend/跟讀.feature",
+      "rule": "影片因跟讀停下時跟讀暫停作用，影片必須停在原處",
+      "title": "停在 I ate an apple this morning. 時把字幕切換為日文",
+      "hash": "071db2bef0c31ac9decdbc4bb9c4f39badba25e8cc50d81fcd3b2dc19baf9fcd"
+    },
+    "frontend/跟讀.feature::跟讀暫停作用時，跟讀必須維持開啟且可以關閉::停在 I ate an apple this morning. 時把字幕切換為日文": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀暫停作用時，跟讀必須維持開啟且可以關閉",
+      "title": "停在 I ate an apple this morning. 時把字幕切換為日文",
+      "hash": "5a90c80a395b12c949fbf8d5bf7305f14b2a80213ba7d6e0c5401581e87d2973"
+    },
+    "frontend/跟讀.feature::跟讀的條件恢復後，必須從停下的那一句的開頭重播::把字幕切換為日文後再切換回英文": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀的條件恢復後，必須從停下的那一句的開頭重播",
+      "title": "把字幕切換為日文後再切換回英文",
+      "hash": "374cb8ba4194349bdcd50bc37cfc70880cd9845f9451dea982c9198a82f47c4b"
+    },
+    "frontend/跟讀.feature::跟讀的條件恢復後重播完這一句時，必須回到剛停下時的樣子::字幕切換回英文後播完 I ate an apple this morning.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀的條件恢復後重播完這一句時，必須回到剛停下時的樣子",
+      "title": "字幕切換回英文後播完 I ate an apple this morning.",
+      "hash": "eb18ddc91ace9e7899e0ac4fb58a2a812064b40b3a9c00f75113d6867d112741"
+    },
+    "frontend/跟讀.feature::播放廣告時，跟讀不能停下廣告::I ate an apple this morning. 播到一半時播放廣告 4 秒": {
+      "file": "frontend/跟讀.feature",
+      "rule": "播放廣告時，跟讀不能停下廣告",
+      "title": "I ate an apple this morning. 播到一半時播放廣告 4 秒",
+      "hash": "ba0f5bd3cb98549796d7847e04a716a738416b2d5d27ce15c5d8015100694830"
+    },
+    "frontend/跟讀.feature::播放廣告時，不能顯示跟讀的提示、按鈕與結果::I ate an apple this morning. 播到一半時播放廣告 4 秒": {
+      "file": "frontend/跟讀.feature",
+      "rule": "播放廣告時，不能顯示跟讀的提示、按鈕與結果",
+      "title": "I ate an apple this morning. 播到一半時播放廣告 4 秒",
+      "hash": "a2374f52569ba2991615ecefa383ecfda5a55533c7b83f7c440c48025ff58480"
+    },
+    "frontend/跟讀.feature::廣告結束後，跟讀必須接著進行::廣告播放 4 秒後結束，再播完 I ate an apple this morning.": {
+      "file": "frontend/跟讀.feature",
+      "rule": "廣告結束後，跟讀必須接著進行",
+      "title": "廣告播放 4 秒後結束，再播完 I ate an apple this morning.",
+      "hash": "e505b0f2177a929df135258b1adfb5b58a2aa22db7461a58d339075aae5f9ede"
+    },
+    "frontend/跟讀.feature::跟讀停下時，按 A 或 D 不能有任何作用::停在 Apple pie is great. 時按 <按鍵>": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀停下時，按 A 或 D 不能有任何作用",
+      "title": "停在 Apple pie is great. 時按 <按鍵>",
+      "hash": "87acf84509bdab1e16e6ee715ccfdd0cb1615efb2f31385d5f81dc15391af400"
+    },
+    "frontend/跟讀.feature::正在輸入文字時，跟讀的按鍵不能有作用::停在 I ate an apple this morning. 時在搜尋框輸入含有每個跟讀按鍵的文字": {
+      "file": "frontend/跟讀.feature",
+      "rule": "正在輸入文字時，跟讀的按鍵不能有作用",
+      "title": "停在 I ate an apple this morning. 時在搜尋框輸入含有每個跟讀按鍵的文字",
+      "hash": "513d9cb34b6873add8cec2b9b8f5ed6d1d4e7bd2eed2050ed1ab2fee48e458d2"
+    },
+    "frontend/跟讀.feature::跟讀播放中按 Space 必須照 YouTube 原本的功能暫停，不能出現跟讀的提示與按鈕::I ate an apple this morning. 播放中以滑鼠打開跟讀後接著按 Space": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀播放中按 Space 必須照 YouTube 原本的功能暫停，不能出現跟讀的提示與按鈕",
+      "title": "I ate an apple this morning. 播放中以滑鼠打開跟讀後接著按 Space",
+      "hash": "d3120ab2196f20c2e6632fc69bd3677dd8a86ada7f15ba5f100032652cb93aa0"
+    },
+    "frontend/跟讀.feature::跟讀播放中按 Space 必須照 YouTube 原本的功能暫停，不能出現跟讀的提示與按鈕::停在 I ate an apple this morning. 時以滑鼠重播後接著按 Space": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀播放中按 Space 必須照 YouTube 原本的功能暫停，不能出現跟讀的提示與按鈕",
+      "title": "停在 I ate an apple this morning. 時以滑鼠重播後接著按 Space",
+      "hash": "87f0c4d31133aa7663e30640492f8dc0cbd62f8860d399eaa6ba7e302f30d079"
+    },
+    "frontend/跟讀.feature::換影片時，跟讀必須維持原本的狀態::在 Morning Talk 打開跟讀後開啟影片 Harbor Walk": {
+      "file": "frontend/跟讀.feature",
+      "rule": "換影片時，跟讀必須維持原本的狀態",
+      "title": "在 Morning Talk 打開跟讀後開啟影片 Harbor Walk",
+      "hash": "a29fbc2ae78736992c1708978a103db1aa4c930ccaa9972639d04a2387c967fd"
+    },
+    "frontend/跟讀.feature::關閉插件開關時，跟讀必須一併關閉::停在 I ate an apple this morning. 時關閉再打開插件開關": {
+      "file": "frontend/跟讀.feature",
+      "rule": "關閉插件開關時，跟讀必須一併關閉",
+      "title": "停在 I ate an apple this morning. 時關閉再打開插件開關",
+      "hash": "f650d6be1e0e7b9019322312541fdc796bf34814e9096bec318aa82388b51315"
+    },
+    "frontend/跟讀.feature::跟讀的按鈕必須有含功能名稱與按鍵的文字標示::停在 I ate an apple this morning. 時查看跟讀的按鈕": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀的按鈕必須有含功能名稱與按鍵的文字標示",
+      "title": "停在 I ate an apple this morning. 時查看跟讀的按鈕",
+      "hash": "b2afaa4bfff5f6ab6417cb9c73637af7594fe2c00840656e9984179d70ec5eb2"
+    },
+    "frontend/跟讀.feature::跟讀的按鈕必須能只用鍵盤操作::I ate an apple this morning. 播放中只用鍵盤按控制列的跟讀": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀的按鈕必須能只用鍵盤操作",
+      "title": "I ate an apple this morning. 播放中只用鍵盤按控制列的跟讀",
+      "hash": "015148a0231d59548cec01da74ec78978b16fad262da49c9923b83c3dde35263"
+    },
+    "frontend/跟讀.feature::跟讀的按鈕必須能只用鍵盤操作::停在 I ate an apple this morning. 時只用鍵盤按<按鈕>": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀的按鈕必須能只用鍵盤操作",
+      "title": "停在 I ate an apple this morning. 時只用鍵盤按<按鈕>",
+      "hash": "3e426a5a42a8e94548018a868bd7f7af19ca4733dcfd1b19b2bb95706068e8df"
+    },
+    "frontend/跟讀.feature::跟讀的按鈕必須能只用鍵盤操作::停在 I ate an apple this morning. 時只用鍵盤按對答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀的按鈕必須能只用鍵盤操作",
+      "title": "停在 I ate an apple this morning. 時只用鍵盤按對答案",
+      "hash": "6362292374359bce76bb10a23ce7cb08ae7388bd197691acc38cbd2e17a46dc4"
+    },
+    "frontend/跟讀.feature::跟讀的按鈕必須能只用鍵盤操作::停在 I ate an apple this morning. 時只用鍵盤按開始錄音": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀的按鈕必須能只用鍵盤操作",
+      "title": "停在 I ate an apple this morning. 時只用鍵盤按開始錄音",
+      "hash": "0539074a2a2b6e0a1cd7b42c212f25934122c8d21909d2244d876c44a0ac9a27"
+    },
+    "frontend/跟讀.feature::不能按的跟讀按鈕必須以顏色以外的方式也看得出來::對完 I ate an apple this morning. 的答案後查看不能按的按鈕": {
+      "file": "frontend/跟讀.feature",
+      "rule": "不能按的跟讀按鈕必須以顏色以外的方式也看得出來",
+      "title": "對完 I ate an apple this morning. 的答案後查看不能按的按鈕",
+      "hash": "efa5dea0a4a49c1f2466596133776d339c806e9b7197fa4a49caea10ec98a2e1"
+    },
+    "frontend/跟讀句數.feature::跟讀句數必須只計入念出聲並對過答案的句子::看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "跟讀句數必須只計入念出聲並對過答案的句子",
+      "title": "看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
+      "hash": "02f9c36f275397de8abe8db6c68f7c28737622d529c19148a4944715a06990b5"
+    },
+    "frontend/跟讀句數.feature::總跟讀句數必須加總當前學習語言的所有跟讀紀錄::看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "總跟讀句數必須加總當前學習語言的所有跟讀紀錄",
+      "title": "看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
+      "hash": "627cabc2f3689a5900054e9117788a1192995450aa216cc8037b2152553ac3fb"
+    },
+    "frontend/跟讀句數.feature::跟讀停下的時間不能計入學習時間::看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "跟讀停下的時間不能計入學習時間",
+      "title": "看影片 10 分鐘後跟讀三句，前兩句念出聲、第三句沒有出聲，都對過答案，中間停下 5 分鐘",
+      "hash": "dacaa6ce9edb7342f3c530544c1935ac3dc991a373e34478cfcd52f3fccdab4f"
+    },
+    "frontend/跟讀句數.feature::跟讀句數必須是查看的期間內的總和::今天跟讀三句並計入兩句後，把統計期間切換為每週": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "跟讀句數必須是查看的期間內的總和",
+      "title": "今天跟讀三句並計入兩句後，把統計期間切換為每週",
+      "hash": "fba22967afa434912334345d7f960aa18ea24baf2775893d53398d49e4110f3b"
+    },
+    "frontend/跟讀句數.feature::跟讀句數必須是查看的期間內的總和::在每週查看前一週": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "跟讀句數必須是查看的期間內的總和",
+      "title": "在每週查看前一週",
+      "hash": "11f8e9c16034daa5774ed8e412c9c13400fa72ff95bcf2682102b70440b00496"
+    },
+    "frontend/跟讀句數.feature::總跟讀句數不能隨查看的期間改變::在每週查看前一週": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "總跟讀句數不能隨查看的期間改變",
+      "title": "在每週查看前一週",
+      "hash": "691232d41d6f3b41d5540ecee65207fa8d6d58e817cea82749b650e5fca94d75"
+    },
+    "frontend/跟讀句數.feature::跟讀句數與總跟讀句數必須只計入當前學習語言::今天跟讀英文後把當前學習語言切換為日文": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "跟讀句數與總跟讀句數必須只計入當前學習語言",
+      "title": "今天跟讀英文後把當前學習語言切換為日文",
+      "hash": "9b671a4c32afcc17d8c3c8931591adf321e5b25eef09e8f1df52e03dde37aff5"
+    },
+    "frontend/跟讀句數.feature::離開之前的同一句，包括合併的句子，只能計入一次跟讀句數::第一句練習兩次並都對答案，第二、三句合併後一起對答案": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "離開之前的同一句，包括合併的句子，只能計入一次跟讀句數",
+      "title": "第一句練習兩次並都對答案，第二、三句合併後一起對答案",
+      "hash": "caf9c08d9f0b3c7e4ced3ad99e3f03ac5ce383c3c0c5752698c80e668b013a3f"
+    },
+    "frontend/跟讀句數.feature::合併的句子計入後，拖到合併範圍內的另一句不算離開，再對答案也不能重複計入::合併第一、二句念出聲並對答案後，拖到第二句再念一次並對答案": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "合併的句子計入後，拖到合併範圍內的另一句不算離開，再對答案也不能重複計入",
+      "title": "合併第一、二句念出聲並對答案後，拖到第二句再念一次並對答案",
+      "hash": "cb81ae0774e109a27680d84df56f13abf8cff18a11dd47d25b9203247204c55e"
+    },
+    "frontend/跟讀句數.feature::LinguaFlow 服務無法連線時的跟讀句數，必須在恢復後補記::LinguaFlow 服務無法連線時跟讀兩句，恢復連線後打開網站": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "LinguaFlow 服務無法連線時的跟讀句數，必須在恢復後補記",
+      "title": "LinguaFlow 服務無法連線時跟讀兩句，恢復連線後打開網站",
+      "hash": "18d5e6a278c705d85d3ec767aa472026504f6f0579e6bf91f1f25a076ce227b8"
+    },
+    "frontend/跟讀句數.feature::補記過的跟讀句數不能重複計入::跟讀句數補記後重新開啟瀏覽器再打開網站": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "補記過的跟讀句數不能重複計入",
+      "title": "跟讀句數補記後重新開啟瀏覽器再打開網站",
+      "hash": "699ccc66ad0f96643ae23af23de92afcf93dfa35085cb05fcd3158814b1f1290"
+    },
+    "frontend/跟讀句數.feature::辨識服務中斷前已聽到聲音的句子，對答案後仍必須計入跟讀句數::念到 I ate an apple 時語音辨識服務連線中斷，再對答案": {
+      "file": "frontend/跟讀句數.feature",
+      "rule": "辨識服務中斷前已聽到聲音的句子，對答案後仍必須計入跟讀句數",
+      "title": "念到 I ate an apple 時語音辨識服務連線中斷，再對答案",
+      "hash": "616c2c0dd20afc1eae5bb5f2cd34781cdd1f8c6f29c461f529830093bbaf9f69"
+    },
+    "frontend/跟讀錄音.feature::使用者按下錄音按鈕之前不能錄音::在 Harbor Walk 播完 I saw a ship near the beach.": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "使用者按下錄音按鈕之前不能錄音",
+      "title": "在 Harbor Walk 播完 I saw a ship near the beach.",
+      "hash": "97c0256935330a820efea3ee7a44caba495061637392a00d49a041551eb74d42"
+    },
+    "frontend/跟讀錄音.feature::使用者按下錄音按鈕之前不能錄音::對完錄音的答案後重播並播完同一句": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "使用者按下錄音按鈕之前不能錄音",
+      "title": "對完錄音的答案後重播並播完同一句",
+      "hash": "067b56dc5e990188eb09be36ddadb86bb6c597841443541fd2f339ae8c3a3abb"
+    },
+    "frontend/跟讀錄音.feature::還沒有麥克風權限時，開始錄音必須由瀏覽器要求麥克風權限::還沒有回答過權限要求時按 Q": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "還沒有麥克風權限時，開始錄音必須由瀏覽器要求麥克風權限",
+      "title": "還沒有回答過權限要求時按 Q",
+      "hash": "2649abde399a476e0def1cad49cdff0c1626412ad1f6def05451a020e14a7fa7"
+    },
+    "frontend/跟讀錄音.feature::使用者允許麥克風後，必須直接開始錄音::按 Q 後在瀏覽器允許使用麥克風": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "使用者允許麥克風後，必須直接開始錄音",
+      "title": "按 Q 後在瀏覽器允許使用麥克風",
+      "hash": "c62999cef67cd8cec5815bf8be0db116245a0eb3af2425eefedd3e2b732040e2"
+    },
+    "frontend/跟讀錄音.feature::錄音中，除了停止錄音以外的跟讀按鈕都不能按::按 Q 後在瀏覽器允許使用麥克風": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音中，除了停止錄音以外的跟讀按鈕都不能按",
+      "title": "按 Q 後在瀏覽器允許使用麥克風",
+      "hash": "87075ec6e8aa8ad884fc132cb039ddf0edaeda02478d7fe7a3e03109ef08bcba"
+    },
+    "frontend/跟讀錄音.feature::錄音中必須顯示已錄音的時間::開始錄音後過 2 秒": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音中必須顯示已錄音的時間",
+      "title": "開始錄音後過 2 秒",
+      "hash": "3330a9cbb7665b4d0b3d18fbaf1ec2fcb3eed8f815dc5588ff8abb8bcf7100a5"
+    },
+    "frontend/跟讀錄音.feature::停止錄音後，紅點與錄音時間必須消失::念出 I saw a sheep near the beach 後停止錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "停止錄音後，紅點與錄音時間必須消失",
+      "title": "念出 I saw a sheep near the beach 後停止錄音",
+      "hash": "4a60d452ac5573e0c8316457a4bf24e272cbd1a714f297679a4130776c84a9d4"
+    },
+    "frontend/跟讀錄音.feature::停止錄音後，紅點與錄音時間必須消失::過 20 秒才念出 I saw a ship 後停止錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "停止錄音後，紅點與錄音時間必須消失",
+      "title": "過 20 秒才念出 I saw a ship 後停止錄音",
+      "hash": "ba71a49247abf6e31c3a346e78b8c69d9775e39177a0818b4109c66ee87bd639"
+    },
+    "frontend/跟讀錄音.feature::停止錄音後，對答案之前不能顯示原文與翻譯::念出 I saw a sheep near the beach 後停止錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "停止錄音後，對答案之前不能顯示原文與翻譯",
+      "title": "念出 I saw a sheep near the beach 後停止錄音",
+      "hash": "7db34e707e9bd2e5b16e1e73d6a320ac581ead125cace50a925a9f0a33e4e887"
+    },
+    "frontend/跟讀錄音.feature::錄音後對答案，必須照樣顯示原文與翻譯::把 ship 念成 sheep 後對答案": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音後對答案，必須照樣顯示原文與翻譯",
+      "title": "把 ship 念成 sheep 後對答案",
+      "hash": "c0e5f470c08bc49e25809fcb78387949adae783c13ee0c6353e17223f9ebfa40"
+    },
+    "frontend/跟讀錄音.feature::對答案時必須只標出沒辨識到的字::把 ship 念成 sheep 後對答案": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "對答案時必須只標出沒辨識到的字",
+      "title": "把 ship 念成 sheep 後對答案",
+      "hash": "fa3ce81877acb6ea90c365ddd94b42521cdc9180802e3f03e7d6fa85be3d6e30"
+    },
+    "frontend/跟讀錄音.feature::錄音後對答案，必須顯示聽到的內容::把 ship 念成 sheep 後對答案": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音後對答案，必須顯示聽到的內容",
+      "title": "把 ship 念成 sheep 後對答案",
+      "hash": "a8406ef1e8b509155c45e0360707eaaf4765c292e4c5d550a27ad1432ace1bbb"
+    },
+    "frontend/跟讀錄音.feature::寫法不同但意思相同的字不能標為沒辨識到::照著念 twenty-five dollars，辨識為 $25": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "寫法不同但意思相同的字不能標為沒辨識到",
+      "title": "照著念 twenty-five dollars，辨識為 $25",
+      "hash": "04003cc51c305e5d4d281cb6df14af7c0b1e9eb2cb663a8eaf9b5ea827e817a6"
+    },
+    "frontend/跟讀錄音.feature::寫法不同但意思相同的字不能標為沒辨識到::照著念 I'm gonna go there every day at seven thirty.，辨識為完整寫法、合寫與數字的時間": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "寫法不同但意思相同的字不能標為沒辨識到",
+      "title": "照著念 I'm gonna go there every day at seven thirty.，辨識為完整寫法、合寫與數字的時間",
+      "hash": "61d9a48b39e60603d4de9defbab4d594b2f025e0a59875504077c23b5dca7fbb"
+    },
+    "frontend/跟讀錄音.feature::寫法不同但意思相同的字不能標為沒辨識到::照著念 私にも出来る。，辨識為 私にもできる": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "寫法不同但意思相同的字不能標為沒辨識到",
+      "title": "照著念 私にも出来る。，辨識為 私にもできる",
+      "hash": "541d4f48eceed03190c34ab97202cd5723ac6f1c37452614450b16580b85bec9"
+    },
+    "frontend/跟讀錄音.feature::日文讀音相同的字不能標為沒辨識到::照著念 橋の前で待っています。，橋辨識為同音的箸": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "日文讀音相同的字不能標為沒辨識到",
+      "title": "照著念 橋の前で待っています。，橋辨識為同音的箸",
+      "hash": "4eb5c34019e6a8f066612ecd8433a3d399c0364a49aa42a440db7af513da6053"
+    },
+    "frontend/跟讀錄音.feature::原文中同一個字出現兩次而只辨識到一次時，只能有一個標為沒辨識到::原文 She learns day by day. 有兩個 day，只念出一個": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "原文中同一個字出現兩次而只辨識到一次時，只能有一個標為沒辨識到",
+      "title": "原文 She learns day by day. 有兩個 day，只念出一個",
+      "hash": "47e5fda5c0c86d7d537c0712b7abac08a416096ba8ae3143fd28570806ee0c57"
+    },
+    "frontend/跟讀錄音.feature::原文中的音效說明不能列入比對::原文 [laughs] I love this old song. 只念出說話的部分": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "原文中的音效說明不能列入比對",
+      "title": "原文 [laughs] I love this old song. 只念出說話的部分",
+      "hash": "2ad11477d2cdfc19292b7aa42e34fe9972a7a2f01fdea482388cd62a2f338126"
+    },
+    "frontend/跟讀錄音.feature::錄音中沒有出聲時，不能自動停止錄音::開始錄音後 20 秒都沒有出聲": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音中沒有出聲時，不能自動停止錄音",
+      "title": "開始錄音後 20 秒都沒有出聲",
+      "hash": "96a912891616ab0e2a87ef0c93fdbbdcf81f6337bdf939bc997428ad67d52017"
+    },
+    "frontend/跟讀錄音.feature::停止錄音後，跟讀的按鈕必須恢復可以按::過 20 秒才念出 I saw a ship 後停止錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "停止錄音後，跟讀的按鈕必須恢復可以按",
+      "title": "過 20 秒才念出 I saw a ship 後停止錄音",
+      "hash": "82e853c3b017a27bad7163251bc289977c4960752cdc0112daaad0461b38d7ac"
+    },
+    "frontend/跟讀錄音.feature::重新錄音時不能重播影片::錄完 I saw a ship 後重新錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "重新錄音時不能重播影片",
+      "title": "錄完 I saw a ship 後重新錄音",
+      "hash": "b16972e20a6725930998d8aa8f180824965c59504cf32254fd4e0eb53eb9ab0c"
+    },
+    "frontend/跟讀錄音.feature::重新錄音時，錄音時間必須從頭計算::錄完 I saw a ship 後重新錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "重新錄音時，錄音時間必須從頭計算",
+      "title": "錄完 I saw a ship 後重新錄音",
+      "hash": "82c32943354e6d4af56717ab8f61adce345a00b4ade13ad16f9c2a5c3579e8d6"
+    },
+    "frontend/跟讀錄音.feature::重新錄音後，必須只比對最後一次錄的內容::先念 I saw a ship，重新錄音念出 I saw a sheep near the beach 後對答案": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "重新錄音後，必須只比對最後一次錄的內容",
+      "title": "先念 I saw a ship，重新錄音念出 I saw a sheep near the beach 後對答案",
+      "hash": "758bb92ff5c9235cd970717133bfe0e85ebac8b0c9c9c4b9c55972cce9db9a18"
+    },
+    "frontend/跟讀錄音.feature::錄音達到時間上限時必須自動停止::重播後開始錄音，60 秒都沒有出聲": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音達到時間上限時必須自動停止",
+      "title": "重播後開始錄音，60 秒都沒有出聲",
+      "hash": "11df870ac8626f634233964fc8eefea2fa9b7781a04d9dcb3c1682da22fba7b5"
+    },
+    "frontend/跟讀錄音.feature::錄音停止時完全沒有聽到內容，必須提示沒有聽到聲音::重播後開始錄音，60 秒都沒有出聲": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音停止時完全沒有聽到內容，必須提示沒有聽到聲音",
+      "title": "重播後開始錄音，60 秒都沒有出聲",
+      "hash": "00522db54bdfe794ea7c45b50665062866d3691160dc131efd80e1386c95fdb7"
+    },
+    "frontend/跟讀錄音.feature::錄音中關閉跟讀時，必須立刻停止錄音::正在錄 I ate an apple this morning. 時關閉跟讀": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音中關閉跟讀時，必須立刻停止錄音",
+      "title": "正在錄 I ate an apple this morning. 時關閉跟讀",
+      "hash": "5bf9197915733636b7a2f4067224c7e6fb126994d928672ef846423af1a85463"
+    },
+    "frontend/跟讀錄音.feature::使用者拒絕麥克風時不能錄音::第一次錄音時在瀏覽器拒絕使用麥克風": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "使用者拒絕麥克風時不能錄音",
+      "title": "第一次錄音時在瀏覽器拒絕使用麥克風",
+      "hash": "e628a6dc0921e7f2c38da190c281d5a72cfca5f1d77ed351c422367b09cecc96"
+    },
+    "frontend/跟讀錄音.feature::錄音中麥克風或語音辨識服務中斷時，必須立刻停止錄音::到下一句改為允許麥克風，念出 She bought three books 時語音辨識服務連線中斷": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音中麥克風或語音辨識服務中斷時，必須立刻停止錄音",
+      "title": "到下一句改為允許麥克風，念出 She bought three books 時語音辨識服務連線中斷",
+      "hash": "683dec2a0e555ee0f1ac0d5ea0d973751695e599e8f2eaa9b8e777f4836f82a6"
+    },
+    "frontend/跟讀錄音.feature::錄音中麥克風或語音辨識服務中斷時，必須立刻停止錄音::念到 I saw a ship 時拔掉麥克風": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音中麥克風或語音辨識服務中斷時，必須立刻停止錄音",
+      "title": "念到 I saw a ship 時拔掉麥克風",
+      "hash": "909c484c45b894133ecedf4133e64b86d77141f8051eb2b113e7e589a5c7b15c"
+    },
+    "frontend/跟讀錄音.feature::不能錄音或辨識時，必須說明改成自己核對的原因::第一次錄音時在瀏覽器拒絕使用麥克風": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "不能錄音或辨識時，必須說明改成自己核對的原因",
+      "title": "第一次錄音時在瀏覽器拒絕使用麥克風",
+      "hash": "8236bd0995e5b482b31a669ac5763a3d6572002d28bcc24ed51fbe97f8489d70"
+    },
+    "frontend/跟讀錄音.feature::不能錄音或辨識時，必須說明改成自己核對的原因::到下一句改為允許麥克風，念出 She bought three books 時語音辨識服務連線中斷": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "不能錄音或辨識時，必須說明改成自己核對的原因",
+      "title": "到下一句改為允許麥克風，念出 She bought three books 時語音辨識服務連線中斷",
+      "hash": "c842f2f939a575f3436bb4ce5d25d62da0db4b48933e3dffaf8b372bc7fc0308"
+    },
+    "frontend/跟讀錄音.feature::改成自己核對時，對答案必須只顯示原文與翻譯::拒絕使用麥克風後對答案": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "改成自己核對時，對答案必須只顯示原文與翻譯",
+      "title": "拒絕使用麥克風後對答案",
+      "hash": "2cb3fd14b0c9586bb2c5c0ab06c680c97eb5a82aa20a939d6426f1663bd817a3"
+    },
+    "frontend/跟讀錄音.feature::改成自己核對時，對答案必須只顯示原文與翻譯::學習語言是阿拉伯文時對 Cairo Morning 第一句的答案": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "改成自己核對時，對答案必須只顯示原文與翻譯",
+      "title": "學習語言是阿拉伯文時對 Cairo Morning 第一句的答案",
+      "hash": "5f39844eec869fbf48a4bd97ed90e37812a24696a92181bcc1b0d0c6d8e15987"
+    },
+    "frontend/跟讀錄音.feature::念到一半麥克風中斷時，必須改成自己核對，不比對已聽到的內容::念到 I saw a ship 時拔掉麥克風": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "念到一半麥克風中斷時，必須改成自己核對，不比對已聽到的內容",
+      "title": "念到 I saw a ship 時拔掉麥克風",
+      "hash": "ac2079db842b09ea8545a855206ba25eb13474c1de3cb24f0192eaa83dfd1078"
+    },
+    "frontend/跟讀錄音.feature::念到一半麥克風中斷時，必須改成自己核對，不比對已聽到的內容::念到 I saw a ship 時拔掉麥克風後對答案": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "念到一半麥克風中斷時，必須改成自己核對，不比對已聽到的內容",
+      "title": "念到 I saw a ship 時拔掉麥克風後對答案",
+      "hash": "93452ef99ba9cf5e83af11f65f529ec8034c84ee7ac834c6eb6272d0c26d0569"
+    },
+    "frontend/跟讀錄音.feature::語音辨識服務恢復後，必須能重新錄音::語音辨識服務恢復連線後重新錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "語音辨識服務恢復後，必須能重新錄音",
+      "title": "語音辨識服務恢復連線後重新錄音",
+      "hash": "96eb5400ee55506b78d81cb1f793534a99086963c4924285a1e8cd7deb2092e1"
+    },
+    "frontend/跟讀錄音.feature::語音辨識服務恢復後重新錄音，必須恢復比對念出的內容::語音辨識服務恢復連線後重新錄音念完整句並對答案": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "語音辨識服務恢復後重新錄音，必須恢復比對念出的內容",
+      "title": "語音辨識服務恢復連線後重新錄音念完整句並對答案",
+      "hash": "33cfc1652c3af823bcbcc58b6897105185bb5676461d82cd937aaec83fdff70d"
+    },
+    "frontend/跟讀錄音.feature::辨識服務不支援當前學習語言時，錄音按鈕必須留在原位但不能按::學習語言是阿拉伯文時在 Cairo Morning 播完第一句": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "辨識服務不支援當前學習語言時，錄音按鈕必須留在原位但不能按",
+      "title": "學習語言是阿拉伯文時在 Cairo Morning 播完第一句",
+      "hash": "7cbbcdd314815c371d7288c1cb1e6c6cfcaf1bca5765f97a0ba45450e15abd70"
+    },
+    "frontend/跟讀錄音.feature::辨識服務不支援當前學習語言時，必須說明只能自己核對::學習語言是阿拉伯文時在 Cairo Morning 播完第一句": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "辨識服務不支援當前學習語言時，必須說明只能自己核對",
+      "title": "學習語言是阿拉伯文時在 Cairo Morning 播完第一句",
+      "hash": "b7d5c4725639069297719d511bb1fc0aee6857ed6ca5193e6e6d13c6b9b1d9de"
+    },
+    "frontend/跟讀錄音.feature::錄音與辨識到的文字不能傳送給 LinguaFlow 服務::把 ship 念成 sheep，停止錄音並對答案後送出跟讀紀錄": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音與辨識到的文字不能傳送給 LinguaFlow 服務",
+      "title": "把 ship 念成 sheep，停止錄音並對答案後送出跟讀紀錄",
+      "hash": "583f916070751c15db75b87e9ff7f1826cd3dca261861da1228e9354c8720336"
+    },
+    "frontend/跟讀錄音.feature::錄音的開始與停止必須能由螢幕閱讀器得知::停在 I ate an apple this morning. 時開始錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音的開始與停止必須能由螢幕閱讀器得知",
+      "title": "停在 I ate an apple this morning. 時開始錄音",
+      "hash": "d858f0749987ced5c4cba39ae6b4a8014eee83c660c28bc6e5bdbb67b0b6f875"
+    },
+    "frontend/跟讀錄音.feature::錄音的開始與停止必須能由螢幕閱讀器得知::念出 I ate an apple this morning 後停止錄音": {
+      "file": "frontend/跟讀錄音.feature",
+      "rule": "錄音的開始與停止必須能由螢幕閱讀器得知",
+      "title": "念出 I ate an apple this morning 後停止錄音",
+      "hash": "61e7474b017994d2644a5d8ee5e621f96900999a15f48885dde696837ab1d62c"
+    },
     "frontend/雙語字幕.feature::使用者從未操作過時，插件開關必須為關閉::第一次使用時開啟影片 Morning Talk": {
       "file": "frontend/雙語字幕.feature",
       "rule": "使用者從未操作過時，插件開關必須為關閉",
@@ -1667,7 +2621,7 @@
       "file": "frontend/雙語字幕.feature",
       "rule": "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
       "title": "滑鼠第二次移到字幕上時關閉開關",
-      "hash": "8b321ffa5f603c834acc75cca347bee04d9dcaf9f81e2e5558c0a991901370ad"
+      "hash": "eb008ee57a3d2318605ecb391094327f256dec9139c3c26fea62d092b6d70017"
     },
     "frontend/雙語字幕.feature::開關開啟時，插件字幕必須同時顯示原文與母語翻譯::打開開關後播放到 I ate an apple this morning.": {
       "file": "frontend/雙語字幕.feature",
@@ -1795,11 +2749,11 @@
       "title": "播放含有縮寫 Mr. 與小數 3.5 的一句",
       "hash": "1b8f23763e61cbfa7be155706ee48fc76ec6eeeb800197e6392871db09f88c4e"
     },
-    "frontend/雙語字幕.feature::插件開關與設定按鈕必須依序顯示在播放器控制列右側::開啟影片 Morning Talk 並把滑鼠移到播放器上": {
+    "frontend/雙語字幕.feature::插件開關、跟讀與設定按鈕必須依序顯示在播放器控制列右側的同一組::開啟影片 Morning Talk 並把滑鼠移到播放器上": {
       "file": "frontend/雙語字幕.feature",
-      "rule": "插件開關與設定按鈕必須依序顯示在播放器控制列右側",
+      "rule": "插件開關、跟讀與設定按鈕必須依序顯示在播放器控制列右側的同一組",
       "title": "開啟影片 Morning Talk 並把滑鼠移到播放器上",
-      "hash": "2022b7aa7cb9b0fde865af8d8a4dd3072123386dfcc95f83a1230eb09fa51de9"
+      "hash": "eed23e49b9732ba5d10e181a3d1670624ca5d1ce6a3b74e9cb3fdcbbca04a11b"
     },
     "frontend/雙語字幕.feature::使用者從未操作過時，顯示字幕翻譯必須為開啟::第一次打開插件開關並開啟插件的設定": {
       "file": "frontend/雙語字幕.feature",

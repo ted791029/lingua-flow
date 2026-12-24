@@ -1,12 +1,15 @@
 import {
   dateText,
+  ShadowingHistory,
   StatisticsPeriod,
   StudyTimeHistory,
   type PeriodUnit,
+  type StudyTimeEntry,
 } from 'core'
+import type { ShadowingSummary } from '../adapter/api/shadowingApi'
 import type { StudyTimeSummary } from '../adapter/api/studyTimeApi'
 
-// 期間的起訖、前後期間與加總後四捨五入到分鐘的規則在 core 的 StatisticsPeriod 與 StudyTimeHistory，這裡只留顯示文字。
+// 期間的起訖、前後期間與加總的規則在 core 的 StatisticsPeriod、StudyTimeHistory 與 ShadowingHistory，這裡只留顯示文字與服務回覆的轉換。
 
 const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'] as const
 
@@ -37,30 +40,60 @@ export function labelOf(
   return `${prefix}${from.getFullYear()}年${from.getMonth() + 1}月`
 }
 
-/** 期間的學習時間（分鐘）：服務回覆的加總毫秒四捨五入到分鐘。 */
-export function periodMinutes(
+// 服務只回覆加總的結果：各當成一筆紀錄，交給 core 的規則計算。
+
+/** 期間的學習時間；還沒取得時沒有紀錄。 */
+export function periodStudyTime(
   period: StatisticsPeriod,
-  summary: StudyTimeSummary,
-): number {
-  const language = summary.language ?? ''
-  return period.totalMinutes(
-    [
-      {
-        language,
-        localDate: dateText(period.getStartDate()),
-        durationMs: summary.durationMs,
-      },
-    ],
-    language,
+  summary: StudyTimeSummary | null,
+  language: string,
+): readonly StudyTimeEntry[] {
+  return summary === null
+    ? []
+    : [
+        {
+          language,
+          localDate: dateText(period.getStartDate()),
+          durationMs: summary.durationMs,
+        },
+      ]
+}
+
+/** 全部計入的學習時間。 */
+export function totalStudyTime(
+  totalDurationMs: number,
+  language: string,
+): StudyTimeHistory {
+  return new StudyTimeHistory([
+    { language, localDate: dateText(new Date()), durationMs: totalDurationMs },
+  ])
+}
+
+/** 期間的跟讀句數；還沒取得時沒有紀錄。 */
+export function periodShadowing(
+  period: StatisticsPeriod,
+  summary: ShadowingSummary | null,
+  language: string,
+): ShadowingHistory {
+  return new ShadowingHistory(
+    summary === null
+      ? []
+      : [
+          {
+            language,
+            localDate: dateText(period.getStartDate()),
+            count: summary.count,
+          },
+        ],
   )
 }
 
-/** 總學習時數（分鐘）：全部紀錄加總後四捨五入到分鐘。 */
-export function totalMinutes(
-  totalDurationMs: number,
+/** 全部的跟讀句數。 */
+export function totalShadowing(
+  totalCount: number,
   language: string,
-): number {
-  return new StudyTimeHistory([
-    { language, localDate: dateText(new Date()), durationMs: totalDurationMs },
-  ]).totalMinutes(language)
+): ShadowingHistory {
+  return new ShadowingHistory([
+    { language, localDate: dateText(new Date()), count: totalCount },
+  ])
 }

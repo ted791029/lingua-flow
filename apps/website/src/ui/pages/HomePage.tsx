@@ -1,13 +1,20 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { settingsApi } from '../../adapter/api/settingsApi'
+import { shadowingApi } from '../../adapter/api/shadowingApi'
 import { studyTimeApi } from '../../adapter/api/studyTimeApi'
 import { LanguagePrompt } from '../components/LanguagePrompt'
 import { ResourceState } from '../components/ResourceState'
-import { fromReply, useApiResource } from '../hooks/useApiResource'
+import { useApiResource } from '../hooks/useApiResource'
 import { VocabularyCounts } from '../components/VocabularyCounts'
 import { languageName } from '../languages'
 import { dateText, type PeriodUnit, type StatisticsPeriod } from 'core'
-import { currentPeriod, periodMinutes, totalMinutes } from '../period'
+import {
+  currentPeriod,
+  periodShadowing,
+  periodStudyTime,
+  totalShadowing,
+  totalStudyTime,
+} from '../period'
 import { statsStrings as text } from '../strings'
 import { useWebsite, type Website } from '../Website'
 import styles from './HomePage.module.css'
@@ -167,124 +174,272 @@ function StudyTimeSection({
   const [period, setPeriod] = useState<StatisticsPeriod>(() =>
     currentPeriod('day'),
   )
-  // 總學習時數只在進入頁面、重新整理或重試時取得，切換期間時不變
-  const [total, setTotal] = useState<number | null>(null)
+  // 兩個總數只在進入頁面、重新整理或重試時取得，切換期間時不變
+  const [totals, setTotals] = useState<{
+    readonly durationMs: number
+    readonly sentences: number
+  } | null>(null)
+  // 學習時間與跟讀句數同屬一次載入，一起顯示、一起失敗與重試
   const { state: section, retry: retryLoad } = useApiResource(async () => {
-    const reply = await studyTimeApi.summary(
-      dateText(period.getStartDate()),
-      dateText(period.getEndDate()),
-    )
-    if (reply.status === 'ok') {
-      setTotal((current) => current ?? reply.value.totalDurationMs)
+    const from = dateText(period.getStartDate())
+    const to = dateText(period.getEndDate())
+    const [time, shadowing] = await Promise.all([
+      studyTimeApi.summary(from, to),
+      shadowingApi.summary(from, to),
+    ])
+    if (time.status !== 'ok') {
+      return { ok: false as const, reason: time.reason }
     }
-    return fromReply(reply)
+    if (shadowing.status !== 'ok') {
+      return { ok: false as const, reason: shadowing.reason }
+    }
+    setTotals(
+      (current) =>
+        current ?? {
+          durationMs: time.value.totalDurationMs,
+          sentences: shadowing.value.totalCount,
+        },
+    )
+    return {
+      ok: true as const,
+      value: { time: time.value, shadowing: shadowing.value },
+    }
   }, [period.getUnit(), period.getStartDate().getTime()])
 
-  // 重試時總學習時數也重新取得；切換期間不重取
+  // 重試時兩個總數也重新取得；切換期間不重取
   const retry = () => {
-    setTotal(null)
+    setTotals(null)
     retryLoad()
   }
   const change = (next: StatisticsPeriod) => setPeriod(next)
-  const totalTime =
-    total === null
-      ? null
-      : website.showTotalStudyTime(totalMinutes(total, language))
+  const ready = section.kind === 'ready' ? section.value : null
   const statistics = website.showStatistics(
     period,
-    section.kind === 'ready' ? periodMinutes(period, section.value) : 0,
-    section.kind === 'ready' && section.value.hasRecords,
+    periodStudyTime(period, ready?.time ?? null, language),
+    language,
+    ready?.time.hasRecords ?? false,
+  )
+  const shadowingCount = website.showShadowingCount(
+    period,
+    periodShadowing(period, ready?.shadowing ?? null, language),
+    language,
   )
 
   return (
     <SectionFrame kind="time" title={text.timeTitle}>
-      {totalTime !== null && (
-        <dl className={styles.total}>
-          <dt data-testid="web-time-total-label">{totalTime.label}</dt>
-          <dd data-testid="web-time-total">{totalTime.time}</dd>
-        </dl>
+      {totals !== null && (
+        <Totals website={website} language={language} totals={totals} />
       )}
       <div
-        role="group"
-        aria-label={text.periodGroup}
-        className={styles.segmented}
+        className={`${styles.periodSection} ${totals === null ? styles.first : ''}`}
+        data-testid="web-period-section"
       >
-        {KINDS.map((kind) => (
-          <button
-            key={kind}
-            type="button"
-            className={`${styles.button} ${styles.secondary}`}
-            data-testid={`web-period-${kind}`}
-            aria-pressed={period.getUnit() === kind}
-            onClick={() => change(currentPeriod(kind))}
-          >
-            {text.periods[kind]}
-          </button>
-        ))}
+        <dl className={styles.fields}>
+          <div className={styles.field}>
+            <dt data-testid="web-period-field-kind">{text.periodKindField}</dt>
+            <dd>
+              <div
+                role="group"
+                aria-label={text.periodGroup}
+                className={styles.kinds}
+              >
+                {KINDS.map((kind, index) => (
+                  <Fragment key={kind}>
+                    {index > 0 && (
+                      <span
+                        className={styles.separator}
+                        data-testid="web-period-separator"
+                        aria-hidden="true"
+                      >
+                        {text.periodSeparator}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      className={styles.kind}
+                      data-testid={`web-period-${kind}`}
+                      aria-pressed={period.getUnit() === kind}
+                      onClick={() => change(currentPeriod(kind))}
+                    >
+                      {text.periods[kind]}
+                    </button>
+                  </Fragment>
+                ))}
+              </div>
+            </dd>
+          </div>
+          <div className={styles.field}>
+            <dt data-testid="web-period-field-date">{text.periodDateField}</dt>
+            <dd className={styles.date}>
+              <span
+                className={styles.periodLabel}
+                data-testid="web-period-label"
+                role="status"
+              >
+                <PeriodTitle title={statistics.label} />
+              </span>
+              <span className={styles.arrows}>
+                <button
+                  type="button"
+                  className={styles.step}
+                  data-testid="web-period-prev"
+                  aria-label={text.prevNames[period.getUnit()]}
+                  onClick={() => change(period.previous())}
+                >
+                  <Chevron path="m15 18-6-6 6-6" />
+                </button>
+                <button
+                  type="button"
+                  className={styles.step}
+                  data-testid="web-period-next"
+                  aria-label={text.nextNames[period.getUnit()]}
+                  disabled={period.contains(new Date())}
+                  onClick={() => change(period.next())}
+                >
+                  <Chevron path="m9 18 6-6-6-6" />
+                </button>
+              </span>
+            </dd>
+          </div>
+          <div className={styles.field}>
+            <dt data-testid="web-period-field-summary">
+              {text.periodSummaryField}
+            </dt>
+            <dd>
+              <ResourceState
+                state={section}
+                className={styles.periodState}
+                loadingText={text.loading}
+                errorTitle={text.timeErrorTitle}
+                retryLabel={text.loadRetry}
+                retryName={text.timeRetryName}
+                onRetry={retry}
+                testIds={{
+                  loading: 'web-time-loading',
+                  error: 'web-time-error',
+                  detail: 'web-time-error-detail',
+                  retry: 'web-time-retry',
+                }}
+              >
+                {() => (
+                  <div className={styles.items}>
+                    <span data-testid="web-time-item">
+                      <span
+                        className={styles.itemLabel}
+                        data-testid="web-time-item-label"
+                      >
+                        {statistics.time.label}
+                      </span>{' '}
+                      <b
+                        className={styles.itemValue}
+                        data-testid="web-time-value"
+                      >
+                        {statistics.time.value}
+                      </b>
+                    </span>
+                    <span data-testid="web-shadowing-count">
+                      <span
+                        className={styles.itemLabel}
+                        data-testid="web-shadowing-count-label"
+                      >
+                        {shadowingCount.label}
+                      </span>{' '}
+                      <b
+                        className={styles.itemValue}
+                        data-testid="web-shadowing-count-value"
+                      >
+                        {shadowingCount.value}
+                      </b>
+                    </span>
+                    {statistics.empty !== null && (
+                      <p className={styles.note} data-testid="web-time-empty">
+                        {statistics.empty}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </ResourceState>
+            </dd>
+          </div>
+        </dl>
       </div>
-      <div className={styles.period}>
-        <button
-          type="button"
-          className={`${styles.button} ${styles.secondary} ${styles.iconButton}`}
-          data-testid="web-period-prev"
-          aria-label={text.prevNames[period.getUnit()]}
-          onClick={() => change(period.previous())}
-        >
-          <Chevron path="m15 18-6-6 6-6" />
-        </button>
-        <span
-          className={styles.periodLabel}
-          data-testid="web-period-label"
-          role="status"
-        >
-          {statistics.label}
-        </span>
-        <button
-          type="button"
-          className={`${styles.button} ${styles.secondary} ${styles.iconButton}`}
-          data-testid="web-period-next"
-          aria-label={text.nextNames[period.getUnit()]}
-          disabled={period.contains(new Date())}
-          onClick={() => change(period.next())}
-        >
-          <Chevron path="m9 18 6-6-6-6" />
-        </button>
-      </div>
-      <ResourceState
-        state={section}
-        className={styles.periodState}
-        loadingText={text.loading}
-        errorTitle={text.timeErrorTitle}
-        retryLabel={text.loadRetry}
-        retryName={text.timeRetryName}
-        onRetry={retry}
-        testIds={{
-          loading: 'web-time-loading',
-          error: 'web-time-error',
-          detail: 'web-time-error-detail',
-          retry: 'web-time-retry',
-        }}
-      >
-        {() => (
-          <>
-            <div className={styles.item} data-testid="web-time-item">
-              <p className={styles.value} data-testid="web-time-value">
-                <span className={styles.counter} data-testid="web-time-counter">
-                  {statistics.minutes}
-                </span>{' '}
-                <span className={styles.unit} data-testid="web-time-unit">
-                  {statistics.unit}
-                </span>
-              </p>
-            </div>
-            {statistics.empty !== null && (
-              <p className={styles.muted} data-testid="web-time-empty">
-                {statistics.empty}
-              </p>
-            )}
-          </>
-        )}
-      </ResourceState>
     </SectionFrame>
+  )
+}
+
+/** 兩個總數：總學習時數與總跟讀句數，數字放在計數器窗裡，單位在窗外。 */
+function Totals({
+  website,
+  language,
+  totals,
+}: {
+  readonly website: Website
+  readonly language: string
+  readonly totals: { readonly durationMs: number; readonly sentences: number }
+}) {
+  const time = website.showTotalStudyTime(
+    totalStudyTime(totals.durationMs, language),
+    language,
+  )
+  const shadowing = website.showTotalShadowingCount(
+    totalShadowing(totals.sentences, language),
+    language,
+  )
+  return (
+    <dl className={styles.sides}>
+      <div className={styles.side} data-testid="web-time-total-section">
+        <dt data-testid="web-time-total-label">{time.label}</dt>
+        <dd data-testid="web-time-total">
+          {time.parts.map((part, index) => (
+            <Fragment key={part.kind}>
+              {index > 0 && ' '}
+              <span
+                className={styles.counter}
+                data-testid={`web-time-total-${part.kind}`}
+              >
+                {part.value}
+              </span>{' '}
+              <span
+                className={styles.unit}
+                data-testid={`web-time-total-${part.kind}-unit`}
+              >
+                {part.unit}
+              </span>
+            </Fragment>
+          ))}
+        </dd>
+      </div>
+      <div className={styles.side} data-testid="web-shadowing-total-section">
+        <dt data-testid="web-shadowing-total-label">{shadowing.label}</dt>
+        <dd data-testid="web-shadowing-total">
+          <span
+            className={styles.counter}
+            data-testid="web-shadowing-total-counter"
+          >
+            {shadowing.count}
+          </span>{' '}
+          <span className={styles.unit} data-testid="web-shadowing-total-unit">
+            {shadowing.unit}
+          </span>
+        </dd>
+      </div>
+    </dl>
+  )
+}
+
+/** 期間的標題：每個日期不換行，只在「～」之後、「（星期」之前換行。 */
+function PeriodTitle({ title }: { readonly title: string }) {
+  const range = title.indexOf('～')
+  const at = range >= 0 ? range + 1 : title.indexOf('（')
+  const pieces = at > 0 ? [title.slice(0, at), title.slice(at)] : [title]
+  return (
+    <>
+      {pieces.map((piece, index) => (
+        <Fragment key={index}>
+          {index > 0 && <wbr />}
+          <span className={styles.nowrap}>{piece}</span>
+        </Fragment>
+      ))}
+    </>
   )
 }
