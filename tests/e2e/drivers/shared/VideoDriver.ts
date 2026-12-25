@@ -6,6 +6,7 @@ import {
   makeTranslatorUnavailable,
   setPluginClock,
 } from './PluginControl'
+import { startSwitchRecord } from './SwitchRecord'
 import type { World } from './World'
 
 /** 等插件的元件出現或消失的上限（毫秒）。 */
@@ -159,7 +160,7 @@ export async function switchIsOn(page: Page): Promise<boolean> {
 
 type CaptionEvent = FakeVideo['captions'][string][number]
 
-function eventsOf(
+export function eventsOf(
   video: FakeVideo,
   language: string,
   translationLanguage?: string,
@@ -228,6 +229,151 @@ function locateText(
   }
   throw new Error(
     `影片 ${video.title} 的 ${language} 字幕軌沒有這一句：${text}`,
+  )
+}
+
+/** 聲音標示與音樂符號：不算說話的內容。 */
+const SOUND_TAGS = /\[[^\]]*\]|\([^)]*\)|[♪♫]/g
+
+/** 一句顯示句從第一個說出的字開始、到最後一段字幕結束的時間（秒）。 */
+export function spokenRange(
+  video: FakeVideo,
+  language: string,
+  sentence: string,
+  translationLanguage?: string,
+): { start: number; end: number } {
+  const spoken = sentence.replace(SOUND_TAGS, '').trim()
+  const startMs = locateText(
+    video,
+    language,
+    spoken === '' ? sentence : spoken,
+    translationLanguage,
+  )
+  const last = eventsOf(video, language, translationLanguage).findLast(
+    (event) => sentence.includes(event.text) || event.text.includes(sentence),
+  )
+  if (last === undefined) {
+    throw new Error(
+      `影片 ${video.title} 的 ${language} 字幕軌沒有這一句：${sentence}`,
+    )
+  }
+  return {
+    start: startMs / 1000,
+    end: (last.startMs + last.durationMs) / 1000,
+  }
+}
+
+/** 影片播放到一條沒有人說話的字幕（目前字幕軌中第一條相同內容的字幕），維持原本的播放或暫停。 */
+export async function playToCaption(
+  world: World,
+  content: string,
+): Promise<void> {
+  const page = videoPageOf(world)
+  const video = world.currentVideo
+  if (video === undefined) {
+    throw new Error('還沒有開啟影片')
+  }
+  const captions = await captionState(page)
+  const event = eventsOf(
+    video,
+    captions.language,
+    captions.translationLanguage,
+  ).find((candidate) => candidate.text === content)
+  if (event === undefined) {
+    throw new Error(`影片 ${video.title} 沒有這條字幕：${content}`)
+  }
+  await setPosition(page, event.startMs / 1000 + SETTLE_AFTER_START_S)
+  await expect(page.getByTestId('ext-subtitle-original')).toHaveText(content, {
+    timeout: UI_TIMEOUT_MS,
+  })
+}
+
+/** 從結尾前 1 秒讓影片自然播到結尾。 */
+export async function playToEnd(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  await page.evaluate((selector) => {
+    const media = document.querySelector<HTMLVideoElement>(selector)
+    if (media === null) {
+      throw new Error('假頁面沒有主播放器')
+    }
+    media.currentTime = media.duration - 1
+    return media.play()
+  }, MAIN_VIDEO)
+  await page.waitForFunction(
+    (selector) =>
+      document.querySelector<HTMLVideoElement>(selector)?.ended === true,
+    MAIN_VIDEO,
+    { timeout: UI_TIMEOUT_MS },
+  )
+}
+
+/** 假頁面切換為播放廣告。 */
+export async function startAd(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  await world.youtube.setAdShowing(page, true)
+  await settleFrames(page)
+}
+
+const SEARCH_BOX = 'input[name="search_query"]'
+
+export async function assertSearchBox(
+  world: World,
+  text: string,
+): Promise<void> {
+  const box = videoPageOf(world).locator(SEARCH_BOX)
+  await expect(box).toHaveValue(text, { timeout: UI_TIMEOUT_MS })
+  await expect(box).toBeFocused({ timeout: UI_TIMEOUT_MS })
+}
+
+function sphericalView(page: Page): Promise<{ yaw: number; pitch: number }> {
+  return page.evaluate(() => {
+    const view = (
+      document.getElementById('movie_player') as unknown as {
+        getSphericalProperties(): { yaw: number; pitch: number }
+      }
+    ).getSphericalProperties()
+    return { yaw: view.yaw, pitch: view.pitch }
+  })
+}
+
+function receivedKeyCount(page: Page, key: string): Promise<number> {
+  return page.evaluate(
+    (name) =>
+      (
+        window as unknown as {
+          __fakeYoutube: { receivedKeys: Record<string, number> }
+        }
+      ).__fakeYoutube.receivedKeys[name],
+    key,
+  )
+}
+
+function keyBaselineOf(world: World) {
+  const baseline = world.keyBaseline
+  if (baseline === undefined || baseline.view === null) {
+    throw new Error('按鍵前沒有保存 360 度影片的視角')
+  }
+  return { ...baseline, view: baseline.view }
+}
+
+export async function assertViewChanged(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  const before = keyBaselineOf(world)
+  await expect
+    .poll(() => sphericalView(page), { timeout: UI_TIMEOUT_MS })
+    .not.toEqual(before.view)
+  expect(await receivedKeyCount(page, before.key), 'YouTube 收到這次按鍵').toBe(
+    before.received[before.key] + 1,
+  )
+}
+
+export async function assertViewUnchanged(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  const before = keyBaselineOf(world)
+  await page.waitForTimeout(1_000)
+  expect(await sphericalView(page)).toEqual(before.view)
+  expect(await receivedKeyCount(page, before.key), 'YouTube 沒有收到按鍵').toBe(
+    before.received[before.key],
   )
 }
 
@@ -457,6 +603,13 @@ export async function openCaptions(world: World): Promise<void> {
 
 /** 使用者以 YouTube 的鍵盤快捷鍵 k 暫停或播放影片，不移動滑鼠。 */
 async function pressPlayPauseKey(page: Page): Promise<void> {
+  // 焦點在插件的按鈕、選單與滑桿上時按鍵不觸發 YouTube 的快捷鍵，先讓焦點回到頁面（不點按、不移動滑鼠）
+  await page.evaluate(() => {
+    const active = document.activeElement
+    if (active instanceof HTMLElement && active.shadowRoot !== null) {
+      active.blur()
+    }
+  })
   await page.keyboard.press('k')
 }
 
@@ -702,13 +855,14 @@ export async function switchAudioTrack(
 /** 按下按鍵與跟讀按鈕後，影片或畫面反應的時限（20261221-205519/SC-002）。 */
 export const RESPONSE_MS = 200
 
-/** 在假頁面的搜尋框逐字輸入，不送出。 */
+/** 在假頁面的搜尋框逐字輸入，不送出；動作之前開始切換紀錄。 */
 export async function typeInSearchBox(
   world: World,
   text: string,
 ): Promise<void> {
   const page = videoPageOf(world)
-  const box = page.locator('input[name="search_query"]')
+  await startSwitchRecord(page)
+  const box = page.locator(SEARCH_BOX)
   await box.click()
   await page.keyboard.type(text)
   await expect(box).toHaveValue(text)

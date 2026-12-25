@@ -1,0 +1,882 @@
+{
+  "conclusion": "可以合併",
+  "blockers": [],
+  "mine": "6789d9d11ae94ce886bf1a0292c244c4d91ed9f8",
+  "main": "a48ef1219b0df6d18e8cd295a239754997fca4db",
+  "checked_at": "2026-12-25 01:27",
+  "tests": {
+    "total": 592,
+    "failed": 0
+  },
+  "questions": [
+    {
+      "id": 1,
+      "title": "跟讀的句子還在播放時按 A、S、D，要不要切換句子？",
+      "example": "跟讀開著、第二句正在播放時按 A",
+      "options": {
+        "A": {
+          "text": "不切換",
+          "origin": "兩邊都沒有寫明",
+          "effect": "不會打斷跟讀；想重聽要等停下後按畫面上的按鈕"
+        },
+        "B": {
+          "text": "照快速切換切換句子",
+          "origin": "兩邊都沒有寫明",
+          "effect": "可以隨時重聽，但會打斷跟讀的一句一停"
+        }
+      },
+      "recommend": "A",
+      "why": "跟讀的重點是一句一停，中途切換會讓停下的位置對不上",
+      "about": [
+        "f88c08c31af5",
+        "b66968ec8a90"
+      ],
+      "overturns": [],
+      "answer": "A",
+      "decision": "不切換"
+    },
+    {
+      "id": 2,
+      "title": "關閉跟讀之後，快速切換要怎麼辦？",
+      "example": "打開跟讀前快速切換是關的，關閉跟讀後按 S",
+      "options": {
+        "A": {
+          "text": "回到打開跟讀前的狀態",
+          "origin": "兩邊都沒有寫明",
+          "effect": "原本關著就照樣關著，不會自己打開"
+        },
+        "B": {
+          "text": "一律打開",
+          "origin": "兩邊都沒有寫明",
+          "effect": "少按一次開關，但沒開過的人按 S 會被攔下"
+        }
+      },
+      "recommend": "A",
+      "why": "使用者自己的設定不應該被跟讀改掉",
+      "about": [
+        "23abb2709c5d"
+      ],
+      "overturns": [],
+      "answer": "A",
+      "decision": "回到打開跟讀前的狀態"
+    },
+    {
+      "id": 3,
+      "title": "插件設定要不要說明跟讀時按鍵的作用？",
+      "example": "設定面板的按鍵說明下方多一行「跟讀時，S 是跳過這句或下一句，A、D 沒有作用」",
+      "options": {
+        "A": {
+          "text": "多一行說明",
+          "origin": "兩邊都沒有寫明",
+          "effect": "使用者知道跟讀時按鍵不一樣；設定面板多一行"
+        },
+        "B": {
+          "text": "不加",
+          "origin": "目前的做法",
+          "effect": "畫面比較精簡，使用者要自己試出來"
+        }
+      },
+      "recommend": "A",
+      "why": "同一個 S 在兩種情況作用不同，不說明容易以為壞了",
+      "about": [
+        "82e1048a8e86",
+        "74e0044563e0",
+        "dce9151c8c16",
+        "ee3b8afdfc6f",
+        "15b330e14023",
+        "f08c4aae7281"
+      ],
+      "overturns": [],
+      "answer": "A",
+      "decision": "多一行說明"
+    },
+    {
+      "id": 4,
+      "title": "合併時重新整理了同事的按鍵處理與設計圖，可以保留嗎？",
+      "example": "按鍵的處理改成快速切換、跟讀各自一份；同事那次在設計圖上標的藍框拿掉，換成這次的標示",
+      "options": {
+        "A": {
+          "text": "保留",
+          "origin": "你原本要的",
+          "effect": "操作結果和測試都一樣；之後增加第三種按鍵模式比較好加。同事看到的程式結構和設計圖標色會和原本不同"
+        },
+        "B": {
+          "text": "還原成同事原本的寫法與標色",
+          "origin": "同事已經做好的",
+          "effect": "同事看到的內容不變；按鍵在三種情況的分工要改回用條件判斷，需要重新修改與測試"
+        }
+      },
+      "recommend": "A",
+      "why": "三種情況按鍵作用不同，分開寫比較不會改一種壞另一種；592 個案例全部通過",
+      "about": [
+        "ec44a27b399f",
+        "bf1c18c60b3e",
+        "1c61c0b8bfb0",
+        "c1c2ef60159f",
+        "97cb6fb60288",
+        "2336d43d69d4",
+        "c9d9255cacae",
+        "fe5bd2181c74",
+        "ec59bc6101b4",
+        "80edad63a4f6",
+        "d75e761e5d71",
+        "2698d2b6c42e",
+        "4474e6e7c895",
+        "e62c393a72e1",
+        "cba42b89c79c",
+        "ab3ac86c414a",
+        "0f747a3244f9",
+        "5080d43dabef",
+        "eeae24e4cafd",
+        "203ae86f66e7",
+        "8794a2d2aa9e",
+        "ebe013002651",
+        "174aa16e80e5",
+        "baeb387fd13d",
+        "5239b2dd5f79",
+        "39d324777432",
+        "0d801ef0afaa",
+        "fad3b8c8b8f5",
+        "cc2f4a5a850b",
+        "23075ab02376"
+      ],
+      "overturns": [
+        "B"
+      ],
+      "answer": "A",
+      "decision": "保留"
+    }
+  ],
+  "waivers": [
+    {
+      "fingerprint": "f88c08c31af5",
+      "path": "specs/truth/features/frontend/跟讀.feature",
+      "unit": "跟讀開啟時，快速切換的按鍵不能觸發快速切換",
+      "question": 1,
+      "reason": "跟讀播放中不切換、停下後跳過這句播下一句，是使用者決定的行為，需要新增規則與改寫句型"
+    },
+    {
+      "fingerprint": "b66968ec8a90",
+      "path": "specs/truth/features/frontend/跟讀.feature",
+      "unit": "快速切換打開時，跟讀停下後以按鍵跳過這句必須播放下一句",
+      "question": 1,
+      "reason": "跟讀播放中不切換、停下後跳過這句播下一句，是使用者決定的行為，需要新增規則與改寫句型"
+    },
+    {
+      "fingerprint": "23abb2709c5d",
+      "path": "specs/truth/features/frontend/跟讀.feature",
+      "unit": "關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態",
+      "question": 2,
+      "reason": "使用者決定關閉跟讀後恢復原狀態，需要新增這條規則"
+    },
+    {
+      "fingerprint": "82e1048a8e86",
+      "path": "apps/extension/src/ui/SettingsPanel.tsx",
+      "unit": "（整個檔案）",
+      "question": 3,
+      "reason": "使用者決定設定面板要說明跟讀時的按鍵，需要新增文字、規則與步驟"
+    },
+    {
+      "fingerprint": "74e0044563e0",
+      "path": "apps/extension/src/ui/strings.ts",
+      "unit": "（整個檔案）",
+      "question": 3,
+      "reason": "使用者決定設定面板要說明跟讀時的按鍵，需要新增文字、規則與步驟"
+    },
+    {
+      "fingerprint": "dce9151c8c16",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`插件設定顯示跟讀的按鍵說明 {說明}`",
+      "question": 3,
+      "reason": "使用者決定設定面板要說明跟讀時的按鍵，需要新增文字、規則與步驟"
+    },
+    {
+      "fingerprint": "ee3b8afdfc6f",
+      "path": "specs/truth/features/frontend/跟讀.feature",
+      "unit": "插件設定必須說明跟讀時的按鍵功能",
+      "question": 3,
+      "reason": "使用者決定設定面板要說明跟讀時的按鍵，需要新增文字、規則與步驟"
+    },
+    {
+      "fingerprint": "15b330e14023",
+      "path": "tests/e2e/steps/modules/字幕/插件設定.ts",
+      "unit": "../../../drivers/modules/字幕/PluginSettingsDriver",
+      "question": 3,
+      "reason": "使用者決定設定面板要說明跟讀時的按鍵，需要新增文字、規則與步驟"
+    },
+    {
+      "fingerprint": "f08c4aae7281",
+      "path": "tests/e2e/steps/modules/字幕/插件設定.ts",
+      "unit": "插件設定顯示跟讀的按鍵說明 {string}",
+      "question": 3,
+      "reason": "使用者決定設定面板要說明跟讀時的按鍵，需要新增文字、規則與步驟"
+    },
+    {
+      "fingerprint": "ec44a27b399f",
+      "path": "apps/extension/src/adapter/youtube/pluginKeys.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "bf1c18c60b3e",
+      "path": "apps/extension/src/adapter/youtube/shadowingKeys.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "1c61c0b8bfb0",
+      "path": "apps/extension/src/application/QuickSwitch.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "c1c2ef60159f",
+      "path": "apps/extension/src/application/port/QuickSwitchScreen.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "97cb6fb60288",
+      "path": "apps/extension/src/ui/KeyMode.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "2336d43d69d4",
+      "path": "apps/extension/src/ui/QuickSwitchKeyMode.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "c9d9255cacae",
+      "path": "apps/extension/src/ui/ShadowingKeyMode.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "fe5bd2181c74",
+      "path": "apps/extension/src/ui/quickSwitchKeys.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "ec59bc6101b4",
+      "path": "specs/truth/domain/模組/L0-核心概念/單字庫.mmd",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "80edad63a4f6",
+      "path": "specs/truth/domain/模組/L0-核心概念/跟讀.mmd",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "d75e761e5d71",
+      "path": "specs/truth/domain/模組/L0-核心概念/跟讀句數.mmd",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "2698d2b6c42e",
+      "path": "specs/truth/domain/模組/L1-插件/日文斷詞插件.mmd",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "4474e6e7c895",
+      "path": "specs/truth/domain/模組/L1-插件/機器翻譯插件.mmd",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "e62c393a72e1",
+      "path": "specs/truth/domain/模組/L1-插件/語音辨識插件.mmd",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "cba42b89c79c",
+      "path": "specs/truth/domain/模組/L3-應用/本機服務.mmd",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "ab3ac86c414a",
+      "path": "specs/truth/domain/模組/L3-應用/麥克風.mmd",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "0f747a3244f9",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：shared／瀏覽器",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "5080d43dabef",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`影片沒有切換句子`",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "eeae24e4cafd",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：字幕／快速切換",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "203ae86f66e7",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：背景噪音／播放",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "8794a2d2aa9e",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：背景噪音／設定",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "ebe013002651",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：shared／瀏覽器（第 2 個）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "174aa16e80e5",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：shared／影片（第 2 個）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "baeb387fd13d",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：背景噪音／背景噪音",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "5239b2dd5f79",
+      "path": "specs/truth/features/用語表.md",
+      "unit": "技術說法對照：播放器的樣式類別 `ad-showing`",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "39d324777432",
+      "path": "tests/e2e/drivers/modules/字幕/QuickSwitchDriver.ts",
+      "unit": "（整個檔案）",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "0d801ef0afaa",
+      "path": "tests/e2e/steps/modules/字幕/快速切換.ts",
+      "unit": "影片從句子 {string} 的開頭播放",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "fad3b8c8b8f5",
+      "path": "tests/e2e/steps/modules/字幕/快速切換.ts",
+      "unit": "../../../drivers/modules/字幕/QuickSwitchDriver",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "cc2f4a5a850b",
+      "path": "tests/e2e/steps/modules/跟讀/逐句停下.ts",
+      "unit": "影片從句子 {string} 的開頭播放",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    },
+    {
+      "fingerprint": "23075ab02376",
+      "path": "tests/e2e/steps/modules/跟讀/逐句停下.ts",
+      "unit": "../../../drivers/modules/字幕/QuickSwitchDriver",
+      "question": 4,
+      "reason": "使用者決定保留合併時對按鍵處理與設計圖標色的整理"
+    }
+  ],
+  "line_reasons": [
+    {
+      "path": "apps/extension/src/application/BilingualSubtitle.ts",
+      "unit": "（整個檔案）",
+      "fingerprint": "3edb6926d816",
+      "result_fingerprint": "679a24863960",
+      "reason": "我方的 switchingState、closePanelForSwitch、heldWord、pointerMoved 判斷移到 content/index.tsx 的 QuickSwitch 組裝與 PluginUi；設定與噪音的 setter 移到 PluginUi，applyQuickSwitchSetting、applyNoiseSettings、onNoiseConditionsChange、useQuickSwitch、start 讀取與提早播放分支留在本檔。main 的 held 三元式改寫成 playing/found 兩段，位置為 null 時 held 會先清掉，結果相同。"
+    },
+    {
+      "path": "apps/extension/src/application/port/Playback.ts",
+      "unit": "（整個檔案）",
+      "fingerprint": "3034f52c5e98",
+      "result_fingerprint": "a713ceec9f07",
+      "reason": "main 的 playFrom 註解與我方的合併成 Playback.playFrom(ms)：從指定位置播放，影片原本暫停時也開始播放。"
+    },
+    {
+      "path": "apps/extension/src/entrypoints/content/index.tsx",
+      "unit": "（整個檔案）",
+      "fingerprint": "ea3a7822d238",
+      "result_fingerprint": "46da7f3a85f3",
+      "reason": "main 的 registerShadowingKeys 改為共用的 registerPluginKeys（onPressed 仍呼叫 userActed），connect 改為多行並帶按鍵模式；我方的 captions 仍與 StudyTimer 共用，switchingState 展開成明列的 pluginSwitch、displaySettings、hover、面板開關與 isPointerOnSubtitle，forwardSwitchKeys 由 QuickSwitchKeyMode 取代，pointerdown/keydown 改呼叫 allowNoise。"
+    },
+    {
+      "path": "apps/extension/src/ui/App.tsx",
+      "unit": "（整個檔案）",
+      "fingerprint": "a05a3c2f4c89",
+      "result_fingerprint": "572470d913d4",
+      "reason": "我方四個設定回呼 onQuickSwitch、onNoiseEnabled、onNoiseType、onNoiseVolume 改呼叫 PluginUi 的同名操作，PluginUi 再套用到 BilingualSubtitle 並 remember。"
+    },
+    {
+      "path": "apps/extension/src/ui/ControlBar.tsx",
+      "unit": "（整個檔案）",
+      "fingerprint": "8ca2ae94154d",
+      "result_fingerprint": "be564e249caf",
+      "reason": "我方在控制列傳 displaySettings 與 isNoiseUnplayable 開面板的寫法移到 PluginUi.toggleSettingsPanel，ControlBar 只呼叫它。"
+    },
+    {
+      "path": "apps/extension/src/ui/PluginUi.ts",
+      "unit": "（整個檔案）",
+      "fingerprint": "6ed74dc04cd6",
+      "result_fingerprint": "86748da8299e",
+      "reason": "main 的 pressShadowingKey 拆成 PluginUi.pressKey 與 ShadowingKeyMode，shadowingKeyHeld 改名 handledKeyHeld，isPointerOnSubtitle 私有判斷改名 isPointerInSubtitle；我方 quickSwitchKeys 與輸入、修飾鍵、按住判斷改由 adapter/youtube/pluginKeys.ts、pressKey 與 QuickSwitchKeyMode 承接，session.userActed 與 ui.userActed 併成 onPressed。"
+    },
+    {
+      "path": "specs/truth/domain/ood-linguaflow-architecture.json",
+      "unit": "（整個檔案）",
+      "fingerprint": "1540fc393b4e",
+      "result_fingerprint": "baaa095acc29",
+      "reason": "TranslationStatus、ShadowingButton、插件畫面說明與 A4_A4 都在合併結果（只差逗號或併句）；我方的瀏覽器聲音模組因 main 佔用 A4 改編號為 A5（A5_A5、L0P_A5、L0P <|.. A5），附註的 C5 改為 C11。"
+    },
+    {
+      "path": "specs/truth/domain/模組/L0-核心概念/學習時間.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "9bf281d829ee",
+      "result_fingerprint": "9fa92c067537",
+      "reason": "main 的 contains 仍在，只移除 shadowing plan 的標色與「新增」附註（發布工具行為）。"
+    },
+    {
+      "path": "specs/truth/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "9528434b1e69",
+      "result_fingerprint": "efcda45c08c5",
+      "reason": "main 的 displaySentences、refresh、translationStatus、playFrom、currentTime、hideSubtitle、hasDialogue、gapTo 都在，只移除藍點與藍框；我方的 isTyping、isModifierPressed、isKeyHeld 改由 PluginUi.pressKey 的參數承接，QuickSwitchScreen 關係改為「顯示提示」，playFrom(position) 併成 playFrom(time) 且不再算本 plan 新增。"
+    },
+    {
+      "path": "specs/truth/domain/模組/L0-核心概念/解釋檢視.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "89c68b59d616",
+      "result_fingerprint": "e2887124c5ec",
+      "reason": "只移除 shadowing plan 的標色與附註；ShadowingStatus 類別與關係仍在。"
+    },
+    {
+      "path": "specs/truth/domain/模組/L0-核心概念/設定與語言.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "7aeffc146972",
+      "result_fingerprint": "4271be724aec",
+      "reason": "只移除 shadowing plan 的標色與附註；ShadowingStatus 類別仍在。"
+    },
+    {
+      "path": "specs/truth/domain/模組/L1-插件/AI 解釋插件.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "90df07072281",
+      "result_fingerprint": "1f4af0a8fb1d",
+      "reason": "只移除 shadowing plan 的標色與附註；AnthropicClient 與 ClaudeAiService 的關係仍在。"
+    },
+    {
+      "path": "specs/truth/domain/模組/L3-應用/插件畫面.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "dff9d95e7131",
+      "result_fingerprint": "d539712a715f",
+      "reason": "main 的跟讀方法仍在（僅去藍點藍框），showSettingsPanel 改為收 settings 與 noiseUnplayable，pressShadowingKey、shadowingKeyHeld 改為 pressKey、handledKeyHeld；我方 PluginUi ..> QuickSwitch 的按鍵轉達改由 KeyMode 與 QuickSwitchKeyMode ..> QuickSwitch 表達（程式中另有 isLeadingIn 的直接呼叫，圖上沒有畫）。"
+    },
+    {
+      "path": "specs/truth/domain/模組/L3-應用/網站畫面.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "f2a63422111a",
+      "result_fingerprint": "eb9c5ec51032",
+      "reason": "main 的 showShadowingCount、showTotalShadowingCount、ShadowingHistory 仍在，只移除 shadowing plan 的標色與附註。"
+    },
+    {
+      "path": "specs/truth/domain/模組/總覽.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "f1276965bca8",
+      "result_fingerprint": "a6cf3041ee36",
+      "reason": "A1 說明兩邊併成一句並加按鍵模式；我方的 A4 改為 A5（含 NoiseOutput 虛線）；Client 附註併入 S180、C11、C12；linkStyle 依新的連線序號重排，已核對 34～38 對得上。"
+    },
+    {
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "前端 DSL",
+      "fingerprint": "a0d76176a267",
+      "result_fingerprint": "0da6e2a2dac0",
+      "reason": "前端 DSL 的執行方式段落併成一段：含 main 的麥克風、語音辨識、每個 worker 一套後端與跟讀契約，也含我方的預設音量與 20261223 契約；固定的 127.0.0.1:8080 改用 main 的 worker 後端。"
+    },
+    {
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`在 YouTube 的搜尋框輸入 {文字}`",
+      "fingerprint": "8cbb65cfa1c1",
+      "result_fingerprint": "4269f5053c49",
+      "reason": "搜尋框句型併成一列：保留 main 的不按 Enter、比照 YouTube 補上、內容相等與 SC-002 時限，以及我方的取得焦點、逐字輸入與等 2 個畫面更新；參數說明改寫為逐字輸入的英文字母與空白。"
+    },
+    {
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`影片從句子 {句子} 的開頭播放`",
+      "fingerprint": "a380464a4382",
+      "result_fingerprint": "f19785efc334",
+      "reason": "影片從句子開頭播放併成一列，依有無切換紀錄分兩支：有紀錄用我方的斷言與權威狀態，沒有紀錄用 main 的；「只出現一次」移到有紀錄那支。"
+    },
+    {
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：shared／影片",
+      "fingerprint": "cc097c6d46e9",
+      "result_fingerprint": "73f0719df943",
+      "reason": "九個句型列在 Step 檔對照中另一列 shared｜影片｜modules/字幕/背景噪音.ts，與 step definition 實際位置一致。"
+    },
+    {
+      "path": "specs/truth/features/frontend/加入單字庫.feature",
+      "unit": "（Feature 的 Background）",
+      "fingerprint": "2a1705c28bf0",
+      "result_fingerprint": "75efc558f59d",
+      "reason": "Background 預設值併成一行，含 main 的麥克風、跟讀、顯示字幕翻譯與權限，以及我方「快速切換」「背景噪音」從未操作過。"
+    },
+    {
+      "path": "specs/truth/features/frontend/查詢解釋.feature",
+      "unit": "（Feature 的 Background）",
+      "fingerprint": "2a1705c28bf0",
+      "result_fingerprint": "75efc558f59d",
+      "reason": "Background 預設值併成一行，含 main 的麥克風、跟讀、顯示字幕翻譯與權限，以及我方「快速切換」「背景噪音」從未操作過。"
+    },
+    {
+      "path": "specs/truth/features/frontend/滑鼠暫停.feature",
+      "unit": "（Feature 的 Background）",
+      "fingerprint": "2a1705c28bf0",
+      "result_fingerprint": "75efc558f59d",
+      "reason": "Background 預設值併成一行，含 main 的麥克風、跟讀、顯示字幕翻譯與權限，以及我方「快速切換」「背景噪音」從未操作過。"
+    },
+    {
+      "path": "specs/truth/features/frontend/雙語字幕.feature",
+      "unit": "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
+      "fingerprint": "32f9c3b7b975",
+      "result_fingerprint": "d5c6da274975",
+      "reason": "該 Rule 下的預設值併成一行，含兩邊全部條件。"
+    },
+    {
+      "path": "specs/truth/features/用語表.md",
+      "unit": "模組：字幕",
+      "fingerprint": "8c60bee81867",
+      "result_fingerprint": "9ecbc5bd4a90",
+      "reason": "模組：字幕的說明併成一行，含 main 的跟讀按鈕組與我方的快速切換及其設定和提示。"
+    },
+    {
+      "path": "specs/truth/techstack.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "28a74db45cdd",
+      "result_fingerprint": "2999ade1d018",
+      "reason": "假 YouTube 與插件測試版兩列各併成一行，功能描述與研究編號兩邊都在（含空白鍵、音量、緩衝、搜尋框、360 度、麥克風與語音辨識假模組、噪音量測）。"
+    },
+    {
+      "path": "specs/truth/ui/DESIGN.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "6d80d691807f",
+      "result_fingerprint": "3508f0ca148b",
+      "reason": "--radius-pill 的用途併成一行，含按鈕組、錄音指示、分段按鈕圈線與滑桿。"
+    },
+    {
+      "path": "specs/truth/ui/PRODUCT.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "7b83f67a10ef",
+      "result_fingerprint": "ccc46398ddfe",
+      "reason": "使用者本人、產品目標與功能區三段各併成一行，兩邊的 US、FR 與功能（跟讀、快速切換、背景噪音）都在。"
+    },
+    {
+      "path": "specs/truth/ui/tokens.json",
+      "unit": "（整個檔案）",
+      "fingerprint": "8613a6ed08a3",
+      "result_fingerprint": "504f08de3a80",
+      "reason": "radius pill 的 $description 併成一句，含兩邊列出的元件。"
+    },
+    {
+      "path": "tests/e2e/drivers/modules/字幕/PluginSettingsDriver.ts",
+      "unit": "（整個檔案）",
+      "fingerprint": "3b7fa89a42a5",
+      "result_fingerprint": "ba9fcf569970",
+      "reason": "assertKeyItems(tab, rows) 改成包在 withSettingsInNewTab 裡呼叫，跨分頁查證仍在。"
+    },
+    {
+      "path": "tests/e2e/drivers/shared/VideoDriver.ts",
+      "unit": "（整個檔案）",
+      "fingerprint": "c02988acc51a",
+      "result_fingerprint": "50636153d8f1",
+      "reason": "main 的搜尋框定位改用 SEARCH_BOX 常數；我方 sentenceRange 因與 main 同名改為 spokenRange（QuickSwitchDriver 已改用），typeInSearchBox 保留開始切換紀錄與點擊輸入，settleFrames 改為匯出。"
+    },
+    {
+      "path": "tests/e2e/fixtures/translations.json",
+      "unit": "（整個檔案）",
+      "fingerprint": "60159f965caa",
+      "result_fingerprint": "ae8a21762eb1",
+      "reason": "阿拉伯文那一筆翻譯仍在 translations.json（只差行尾逗號），JSON 可解析。"
+    },
+    {
+      "path": "specs/truth/domain/ood-linguaflow.puml",
+      "unit": "（整個檔案）",
+      "fingerprint": "2e67deb2983e",
+      "result_fingerprint": "a0fef30042b5",
+      "reason": "main 的跟讀按鍵操作與欄位併入 pressKey、handledKeyHeld 與兩種按鍵模式類別，原本的附註改寫到它們底下；我方的行是需求句改編號與改寫後的同義內容；三段說明文字（按住 Q 的例子、搜尋框的例子、Context 顏色圖例）已補回"
+    },
+    {
+      "path": "apps/extension/src/adapter/youtube/YouTube.ts",
+      "unit": "（整個檔案）",
+      "fingerprint": "ee3e2534431b",
+      "result_fingerprint": "24b71299d6a2",
+      "reason": "main 的 implements Playback, CaptionFeed 與我方的四介面併成 implements Playback, CaptionFeed, VideoVolume（Player 已併入 Playback）；我方 playFrom(positionMs) 改為 playFrom(ms)，同樣設定 currentTime 並 play，另加無影片與拒絕播放的保護。"
+    },
+    {
+      "path": "tests/e2e/support/fakeYoutube.ts",
+      "unit": "（整個檔案）",
+      "fingerprint": "b2f93150f052",
+      "result_fingerprint": "a29abf90a553",
+      "reason": "搜尋框用 main 的 masthead 版本並保留我方的 autocomplete=off（取代絕對定位）；A、S、D 計數與 360 度視角移到獨立 keydown 監聽，k 鍵在另一個監聽中以 closest 排除輸入框。"
+    }
+  ],
+  "files": {
+    ".github/merge-review/review_state.py": "100644 f33f37e15b17d617419e2456d937529aff1d2acf",
+    ".gitignore": "100644 4922e55d86023e75c8f204a344bc5ced6607e832",
+    "THIRD_PARTY_LICENSES.md": "100644 0d3a52c16687fcee9e7b357f8e34f0b1fffdabf0",
+    "apps/extension/src/adapter/noise/BrowserNoiseOutput.ts": "100644 46956fcdf89c682408a3c48335c9473a2b6f5863",
+    "apps/extension/src/adapter/noise/audio/cafe.ogg": "100644 6726944b544e7046be46339f7eeaee188219724c",
+    "apps/extension/src/adapter/noise/audio/rain.ogg": "100644 d082f7c15f956311f743714e67e560ef5b39f9b3",
+    "apps/extension/src/adapter/noise/audio/street.ogg": "100644 be8f64ada2cf5ade8ea52655d4066551c77c7c30",
+    "apps/extension/src/adapter/noise/audio/white.ogg": "100644 a97bbe384e5d96298e0032fa11ca9759ff74f537",
+    "apps/extension/src/adapter/noise/typeBoost.ts": "100644 4fded2d2092f8307a7f1b97f1401d29d79ada212",
+    "apps/extension/src/adapter/platform-test/index.ts": "100644 b518e62ab4c4a531488b4c112d9a4baff15656e0",
+    "apps/extension/src/adapter/platform-test/noiseAudio.ts": "100644 a85894dbe158b888b1f54e2f7d1cd3548c83cb0a",
+    "apps/extension/src/adapter/platform/index.ts": "100644 4a554e1b100ca6bd8dcdfb4d73a2e1a8c9d19237",
+    "apps/extension/src/adapter/platform/noiseAudio.ts": "100644 fb1201605617ea10dc3796de842b5e572743c463",
+    "apps/extension/src/adapter/storage/displaySettingsStore.ts": "100644 502f9ede61aedac50863aac835fc280513016e24",
+    "apps/extension/src/adapter/youtube/YouTube.ts": "100644 20acc29b287bf55f44bd314b052a6a9fc573ed59",
+    "apps/extension/src/adapter/youtube/pluginKeys.ts": "100644 eaa1632f3f165900c27e4e2fc33df621ef7248f7",
+    "apps/extension/src/adapter/youtube/shadowingKeys.ts": "刪除",
+    "apps/extension/src/application/BackgroundNoise.ts": "100644 68a20a4d9ef24c50c3d3a9432d2519e4bd9b969f",
+    "apps/extension/src/application/BilingualSubtitle.ts": "100644 0f97281f11e37d30662a63954733f72b948fa658",
+    "apps/extension/src/application/HoverPause.ts": "100644 d6fc82e3d8f952a0e9467001dfdc05170731f4be",
+    "apps/extension/src/application/QuickSwitch.ts": "100644 ee226a9f553795f603a6676a7fc737500d713aca",
+    "apps/extension/src/application/port/ExplanationPanel.ts": "100644 ab4c9be4f698137d3734b63946cb3960a775697c",
+    "apps/extension/src/application/port/NoiseOutput.ts": "100644 dd5af426533b1db78ac59bbddfc4e0124ff64edd",
+    "apps/extension/src/application/port/NoiseScreen.ts": "100644 885aa638745b87ff51c04d2fd54e4e1055144b2e",
+    "apps/extension/src/application/port/Playback.ts": "100644 d09da231a45ba35d2398e343cf3d65c3120d0335",
+    "apps/extension/src/application/port/QuickSwitchScreen.ts": "100644 6dd625b4f08dd46671201af202d50cf0bfc2c3e8",
+    "apps/extension/src/application/port/SettingsStore.ts": "100644 d6b43b95ec4911d67ee7595412dc87c5acf46559",
+    "apps/extension/src/application/port/SubtitleScreen.ts": "100644 817a86c609df78e4d4c044e6e7524684d33fc912",
+    "apps/extension/src/application/port/SubtitleSource.ts": "100644 7fb259f6d7b198e58fac0f04fede6b0dd9ddcab4",
+    "apps/extension/src/application/port/VideoVolume.ts": "100644 dbcbbf76b5edf77b81ef0463495937af6d1f45e0",
+    "apps/extension/src/domain/DisplaySentence.ts": "100644 20f98852c48227d37f8ce224315715b8fb5893e4",
+    "apps/extension/src/domain/NoiseType.ts": "100644 5d7ae6e113a0079cf461fa9366dd28b730eac1a4",
+    "apps/extension/src/domain/PluginDisplaySettings.ts": "100644 4cc26df1c1d977d9f155267b6ca7210ccdf51f74",
+    "apps/extension/src/domain/SubtitleSentence.ts": "100644 33f58f51786d3774521edea6487446be01b09329",
+    "apps/extension/src/domain/SubtitleTrack.ts": "100644 30302fed9ea0e2ff1886fb32bd2bcc85ba6629ca",
+    "apps/extension/src/entrypoints/content/index.tsx": "100644 69ac719947c831933769239e2e27bbbb4e055340",
+    "apps/extension/src/ui/App.tsx": "100644 691aaa20829de780f9637afac19579e9eed82cd4",
+    "apps/extension/src/ui/KeyMode.ts": "100644 3d3f2c50531a775c49d67ac41cb15bf6f14e8312",
+    "apps/extension/src/ui/PluginUi.ts": "100644 ab68623b6f7fd6adbbb576ec5e328db7f79b28e3",
+    "apps/extension/src/ui/QuickSwitchHint.tsx": "100644 06037eacf444c193f36cb9c5e072a6dcb7887c69",
+    "apps/extension/src/ui/QuickSwitchKeyMode.ts": "100644 97fa68cbe933f3a004b8e82cd1273cd8ba1b9229",
+    "apps/extension/src/ui/SettingsPanel.tsx": "100644 486eea16a57b9498ce34ef7b6d3f438292545615",
+    "apps/extension/src/ui/ShadowingKeyMode.ts": "100644 1ca862506c65b7589ab9e7c04d7b51d63e5827d9",
+    "apps/extension/src/ui/strings.ts": "100644 4b602810664512849468dae66afe4626133d0b43",
+    "apps/extension/src/ui/styles/overlay.css": "100644 04e08e127ebeffbb8287d868d3b5b18f530c9d5f",
+    "apps/extension/src/ui/styles/tokens.css": "100644 9d8f18788113edfccca0bfc33fd09ffc91bd698e",
+    "apps/extension/tools/noise/build.mjs": "100644 8da8dbad6de30b8a4d285b26fc7d3998e30eba1f",
+    "apps/extension/tools/noise/sources.json": "100644 6a61f877a556afde22d17b77003488a3fb770a0f",
+    "apps/extension/wxt.config.ts": "100644 184ffa312a9623225f2e45ceab5301f791640c58",
+    "packages/core/src/application/ExplanationView.ts": "100644 62c19dfd67b89ed260108d8e8b536633f2c72ff2",
+    "packages/core/src/application/port/ExplanationPanel.ts": "100644 eb565da37165a3fc12afce668d28e08e9e768100",
+    "packages/core/src/index.ts": "100644 df5ce6764bdc7700f70363e23eccc6bf05ad5260",
+    "specs/plans/20261223-190509-playback-controls/domain/ooa-linguaflow.md": "100644 e3d5977d22c7b5c8d85c9c816a3c0141d5f5ab08",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-architecture.json": "100644 0c13e0983bc6d982ef632de28d1c9d7fab2cfbbf",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/主圖/v1-起點-第0輪.puml": "100644 9b3ed287cd8358680f4b6f4f704fd780f7b5b981",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/主圖/v2-修-第1輪.puml": "100644 646db6773d0dbb834d30253aa3600b1e0fde9a1b",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/主圖/v3-OOA-第1輪.puml": "100644 070b8faee30460923020e31b6eaf52608bfaf32e",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/主圖/v4-B-第2輪.puml": "100644 d8f0d56ead015ab0cdc8c6e00db070b941b795af",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/主圖/v5-C後-第5輪.puml": "100644 9830eec81acee093d709a780949e9334ca5acc25",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v1-起點-第0輪-architecture.json": "100644 e77ec6668f021ca3837338902bc6037ff5e4ae50",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v4-C前-第6輪-衝突12.puml": "100644 d1559d153199b95e9f633920713a1c9504356fef",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/architecture.json": "100644 1fbfe96270a1ed6b3f4b07c4cc223f849e1af5ea",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L0-核心概念/單字庫.mmd": "100644 a0094913715a94ac0aeb6ba1bcf398b3d8cb541e",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L0-核心概念/學習時間.mmd": "100644 194244302bfe83a8f7a8dc48ac0ca547ef239d3f",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 1cf94eb0266ecb14b20801df6626124339934fdb",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L0-核心概念/查詢解釋.mmd": "100644 1a4ad4da5b2107bcb1c52f0aaa51785b81b8556f",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L0-核心概念/解釋檢視.mmd": "100644 661dc88276a2530437fd8650f3cc0c41fdc63e68",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L0-核心概念/設定與語言.mmd": "100644 8c9ab1cfe958ee2d96b509f8da8445a78f118b05",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L0-核心概念/跟讀.mmd": "100644 1077e8515de1db6faf809faba070b9ccd5896dc5",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L0-核心概念/跟讀句數.mmd": "100644 32843339583c65056128f68c6895cef3360003b5",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L1-插件/AI 解釋插件.mmd": "100644 e5b3a705d04c22cdbe9ae47b8e196486f5db4295",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L1-插件/YouTube 讀取插件.mmd": "100644 69d1966738fb3f0e123e4cf88cae392936ea37d7",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L1-插件/日文斷詞插件.mmd": "100644 66f691055da5e03370f104201e6d6404b134365a",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L1-插件/機器翻譯插件.mmd": "100644 b8ffd61e0a53f48d6b96508f1d3872d26ebd36ac",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L1-插件/語音辨識插件.mmd": "100644 cc173c46ed621bdfc531777efe45d193c2bbf608",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L1-插件/辭典插件.mmd": "100644 bec878075862b77939a393603775cfddbb94eb82",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L3-應用/插件畫面.mmd": "100644 a0e3fe561448817a732513cba7c7a56d5a3b64bd",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L3-應用/本機服務.mmd": "100644 53f4cbed1370c62dbd0ecacb5a3d3a69741985aa",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 4599c67b5e94c153b7dee6d59cb0eb124b356f50",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L3-應用/網站畫面.mmd": "100644 9f4b6ff5aa9b239ba61cd05af4ce44b911de276d",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/L3-應用/麥克風.mmd": "100644 7ee57cb0b8b7db5a955fb833b0656c656c5838a1",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-history/局部圖/v5-D-第1輪/模組/總覽.mmd": "100644 ac8fc22da2bd627e03b833a473520335abf98a54",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-reference/ood-linguaflow-architecture.md": "100644 223b65b93da5b3f31f2024bfc1c0a573d05a3e48",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-reference/ood-linguaflow-forces.md": "100644 c8e2b18b2443f52fe2138c4bee231a42d9a55c27",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-reference/ood-linguaflow-form.md": "100644 a2bdaea2d6dfc162a6663016b2da875fb44702c9",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-reference/ood-linguaflow-loop.md": "100644 68845b43673ae95efa6ae20babc01a27a915bd4e",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-reference/ood-linguaflow-refine.md": "100644 74e76987084abbe2c88cc1c2ca346b0211862add",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow-reference/ood-linguaflow-review.md": "100644 9bcf75fa75378575479c00ba8eaf23c1fb86fc25",
+    "specs/plans/20261223-190509-playback-controls/domain/ood-linguaflow.puml": "100644 4e991c542f01d7a6b110130727498192afde3de8",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/主圖/v1-起點-第0輪.puml": "100644 4eff06ac4355481fddeb68d2ce9940c99fcd2662",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/主圖/v2-OOA-第1輪.puml": "100644 ccab2fec69fdaae79498e1420799685291fe9ad0",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/主圖/v3-B-第1輪.puml": "100644 4ab96069c47c38741c80f13622725de70b672177",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/主圖/v4-C後-第1輪.puml": "100644 9559944be46f9b0be221530e2a89d770815f1491",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/主圖/v5-修-第1輪.puml": "100644 bedb62c3084365f36e97651395f930696d183a09",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/主圖/v6-修-第2輪.puml": "100644 5c3175e8126cbd77dd6419fe2cfb0f4f4865549e",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v1-起點-第0輪-architecture.json": "100644 df2e92689df9040380d1cffa1ca87ce21d3709e9",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v3-C前-第2輪-衝突5.puml": "100644 dbc94329a275ceb720bfc70eb40839488e33cbf2",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/architecture.json": "100644 fb0adf1d019a64e28a07ccde47292cb71537eef6",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/單字庫.mmd": "100644 800844990b74481a83de425e39b3703d8938aff2",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/學習時間.mmd": "100644 40c18086fa75981aba571211d9e013bf6a6787fb",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 6c5a3df88d13886ee0e34b0ff5fa7db99826abbd",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/查詢解釋.mmd": "100644 1a4ad4da5b2107bcb1c52f0aaa51785b81b8556f",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/解釋檢視.mmd": "100644 013286385620efe5b2a2c472934f004320a71e32",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/設定與語言.mmd": "100644 9bf742a41d2283652084ddb61dc135dde714ce7b",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/AI 解釋插件.mmd": "100644 a741c0b7f1f6458f6904dde0d15162a2cba2ceeb",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/YouTube 讀取插件.mmd": "100644 69d1966738fb3f0e123e4cf88cae392936ea37d7",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/日文斷詞插件.mmd": "100644 a18b0b73a9db8c6acf8d2378d56508f898a82338",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/機器翻譯插件.mmd": "100644 006f6199ea234a4901b738ae2dd1f1e796493acd",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/辭典插件.mmd": "100644 bec878075862b77939a393603775cfddbb94eb82",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/插件畫面.mmd": "100644 da32483fd9da73a2793e04a3004b827070dba2c4",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/本機服務.mmd": "100644 900d945b66a4f0b2941eb7b89c65b55daef60a19",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 4599c67b5e94c153b7dee6d59cb0eb124b356f50",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/網站畫面.mmd": "100644 2d024aa784e1fb300d54bd5d46a1209474c13db0",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/總覽.mmd": "100644 6993cca9a8f6f77b75fa29a89b94427326c550d7",
+    "specs/plans/20261223-190509-playback-controls/domain/合併前/ood-linguaflow-reference/ood-linguaflow-architecture.md": "100644 741a9b3f2e32f2ab311777d56e99ec767cc97d74",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L0-核心概念/單字庫.mmd": "100644 a0094913715a94ac0aeb6ba1bcf398b3d8cb541e",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L0-核心概念/學習時間.mmd": "100644 194244302bfe83a8f7a8dc48ac0ca547ef239d3f",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 1cf94eb0266ecb14b20801df6626124339934fdb",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L0-核心概念/查詢解釋.mmd": "100644 1a4ad4da5b2107bcb1c52f0aaa51785b81b8556f",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L0-核心概念/解釋檢視.mmd": "100644 661dc88276a2530437fd8650f3cc0c41fdc63e68",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L0-核心概念/設定與語言.mmd": "100644 8c9ab1cfe958ee2d96b509f8da8445a78f118b05",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L0-核心概念/跟讀.mmd": "100644 1077e8515de1db6faf809faba070b9ccd5896dc5",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L0-核心概念/跟讀句數.mmd": "100644 32843339583c65056128f68c6895cef3360003b5",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L1-插件/AI 解釋插件.mmd": "100644 e5b3a705d04c22cdbe9ae47b8e196486f5db4295",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L1-插件/YouTube 讀取插件.mmd": "100644 69d1966738fb3f0e123e4cf88cae392936ea37d7",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L1-插件/日文斷詞插件.mmd": "100644 66f691055da5e03370f104201e6d6404b134365a",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L1-插件/機器翻譯插件.mmd": "100644 b8ffd61e0a53f48d6b96508f1d3872d26ebd36ac",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L1-插件/語音辨識插件.mmd": "100644 cc173c46ed621bdfc531777efe45d193c2bbf608",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L1-插件/辭典插件.mmd": "100644 bec878075862b77939a393603775cfddbb94eb82",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L3-應用/插件畫面.mmd": "100644 a0e3fe561448817a732513cba7c7a56d5a3b64bd",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L3-應用/本機服務.mmd": "100644 53f4cbed1370c62dbd0ecacb5a3d3a69741985aa",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 4599c67b5e94c153b7dee6d59cb0eb124b356f50",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L3-應用/網站畫面.mmd": "100644 9f4b6ff5aa9b239ba61cd05af4ce44b911de276d",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/L3-應用/麥克風.mmd": "100644 7ee57cb0b8b7db5a955fb833b0656c656c5838a1",
+    "specs/plans/20261223-190509-playback-controls/domain/模組/總覽.mmd": "100644 ac8fc22da2bd627e03b833a473520335abf98a54",
+    "specs/plans/20261223-190509-playback-controls/domain/需求.md": "100644 35265dd17a8ade3a37020a061d6f2b5d70f7658d",
+    "specs/plans/20261223-190509-playback-controls/features/acceptance/快速切換.feature": "100644 7ca5d49b57645a6df433c6b31b2e7fd08da2344c",
+    "specs/plans/20261223-190509-playback-controls/features/acceptance/背景噪音.feature": "100644 c9532e030c88954cc5ff1b8505613b31e84393a1",
+    "specs/plans/20261223-190509-playback-controls/features/涵蓋表.md": "100644 b1cc037e4f5119bad26c636e612ff1b5cc3f1f58",
+    "specs/plans/20261223-190509-playback-controls/plan.md": "100644 d08c4a37be3ab64c63f26c1ea64a6f7e68613032",
+    "specs/plans/20261223-190509-playback-controls/research.md": "100644 b184e3ddd7dfc82f229bee54e559ba6701fc38e4",
+    "specs/plans/20261223-190509-playback-controls/spec.md": "100644 4f77daf652cf3ecaf249b164753c289a1cde2e9c",
+    "specs/plans/20261223-190509-playback-controls/tasks.md": "100644 1894e0347c7893de40fae9512dc9a04920b82b9e",
+    "specs/plans/20261223-190509-playback-controls/truth-changes.md": "100644 ff207b94812868615f3e0a6c2f05f221a0c0962d",
+    "specs/plans/20261223-190509-playback-controls/ui/prototype/extension-video.html": "100644 bbf67af3f540ba461cf4dd22f8799fa11f4d62aa",
+    "specs/plans/20261223-190509-playback-controls/ui/prototype/states.html": "100644 dcaf3c98d42ef2d380594ac427e5fd7e4f119816",
+    "specs/plans/20261223-190509-playback-controls/ui/prototype/素材清單.md": "100644 ac5451c63d3faad7801ecfd50d3dbb431762cb69",
+    "specs/plans/20261223-190509-playback-controls/ui/ui-contract.md": "100644 82c85d92ca44e04a3f5606a440bed998f9cbc098",
+    "specs/plans/20261223-190509-playback-controls/ui/檢查報告.md": "100644 5447465f534ec4362f93e5d06f8db9ee09b1bb00",
+    "specs/plans/20261223-190509-playback-controls/wave-report.md": "100644 d66f9f19ff272dea50962d3601f967b889059d34",
+    "specs/plans/20261223-190509-playback-controls/完成報告.md": "100644 796aaf011a7b018445b38eccf789f85615a13678",
+    "specs/plans/20261223-190509-playback-controls/技術項.md": "100644 5bffd0ab52f0cf3ab8ca5af6696adf35895163e8",
+    "specs/truth/domain/ood-linguaflow-architecture.json": "100644 0c13e0983bc6d982ef632de28d1c9d7fab2cfbbf",
+    "specs/truth/domain/ood-linguaflow.puml": "100644 4e991c542f01d7a6b110130727498192afde3de8",
+    "specs/truth/domain/模組/L0-核心概念/單字庫.mmd": "100644 a0094913715a94ac0aeb6ba1bcf398b3d8cb541e",
+    "specs/truth/domain/模組/L0-核心概念/學習時間.mmd": "100644 194244302bfe83a8f7a8dc48ac0ca547ef239d3f",
+    "specs/truth/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 693af93ad0e37706d636af1bc7874e088c667c43",
+    "specs/truth/domain/模組/L0-核心概念/解釋檢視.mmd": "100644 c48977f1bbd5fc27d5e6366dff01cff825f11f1b",
+    "specs/truth/domain/模組/L0-核心概念/設定與語言.mmd": "100644 8c9ab1cfe958ee2d96b509f8da8445a78f118b05",
+    "specs/truth/domain/模組/L0-核心概念/跟讀.mmd": "100644 1077e8515de1db6faf809faba070b9ccd5896dc5",
+    "specs/truth/domain/模組/L0-核心概念/跟讀句數.mmd": "100644 32843339583c65056128f68c6895cef3360003b5",
+    "specs/truth/domain/模組/L1-插件/AI 解釋插件.mmd": "100644 e5b3a705d04c22cdbe9ae47b8e196486f5db4295",
+    "specs/truth/domain/模組/L1-插件/YouTube 讀取插件.mmd": "100644 f624623d8394d0dadffebc827c17b65ac78ead86",
+    "specs/truth/domain/模組/L1-插件/日文斷詞插件.mmd": "100644 66f691055da5e03370f104201e6d6404b134365a",
+    "specs/truth/domain/模組/L1-插件/機器翻譯插件.mmd": "100644 b8ffd61e0a53f48d6b96508f1d3872d26ebd36ac",
+    "specs/truth/domain/模組/L1-插件/語音辨識插件.mmd": "100644 cc173c46ed621bdfc531777efe45d193c2bbf608",
+    "specs/truth/domain/模組/L3-應用/插件畫面.mmd": "100644 764d0a0ff7431b52c271fd9295a7383ba7ab634b",
+    "specs/truth/domain/模組/L3-應用/本機服務.mmd": "100644 53f4cbed1370c62dbd0ecacb5a3d3a69741985aa",
+    "specs/truth/domain/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 3226e942c7b4d3f9a76e60f547d238da39fe45cc",
+    "specs/truth/domain/模組/L3-應用/網站畫面.mmd": "100644 9f4b6ff5aa9b239ba61cd05af4ce44b911de276d",
+    "specs/truth/domain/模組/L3-應用/麥克風.mmd": "100644 7ee57cb0b8b7db5a955fb833b0656c656c5838a1",
+    "specs/truth/domain/模組/總覽.mmd": "100644 ac8fc22da2bd627e03b833a473520335abf98a54",
+    "specs/truth/features/frontend/dsl.md": "100644 673dfaed2c3319ebfb6f71f1fb22738125a2b1e0",
+    "specs/truth/features/frontend/加入單字庫.feature": "100644 1f69840a5f8bbb6509f58df0c8e8fff6cbad233e",
+    "specs/truth/features/frontend/學習時間.feature": "100644 11e8aa2aa2cf2e9a4dde4f2db3a5994cb1b07da6",
+    "specs/truth/features/frontend/快速切換.feature": "100644 547174420db873a41ede3a62bddcdf33a5009945",
+    "specs/truth/features/frontend/查詢解釋.feature": "100644 3f1136813ef1284842780572331347d8c41fb35d",
+    "specs/truth/features/frontend/滑鼠暫停.feature": "100644 0718d23b5918179503d5b7f6bcbcb2ef25e30a5f",
+    "specs/truth/features/frontend/背景噪音.feature": "100644 377961ac59bcae101a4cf85cf707cbc78cd5f65f",
+    "specs/truth/features/frontend/跟讀.feature": "100644 c6edf20b3a84e4093d413328c88c99ef48e37ef0",
+    "specs/truth/features/frontend/雙語字幕.feature": "100644 46c458d1a97a76ac19f41ed4b5eb1a6a97175252",
+    "specs/truth/features/用語表.md": "100644 85d712693d21e254989c8c42644ea2eebc98da95",
+    "specs/truth/techstack.md": "100644 583316670f544a2224bbf72a669119b01c5d135f",
+    "specs/truth/ui/DESIGN.md": "100644 6c1a46e3635455f160bfa7755a36dc5e3e4d259d",
+    "specs/truth/ui/PRODUCT.md": "100644 54ce2296572a799812cab2754652242f81721b21",
+    "specs/truth/ui/tokens.css": "100644 5425632c51d7951c469dd7d5ccc4a18a2791cd7a",
+    "specs/truth/ui/tokens.json": "100644 de7a7353e29a7dccc58e87f63328c6fe985e77ef",
+    "tests/e2e/drivers/modules/字幕/NoiseDriver.ts": "100644 bbd064bd702cca17b8cf6479c57a26378d923901",
+    "tests/e2e/drivers/modules/字幕/PluginSettingsDriver.ts": "100644 38eb136c46366f2eec4da56446fb7401168bbd3d",
+    "tests/e2e/drivers/modules/字幕/QuickSwitchDriver.ts": "100644 1a8713dd389b3b710622924670e5133ea79af253",
+    "tests/e2e/drivers/shared/SwitchRecord.ts": "100644 e2e5fcc1af07e58cf741958948e5af8700f86cb0",
+    "tests/e2e/drivers/shared/VideoDriver.ts": "100644 f8c91e06d2a1092ec9089458f0bb4b0fa6b13627",
+    "tests/e2e/drivers/shared/World.ts": "100644 6f4252be12ca50b400004dc8efbf8fc461d7104f",
+    "tests/e2e/fixtures/translations.json": "100644 c0106984c619ec40b894a058568fa1b8815fc78b",
+    "tests/e2e/fixtures/videos/evening-show.json": "100644 814f6021f1bdf4ecac16c69edfd9ecfe131ff506",
+    "tests/e2e/fixtures/videos/morning-greeting.json": "100644 85e5af8fcd1a0eb1770c6be50f2ad9b8fdf375a0",
+    "tests/e2e/fixtures/videos/rainy-window.json": "100644 90fe3160b8abcf5b4a48237e76ee7586f92c9c83",
+    "tests/e2e/fixtures/videos/sky-tour.json": "100644 cc107fe1b7974b9a78ef818a7fc4d394d2e5a250",
+    "tests/e2e/fixtures/videos/slow-start.json": "100644 3755d7b018928877801fef0f095729aa755ae99c",
+    "tests/e2e/fixtures/videos/street-coffee.json": "100644 7c2e37fc7071dade52d443057a5cf4b4e74803f3",
+    "tests/e2e/perf/README.md": "100644 44db616647458ad17d95f0672d56aedc120d0e66",
+    "tests/e2e/perf/noiseAudio.spec.ts": "100644 20c0b4f8189ccde7d2574137e422559664b51421",
+    "tests/e2e/perf/noiseTiming.spec.ts": "100644 298894eefdbd437cf53be0aaae5268f281cffaf7",
+    "tests/e2e/perf/quickSwitch.spec.ts": "100644 c6ef7803bf0c34e2eb9e4fa92c7c777dc8bf76bb",
+    "tests/e2e/steps/modules/字幕/快速切換.ts": "100644 92d3f04a5698d927625b1f58418c5f9206c93f92",
+    "tests/e2e/steps/modules/字幕/插件設定.ts": "100644 be4cfcab4f59be6acfddf35a6cd604561f2c9f1c",
+    "tests/e2e/steps/modules/字幕/背景噪音.ts": "100644 f6fd3751df40d1ced1a8f03f3c6d6b3a0d292785",
+    "tests/e2e/steps/modules/跟讀/逐句停下.ts": "100644 33704cc71789589c8fb66b33e815dd455aa467b5",
+    "tests/e2e/steps/shared/影片.ts": "100644 971fe7ff8f975d8f5e5e59ab8be512717d47b586",
+    "tests/e2e/support/browser.ts": "100644 7f9705d974fbeb30b780f7cd9c15d4f8635226d4",
+    "tests/e2e/support/fakeYoutube.ts": "100644 fdb733a2c9a3055affc772c238eb649caab5ca34"
+  },
+  "merge_method": {
+    "main": "a48ef1219b0df6d18e8cd295a239754997fca4db",
+    "how": "rebase"
+  }
+}

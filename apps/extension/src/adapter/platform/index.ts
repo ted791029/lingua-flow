@@ -10,6 +10,13 @@ import { FixedServiceEndpoint } from './serviceEndpoint'
 import { SystemClock } from './systemClock'
 import { VideoMediaSampler } from './videoMediaSampler'
 
+export {
+  connectNoiseOutput,
+  loadNoiseData,
+  prepareNoiseOutput,
+  type NoiseKind,
+} from './noiseAudio'
+
 export function createClock(): Clock {
   return new SystemClock()
 }

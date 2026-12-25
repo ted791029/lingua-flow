@@ -69,7 +69,7 @@
    "id": "L0P",
    "title": "Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）",
    "name": "插件的字幕與學習輔助",
-   "desc": "斷句與顯示句、滑鼠暫停、計時判定、標色比對、插件顯示設定\nYouTube 與畫面的抽象",
+   "desc": "斷句與顯示句、滑鼠暫停、快速切換、背景噪音、計時判定、標色比對、插件設定\nYouTube、畫面、解釋面板與噪音輸出的抽象",
    "classes": [
     "BilingualSubtitle",
     "HoverPause",
@@ -90,7 +90,15 @@
     "DisplaySentence",
     "WordTiming",
     "ExplanationContext",
-    "TranslationStatus"
+    "TranslationStatus",
+    "QuickSwitch",
+    "QuickSwitchScreen",
+    "ExplanationPanel",
+    "BackgroundNoise",
+    "NoiseType",
+    "NoiseScreen",
+    "VideoVolume",
+    "NoiseOutput"
    ]
   },
   {
@@ -183,7 +191,7 @@
    "id": "P5",
    "title": "Level 1 YouTube 讀取插件（C-DREQ-01-5：讀取方式會改變）",
    "name": "YouTube 讀取插件",
-   "desc": "播放器、字幕與音軌",
+   "desc": "播放器（播放、音量）、字幕與音軌",
    "classes": [
     "YouTube"
    ]
@@ -202,10 +210,13 @@
    "id": "A1",
    "title": "Level 3 插件畫面（C-DREQ-01-6：呈現方式會變）",
    "name": "插件畫面",
-   "desc": "滑鼠與按鍵操作、面板、跟讀的按鈕與說明文字",
+   "desc": "滑鼠與按鍵操作、面板與提示、跟讀的按鈕與說明文字\n跟讀與快速切換的按鍵模式",
    "classes": [
     "PluginUi",
-    "ShadowingButton"
+    "ShadowingButton",
+    "KeyMode",
+    "QuickSwitchKeyMode",
+    "ShadowingKeyMode"
    ]
   },
   {
@@ -234,6 +245,16 @@
    "classes": [
     "BrowserMicrophone",
     "MediaDevices"
+   ]
+  },
+  {
+   "id": "A5",
+   "title": "Level 3 瀏覽器的聲音輸出（C-DOM-01：邊界類別不留在 Level 0）",
+   "name": "瀏覽器的聲音輸出",
+   "desc": "以瀏覽器發出背景噪音",
+   "classes": [
+    "BrowserNoiseOutput",
+    "Browser"
    ]
   }
  ],
@@ -272,6 +293,7 @@
   "L0P_P5": "P5",
   "L0P_A1": "A1",
   "L0P_A3": "A3",
+  "L0P_A5": "A5",
   "L0E_L0E": "L0E",
   "L0E_L0R": "L0R",
   "L0E_A1": "A1",
@@ -290,7 +312,8 @@
   "P6_P6": "P6",
   "P6_A4": "P6",
   "A1_A1": "A1",
-  "A4_A4": "A4"
+  "A4_A4": "A4",
+  "A5_A5": "A5"
  },
  "extra_relations": [
   "MediaDevices <.[#gray]. WebSpeechRecognizer : 取得收音的音軌 [Ⓓ]"
@@ -306,7 +329,7 @@
    "L0V <.. L0P : 標色用的單字庫抽象",
    "L0T <.. L0P : 計入時間",
    "L0Q <.. L0E : 查詢與請 AI",
-   "L0P <.. L0E : 選取的顯示句",
+   "L0P <.. L0E : 選取的顯示句，實作 ExplanationPanel",
    "L0P <.. L0Q : AI 解釋的上下文",
    "L0S <.. L0R : 語言、跟讀狀態的抽象、斷詞抽象",
    "L0P <.. L0R : 顯示句、播放、使用條件",
@@ -318,9 +341,9 @@
    "L0Q <|.. P2 : 擴充實作（AiService）",
    "L0S <|.. P3 : 擴充實作（MachineTranslator）",
    "L0S <|.. P4 : 擴充實作（JapaneseTokenizer）",
-   "L0P <|.. P5 : 擴充實作（Playback、CaptionFeed）",
+   "L0P <|.. P5 : 擴充實作（Playback、CaptionFeed、VideoVolume）",
    "L0R <|.. P6 : 擴充實作（SpeechRecognizer）",
-   "L0P <|.. A1 : SubtitleScreen、MarkScreen",
+   "L0P <|.. A1 : SubtitleScreen、MarkScreen、QuickSwitchScreen、NoiseScreen",
    "L0V <|.. A1 : VocabularyActionDisplay",
    "L0E <|.. A1 : PanelDisplay、PointerPosition",
    "L0Q <|.. A1 : ExplanationDisplay",
@@ -331,6 +354,7 @@
    "L0P <|.. A3 : ServiceStatus",
    "L0C <|.. A3 : ShadowingStore",
    "L0R <|.. A4 : Microphone",
+   "L0P <|.. A5 : NoiseOutput",
    "A4 <.[#gray]. P6 : 取得收音的音軌",
    "L0S <.[#green]. Client",
    "L0Q <.[#green]. Client",
@@ -350,8 +374,11 @@
    "A2 <.[#green]. Client",
    "A3 <.[#green]. Client",
    "A4 <.[#green]. Client",
+   "A5 <.[#green]. Client",
    "note right of Client",
    "  Client 組裝（相當於 Main）：建立各插件與應用模組的類別，交給需要它們的類別（S86–S91、S180）",
+   "  噪音的輸出由 Client 建立後交給 BackgroundNoise（C11）",
+   "  兩種按鍵模式由 Client 建立，互相給定後把平常的模式交給 PluginUi（C12）",
    "  辭典匯入指令也是進入點，只呼叫 Dictionary.import（S109）",
    "  沒有 Level 2 門面：沒有「希望能夠簡化」的句子，組裝由 Client 做",
    "end note"

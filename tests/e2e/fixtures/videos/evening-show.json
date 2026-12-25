@@ -1,0 +1,45 @@
+{
+  "id": "evening-show",
+  "videoId": "evening-show",
+  "title": "Evening Show",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 1000,
+        "durationMs": 4000,
+        "text": "[Music] Hello everyone.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "[Music]"
+          },
+          {
+            "offsetMs": 2000,
+            "text": " Hello"
+          },
+          {
+            "offsetMs": 2600,
+            "text": " everyone."
+          }
+        ]
+      },
+      {
+        "startMs": 7000,
+        "durationMs": 2500,
+        "text": "Let's get started."
+      }
+    ]
+  }
+}

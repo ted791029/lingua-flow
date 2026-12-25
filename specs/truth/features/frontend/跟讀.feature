@@ -731,6 +731,126 @@ Feature: 跟讀
         | A    |
         | D    |
 
+  Rule: 跟讀開啟時，快速切換的按鍵不能觸發快速切換
+
+    Scenario Outline: 快速切換已打開，跟讀播放 So long story short, we stayed home. 時按「<切換功能>」鍵
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，「快速切換」與「背景噪音」都從未操作過，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."、"So long story short, we stayed home."、"He left the room."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 開啟插件的設定
+      And 打開插件設定的 "快速切換"
+      # 按鍵：Esc
+      And 關閉插件的設定
+      And 影片播放到句子 "So long story short, we stayed home."
+      And 打開跟讀
+      # 按鍵：上一句是 A，重播本句是 S，下一句是 D
+      When 按下 "<切換功能>" 的按鍵
+      Then 影片沒有切換句子
+      And 畫面沒有顯示快速切換的提示
+
+      Examples:
+        | 切換功能 |
+        | 上一句   |
+        | 重播本句 |
+        | 下一句   |
+
+    Scenario Outline: 快速切換已打開，跟讀停在 I ate an apple this morning. 時按「<切換功能>」鍵
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，「快速切換」與「背景噪音」都從未操作過，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."、"So long story short, we stayed home."、"He left the room."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 開啟插件的設定
+      And 打開插件設定的 "快速切換"
+      # 按鍵：Esc
+      And 關閉插件的設定
+      And 影片播放到句子 "I ate an apple this morning."
+      And 打開跟讀
+      And 影片播完句子 "I ate an apple this morning."
+      # 按鍵：上一句是 A，下一句是 D
+      When 按下 "<切換功能>" 的按鍵
+      Then 影片沒有切換句子
+      And 畫面沒有顯示快速切換的提示
+
+      Examples:
+        | 切換功能 |
+        | 上一句   |
+        | 下一句   |
+
+    Scenario Outline: 快速切換已打開，跟讀因字幕切換為日文而暫停作用時按「<切換功能>」鍵
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，「快速切換」與「背景噪音」都從未操作過，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."、"So long story short, we stayed home."、"He left the room."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 開啟插件的設定
+      And 打開插件設定的 "快速切換"
+      # 按鍵：Esc
+      And 關閉插件的設定
+      And 打開跟讀
+      And 影片播完句子 "I ate an apple this morning."
+      And 把 YouTube 字幕切換為 "日文"
+      # 按鍵：上一句是 A，重播本句是 S，下一句是 D
+      When 按下 "<切換功能>" 的按鍵
+      Then 影片沒有切換句子
+      And 畫面沒有顯示快速切換的提示
+
+      Examples:
+        | 切換功能 |
+        | 上一句   |
+        | 重播本句 |
+        | 下一句   |
+
+  Rule: 快速切換打開時，跟讀停下後以按鍵跳過這句必須播放下一句
+
+    Example: 快速切換已打開，跟讀停在 I ate an apple this morning. 時按「跳過這句」鍵
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，「快速切換」與「背景噪音」都從未操作過，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."、"So long story short, we stayed home."、"He left the room."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 開啟插件的設定
+      And 打開插件設定的 "快速切換"
+      # 按鍵：Esc
+      And 關閉插件的設定
+      And 影片播放到句子 "I ate an apple this morning."
+      And 打開跟讀
+      And 影片播完句子 "I ate an apple this morning."
+      # 按鍵：跳過這句是 S
+      When 按下按鍵 "S"
+      Then 影片從句子 "Apple pie is great." 的開頭播放
+
+  Rule: 關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態
+
+    Example: 快速切換原本已打開，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，「快速切換」與「背景噪音」都從未操作過，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."、"So long story short, we stayed home."、"He left the room."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 開啟插件的設定
+      And 打開插件設定的 "快速切換"
+      # 按鍵：Esc
+      And 關閉插件的設定
+      And 影片播放到句子 "So long story short, we stayed home."
+      And 打開跟讀
+      When 關閉跟讀
+      # 按鍵：S
+      And 按下 "重播本句" 的按鍵
+      Then 影片從句子 "So long story short, we stayed home." 的開頭播放
+
+    Example: 快速切換從未操作過，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，「快速切換」與「背景噪音」都從未操作過，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."、"So long story short, we stayed home."、"He left the room."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 影片播放到句子 "So long story short, we stayed home."
+      And 打開跟讀
+      When 關閉跟讀
+      # 按鍵：S
+      And 按下 "重播本句" 的按鍵
+      Then 影片沒有切換句子
+
+  Rule: 插件設定必須說明跟讀時的按鍵功能
+
+    Example: 觀看影片時開啟插件的設定
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，「快速切換」與「背景噪音」都從未操作過，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."、"So long story short, we stayed home."、"He left the room."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      When 開啟插件的設定
+      Then 插件設定顯示跟讀的按鍵說明 "跟讀時，S 是跳過這句或下一句，A、D 沒有作用"
+
   Rule: 正在輸入文字時，跟讀的按鍵不能有作用
 
     Example: 停在 I ate an apple this morning. 時在搜尋框輸入含有每個跟讀按鍵的文字

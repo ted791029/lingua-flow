@@ -10,6 +10,13 @@ import { fakeSpeechRecognizer } from './fakeSpeechRecognizer'
 import { VideoMediaSampler } from '../platform/videoMediaSampler'
 import { relayEndpoint } from './relayEndpoint'
 
+export {
+  connectNoiseOutput,
+  loadNoiseData,
+  prepareNoiseOutput,
+  type NoiseKind,
+} from './noiseAudio'
+
 export function createClock(): Clock {
   return fakeClock
 }

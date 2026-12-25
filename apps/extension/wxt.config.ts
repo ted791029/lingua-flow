@@ -43,6 +43,9 @@ function testAdaptersPlugin(): Plugin {
   }
 }
 
+// 背景噪音的音檔隨插件打包（20261223-190509/R-04）：建置時複製到插件的 noise/
+const NOISE_AUDIO = src('adapter/noise/audio')
+
 // 日文分詞的辭典檔隨插件打包（R-12）：建置時從套件複製到插件的 dict/
 const KUROMOJI_DICT = resolve(
   __dirname,
@@ -62,6 +65,12 @@ export default defineConfig({
         files.push({
           absoluteSrc: resolve(KUROMOJI_DICT, name),
           relativeDest: `dict/${name}`,
+        })
+      }
+      for (const name of readdirSync(NOISE_AUDIO)) {
+        files.push({
+          absoluteSrc: resolve(NOISE_AUDIO, name),
+          relativeDest: `noise/${name}`,
         })
       }
     },
@@ -90,6 +99,11 @@ export default defineConfig({
       // 內容腳本把字型檔讀成 ArrayBuffer 註冊到頁面（20261218-234241/R-07），只開放給 YouTube
       {
         resources: ['assets/*.woff2'],
+        matches: ['https://www.youtube.com/*'],
+      },
+      // 內容腳本讀取噪音音檔（20261223-190509/R-03），只開放給 YouTube
+      {
+        resources: ['noise/*.ogg'],
         matches: ['https://www.youtube.com/*'],
       },
     ],

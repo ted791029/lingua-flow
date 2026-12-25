@@ -5,7 +5,7 @@
 像一卷英文課的錄音帶：淺色主題是錄音帶標籤的奶油色紙，深色主題是煙灰色的透明塑膠殼；標籤頂端一道橘紅加黃的條紋，標題與標籤用打字機字，首頁的總學習時數與總跟讀句數顯示在像隨身聽計數器的黑色小窗裡。「記憶中」橘、「已熟練」綠只用在單字狀態；其餘是石墨色與紙色，影片與字幕永遠是主角。
 
 - 插件的字幕疊在半透明的深色底上，不分淺色或深色主題；一次只顯示一條顯示句，原文在上、整句翻譯小一號在下；使用者關閉「顯示字幕翻譯」時只顯示原文。
-- 插件的解釋面板、設定面板與提示，以及整個網站，跟著電腦的淺色或深色設定切換（`prefers-color-scheme`）；插件放在 YouTube 控制列上的開關與設定按鈕跟著控制列的深色底，不分主題。
+- 插件的解釋面板、設定面板與提示，以及整個網站，跟著電腦的淺色或深色設定切換（`prefers-color-scheme`）；插件放在 YouTube 控制列上的開關與設定按鈕跟著控制列的深色底，快速切換提示和字幕一樣用半透明的深色底，都不分主題。
 - 招牌細節有兩個：「標籤條紋」畫在網站的內容區塊與插件解釋面板的頂端；「計數器」用在首頁「學習時間與跟讀」卡片中當前學習語言的總學習時數與總跟讀句數。條紋只是裝飾，不當文字色，也不用在按鈕與狀態上。
 - 打字機字（Courier Prime）只用在頁面標題、區段標題、標籤、單字庫的單字與數字；字幕、例句、解釋與說明一律用好讀的黑體（Source Sans 3），長時間閱讀不吃力。
 - 插件與網站都是操作型畫面：導覽、按鈕、輸入框、選單、對話框都用標準元件，主要按鈕像錄音機的黑色按鍵。
@@ -29,8 +29,8 @@
 | `--color-danger` | `oklch(0.50 0.19 25)` | `oklch(0.77 0.15 25)` | **錄音紅**：錯誤標題、刪除按鈕、「確認刪除」；一定搭配文字。疊在影片上的跟讀畫面不跟主題切換，改用 `--color-caption-record` 與 `--color-caption-danger`（20261221-205519） |
 | `--color-counter-bg` | `oklch(0.18 0.005 260)` | — | **計數器窗**：首頁「學習時間與跟讀」卡片中總學習時數與總跟讀句數的黑色小窗，兩種主題相同 |
 | `--color-counter-digit` | `oklch(0.86 0.15 92)` | — | **計數器數字**：計數器窗中的數字 |
-| `--color-caption-scrim` | `oklch(0.20 0.008 260 / 0.85)` | — | **字幕底**：插件字幕框的半透明深色底，兩種主題相同 |
-| `--color-caption-text` | `oklch(0.98 0.01 85)` | — | **字幕原文**：字幕原文的文字色 |
+| `--color-caption-scrim` | `oklch(0.20 0.008 260 / 0.85)` | — | **字幕底**：插件字幕框與快速切換提示的半透明深色底，兩種主題相同 |
+| `--color-caption-text` | `oklch(0.98 0.01 85)` | — | **字幕原文**：字幕原文與快速切換提示的文字色 |
 | `--color-caption-translation` | `oklch(0.88 0.05 90)` | — | **字幕翻譯**：字幕翻譯與字幕中的「正在準備翻譯」等提示，帶一點標籤紙的暖黃 |
 | `--color-caption-memorizing` | `oklch(0.80 0.15 55)` | — | **字幕橘**：字幕中「記憶中」的單字文字色與片語底線色 |
 | `--color-caption-mastered` | `oklch(0.83 0.15 155)` | — | **字幕綠**：字幕中「已熟練」的單字文字色與片語底線色 |
@@ -49,10 +49,10 @@
 | `--text-label` | 標籤 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `0.875rem` | 700 | 1.4 | 網站的按鈕、狀態標記、側邊選單、分頁標籤、篩選標籤與單字庫的欄名 |
 | `--text-stat` | 統計數字 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `2rem` | 700 | 1.1 | 首頁計數器窗中的總學習時數、總跟讀句數與詞彙量卡片的總數 |
 | `--text-caption-original` | 字幕原文 | `"Source Sans 3", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` | `clamp(18px, 2.6cqi, 36px)` | 600 | 1.35 | 插件字幕的原文；`cqi` 以播放器寬度為準 |
-| `--text-caption-translation` | 字幕翻譯 | `"Source Sans 3", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` | `clamp(15px, 2cqi, 28px)` | 400 | 1.4 | 插件字幕的翻譯與字幕中的提示 |
+| `--text-caption-translation` | 字幕翻譯 | `"Source Sans 3", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` | `clamp(15px, 2cqi, 28px)` | 400 | 1.4 | 插件字幕的翻譯、字幕中的提示與快速切換提示 |
 | `--text-panel-term` | 面板詞條 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `20px` | 700 | 1.3 | 插件解釋面板中選取的單字或片語 |
-| `--text-panel-body` | 面板內文 | `"Source Sans 3", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` | `15px` | 400 | 1.55 | 插件解釋面板的原句、辭典解釋、機器翻譯、AI 解釋 |
-| `--text-panel-label` | 面板標籤 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `13px` | 700 | 1.4 | 插件的開關、設定面板標題、提示、面板按鈕與狀態 |
+| `--text-panel-body` | 面板內文 | `"Source Sans 3", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` | `15px` | 400 | 1.55 | 插件解釋面板的原句、辭典解釋、機器翻譯、AI 解釋，以及設定面板的項目名稱、選單與百分比 |
+| `--text-panel-label` | 面板標籤 | `"Courier Prime", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", monospace` | `13px` | 700 | 1.4 | 插件的開關、設定面板標題與按鍵說明、提示、面板按鈕與狀態 |
 
 字型引入方式：拉丁字母、數字與標點使用 Courier Prime（SIL Open Font License 1.1，400、700 兩個字重）與 Source Sans 3（SIL Open Font License 1.1，可變字重 400～600），以 `@font-face` 自行託管 woff2，`font-display: swap`；網站由 LinguaFlow 服務提供字型檔，插件打包在插件內，不向外部字型服務請求。中文使用電腦內建的正黑體或蘋方，不另外載入。全站數字使用 `font-variant-numeric: lining-nums`，統計、頁次與計數器另加 `tabular-nums`。字幕原文與面板中 `lang="ja"` 的內容，把中文字型改為 `"Yu Gothic UI", "Hiragino Sans", "Noto Sans JP"`，讓漢字以日文字形顯示。插件在 YouTube 頁面中，根字級被 YouTube 設為 10px，插件的字級一律用 `px` 與 `cqi`，不用 `rem`。
 
@@ -71,7 +71,7 @@
 | `--stripe-red` | `6px` | 標籤條紋橘紅段的高度 |
 | `--stripe-yellow` | `4px` | 標籤條紋黃段的高度，緊接在橘紅段下方 |
 | `--panel-width` | `360px` | 插件解釋面板的寬度，播放器寬度不足時縮為播放器寬度的 45% |
-| `--control-height` | `40px` | 網站按鈕、輸入框、選單的高度；插件面板按鈕為 `32px` |
+| `--control-height` | `40px` | 網站按鈕、輸入框、選單的高度；插件面板的按鈕與選單為 `32px` |
 
 斷點：首頁的兩張統計卡片不論寬度都上下排（20261221-205519/FR-032）。網站在 `960px` 以下時，單字庫列表由四欄改為上下排（第一行是原文、翻譯與狀態，例句在下方），因為左側選單佔去 `--sidebar-width`；在 `720px` 以下時，左側選單改為排在內容上方的一列，篩選列由一列改為兩列；在 `600px` 以下時，「學習時間與跟讀」卡片的兩個總數改為上下排，期間區的欄名排到內容上方。插件依播放器寬度（container query）縮放字幕字級；播放器寬度 `640px` 以下時，跟讀的提示與按鈕列、錄音指示改用窄版的排法（見各元件）。
 
@@ -81,8 +81,8 @@
 |---|---|---|
 | `--radius-control` | `3px` | 按鈕、輸入框、選單 |
 | `--radius-surface` | `4px` | 網站的區塊、確認視窗、插件解釋面板、插件提示、計數器窗 |
-| `--radius-caption` | `4px` | 插件字幕框 |
-| `--radius-pill` | `999px` | 插件開關、插件按鈕組、錄音指示，以及分段按鈕選中時的圈線 |
+| `--radius-caption` | `4px` | 插件字幕框、快速切換提示 |
+| `--radius-pill` | `999px` | 插件開關、插件按鈕組、錄音指示、滑桿的軌道與圓鈕，以及分段按鈕選中時的圈線 |
 
 ## 陰影
 
@@ -97,9 +97,10 @@
 | `--duration-feedback` | `120ms` | 按鈕、連結、開關的顏色與位置轉換 |
 | `--duration-mark` | `200ms` | 加入或切換狀態後，字幕標色與網站狀態標記的顏色轉換 |
 | `--duration-panel` | `160ms` | 解釋面板與確認視窗的淡入 |
+| `--duration-hint` | `1000ms` | 快速切換提示從出現到消失的時間 |
 | `--ease-out` | `cubic-bezier(0.2, 0, 0, 1)` | 所有轉換 |
 
-只有一個設計過的時刻：加入或切換狀態成功後，字幕中的單字以 `--duration-mark` 轉成新狀態的顏色。字幕的出現與更換不加動畫，計數器的數字也不做跳動動畫，避免與影片的節奏衝突、也不催促。`prefers-reduced-motion: reduce` 時取消淡入與顏色轉換，直接顯示結果。
+只有一個設計過的時刻：加入或切換狀態成功後，字幕中的單字以 `--duration-mark` 轉成新狀態的顏色。字幕與快速切換提示的出現、更換與消失不加動畫，計數器的數字也不做跳動動畫，避免與影片的節奏衝突、也不催促。`prefers-reduced-motion: reduce` 時取消淡入與顏色轉換，直接顯示結果。
 
 ## 素材
 
@@ -141,8 +142,23 @@
 
 ### 插件設定面板
 
-- **外觀**：貼在控制列上方、右緣對齊插件設定按鈕的右緣，與控制列相隔 `--space-2`，播放器太窄而會超出播放器左緣時往內移到距播放器邊緣 `8px` 以內；寬 `280px`，`--color-surface` 底、`--radius-surface` 圓角、`--shadow-panel`、上下 `--space-3` 左右 `--space-4` 內距，不加標籤條紋；頂端是「LinguaFlow 設定」（`--text-panel-label`、鉛筆色），下方相隔 `--space-2` 是一列「顯示字幕翻譯」（`--text-panel-body`、石墨色），列的右側是切換開關：`role="switch"`，軌道 `36px` × `20px`、`--radius-pill`，圓鈕 `16px`、與軌道相距 `2px`。以 `--duration-panel` 淡入。
-- **狀態**：開啟（軌道 `--color-primary`、圓鈕 `--color-on-primary`、圓鈕在右）、關閉（軌道 `--color-border-control`、圓鈕 `--color-surface`、圓鈕在左）、切換（圓鈕以 `--duration-feedback` 移動）、鍵盤焦點（開關外 `2px` 的 `--color-primary` 外框，位移 `2px`）。
+- **外觀**：貼在控制列上方、右緣對齊插件設定按鈕的右緣，與控制列相隔 `--space-2`，播放器太窄而會超出播放器左緣時往內移到距播放器邊緣 `8px` 以內；寬 `280px`，`--color-surface` 底、`--radius-surface` 圓角、`--shadow-panel`、上下 `--space-3` 左右 `--space-4` 內距，不加標籤條紋；頂端是「LinguaFlow 設定」（`--text-panel-label`、鉛筆色），下方相隔 `--space-2` 由上而下是「顯示字幕翻譯」「快速切換」「背景噪音」三組，組與組之間是一條 `1px` 的 `--color-line` 虛線，虛線上下各 `--space-3`，組內各列相隔 `--space-2`，不加分組標題。每組第一列是項目名稱（`--text-panel-body`、石墨色）與右側的切換開關：`role="switch"`，軌道 `36px` × `20px`、`--radius-pill`，圓鈕 `16px`、與軌道相距 `2px`。「快速切換」下方一列是三個按鍵說明；「背景噪音」下方依序是種類（左側名稱、右側選單）、噪音音量（左側名稱、右側目前的百分比，例如「30%」）與橫跨整列的滑桿。最大高度為面板下緣到播放器上緣減 `8px`；找不到控制列而把按鈕疊在播放器右上角時，面板改在按鈕下方，最大高度為面板上緣到播放器下緣減 `8px`。超過時標題固定在頂端，只捲動下方的三組。以 `--duration-panel` 淡入。
+- **狀態**：開啟（軌道 `--color-primary`、圓鈕 `--color-on-primary`、圓鈕在右）、關閉（軌道 `--color-border-control`、圓鈕 `--color-surface`、圓鈕在左）、切換（圓鈕以 `--duration-feedback` 移動）、鍵盤焦點（開關外 `2px` 的 `--color-primary` 外框，位移 `2px`）、項目關閉時（「快速切換」的按鍵說明與「背景噪音」的種類、音量照常顯示，不變淡也不停用，仍可調整）、背景噪音無法播放（「背景噪音」的開關列下方多一列：左側錯誤標題以 `--text-panel-label`、`--color-danger` 顯示，右側是高 `32px` 的「重試」次要按鈕；訊息消失時整列移除）。
+
+### 按鍵說明
+
+- **外觀**：設定面板「快速切換」下方的一列，三項相隔 `--space-3`；每項是一個按鍵方塊與相隔 `--space-1` 的功能名稱。按鍵方塊 `20px` 見方、透明底、`1px` 的 `--color-border-control` 邊框、`--radius-control` 圓角，字母置中（`--text-panel-label`、石墨色），以 `<kbd>` 標示；功能名稱 `--text-panel-label`、鉛筆色。
+- **狀態**：只有一般；它是說明，不能點按，沒有滑鼠移入與焦點的樣式。
+
+### 滑桿
+
+- **外觀**：設定面板的噪音音量，原生 `<input type="range">`，寬度與列相同、可點按的高度 `24px`；軌道高 `4px`、`--radius-pill`，整條為 `--color-border-control`，圓鈕兩側不分色（深色主題中兩色只差 2.49:1，分不出來）；圓鈕 `16px`、`--color-primary`，不加陰影。每格 1%；目前的百分比一律以文字顯示在上一列的右側（`--text-panel-body`、石墨色、`tabular-nums`），只供閱讀、不能輸入，不只靠圓鈕的位置。
+- **狀態**：一般、拖曳中（圓鈕與百分比即時跟著改變，不加轉換）、鍵盤焦點（圓鈕外 `2px` 的 `--color-primary` 外框，位移 `2px`）。
+
+### 快速切換提示
+
+- **外觀**：播放器上方水平置中，上緣距播放器上緣 `12px`，疊在插件的其他畫面之上但不擋滑鼠；`--color-caption-scrim` 底、`--radius-caption` 圓角、上下 `--space-2` 左右 `--space-3` 內距，不加陰影與外框；只有一行文字（`--text-caption-translation`、`--color-caption-text`），不加圖示與按鍵字母；以 `role="status"` 標示。
+- **狀態**：已切換與不能切換（例如「已經是最後一句」）外觀相同，只有文字不同，不能切換不是錯誤，不用 `--color-danger`；直接出現，`--duration-hint` 後直接消失；還在時再次按下，換成新的文字並重新計時。
 
 ### 插件字幕
 
@@ -196,7 +212,7 @@
 
 ### 輸入框與選單
 
-- **外觀**：高 `--control-height`、`--color-surface` 底、`1px` 的 `--color-border-control` 邊框、`--radius-control` 圓角、`--text-body`；選單用原生 `<select>`。
+- **外觀**：高 `--control-height`、`--color-surface` 底、`1px` 的 `--color-border-control` 邊框、`--radius-control` 圓角、`--text-body`；選單用原生 `<select>`。插件設定面板的選單高 `32px`、`--text-panel-body`。
 - **狀態**：一般、焦點（邊框改為 `--color-primary`，加 `2px` 外框）、錯誤（邊框改為 `--color-danger`，下方以 `--color-danger` 的 `--text-label` 寫出錯誤標題）、停用。
 
 ### 網站導覽

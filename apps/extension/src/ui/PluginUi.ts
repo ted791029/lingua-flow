@@ -22,8 +22,17 @@ import {
   type VocabularyStatus,
 } from 'core'
 import type { BilingualSubtitle } from '../application/BilingualSubtitle'
+import type { BackgroundNoise } from '../application/BackgroundNoise'
 import type { HoverPause } from '../application/HoverPause'
+import type { QuickSwitch } from '../application/QuickSwitch'
+import type { CancelTimer, Clock } from '../application/port/Clock'
 import type { MarkScreen } from '../application/port/MarkScreen'
+import type { NoiseScreen } from '../application/port/NoiseScreen'
+import type {
+  QuickSwitchScreen,
+  SwitchHint,
+} from '../application/port/QuickSwitchScreen'
+import type { NoiseSettings } from '../application/port/SettingsStore'
 import type { Shadowing } from '../application/Shadowing'
 import type {
   ShadowingAnnouncement,
@@ -44,6 +53,7 @@ import type {
 import type { VocabularyMarker } from '../application/VocabularyMarker'
 import type { DisplaySentence } from '../domain/DisplaySentence'
 import type { HighlightMark, HighlightRange } from '../domain/highlightMatcher'
+import type { NoiseType } from '../domain/NoiseType'
 import type { PluginDisplaySettings } from '../domain/PluginDisplaySettings'
 import type { PluginSwitch } from '../domain/PluginSwitch'
 import { RecordingStatus } from '../domain/RecordingStatus'
@@ -56,6 +66,7 @@ import type {
 } from '../domain/ShadowingCondition'
 import type { ShadowingResult } from '../domain/ShadowingResult'
 import type { TranslationStatus } from '../domain/TranslationStatus'
+import type { KeyMode } from './KeyMode'
 import { ShadowingButton } from './ShadowingButton'
 import { announcementText, shadowingStrings } from './shadowingStrings'
 
@@ -156,7 +167,16 @@ export interface PluginView {
   readonly switchOn: boolean
   readonly settingsButtonShown: boolean
   /** 設定面板；沒有打開時為 null。 */
-  readonly settingsPanel: { readonly showTranslation: boolean } | null
+  readonly settingsPanel: {
+    readonly showTranslation: boolean
+    readonly quickSwitchEnabled: boolean
+    readonly noiseEnabled: boolean
+    readonly noiseType: NoiseType
+    readonly noiseVolume: number
+    readonly noiseUnplayable: boolean
+  } | null
+  /** 快速切換的提示；沒有時為 null。 */
+  readonly switchHint: SwitchHint | null
   readonly notice: SubtitleNotice | null
   readonly serviceNotice: ServiceNotice | null
   readonly subtitle: SubtitleView | null
@@ -173,6 +193,9 @@ export type ScreenPosition =
   | { readonly kind: 'word'; readonly index: number }
   | { readonly kind: 'subtitle' | 'panel' | 'outside' }
 
+/** 快速切換的提示顯示這麼久（設計記號 --duration-hint）。 */
+const HINT_DURATION_MS = 1000
+
 const EMPTY_ADD_AREA: AddAreaView = {
   reasons: [],
   status: null,
@@ -184,6 +207,7 @@ const EMPTY_ADD_AREA: AddAreaView = {
 export interface PluginControls {
   readonly subtitle: BilingualSubtitle
   readonly shadowing: Shadowing
+  readonly quickSwitch: QuickSwitch
   readonly pluginSwitch: PluginSwitch
   readonly displaySettings: PluginDisplaySettings
   readonly hover: HoverPause
@@ -206,15 +230,21 @@ export class PluginUi
     ExplanationDisplay,
     VocabularyActionDisplay,
     PointerPosition,
-    ShadowingScreen
+    ShadowingScreen,
+    QuickSwitchScreen,
+    NoiseScreen
 {
   private controls: PluginControls | null = null
-  /** 這次按下的按鍵是否由跟讀處理。 */
-  private shadowingKeyHeld = false
+  private noise: BackgroundNoise | undefined
+  /** 按鍵由誰處理，跟讀開啟或關閉時更換。 */
+  private keyMode: KeyMode | null = null
+  /** 這次按下已由插件處理：按住期間影片開始播放或條件改變後，重複的按鍵仍要攔下。 */
+  private handledKeyHeld = false
   private current: PluginView = {
     switchOn: false,
     settingsButtonShown: false,
     settingsPanel: null,
+    switchHint: null,
     notice: null,
     serviceNotice: null,
     subtitle: null,
@@ -235,6 +265,15 @@ export class PluginUi
   private words: readonly Word[] = []
   /** 滑鼠目前所在。 */
   private pointer: PointerTarget = { kind: 'outside' }
+  /** 快速切換關閉面板時滑鼠停著的詞（在顯示句中的位置與原文）。 */
+  private heldWord: {
+    readonly index: number
+    readonly original: string | null
+  } | null = null
+  private subtitleHover: () => boolean = () => false
+  private cancelHint: CancelTimer | undefined
+
+  constructor(private readonly clock: Clock) {}
 
   view(): PluginView {
     return this.current
@@ -246,9 +285,10 @@ export class PluginUi
     return () => this.listeners.delete(listener)
   }
 
-  /** 給定操作的對象；用例需要這個畫面，所以在它們建立之後才給定。 */
-  connect(controls: PluginControls): void {
+  /** 給定操作的對象與一開始的按鍵模式；用例需要這個畫面，所以在它們建立之後才給定。 */
+  connect(controls: PluginControls, keyMode: KeyMode): void {
     this.controls = controls
+    this.keyMode = keyMode
   }
 
   /** 影片播放時依位置更新目前的字幕。 */
@@ -256,9 +296,37 @@ export class PluginUi
     this.controls?.subtitle.refresh()
   }
 
-  /** 使用者在頁面上點擊或按鍵：等使用者操作的翻譯可以開始。 */
+  /** 使用者在頁面上點擊或按鍵：等使用者操作的翻譯與背景噪音可以開始。 */
   userActed(): void {
     this.controls?.subtitle.userActed()
+    this.allowNoise()
+  }
+
+  // 按鍵
+
+  /**
+   * 處理一次按鍵，回傳是否不再交給 YouTube（20261221-205519/R-06、20261223-190509/R-01）：
+   * 由目前的按鍵模式決定要不要處理；按住不放時不重複執行，正在輸入文字或按著修飾鍵時照原本的用途。
+   */
+  pressKey(
+    key: string,
+    typing: boolean,
+    modifierDown: boolean,
+    repeated: boolean,
+  ): boolean {
+    if (this.keyMode === null) {
+      return false
+    }
+    const passThrough = typing || modifierDown
+    const canPress = !passThrough && this.keyMode.canPress(key)
+    if (repeated) {
+      return canPress || (!passThrough && this.handledKeyHeld)
+    }
+    this.handledKeyHeld = canPress
+    if (canPress) {
+      this.keyMode.press(key)
+    }
+    return canPress
   }
 
   // 控制列與設定面板
@@ -289,7 +357,10 @@ export class PluginUi
       return
     }
     if (this.current.settingsPanel === null) {
-      this.showSettingsPanel(this.controls.displaySettings.isTranslationShown())
+      this.showSettingsPanel(
+        this.controls.displaySettings,
+        this.isNoiseUnplayable(),
+      )
     } else {
       this.closeSettingsPanel()
     }
@@ -306,8 +377,138 @@ export class PluginUi
     await displaySettings.remember()
   }
 
+  /** 切換「快速切換」：立即套用並存下，所有分頁同步。 */
+  async setQuickSwitchEnabled(on: boolean): Promise<void> {
+    if (this.controls === null) {
+      return
+    }
+    const { displaySettings, subtitle } = this.controls
+    subtitle.applyQuickSwitchSetting(on)
+    await displaySettings.remember()
+  }
+
+  /** 調整背景噪音：立即套用並存下，所有分頁同步。 */
+  async setNoiseEnabled(enabled: boolean): Promise<void> {
+    await this.changeNoiseSettings({ enabled })
+  }
+
+  async chooseNoiseType(type: NoiseType): Promise<void> {
+    await this.changeNoiseSettings({ type })
+  }
+
+  async setNoiseVolume(volume: number): Promise<void> {
+    await this.changeNoiseSettings({ volume })
+  }
+
+  private async changeNoiseSettings(
+    changed: Partial<NoiseSettings>,
+  ): Promise<void> {
+    if (this.controls === null) {
+      return
+    }
+    const { displaySettings, subtitle } = this.controls
+    subtitle.applyNoiseSettings(changed)
+    await displaySettings.remember()
+  }
+
   showSwitch(enabled: boolean): void {
     this.update({ switchOn: enabled })
+    if (!enabled) {
+      this.clearSwitchHint()
+    }
+  }
+
+  // 背景噪音
+
+  useBackgroundNoise(noise: BackgroundNoise): void {
+    this.noise = noise
+  }
+
+  /** 影片、音量、開關或設定改變。 */
+  refreshNoise(): void {
+    void this.noise?.refresh()
+  }
+
+  /** 使用者點擊或按鍵：瀏覽器原本不准發出聲音時，從這次起播放；顯示無法播放時只由「重試」等重新嘗試。 */
+  allowNoise(): void {
+    if (this.noise?.isUnplayable() === false) {
+      this.refreshNoise()
+    }
+  }
+
+  retryNoise(): void {
+    void this.noise?.retry()
+  }
+
+  isNoiseUnplayable(): boolean {
+    return this.noise?.isUnplayable() ?? false
+  }
+
+  showNoiseFailure(): void {
+    this.updateSettingsPanel({ noiseUnplayable: true })
+  }
+
+  clearNoiseFailure(): void {
+    this.updateSettingsPanel({ noiseUnplayable: false })
+  }
+
+  showNoiseSettings(changed: Partial<NoiseSettings>): void {
+    this.updateSettingsPanel({
+      ...(changed.enabled === undefined
+        ? {}
+        : { noiseEnabled: changed.enabled }),
+      ...(changed.type === undefined ? {} : { noiseType: changed.type }),
+      ...(changed.volume === undefined ? {} : { noiseVolume: changed.volume }),
+    })
+  }
+
+  // 快速切換
+
+  /** 快速切換關閉面板：滑鼠停在詞上時記下它，離開該詞再停留才會再開啟。 */
+  closePanelForSwitch(): void {
+    const { pointer } = this
+    this.heldWord =
+      pointer.kind === 'word'
+        ? { index: pointer.index, original: this.shownOriginal() }
+        : null
+    this.controls?.explanation.close()
+  }
+
+  /** 切換後提早播放、還沒到切換到的句子出現的期間。 */
+  private isLeadingIn(): boolean {
+    return this.controls?.quickSwitch.isLeadingIn() === true
+  }
+
+  /** 畫面上目前顯示的顯示句原文；沒有字幕時為 null。 */
+  private shownOriginal(): string | null {
+    return this.current.subtitle?.original ?? null
+  }
+
+  /** 由畫面提供判斷滑鼠是否停在字幕框上的方法。 */
+  watchSubtitleHover(probe: () => boolean): void {
+    this.subtitleHover = probe
+  }
+
+  isPointerOnSubtitle(): boolean {
+    return this.subtitleHover()
+  }
+
+  showSwitchHint(message: SwitchHint): void {
+    this.cancelHint?.()
+    this.update({ switchHint: message })
+    this.cancelHint = this.clock.setTimeout(
+      () => this.clearSwitchHint(),
+      HINT_DURATION_MS,
+    )
+  }
+
+  /** 提示到時、插件開關關閉、換影片或廣告開始時收起。 */
+  clearSwitchHint(): void {
+    this.cancelHint?.()
+    this.cancelHint = undefined
+    if (this.current.switchHint !== null) {
+      this.update({ switchHint: null })
+    }
   }
 
   /** 控制列掛上播放器後，在開關右邊顯示設定按鈕。 */
@@ -315,8 +516,21 @@ export class PluginUi
     this.update({ settingsButtonShown: true })
   }
 
-  showSettingsPanel(showTranslation: boolean): void {
-    this.update({ settingsPanel: { showTranslation } })
+  showSettingsPanel(
+    settings: PluginDisplaySettings,
+    noiseUnplayable: boolean,
+  ): void {
+    this.noise?.preload(true)
+    this.update({
+      settingsPanel: {
+        showTranslation: settings.isTranslationShown(),
+        quickSwitchEnabled: settings.isQuickSwitchEnabled(),
+        noiseEnabled: settings.isNoiseEnabled(),
+        noiseType: settings.getNoiseType(),
+        noiseVolume: settings.getNoiseVolume(),
+        noiseUnplayable,
+      },
+    })
   }
 
   closeSettingsPanel(): void {
@@ -324,11 +538,28 @@ export class PluginUi
   }
 
   showTranslationSetting(showTranslation: boolean): void {
-    if (this.current.settingsPanel !== null) {
-      this.showSettingsPanel(showTranslation)
-    }
+    this.updateSettingsPanel({ showTranslation })
     // 顯示結果期間，跟讀的翻譯跟著新設定更新
     this.controls?.shadowing.applyDisplaySettings()
+  }
+
+  showQuickSwitchSetting(quickSwitchEnabled: boolean): void {
+    this.updateSettingsPanel({ quickSwitchEnabled })
+  }
+
+  private updateSettingsPanel(
+    change: Partial<NonNullable<PluginView['settingsPanel']>>,
+  ): void {
+    const { settingsPanel } = this.current
+    if (
+      settingsPanel !== null &&
+      Object.entries(change).some(
+        ([key, value]) =>
+          settingsPanel[key as keyof typeof settingsPanel] !== value,
+      )
+    ) {
+      this.update({ settingsPanel: { ...settingsPanel, ...change } })
+    }
   }
 
   // 字幕、提示與標示
@@ -467,10 +698,25 @@ export class PluginUi
       return
     }
     const { explanation, hover } = this.controls
-    if (this.isPointerOnSubtitle()) {
+    if (this.isPointerInSubtitle()) {
       hover.pointerEntered(moved)
-    } else {
+    } else if (!(this.isLeadingIn() && hover.hasTakenOver())) {
+      // 切換後提早播放的期間沒有字幕框（或框變小），使用者接手時不算移出
       hover.pointerLeft(explanation.isOpen())
+    }
+    if (this.heldWord !== null) {
+      if (target.kind !== 'word' && this.isLeadingIn()) {
+        return
+      }
+      if (
+        target.kind === 'word' &&
+        target.index === this.heldWord.index &&
+        this.shownOriginal() === this.heldWord.original
+      ) {
+        explanation.pointerMoved(target, pressed, false)
+        return
+      }
+      this.heldWord = null
     }
     explanation.pointerMoved(target, pressed, moved)
   }
@@ -481,7 +727,7 @@ export class PluginUi
   }
 
   /** 滑鼠在字幕框內；在解釋面板上不算，面板開啟期間影片本來就維持暫停。 */
-  private isPointerOnSubtitle(): boolean {
+  private isPointerInSubtitle(): boolean {
     return this.pointer.kind === 'word' || this.pointer.kind === 'subtitle'
   }
 
@@ -554,7 +800,7 @@ export class PluginUi
 
   closePanel(): void {
     this.update({ panel: null })
-    this.controls?.hover.panelClosed(this.isPointerOnSubtitle())
+    this.controls?.hover.panelClosed(this.isPointerInSubtitle())
   }
 
   /** 按下面板的關閉鈕。 */
@@ -702,6 +948,7 @@ export class PluginUi
   // 跟讀
 
   showShadowingSwitch(enabled: boolean): void {
+    this.keyMode = this.keyMode?.shadowingSwitched(enabled) ?? null
     this.updateShadowing({ on: enabled })
   }
 
@@ -750,47 +997,12 @@ export class PluginUi
     }
   }
 
-  /**
-   * 處理一次按鍵，回傳是否不再交給 YouTube（20261221-205519/R-06）：
-   * 影片因跟讀停下時攔下；按住不放時不重複執行，正在輸入文字或按著修飾鍵時照原本的用途。
-   */
-  pressShadowingKey(
-    key: string,
-    typing: boolean,
-    modifierDown: boolean,
-    repeated: boolean,
-  ): boolean {
-    if (this.controls === null) {
-      return false
-    }
-    const { shadowing } = this.controls
-    let taken = false
-    shadowing.guard(() => {
-      const shown = this.current.shadowing.box?.buttons ?? []
-      const buttons =
-        shown.length > 0
-          ? shown
-          : this.shadowingButtons([], RecordingStatus.NOT_STARTED, false)
-      const button = buttons.find(
-        (candidate) => candidate.getKey().toLowerCase() === key.toLowerCase(),
-      )
-      if (button === undefined) {
-        return
-      }
-      const passThrough = typing || modifierDown
-      if (repeated) {
-        taken =
-          !passThrough &&
-          (this.shadowingKeyHeld || shadowing.isPausedByShadowing())
-        return
-      }
-      this.shadowingKeyHeld = !passThrough && shadowing.isPausedByShadowing()
-      taken = this.shadowingKeyHeld
-      if (taken) {
-        button.press(shadowing)
-      }
-    })
-    return taken
+  /** 目前顯示的整排跟讀按鈕；畫面還沒有按鈕時是全部不能按的一排。 */
+  shownShadowingButtons(): readonly ShadowingButton[] {
+    const shown = this.current.shadowing.box?.buttons ?? []
+    return shown.length > 0
+      ? shown
+      : this.shadowingButtons([], RecordingStatus.NOT_STARTED, false)
   }
 
   private shadowingButtons(

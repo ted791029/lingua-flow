@@ -9,6 +9,7 @@ import { SubtitleOverlay, wordIndexOf } from './SubtitleOverlay'
 import { ExplanationPanel } from './ExplanationPanel'
 import { usePluginView, type PluginUi, type ScreenPosition } from './PluginUi'
 import { SettingsPanel } from './SettingsPanel'
+import { QuickSwitchHint } from './QuickSwitchHint'
 import { ShadowingBox } from './ShadowingBox'
 import {
   conditionText,
@@ -86,11 +87,16 @@ export function App({ ui }: { readonly ui: PluginUi }) {
           Math.round(player.width - width - 8),
         ),
       )
-      setSettingsStyle(
-        host.dataset.fallback === 'true'
-          ? { right, top: Math.round(bar.bottom - player.top + 8) }
-          : { right, bottom: Math.round(player.bottom - controlsTop + 8) },
-      )
+      const fallback = host.dataset.fallback === 'true'
+      const offset = fallback
+        ? Math.round(bar.bottom - player.top + 8)
+        : Math.round(player.bottom - controlsTop + 8)
+      setSettingsStyle({
+        right,
+        [fallback ? 'top' : 'bottom']: offset,
+        // 最高到播放器邊緣減 8px；超過時只捲動標題下方的內容
+        '--lf-settings-max': `${Math.max(80, Math.round(player.height - offset - 8))}px`,
+      } as CSSProperties)
     }
     place()
     const observer = new ResizeObserver(place)
@@ -200,6 +206,10 @@ export function App({ ui }: { readonly ui: PluginUi }) {
     }
     return () => observer.disconnect()
   }, [hasPanel, hasSubtitle, selectedKey, view.subtitle?.original])
+
+  useEffect(() => {
+    ui.watchSubtitleHover(() => subtitleRef.current?.matches(':hover') === true)
+  }, [ui])
 
   // 滑鼠移動後所在的位置：詞、字幕框內沒有詞的地方、解釋面板，或這些以外；座標沒變的移動（版面改變產生的）不計停留
   useEffect(() => {
@@ -361,6 +371,16 @@ export function App({ ui }: { readonly ui: PluginUi }) {
             ref={settingsRef}
             showTranslation={view.settingsPanel.showTranslation}
             onShowTranslation={(on) => void ui.setShowTranslation(on)}
+            quickSwitchEnabled={view.settingsPanel.quickSwitchEnabled}
+            onQuickSwitch={(on) => void ui.setQuickSwitchEnabled(on)}
+            noiseEnabled={view.settingsPanel.noiseEnabled}
+            onNoiseEnabled={(on) => void ui.setNoiseEnabled(on)}
+            noiseType={view.settingsPanel.noiseType}
+            onNoiseType={(type) => void ui.chooseNoiseType(type)}
+            noiseVolume={view.settingsPanel.noiseVolume}
+            onNoiseVolume={(volume) => void ui.setNoiseVolume(volume)}
+            noiseUnplayable={view.settingsPanel.noiseUnplayable}
+            onNoiseRetry={() => ui.retryNoise()}
           />
         </div>
       )}
@@ -372,6 +392,7 @@ export function App({ ui }: { readonly ui: PluginUi }) {
           actions={ui}
         />
       )}
+      {view.switchOn && <QuickSwitchHint message={view.switchHint} />}
     </div>
   )
 }

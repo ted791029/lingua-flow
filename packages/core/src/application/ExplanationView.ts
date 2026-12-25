@@ -10,6 +10,7 @@ import type { Word } from '../domain/Word'
 import type { ExplanationQuery } from './ExplanationQuery'
 import type { ExplanationDisplay } from './port/ExplanationDisplay'
 import type { LanguagePreference } from './port/LanguagePreference'
+import type { ExplanationPanel } from './port/ExplanationPanel'
 import type { PanelDisplay } from './port/PanelDisplay'
 import type { PointerPosition } from './port/PointerPosition'
 
@@ -71,7 +72,7 @@ const AUTO_CLOSE_MS = 300
  * 停在單字上達時限就開啟或換詞；離開選取的內容與面板達時限就自動關閉。
  * 改以其他內容為對象或關閉時，先前還沒回來的結果捨棄。
  */
-export class ExplanationView {
+export class ExplanationView implements ExplanationPanel {
   private selection: Selection | null = null
   /** 選取內容所屬的字幕句與前後各一句，請 AI 解釋時一併送出。 */
   private context: ExplanationContext | undefined

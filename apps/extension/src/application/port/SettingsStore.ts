@@ -1,4 +1,5 @@
 import type { LanguageSettings, VocabularyItem } from 'core'
+import type { NoiseType } from '../../domain/NoiseType'
 
 /** 設定（契約的 Settings）：母語與當前學習語言，尚未設定或選擇時為 null。 */
 export type SettingsData = LanguageSettings
@@ -51,4 +52,23 @@ export interface DisplaySettingsStore {
   writeShowTranslation(on: boolean): Promise<void>
   /** 其他分頁改變了「顯示字幕翻譯」。 */
   onShowTranslationChange(listener: (on: boolean) => void): void
+  /** 「快速切換」的開關；從未操作過為關閉。 */
+  readQuickSwitchEnabled(): Promise<boolean>
+  writeQuickSwitchEnabled(on: boolean): Promise<void>
+  onQuickSwitchChange(listener: (on: boolean) => void): void
+  /** 背景噪音的設定；只回傳使用者操作過的項目。 */
+  readNoiseSettings(): Promise<Partial<NoiseSettings>>
+  writeNoiseEnabled(on: boolean): Promise<void>
+  writeNoiseType(noiseType: NoiseType): Promise<void>
+  writeNoiseVolume(noiseVolume: number): Promise<void>
+  onNoiseSettingsChange(
+    listener: (changed: Partial<NoiseSettings>) => void,
+  ): void
+}
+
+export interface NoiseSettings {
+  readonly enabled: boolean
+  readonly type: NoiseType
+  /** 0～100。 */
+  readonly volume: number
 }

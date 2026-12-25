@@ -17,6 +17,12 @@ const CJK_WORD_MS_PER_CHAR = 200
 const MIN_WORD_MS = 400
 const CJK_CODES = new Set(['ja', 'zh', 'ko'])
 
+/** 只標示聲音的成對括號內容與音樂符號。 */
+const SOUND_MARKERS =
+  /\[[^\]]*\]|\([^)]*\)|（[^）]*）|【[^】]*】|［[^］]*］|[♩♪♫♬♭♯]/g
+/** 說出的字：字母或數字。 */
+const SPOKEN_CHAR = /[\p{L}\p{N}]/u
+
 /**
  * 顯示句：字幕句依兩行與 7 秒上限切成的一條，在第一個字說出時出現（R-01）。
  * 開始與結束以毫秒表示（startMs、endMs 供依時間找句子使用）。
@@ -42,6 +48,8 @@ export class DisplaySentence implements CoreDisplaySentence {
     private readonly offset: number = 0,
     /** 有每個字時間的字幕中，最後一個字的時間；`char` 為它在這條原文中的位置。 */
     private readonly lastWord: WordTiming | null = null,
+    /** 這條原文第 `index` 個字元說出的時間（毫秒）。 */
+    private readonly timeAt: (index: number) => number = () => startMs,
   ) {}
 
   getSubtitleSentence(): SubtitleSentence {
@@ -89,6 +97,28 @@ export class DisplaySentence implements CoreDisplaySentence {
       at += segment.text.length
     }
     return ''
+  }
+
+  /** 原文有說話或歌詞的內容；只有聲音標示或音樂符號時為否。 */
+  isSpoken(): boolean {
+    return SPOKEN_CHAR.test(this.withoutMarkers())
+  }
+
+  /** 第一個說出的字的時間（毫秒）；開頭沒有聲音標示時就是出現時間。 */
+  speechStartTime(): number {
+    const masked = this.withoutMarkers()
+    const index = masked.search(SPOKEN_CHAR)
+    if (index < 0 || masked.slice(0, index) === this.text.slice(0, index)) {
+      return this.startMs
+    }
+    return this.timeAt(index)
+  }
+
+  /** 聲音標示以同樣長度的空白取代，字元位置不變。 */
+  private withoutMarkers(): string {
+    return this.text.replace(SOUND_MARKERS, (marker) =>
+      ' '.repeat(marker.length),
+    )
   }
 
   startTime(): number {

@@ -31,9 +31,15 @@ export interface ExtensionBrowser {
   close(keepData?: boolean): Promise<void>
 }
 
+export interface LaunchOptions {
+  /** 為 true 時不帶 `--autoplay-policy=no-user-gesture-required`，沿用 Chrome 預設的自動播放限制（20261223-190509/R-05）。 */
+  readonly requireUserGesture?: boolean
+}
+
 /** 以全新的使用者資料夾（或指定的既有資料夾）啟動載入插件測試版的 Chrome 持久情境（R-17）。 */
 export async function launchBrowserWithExtension(
   existingUserDataDir?: string,
+  options: LaunchOptions = {},
 ): Promise<ExtensionBrowser> {
   const userDataDir =
     existingUserDataDir ?? (await mkdtemp(join(tmpdir(), 'linguaflow-e2e-')))
@@ -42,7 +48,9 @@ export async function launchBrowserWithExtension(
     // 預設無畫面；設定環境變數 HEADED=1 時開出 Chrome 視窗，方便看著測試執行
     headless: process.env.HEADED !== '1',
     args: [
-      '--autoplay-policy=no-user-gesture-required',
+      ...(options.requireUserGesture === true
+        ? []
+        : ['--autoplay-policy=no-user-gesture-required']),
       `--disable-extensions-except=${EXTENSION_DIR}`,
       `--load-extension=${EXTENSION_DIR}`,
       `--host-resolver-rules=${SERVICE_MAPPING}`,

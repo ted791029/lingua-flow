@@ -1,0 +1,26 @@
+{
+  "id": "morning-greeting",
+  "videoId": "morning-greeting",
+  "title": "Morning Greeting",
+  "durationMs": 360000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "Good morning, everyone."
+      }
+    ]
+  }
+}

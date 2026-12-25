@@ -1,0 +1,19 @@
+{
+ "confirmed": {
+  "AC-07": {
+   "digest": "4bbe0c83377a0357",
+   "replaces": [],
+   "confirmed_at": "2026-12-23T13:29:44+00:00"
+  },
+  "AC-08": {
+   "digest": "1a1347945f2a223a",
+   "replaces": [],
+   "confirmed_at": "2026-12-23T12:29:34+00:00"
+  },
+  "AC-09": {
+   "digest": "bd06bb994ac24865",
+   "replaces": [],
+   "confirmed_at": "2026-12-23T12:29:34+00:00"
+  }
+ }
+}

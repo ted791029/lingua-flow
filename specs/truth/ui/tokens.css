@@ -82,6 +82,7 @@
   --duration-feedback: 120ms;
   --duration-mark: 200ms;
   --duration-panel: 160ms;
+  --duration-hint: 1000ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
