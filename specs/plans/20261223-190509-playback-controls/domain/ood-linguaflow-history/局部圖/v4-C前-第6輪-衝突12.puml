@@ -1,0 +1,44 @@
+@startuml v4-C前-第6輪-衝突12
+!pragma layout smetana
+' 衝突圖：Ⓒ 前半第 6 輪的衝突 12，畫在主圖 v4 上。主圖：ood-linguaflow.puml；察覺紀錄：ood-linguaflow-forces.md 第 6 輪
+' 只畫這個衝突：衝突點所在的類別只列衝突的操作；衝突在結構上時畫出整個類別
+' Force 依模式關鍵句分組，同一組同色、放在衝突點的同一側；暖色＝尚未化解（同一輪內不同組不重複），綠色＝已化解
+allowmixing
+hide empty members
+hide circle
+hide <<force>> stereotype
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 70
+skinparam rectangle<<force>> {
+  BorderColor transparent
+  BackgroundColor transparent
+}
+skinparam class {
+  BackgroundColor #E8EAF6
+  BorderColor #1A237E
+  BorderThickness 2
+}
+title 衝突 12 按鍵的模式（Ⓒ 前半第 6 輪）→ State
+
+legend top left
+  <color:#D32F2F>■</color> State：行為變動性（狀態型）＋擴充性
+endlegend
+
+class PluginUi {
+  +pressKey(key: string, typing: bool, modifierDown: bool, repeated: bool): bool
+}
+
+note "<color:red><b>✕ 衝突點 12：PluginUi.pressKey 依跟讀開啟或關閉的分支</b></color>\nIF shadowing.isEnabled()\n  → 影片因跟讀而停下時執行 shadowingButtons 中這個按鍵的操作；\n     播放中 S 不切換句子，A、D 一直沒有作用（S139、S145、S152、S222）\nELSE IF quickSwitch.isTriggerable()\n  → A：goToPrevious()，S：replayCurrent()，D：goToNext()（S181、S185、S222、S223）" as N12 #FFE4E4
+N12 .. PluginUi::pressKey
+
+rectangle "<color:#D32F2F><b>State｜行為變動性（狀態型）</b>\n<color:#D32F2F>當〈插件畫面 PluginUi〉中處於不同的狀態下，\n<color:#D32F2F>會引起多道行為上的變化，好比〈跟讀開啟〉,\n<color:#D32F2F>〈跟讀關閉〉兩者狀態下的〈按下 S〉的行為不同，\n<color:#D32F2F>以及〈跟讀開啟〉,〈跟讀關閉〉兩者狀態下的〈按下\n<color:#D32F2F>A、D〉的行為也不同（越多例子，代表變化越強）\n<color:gray><size:10>出處：S139、S181、S222、S223" <<force>> as F12a
+F12a -[#D32F2F,thickness=4]down-> N12
+rectangle "<color:#D32F2F><b>State｜擴充性</b>\n<color:#D32F2F>擴充新的〈按鍵模式〉時，不必修改既有的〈插件畫面\n<color:#D32F2F>PluginUi〉\n<color:gray><size:10>出處：增量擴充 S139→S181（同一句話：「處理使用者按下的這個按鍵，\n<color:gray><size:10>並回答要不要攔下」）" <<force>> as F12b
+F12b -[#D32F2F,thickness=4]down-> N12
+F12a -[hidden]right- F12b
+
+note "<b>Problem（衝突 12）</b>\n同一個按鍵依跟讀開啟或關閉而有不同的行為，兩種做法都寫在\nPluginUi.pressKey 的分支裡；main\n原本只有跟讀的按鍵，這次多了快速切換，就要改 PluginUi.pressKey，\n把兩邊的條件與操作放在同一段判斷；照這個寫法，每多一種按鍵模式都要再改這個操作" as P12 #FFF9C4
+P12 .. N12
+@enduml

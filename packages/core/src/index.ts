@@ -23,6 +23,7 @@ export type {
   LanguageSettings,
 } from './application/port/LanguagePreference'
 export type { PanelDisplay } from './application/port/PanelDisplay'
+export type { ExplanationPanel } from './application/port/ExplanationPanel'
 export type { PointerPosition } from './application/port/PointerPosition'
 export type { ShadowingStatus } from './application/port/ShadowingStatus'
 export type {

@@ -1,0 +1,500 @@
+{
+  "generated_at": "2026-12-24T14:18:56+00:00",
+  "acceptance": {
+    "AC-01": {
+      "hash": "18e31e70923346d19b4f3e52299daccf9b9ae485857591c89ef335c4a4b32e25",
+      "text": "    Example: AC-01 第一次使用時在第二句按「上一句」鍵，打開快速切換後依序按「上一句」「下一句」「重播本句」鍵，再到搜尋框輸入 asd\n      When 影片播放到句子 \"Apple pie is great.\"\n      And 開啟插件的設定\n      Then 插件設定的 \"快速切換\" 為 \"關閉\"\n      And 插件設定列出下列按鍵說明：\n        | 按鍵 | 功能     |\n        | A    | 上一句   |\n        | S    | 重播本句 |\n        | D    | 下一句   |\n      # 按鍵：Esc\n      When 關閉插件的設定\n      # 按鍵：A\n      And 按下 \"上一句\" 的按鍵\n      Then 影片沒有切換句子\n      When 開啟插件的設定\n      And 打開插件設定的 \"快速切換\"\n      And 關閉插件的設定\n      And 影片播放到句子 \"Apple pie is great.\"\n      And 按下 \"上一句\" 的按鍵\n      # 預設值：開始播放的位置不晚於句子的第一個字，最多提早 0.2 秒\n      Then 影片從句子 \"I ate an apple this morning.\" 的開頭播放\n      And 畫面短暫顯示提示 \"上一句\"\n      # 按鍵：D\n      When 按下 \"下一句\" 的按鍵\n      Then 影片從句子 \"Apple pie is great.\" 的開頭播放\n      And 畫面短暫顯示提示 \"下一句\"\n      # 按鍵：S\n      When 按下 \"重播本句\" 的按鍵\n      Then 影片從句子 \"Apple pie is great.\" 的開頭播放\n      And 畫面短暫顯示提示 \"重播本句\"\n      When 等待這一句播完\n      Then 影片接著播放句子 \"Let's call it a day.\"\n      When 在 YouTube 的搜尋框輸入 \"asd\"\n      Then YouTube 的搜尋框顯示 \"asd\"\n      And 影片沒有切換句子\n",
+      "groups": 7
+    },
+    "AC-02": {
+      "hash": "6d81087737d382a2fabf6b7d02e7caf647d20d1b4af4f14efef96394ecef9cff",
+      "text": "    Example: AC-02 點選 apple 開啟解釋面板後按「重播本句」鍵，滑鼠離開字幕再移入\n      Given 開啟插件的設定\n      And 打開插件設定的 \"快速切換\"\n      # 按鍵：Esc\n      And 關閉插件的設定\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      Then 影片為 \"暫停中\"\n      # 按鍵：S\n      When 按下 \"重播本句\" 的按鍵\n      Then 解釋面板已關閉\n      And 影片從句子 \"I ate an apple this morning.\" 的開頭播放\n      And 影片為 \"播放中\"\n      When 滑鼠移開插件字幕\n      And 滑鼠移到插件字幕上\n      Then 影片為 \"暫停中\"\n",
+      "groups": 3
+    },
+    "AC-03": {
+      "hash": "d0f9415a37bdec50782ddfa9713ed421eee49eb4d62bb7aad352a0f578deecf1",
+      "text": "    Example: AC-03 影片 Street Coffee 的兩句之間有 [Music]，在第一句按「上一句」鍵、在 [Music] 按「重播本句」鍵、在最後一句按「上一句」鍵後按兩次「下一句」鍵\n      Given 開啟插件的設定\n      And 打開插件設定的 \"快速切換\"\n      # 按鍵：Esc\n      And 關閉插件的設定\n      # 預設值：影片 \"Street Coffee\" 有英文字幕，YouTube 字幕已打開並選擇英文；字幕依序為 \"Good morning, everyone.\"、\"[Music]\"、\"Let's find some coffee.\"\n      When 開啟影片 \"Street Coffee\"\n      And 影片播放到句子 \"Good morning, everyone.\"\n      # 按鍵：A\n      And 按下 \"上一句\" 的按鍵\n      Then 影片從句子 \"Good morning, everyone.\" 的開頭播放\n      And 畫面短暫顯示提示 \"已經是第一句\"\n      When 影片播放到字幕 \"[Music]\"\n      # 按鍵：S\n      And 按下 \"重播本句\" 的按鍵\n      Then 影片從句子 \"Good morning, everyone.\" 的開頭播放\n      And 畫面短暫顯示提示 \"重播本句\"\n      When 影片播放到句子 \"Let's find some coffee.\"\n      And 按下 \"上一句\" 的按鍵\n      Then 影片從句子 \"Good morning, everyone.\" 的開頭播放\n      And 畫面短暫顯示提示 \"上一句\"\n      # 按鍵：D\n      When 按下 \"下一句\" 的按鍵\n      Then 影片從句子 \"Let's find some coffee.\" 的開頭播放\n      And 畫面短暫顯示提示 \"下一句\"\n      When 按下 \"下一句\" 的按鍵\n      Then 影片沒有切換句子\n      And 畫面短暫顯示提示 \"已經是最後一句\"",
+      "groups": 5
+    },
+    "AC-04": {
+      "hash": "37ee946646612b54956445c56cda0a570a8a258ddf62e1f44129e524773dd8da",
+      "text": "    Example: AC-04 第一次打開背景噪音後暫停再播放，改為雨聲與 60% 後重新開啟瀏覽器\n      When 開啟插件的設定\n      Then 插件設定顯示下列背景噪音設定：\n        | 背景噪音 | 種類   | 噪音音量 |\n        | 關閉     | 白噪音 | 30%      |\n      And 聽不到背景噪音\n      When 打開插件設定的 \"背景噪音\"\n      Then 聽得到背景噪音 \"白噪音\"\n      When 使用者暫停影片\n      Then 聽不到背景噪音\n      When 使用者播放影片\n      Then 聽得到背景噪音 \"白噪音\"\n      When 開啟插件的設定\n      And 把背景噪音的種類改為 \"雨聲\"\n      And 把噪音音量調到 60%\n      Then 只聽得到背景噪音 \"雨聲\"\n      And 背景噪音變大\n      When 重新開啟瀏覽器\n      And 開啟影片 \"Morning Talk\"\n      And 開啟插件的設定\n      Then 插件設定顯示下列背景噪音設定：\n        | 背景噪音 | 種類 | 噪音音量 |\n        | 開啟     | 雨聲 | 60%      |\n      And 聽得到背景噪音 \"雨聲\"\n",
+      "groups": 6
+    },
+    "AC-05": {
+      "hash": "fb5a9ce4c20684391c049303194ed6d396b21950ae8808f5a5a27a141b511995",
+      "text": "    Example: AC-05 噪音音量 40% 時換成街道，把 YouTube 音量調到 50%，靜音後再取消靜音\n      Given 開啟插件的設定\n      When 打開插件設定的 \"背景噪音\"\n      And 把噪音音量調到 40%\n      Then 聽得到背景噪音 \"白噪音\"\n      And 影片本身的音量不變\n      When 把背景噪音的種類改為 \"街道\"\n      Then 只聽得到背景噪音 \"街道\"\n      And 背景噪音和更換種類前差不多大\n      When 把 YouTube 音量調到 50%\n      Then 背景噪音的大小變為原本的一半\n      And 插件設定的噪音音量為 40%\n      When 把 YouTube 靜音\n      Then 聽不到背景噪音\n      When 取消 YouTube 靜音\n      Then 聽得到背景噪音 \"街道\"\n",
+      "groups": 5
+    },
+    "AC-06": {
+      "hash": "5ad293fc84b140384ab00e8c03c9ae2acbb4f7dbe1fea3b9e5dfc845f121426b",
+      "text": "    Example: AC-06 背景噪音無法播放時觀看沒有字幕內容的 Silent Walk，恢復後按重試\n      Given 背景噪音無法播放\n      And 開啟插件的設定\n      And 打開插件設定的 \"背景噪音\"\n      # 預設值：影片 \"Silent Walk\" 的 YouTube 字幕已打開，但沒有字幕內容\n      When 開啟影片 \"Silent Walk\"\n      And 開啟插件的設定\n      Then 影片為 \"播放中\"\n      And 聽不到背景噪音\n      And 插件設定顯示 \"無法播放背景噪音\" 與重試的操作\n      When 背景噪音恢復可以播放\n      And 重試播放背景噪音\n      Then 聽得到背景噪音 \"白噪音\"\n      And 插件設定沒有顯示 \"無法播放背景噪音\"\n",
+      "groups": 2
+    },
+    "AC-07": {
+      "hash": "7533f17069226768d1739df4dd34c1da09fe79c7ac344ad78aea095326171fdd",
+      "text": "    Example: AC-07 噪音音量 40% 時一直往右拖到底\n      When 開啟插件的設定\n      And 把噪音音量調到 40%\n      And 把噪音音量往右拖到底\n      Then 插件設定的噪音音量為 100%\n",
+      "groups": 1
+    },
+    "AC-08": {
+      "hash": "0293014b61fe001a737f791b2a8bc8c9b3135f203b48d733d40835945995e655",
+      "text": "    Example: AC-08 背景噪音無法播放時暫停影片，恢復可以播放後按重試再播放影片\n      Given 背景噪音無法播放\n      And 開啟插件的設定\n      And 打開插件設定的 \"背景噪音\"\n      When 使用者暫停影片\n      And 開啟插件的設定\n      And 背景噪音恢復可以播放\n      And 重試播放背景噪音\n      Then 聽不到背景噪音\n      And 插件設定顯示 \"無法播放背景噪音\" 與重試的操作\n      When 使用者播放影片\n      And 開啟插件的設定\n      Then 聽得到背景噪音 \"白噪音\"\n      And 插件設定沒有顯示 \"無法播放背景噪音\"\n",
+      "groups": 2
+    },
+    "AC-09": {
+      "hash": "2a38d595a5d504064a8415ee7b1a865c6d0cb3dbb09a363ba7566a04f13edb20",
+      "text": "    Example: AC-09 顯示無法播放時關閉再打開背景噪音，接著關閉插件開關，恢復可以播放後再打開\n      Given 背景噪音無法播放\n      And 開啟插件的設定\n      And 打開插件設定的 \"背景噪音\"\n      When 關閉插件設定的 \"背景噪音\"\n      Then 插件設定沒有顯示 \"無法播放背景噪音\"\n      When 打開插件設定的 \"背景噪音\"\n      Then 插件設定顯示 \"無法播放背景噪音\" 與重試的操作\n      When 關閉插件開關\n      And 開啟插件的設定\n      Then 插件設定沒有顯示 \"無法播放背景噪音\"\n      When 背景噪音恢復可以播放\n      And 打開插件開關\n      Then 聽得到背景噪音 \"白噪音\"",
+      "groups": 4
+    }
+  },
+  "coverage": [
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "使用者從未操作過時，快速切換必須為關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "快速切換關閉時，插件設定仍必須列出每個按鍵與功能",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "快速切換關閉時，按鍵不能切換句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "回到上一句時，影片必須從上一句的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "跳到下一句時，影片必須從下一句的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "重播本句時，影片必須從本句的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "切換到的句子播完後，影片必須接著播放下一句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "在輸入框輸入文字時，輸入的文字必須完整出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "在輸入框輸入文字時，按鍵不能切換句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "解釋面板開啟時，影片必須維持暫停",
+      "change": "無"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "快速切換改變影片時，解釋面板必須關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "影片暫停時，快速切換必須讓影片從切換到的句子開始播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "滑鼠暫停.feature",
+      "rule": "滑鼠離開後再次移入字幕時，影片必須再次暫停",
+      "change": "MOD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "本句是第一句時，回到上一句必須從第一句的開頭播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "沒有上一句或下一句可以切換時，提示必須說明原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "畫面上的字幕沒有人說話時，本句必須是剛說完的那一句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "切換句子時，必須略過沒有人說話的字幕",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "切換句子時，必須略過沒有人說話的字幕",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "本句是最後一句時，跳到下一句不能改變影片的位置與播放狀態",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "快速切換.feature",
+      "rule": "沒有上一句或下一句可以切換時，提示必須說明原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "使用者從未操作過時，背景噪音必須為預設的設定",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "背景噪音關閉時，不能播放背景噪音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "打開背景噪音後，播放中的影片必須聽得到選定的種類",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "影片沒有在播放時，背景噪音必須停止",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "影片恢復播放時，背景噪音必須再次播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "更換背景噪音的種類後，只能播放新的種類",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "調整噪音音量後，背景噪音的大小必須立即改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "背景噪音的設定在重新開啟瀏覽器後必須保留",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "重新開啟瀏覽器後，已打開的背景噪音必須在播放影片時播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "打開背景噪音後，播放中的影片必須聽得到選定的種類",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "播放背景噪音時，影片本身的音量不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "更換背景噪音的種類後，只能播放新的種類",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "更換背景噪音的種類後，大小必須維持不變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "背景噪音的大小必須跟著 YouTube 的音量等比例改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "調整 YouTube 的音量時，插件設定的噪音音量不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "YouTube 靜音時，不能聽到背景噪音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "取消 YouTube 靜音後，必須再次聽到背景噪音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "背景噪音無法播放時，影片必須照常播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "背景噪音無法播放時，插件設定必須顯示無法播放的訊息與重試的操作",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "重試成功後，必須聽得到背景噪音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "背景噪音播放成功後，無法播放的訊息必須消失",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "噪音音量拖到底時，必須停在可調範圍的兩端",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "影片沒有在播放時重試，不能播放背景噪音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "影片沒有在播放時重試，無法播放的訊息必須維持顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "影片恢復播放時，必須重新嘗試播放先前無法播放的背景噪音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "背景噪音播放成功後，無法播放的訊息必須消失",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "關閉背景噪音後，無法播放的訊息必須消失",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "無法播放後再次打開背景噪音時，必須重新嘗試播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "關閉插件開關後，無法播放的訊息必須消失",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "無法播放後再次打開插件開關時，必須重新嘗試播放",
+      "change": "ADD"
+    }
+  ]
+}

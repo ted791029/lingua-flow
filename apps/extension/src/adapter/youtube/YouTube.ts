@@ -1,6 +1,7 @@
 import { guarded, guardedSilently } from './guard'
 import type { CaptionFeed } from '../../application/port/CaptionFeed'
 import type { Playback } from '../../application/port/Playback'
+import type { VideoVolume } from '../../application/port/VideoVolume'
 import type {
   AudioTrackRef,
   PlayerState,
@@ -25,6 +26,36 @@ interface PlayerElement extends HTMLElement {
   getOption?(module: string, option: string): unknown
   getAudioTrack?(): unknown
   getPlayerResponse?(): unknown
+  getVolume?(): number
+  isMuted?(): boolean
+}
+
+/** 會改變「影片是否在播放」的媒體事件。 */
+const MEDIA_EVENTS = [
+  'play',
+  'playing',
+  'pause',
+  'waiting',
+  'seeking',
+  'seeked',
+  'ended',
+  'emptied',
+] as const
+
+/**
+ * 播放器的音量與靜音。`video.volume` 是響度標準化後的值，所以先問播放器，沒有這兩個方法時才看 `video`
+ * （20261223-190509/R-03）。
+ */
+function readVolume(player: PlayerElement): {
+  volume?: number
+  muted?: boolean
+} {
+  const video = player.querySelector<HTMLVideoElement>(VIDEO_SELECTOR)
+  const volume = player.getVolume?.()
+  return {
+    volume: volume === undefined ? video?.volume : volume / 100,
+    muted: player.isMuted?.() ?? video?.muted,
+  }
 }
 
 /** 影片載入後讀到 `und` 視為還沒讀到音軌的時間上限（FR-063）。 */
@@ -37,7 +68,13 @@ interface CaptionTrackOption {
   readonly translationLanguage?: { readonly languageCode?: string }
 }
 
-/** 取回傳物件中含有 `id` 的那一層（`getAudioTrack()` 不是公開介面，層級不固定）。 */
+/** 音軌 `id` 的格式：語言代碼加上編號，例如 `en-US.4`、`zh-Hant.3`；讀不到語言時為 `und`。 */
+const AUDIO_TRACK_ID = /^[a-z]{2,3}(-[a-z0-9]+)*(\.\d+)?$/i
+
+/**
+ * 取回傳物件中 `id` 是音軌語言的那一層（`getAudioTrack()` 不是公開介面，層級與欄位名稱不固定）。
+ * 最外層的 `id` 可能是串流編號（例如 `251;ChEK…`），不是語言，要往內層找。
+ */
 function findTrackLayer(
   value: unknown,
   depth = 0,
@@ -46,7 +83,7 @@ function findTrackLayer(
     return undefined
   }
   const record = value as Record<string, unknown>
-  if (typeof record.id === 'string') {
+  if (typeof record.id === 'string' && AUDIO_TRACK_ID.test(record.id)) {
     return record as { id: string; isAutoDubbed?: boolean }
   }
   for (const child of Object.values(record)) {
@@ -112,12 +149,21 @@ function readState(): PlayerState | undefined {
   const audioPending =
     audio === undefined && Date.now() - loadedAt < AUDIO_UNDETERMINED_MS
   const autoCaption = readAutoCaptionLanguage(player)
+  const sound = readVolume(player)
   const option = player.getOption('captions', 'track') as
     CaptionTrackOption | undefined
   if (option?.languageCode === undefined) {
-    return { captionsOn: false, adShowing, audio, audioPending, autoCaption }
+    return {
+      ...sound,
+      captionsOn: false,
+      adShowing,
+      audio,
+      audioPending,
+      autoCaption,
+    }
   }
   return {
+    ...sound,
     captionsOn: true,
     adShowing,
     audio,
@@ -135,7 +181,14 @@ function readState(): PlayerState | undefined {
  * YouTube 的播放器與字幕。內容腳本端讀取與操作主 `video` 元素（Playback）；
  * 頁面環境的腳本讀播放器的字幕開關、字幕軌與音軌（CaptionFeed），並把變化交給內容腳本（watchPlayer）。
  */
-export class YouTube implements Playback, CaptionFeed {
+export class YouTube implements Playback, CaptionFeed, VideoVolume {
+  /** 收到 `waiting` 之後、恢復 `playing` 之前。 */
+  private waiting = false
+  private sound: { volume: number; muted: boolean } = {
+    volume: 1,
+    muted: false,
+  }
+
   private video(): HTMLVideoElement | null {
     return document.querySelector<HTMLVideoElement>(VIDEO_SELECTOR)
   }
@@ -164,6 +217,65 @@ export class YouTube implements Playback, CaptionFeed {
     return this.isAdPlaying()
   }
 
+  isBuffering(): boolean {
+    const video = this.video()
+    return (
+      video !== null &&
+      !video.paused &&
+      (this.waiting ||
+        video.seeking ||
+        video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA)
+    )
+  }
+
+  /** 頁面環境讀到的音量（內容腳本讀不到播放器的方法）。 */
+  receiveVolume(state: PlayerState): void {
+    this.sound = {
+      volume: state.volume ?? this.sound.volume,
+      muted: state.muted ?? this.sound.muted,
+    }
+  }
+
+  volume(): number {
+    return this.sound.volume
+  }
+
+  isMuted(): boolean {
+    return this.sound.muted
+  }
+
+  /** 主影片的播放、緩衝或廣告狀態改變時通知。 */
+  watchPlayback(listener: () => void): void {
+    let observed: Element | null = null
+    const adObserver = new MutationObserver(listener)
+    for (const type of MEDIA_EVENTS) {
+      document.addEventListener(
+        type,
+        (event) => {
+          if (
+            !(event.target instanceof HTMLVideoElement) ||
+            !event.target.matches(VIDEO_SELECTOR)
+          ) {
+            return
+          }
+          if (type === 'waiting') {
+            this.waiting = true
+          } else if (type === 'playing' || type === 'emptied') {
+            this.waiting = false
+          }
+          const player = document.querySelector(PLAYER_SELECTOR)
+          if (player !== null && player !== observed) {
+            observed = player
+            adObserver.disconnect()
+            adObserver.observe(player, { attributeFilter: ['class'] })
+          }
+          listener()
+        },
+        true,
+      )
+    }
+  }
+
   pause(): void {
     this.video()?.pause()
   }
@@ -181,6 +293,10 @@ export class YouTube implements Playback, CaptionFeed {
     video.currentTime = ms / 1000
     // 緊接著暫停時瀏覽器會以拒絕回報，不需要處理
     void video.play()?.catch(() => undefined)
+  }
+
+  position(): number {
+    return this.positionMs() ?? 0
   }
 
   onPlay(listener: () => void): void {
@@ -286,6 +402,14 @@ export class YouTube implements Playback, CaptionFeed {
       })
     poll()
     window.setInterval(poll, POLL_INTERVAL_MS)
+    // 調整音量與靜音時立即交給內容腳本
+    document.addEventListener('volumechange', poll, true)
+    // 打開或關閉字幕是點按鈕、選單或按快捷鍵：等 YouTube 處理完這次操作就讀，不等下一次輪詢，
+    // 關閉字幕後立刻按快速切換鍵才不會切換句子
+    const pollAfterInput = () => window.setTimeout(poll, 0)
+    for (const type of ['click', 'keydown', 'keyup']) {
+      window.addEventListener(type, pollAfterInput, true)
+    }
     document.addEventListener('yt-navigate-finish', () => {
       last = ''
       loadedAt = Date.now()

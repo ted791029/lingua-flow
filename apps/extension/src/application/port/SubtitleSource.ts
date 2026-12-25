@@ -5,6 +5,9 @@ import type {
 
 /** 頁面環境讀到的播放器狀態。 */
 export interface PlayerState {
+  /** YouTube 播放器的音量（0～1）與是否靜音。 */
+  readonly volume?: number
+  readonly muted?: boolean
   /** YouTube 字幕是否打開。 */
   readonly captionsOn: boolean
   /** 目前選擇的字幕軌；字幕關閉時沒有。 */

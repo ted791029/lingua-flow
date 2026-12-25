@@ -1,0 +1,37 @@
+{
+  "id": "sky-tour",
+  "videoId": "sky-tour",
+  "title": "Sky Tour",
+  "durationMs": 30000,
+  "spherical": true,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 1000,
+        "durationMs": 2500,
+        "text": "Welcome aboard."
+      },
+      {
+        "startMs": 5000,
+        "durationMs": 2500,
+        "text": "Look at the mountains."
+      },
+      {
+        "startMs": 9000,
+        "durationMs": 2500,
+        "text": "Here comes the sea."
+      }
+    ]
+  }
+}

@@ -2,9 +2,11 @@ import type { Page } from '@playwright/test'
 import {
   launchBrowserWithExtension,
   type ExtensionBrowser,
+  type LaunchOptions,
 } from '../../support/browser'
 import { FakeYoutube, type FakeVideo } from '../../support/fakeYoutube'
 import type { Settings } from './ApiClient'
+import type { KeyBaseline } from './SwitchRecord'
 
 /** 一個情境（Example）的測試狀態：瀏覽器情境、分頁、最近開啟的影片，以及之後的查證斷言要用的快照。 */
 export class World {
@@ -30,6 +32,8 @@ export class World {
   translatorUnavailable = false
   /** 最近一次點選或拖曳選取的內容與類型（單字或片語），給解釋面板的再讀確認。 */
   selection: { text: string; type: 'word' | 'phrase' } | undefined
+  /** 最近一次快速切換按鍵前的視角與按鍵次數。 */
+  keyBaseline: (KeyBaseline & { key: 'a' | 's' | 'd' }) | undefined
   /** 最近一次滑鼠位置，用來確保「移入」時座標改變。 */
   mouse: { x: number; y: number } | undefined
 
@@ -39,6 +43,14 @@ export class World {
   heardTexts: string[] = []
   /** 廣告開始前的影片位置（秒），廣告結束時設回。 */
   positionBeforeAd: number | undefined
+  /** 測試最近一次設定的 YouTube 音量與靜音（起點的預設是 100%、沒有靜音）。 */
+  youtubeVolume = { volume: 100, muted: false }
+  /** 調整噪音前的讀值，給「變大」「差不多大」「原本的一半」。 */
+  noiseBaseline: { level: number; gain: number } | undefined
+  /** 背景噪音的音檔目前讀取失敗。 */
+  noiseBroken = false
+  /** 這個情境中瀏覽器發出的所有請求網址。 */
+  readonly requests: string[] = []
 
   /** 這個情境改變了測試辭典；結束時要重新匯入原本的測試辭典。 */
   dictionaryChanged = false
@@ -52,13 +64,24 @@ export class World {
 
   async launch(): Promise<void> {
     this.current = await launchBrowserWithExtension()
+    this.recordRequests()
+  }
+
+  private recordRequests(): void {
+    this.browser.context.on('request', (request) => {
+      this.requests.push(request.url())
+    })
   }
 
   /** 以同一個使用者資料夾重新啟動（插件儲存空間保留），原本的分頁都不再存在。 */
-  async relaunch(): Promise<void> {
+  async relaunch(options?: LaunchOptions): Promise<void> {
     const previous = this.browser
     await previous.close(true)
-    this.current = await launchBrowserWithExtension(previous.userDataDir)
+    this.current = await launchBrowserWithExtension(
+      previous.userDataDir,
+      options,
+    )
+    this.recordRequests()
     this.youtube = new FakeYoutube()
     this.videoPage = undefined
     this.websitePage = undefined

@@ -1,6 +1,4 @@
 classDiagram
-%% domain-design 標色：{"plan": "20261221-205519-shadowing-mode", "classes": ["ShadowingStatus"], "members": []}
-  note "<b>20261221-205519-shadowing-mode 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 0 核心概念模組：單字庫（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_0_核心概念模組_單字庫 {
@@ -71,7 +69,6 @@ classDiagram
     }
   }
   class Language
-  class LanguagePreference["«interface»<br>LanguagePreference"]
   class JapaneseTokenizer["«interface»<br>JapaneseTokenizer"]
   class ShadowingStatus["«interface»<br>ShadowingStatus"]
   MarkedWords <|.. VocabularyBook
@@ -82,10 +79,7 @@ classDiagram
   VocabularyCollector "1" --> "0..1" VocabularyCandidate
   VocabularyEntry "*" --> "1" MasteryStatus : masteryStatus
   VocabularyEntry "*" --> "1" EntryType : entryType
-  VocabularyCollector ..> VocabularyBook : 加入、查詢是否已在單字庫
-  VocabularyCollector ..> VocabularyEntry : 切換狀態
   VocabularyCollector ..> VocabularyActionDisplay : 顯示加入的操作與結果
-  VocabularyCollector ..> LanguagePreference : 母語與當前學習語言
   VocabularyBook ..> VocabularyCandidate : 加入
   VocabularyBook --> JapaneseTokenizer : 依字面推得讀音
   VocabularyBook ..> VocabularySize : 算詞彙量
@@ -101,7 +95,5 @@ classDiagram
   style EntryType fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style MasteryStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
-  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
-  style ShadowingStatus stroke:#2563eb,stroke-width:4px

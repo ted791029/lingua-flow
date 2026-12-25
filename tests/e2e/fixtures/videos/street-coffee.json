@@ -1,0 +1,36 @@
+{
+  "id": "street-coffee",
+  "videoId": "street-coffee",
+  "title": "Street Coffee",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 1000,
+        "durationMs": 2000,
+        "text": "Good morning, everyone."
+      },
+      {
+        "startMs": 4500,
+        "durationMs": 3000,
+        "text": "[Music]"
+      },
+      {
+        "startMs": 9000,
+        "durationMs": 2500,
+        "text": "Let's find some coffee."
+      }
+    ]
+  }
+}

@@ -22,6 +22,7 @@ import {
   BackgroundTabCoordinator,
 } from '../../adapter/messaging/backgroundStudyTime'
 import { FlushTracker } from '../../adapter/messaging/flushTracker'
+import { BrowserNoiseOutput } from '../../adapter/noise/BrowserNoiseOutput'
 import { PageCaptionFeed } from '../../adapter/messaging/PageCaptionFeed'
 import { BackgroundSettingsSync } from '../../adapter/messaging/backgroundSync'
 import { PageBridge } from '../../adapter/messaging/bridge'
@@ -31,10 +32,12 @@ import {
   mountControlBar,
   type ControlBarMount,
 } from '../../adapter/youtube/controlBar'
-import { registerShadowingKeys } from '../../adapter/youtube/shadowingKeys'
+import { registerPluginKeys } from '../../adapter/youtube/pluginKeys'
 import { YouTube } from '../../adapter/youtube/YouTube'
+import { BackgroundNoise } from '../../application/BackgroundNoise'
 import { BilingualSubtitle } from '../../application/BilingualSubtitle'
 import { HoverPause } from '../../application/HoverPause'
+import { QuickSwitch } from '../../application/QuickSwitch'
 import { Shadowing } from '../../application/Shadowing'
 import { StudyTimer } from '../../application/StudyTimer'
 import { SyncedVocabulary } from '../../application/SyncedVocabulary'
@@ -44,7 +47,10 @@ import { PluginSwitch } from '../../domain/PluginSwitch'
 import { ShadowingCounter } from '../../domain/ShadowingCounter'
 import { App } from '../../ui/App'
 import { ControlBar } from '../../ui/ControlBar'
+import type { KeyMode } from '../../ui/KeyMode'
 import { PluginUi } from '../../ui/PluginUi'
+import { QuickSwitchKeyMode } from '../../ui/QuickSwitchKeyMode'
+import { ShadowingKeyMode } from '../../ui/ShadowingKeyMode'
 import { registerFonts } from '../../ui/fonts'
 import '../../ui/styles/tokens.css'
 import '../../ui/styles/overlay.css'
@@ -71,7 +77,7 @@ export default defineContentScript({
     // 先接好頁面環境腳本的訊息，再注入腳本
     const clock = createClock()
     const source = new PageBridge()
-    const pluginUi = new PluginUi()
+    const pluginUi = new PluginUi(clock)
     const youtube = new YouTube()
     // 先於其他用例接收字幕與播放器狀態，其他用例收到通知時讀到的才是新的內容
     const captions = new PageCaptionFeed(source)
@@ -145,19 +151,47 @@ export default defineContentScript({
       ),
     })
     shadowing = practice
-    pluginUi.connect({
-      subtitle: session,
-      shadowing: practice,
+    const quickSwitch = new QuickSwitch({
+      playback: youtube,
+      screen: pluginUi,
+      captions,
       pluginSwitch,
-      displaySettings,
-      hover,
-      explanation: session.explanation,
-      collector: session.collector,
-      addArea: session.addArea,
-      marker,
+      settings: displaySettings,
+      explanationPanel: {
+        isOpen: () => session.explanation.isOpen(),
+        close: () => pluginUi.closePanelForSwitch(),
+      },
+      hoverPause: hover,
+      isPointerOnSubtitle: () => pluginUi.isPointerOnSubtitle(),
     })
-    // 早於 YouTube 自己的監聽註冊，停下時才攔得到按鍵（R-06）
-    registerShadowingKeys(pluginUi, () => pluginUi.userActed())
+    session.useQuickSwitch(quickSwitch)
+    // 跟讀一開始是關閉的，由快速切換的模式開始；跟讀開啟或關閉時互相更換
+    const quickSwitchKeys: KeyMode = new QuickSwitchKeyMode(
+      quickSwitch,
+      () => shadowingKeys,
+    )
+    const shadowingKeys: KeyMode = new ShadowingKeyMode(
+      practice,
+      pluginUi,
+      () => quickSwitchKeys,
+    )
+    pluginUi.connect(
+      {
+        subtitle: session,
+        shadowing: practice,
+        quickSwitch,
+        pluginSwitch,
+        displaySettings,
+        hover,
+        explanation: session.explanation,
+        collector: session.collector,
+        addArea: session.addArea,
+        marker,
+      },
+      quickSwitchKeys,
+    )
+    // 早於 YouTube 自己的監聽註冊，才攔得到按鍵（20261221-205519/R-06、20261223-190509/R-01）
+    registerPluginKeys(pluginUi, () => pluginUi.userActed())
     youtube.onPlay(() => practice.userPlayed())
     youtube.onSeek((position) => practice.userSeeked(position))
     youtube.onEnded(() => practice.videoEnded())
@@ -169,7 +203,36 @@ export default defineContentScript({
     }
     requestAnimationFrame(advance)
     window.setInterval(() => practice.tick(), SHADOWING_TICK_MS)
+
+    // 背景噪音：影片、音量、開關或設定改變時重新判斷（20261223-190509/R-03）
+    const noise = new BackgroundNoise({
+      pluginSwitch,
+      settings: displaySettings,
+      playback: youtube,
+      videoVolume: youtube,
+      screen: pluginUi,
+      output: new BrowserNoiseOutput(() => pluginUi.refreshNoise()),
+    })
+    pluginUi.useBackgroundNoise(noise)
+    session.onNoiseConditionsChange(() => pluginUi.refreshNoise())
+    youtube.watchPlayback(() => pluginUi.refreshNoise())
+    source.onPlayerState((state) => {
+      youtube.receiveVolume(state)
+      pluginUi.refreshNoise()
+    })
+    for (const type of ['pointerdown', 'keydown']) {
+      document.addEventListener(type, () => pluginUi.allowNoise(), true)
+    }
+
     void session.start()
+
+    // 換影片或開始播放廣告時收起快速切換的提示
+    source.onNavigate(() => pluginUi.clearSwitchHint())
+    source.onPlayerState((state) => {
+      if (state.adShowing) {
+        pluginUi.clearSwitchHint()
+      }
+    })
 
     // 學習時間：每秒取樣、定時暫存（R-13）；換影片時放掉累計的基準
     scheduleResend(clock, () => void flush.resend())

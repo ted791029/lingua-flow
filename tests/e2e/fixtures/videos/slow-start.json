@@ -1,0 +1,26 @@
+{
+  "id": "slow-start",
+  "videoId": "slow-start",
+  "title": "Slow Start",
+  "durationMs": 40000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 20000,
+        "durationMs": 3000,
+        "text": "Welcome back, everyone."
+      }
+    ]
+  }
+}

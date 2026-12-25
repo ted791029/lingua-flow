@@ -1,20 +1,26 @@
 import { createBdd } from 'playwright-bdd'
 import {
+  assertSearchBox,
+  assertViewChanged,
+  assertViewUnchanged,
   closeCaptions,
   dragToSentence,
   endAd,
   playAd,
   playToMiddle,
   switchAudioTrack,
-  typeInSearchBox,
   moveMouseToPlayer,
   openCaptions,
   openVideo,
   playForMinutes,
+  playToCaption,
+  playToEnd,
   playToSentence,
   playToWord,
   reloadVideoPage,
+  startAd,
   switchCaptionTrack,
+  typeInSearchBox,
   userPausesVideo,
   userPlaysVideo,
 } from '../../drivers/shared/VideoDriver'
@@ -83,6 +89,18 @@ Step('把影片的音軌切換為 {string}', async ({ world }, 語言: string) =
   await switchAudioTrack(world, 語言)
 })
 
+Step('影片播放到字幕 {string}', async ({ world }, 字幕內容: string) => {
+  await playToCaption(world, 字幕內容)
+})
+
+Step('影片播放到結束', async ({ world }) => {
+  await playToEnd(world)
+})
+
+Step('影片開始播放廣告', async ({ world }) => {
+  await startAd(world)
+})
+
 Step('在 YouTube 的搜尋框輸入 {string}', async ({ world }, 文字: string) => {
   await typeInSearchBox(world, 文字)
 })
@@ -93,4 +111,16 @@ Step('影片播放廣告 {float} 秒', async ({ world }, 秒數: number) => {
 
 Step('廣告結束', async ({ world }) => {
   await endAd(world)
+})
+
+Then('YouTube 的搜尋框顯示 {string}', async ({ world }, 文字: string) => {
+  await assertSearchBox(world, 文字)
+})
+
+Then('影片的視角有改變', async ({ world }) => {
+  await assertViewChanged(world)
+})
+
+Then('影片的視角沒有改變', async ({ world }) => {
+  await assertViewUnchanged(world)
 })

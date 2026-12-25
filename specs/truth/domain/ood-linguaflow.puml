@@ -76,8 +76,28 @@ skinparam classAttributeIconSize 0
 ' R71 封裝：剛好的設計，辭典查詢時只讀已匯入自己這邊的資料，使用者也感覺不出換了來源，不套模式；拿掉 Dictionary 與兩個辭典原本的 C1 標籤，保留 R4 的介面（S86）
 ' R72 套用模式：AI 解釋、機器翻譯、日文斷詞、語音辨識原本標的策略模式不成立，改成 Adapter（C6–C9），補上被轉接的第三方
 ' R73 套用模式：麥克風補標 Adapter（C10），補上被轉接的瀏覽器麥克風
+' R74 封裝：屬性一律私有（BackgroundNoise.unplayable、PluginDisplaySettings.quickSwitchEnabled、PluginDisplaySettings.noiseEnabled、PluginDisplaySettings.noiseType、PluginDisplaySettings.noiseVolume）
+' R75 封裝：剛好的查詢，補上快速切換、背景噪音設定與噪音無法播放的查詢
+' R76 依賴反轉：快速切換與背景噪音依賴的 PluginUi、YouTube、Browser 改成抽象 QuickSwitchScreen、NoiseScreen、VideoVolume、NoiseOutput
+' R77 依賴反轉：快速切換關閉解釋面板改依賴抽象 ExplanationPanel，由 ExplanationView 實作
+' R78 單一職責：什麼時候不顯示提示的判斷從 PluginUi 移到 QuickSwitch
+' R79 承接需求：噪音的出聲、停止、改變大小與失敗結果由 NoiseOutput 承接，BackgroundNoise 記住正在播放的種類
+' R80 承接需求：影片、音量、開關或設定改變時由 BackgroundNoise.refresh 決定播放、停止或改變大小
+' R81 封裝：只有自己呼叫的 BackgroundNoise.play、stop、loudness 改私有
+' R82 承接需求：切換從第一個說出的字之前開始，新增 DisplaySentence.speechStartTime
+' R83 承接需求：以播放位置找本句，新增 SubtitleTrack.sentenceAt
+' R84 萃取：三個按鍵共同的切換步驟合成 QuickSwitch.switchTo
+' R85 封裝：提早播放的期間由 QuickSwitch.isLeadingIn 判斷，currentSentence 改私有
+' R86 承接需求：設定面板拿到全部的設定值與無法播放的狀態，並列出三個按鍵的功能（AC-01、AC-06）
+' R87 承接需求：關閉背景噪音或插件開關時移除無法播放的訊息（Q3）
+' R88 承接需求：影片暫停、緩衝、播放廣告或播放結束時都停止噪音，新增 Playback.isBuffering；isPlaying 緩衝時仍為是，滑鼠暫停與計時不變（S193、AC-04）
+' R89 承接需求：播放成功才記下 playingType，失敗後重試或之後的 refresh 會再次播放（S199、AC-06）
+' R92 承接需求：單字庫的規則在服務端，插件與網站以服務加入、切換與查詢；移除 VocabularyCollector 對 VocabularyBook、VocabularyEntry、LanguagePreference 的線（同 R66）
+' R93 萃取：跟讀與快速切換的按鍵走同一條路，pressShadowingKey 與快速切換的按鍵判斷合成 PluginUi.pressKey；快速切換不再判斷輸入裝置，也不再認得跟讀（取代合併時加的 R91 與 ShadowingSwitch）
+' R94 承接需求：開啟或關閉跟讀時傳達目前是開啟或關閉（S131）
 ' [C#] 是 Ⓒ 後半套模式的改動，C# 的編號就是衝突編號；關係線上的 C2–C5 是同一個地方之前的編號，只供追溯，現在的模式依序是 C6–C9；C1 已移除（R71）
-' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：抽象角色（目標）藍、具體角色（Adapter）綠、第三方依賴（Adaptee）灰，Client 沒有顏色
+' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181 起是 20261223-190509-playback-controls
+' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：Context 黃、抽象角色（目標）藍、具體角色（Adapter）綠、第三方依賴（Adaptee）灰，Client 沒有顏色
 
 class Website {
   +showEntries(entries: VocabularyEntry[*], total: int, page: int)
@@ -95,13 +115,14 @@ class Website {
   +showShadowingCount(count: int)
   +showTotalShadowingCount(count: int)
 }
-class PluginUi {
-  -shadowingKeyHeld: bool
+class PluginUi <<C12 Context>> #FFFFCC {
+  -handledKeyHeld: bool
   +showSettingsButton()
-  +showSettingsPanel(showTranslation: bool)
+  +showSettingsPanel(settings: PluginDisplaySettings, noiseUnplayable: bool)
   +closeSettingsPanel()
   +showDragSelection(displaySentence: DisplaySentence, from: Word, to: Word)
-  +pressShadowingKey(key: string, typing: bool, modifierDown: bool, repeated: bool): bool
+  +pressKey(key: string, typing: bool, modifierDown: bool, repeated: bool): bool
+  +shownShadowingButtons(): ShadowingButton[*]
   -shadowingButtons(available: ShadowingAction[*], recordingStatus: RecordingStatus, answerShown: bool): ShadowingButton[*]
   +showShadowingSwitch(enabled: bool)
   +showShadowingUnavailable(condition: ShadowingCondition)
@@ -114,15 +135,65 @@ class PluginUi {
   +showSelfCheckReason(reason: SelfCheckReason)
   +showTranslationStatus(status: TranslationStatus)
 }
+abstract class KeyMode <<C12 狀態>> #CCFFFF {
+  +canPress(key: string): bool
+  {abstract} +press(key: string)
+  {abstract} +shadowingSwitched(enabled: bool): KeyMode
+}
+class QuickSwitchKeyMode <<C12 具體狀態>> #CCFFCC {
+  +canPress(key: string): bool
+  +press(key: string)
+  +shadowingSwitched(enabled: bool): KeyMode
+}
+class ShadowingKeyMode <<C12 具體狀態>> #CCFFCC {
+  +canPress(key: string): bool
+  +press(key: string)
+  +shadowingSwitched(enabled: bool): KeyMode
+}
 class YouTube {
+}
+class Browser <<C11 Adaptee>> #E6E6E6 {
+  +isSoundAllowed(): bool
+  +emitSound(soundFile: string, volume: number, loop: bool): bool
+  +changeVolume(volume: number)
+  +stopSound()
+}
+interface QuickSwitchScreen {
+  +showSwitchHint(message: string)
+}
+interface NoiseScreen {
+  +showNoiseFailure()
+  +clearNoiseFailure()
+}
+interface VideoVolume {
+  +volume(): number
+  +isMuted(): bool
+}
+interface NoiseOutput <<interface>> <<C11 目標>> #CCFFFF {
+  {abstract} +isSoundAllowed(): bool
+  {abstract} +play(noiseType: NoiseType, loudness: number): bool
+  {abstract} +changeLoudness(loudness: number)
+  {abstract} +stop()
+}
+class BrowserNoiseOutput <<C11 Adapter>> #CCFFCC {
+  +isSoundAllowed(): bool
+  +play(noiseType: NoiseType, loudness: number): bool
+  +changeLoudness(loudness: number)
+  +stop()
+}
+interface ExplanationPanel {
+  +isOpen(): bool
+  +close()
 }
 interface Playback {
   +pause()
   +resume()
   +isPlaying(): bool
+  +isBuffering(): bool
   +isAdPlaying(): bool
   +playFrom(time: number)
   +currentTime(): number
+  +position(): number
 }
 interface CaptionFeed {
   +isSubtitleOn(): bool
@@ -413,6 +484,25 @@ class HoverPause {
   +panelClosed(pointerOnSubtitle: bool)
   +switchedOff()
 }
+class QuickSwitch {
+  +goToPrevious()
+  +replayCurrent()
+  +goToNext()
+  +isTriggerable(): bool
+  +isLeadingIn(): bool
+  -currentSentence(): DisplaySentence
+  -switchTo(displaySentence: DisplaySentence, hint: string)
+}
+class BackgroundNoise <<C11 Client>> {
+  -unplayable: bool
+  -playingType: NoiseType
+  +refresh()
+  +retry()
+  +isUnplayable(): bool
+  -play()
+  -stop()
+  -loudness(): number
+}
 class VocabularyMarker {
   +highlight(sentence: SubtitleSentence)
 }
@@ -429,9 +519,21 @@ class PluginSwitch {
 }
 class PluginDisplaySettings {
   -showTranslation: bool
+  -quickSwitchEnabled: bool
+  -noiseEnabled: bool
+  -noiseType: NoiseType
+  -noiseVolume: int
   +setShowTranslation(showTranslation: bool)
   -remember()
   +isTranslationShown(): bool
+  +setQuickSwitchEnabled(enabled: bool)
+  +setNoiseEnabled(enabled: bool)
+  +chooseNoiseType(noiseType: NoiseType)
+  +setNoiseVolume(noiseVolume: int)
+  +isQuickSwitchEnabled(): bool
+  +isNoiseEnabled(): bool
+  +getNoiseType(): NoiseType
+  +getNoiseVolume(): int
 }
 class SubtitleTrack {
   -source: CaptionSourceType
@@ -439,6 +541,10 @@ class SubtitleTrack {
   +hasContent(): bool
   +isAutoTranslated(): bool
   +getLanguage(): Language
+  +sentenceBefore(displaySentence: DisplaySentence): DisplaySentence
+  +sentenceAfter(displaySentence: DisplaySentence): DisplaySentence
+  +firstSentence(): DisplaySentence
+  +sentenceAt(position: number): DisplaySentence
 }
 class SubtitleSentence <<C8 Client>> {
   -original: string
@@ -463,6 +569,8 @@ class DisplaySentence {
   +hasDialogue(): bool
   +gapTo(next: DisplaySentence): number
   +getSubtitleSentence(): SubtitleSentence
+  +isSpoken(): bool
+  +speechStartTime(): number
 }
 class WordTiming {
   -startTime: number
@@ -695,6 +803,12 @@ enum PeriodUnit {
   WEEK
   MONTH
 }
+enum NoiseType {
+  WHITE_NOISE
+  CAFE_CHATTER
+  STREET
+  RAIN
+}
 
 LanguagePreference <|.. Settings : [R6]
 MarkedWords <|.. VocabularyBook : [R6]
@@ -719,6 +833,11 @@ ExplanationDisplay <|.. PluginUi : [R5]
 PanelDisplay <|.. Website : [S45-L1、R5]
 ExplanationDisplay <|.. Website : [S45-L1、R5]
 PointerPosition <|.. PluginUi : [R25]
+QuickSwitchScreen <|.. PluginUi : [R76]
+NoiseScreen <|.. PluginUi : [R76]
+VideoVolume <|.. YouTube : [R76]
+NoiseOutput <|.. BrowserNoiseOutput : [R76、C11]
+ExplanationPanel <|.. ExplanationView : [R77]
 ShadowingStatus <|.. Shadowing : [R43]
 ShadowingScreen <|.. PluginUi : [R41]
 SpeechRecognizer <|.. WebSpeechRecognizer : [S148-P2、R40、C5、C9]
@@ -764,6 +883,9 @@ Selection "*" --> "1" DisplaySentence : [S18-L4、S100-L1、S102-L1、R24]
 ExplanationContext "*" --> "1" DisplaySentence : [S103-L1]
 ExplanationContext "*" --> "0..2" SubtitleSentence : 前後 [S103-L3]
 Language "*" --> "1" Script : script [S93-P11、Q15、R20、R32]
+QuickSwitch "1" --> "0..1" DisplaySentence : 前一次切換到的句子 [S181-L2、S182-L2]
+PluginDisplaySettings "0..1" --> "1" NoiseType : noiseType [S192-P5]
+BackgroundNoise "*" --> "0..1" NoiseType : playingType [S196、R79]
 
 BilingualSubtitle ..> SubtitleScreen : 顯示開關、字幕與提示 [S2-L1、S5-L3、R3、R5]
 BilingualSubtitle ..> CaptionFeed : 讀取字幕 [S5-L2、R5]
@@ -796,10 +918,7 @@ ExplanationQuery --> Dictionary : 查詢辭典 [S20-L1、S26-L1、S26-L2、R2、
 ExplanationQuery --> AiService : 請 AI 解釋 [S20-L3、R2、C2、C6]
 ExplanationQuery --> MachineTranslator : 查詢時翻譯選取內容 [S1-L3、S10-L1、S21-L1、R2、C3、C7]
 ExplanationQuery ..> ExplanationDisplay : 顯示解釋 [S18-L5、S20-L5、R2、R5]
-VocabularyCollector ..> VocabularyBook : 加入、查詢是否已在單字庫 [S35-L1、R3]
-VocabularyCollector ..> VocabularyEntry : 切換狀態 [S38-L1、R3、R7]
 VocabularyCollector ..> VocabularyActionDisplay : 顯示加入的操作與結果 [S30-L1、R3、R5]
-VocabularyCollector ..> LanguagePreference : 母語與當前學習語言 [R3、R6]
 VocabularyBook ..> VocabularyCandidate : 加入 [S31-L1、S31-L3、R3]
 VocabularyBook --> JapaneseTokenizer : 依字面推得讀音 [S40、R10、C4、C8]
 VocabularyBook ..> VocabularySize : 算詞彙量 [S57-L1]
@@ -824,11 +943,37 @@ ExplanationQuery ..> ExplanationContext : 請 AI 解釋 [S103-L4]
 ClaudeAiService ..> ExplanationContext : 讀出上下文 [S103、R23]
 BilingualSubtitle ..> ExplanationContext : 建立上下文 [S103、R23]
 BilingualSubtitle ..> DisplaySentence : 以顯示句為單位顯示 [S93、S94、R21]
-PluginUi ..> PluginDisplaySettings : 打開或關閉顯示字幕翻譯 [S104-L1]
+PluginUi ..> PluginDisplaySettings : 調整顯示字幕翻譯、快速切換與背景噪音 [S104-L1、S189-P2、S192-P2]
 PluginUi ..> DisplaySentence : 標示拖曳中涵蓋的詞 [S125-L1、R31]
 BilingualSubtitle ..> PluginDisplaySettings : 顯示字幕 [S105-L1]
+PluginUi "1" -- "- keyMode\n1" KeyMode : [S222-L1、R93、C12]
+KeyMode <|-- QuickSwitchKeyMode : [C12]
+KeyMode <|-- ShadowingKeyMode : [C12]
+QuickSwitchKeyMode "1" --> "1" KeyMode : 跟讀開啟時換成的模式 [S222、C12]
+ShadowingKeyMode "1" --> "1" KeyMode : 跟讀關閉時換成的模式 [S222、C12]
+QuickSwitchKeyMode ..> QuickSwitch : 判斷能不能觸發、切換句子 [S181-L1、S185、R93、C12]
+ShadowingKeyMode ..> Shadowing : 影片是不是因跟讀而停下，執行停下時的操作 [S139、S222、R60、C12]
+ShadowingKeyMode ..> ShadowingButton : 按下這個按鍵的按鈕 [S139、S152、R60、C12]
+ShadowingKeyMode ..> PluginUi : 取得目前顯示的按鈕 [S139、C12]
+QuickSwitch ..> SubtitleTrack : 找本句、上一句與下一句 [S182-L1、R83]
+QuickSwitch ..> Playback : 讀播放位置、從句子開頭播放 [S182-L3]
+QuickSwitch ..> QuickSwitchScreen : 顯示提示 [S185-L1、R76、R93]
+QuickSwitch ..> PluginSwitch : 開關開啟才觸發 [S185-L2]
+QuickSwitch ..> PluginDisplaySettings : 快速切換開啟才觸發 [S185-L3]
+QuickSwitch ..> CaptionFeed : 字幕是否打開、讀取整份字幕 [S185-L4]
+QuickSwitch ..> ExplanationPanel : 切換前關閉解釋面板 [S187-L1、R77]
+QuickSwitch ..> HoverPause : 視同手動播放 [S188-L1]
+BilingualSubtitle ..> QuickSwitch : 提早播放的期間不顯示前一句 [S183-L1、R85]
+BackgroundNoise ..> PluginDisplaySettings : 讀開關、種類與音量 [S193-L1]
+BackgroundNoise ..> PluginSwitch : 開關開啟才播放 [S193-L2]
+BackgroundNoise ..> Playback : 影片播放中才播放 [S193-L3]
+BackgroundNoise ..> VideoVolume : 讀音量與靜音 [S195-L1、R76]
+BackgroundNoise ..> NoiseScreen : 顯示與移除無法播放的訊息 [S199-L1、R76]
+BackgroundNoise --> NoiseOutput : 准不准發出聲音、播放、停止與改變大小 [S214-L1、R76、R79、C11]
+BrowserNoiseOutput --> "1" Browser : 以瀏覽器發出聲音 [C11]
+PluginUi ..> BackgroundNoise : 轉達影片、音量、開關與設定改變，重試，讀無法播放的狀態 [S199-L2、R80、R86]
 Shadowing ..> ShadowingScreen : 傳達跟讀能不能用、可以做的操作、結果與錄音時間 [S131-L1、R41、R63]
-PluginUi ..> Shadowing : 轉達跟讀的開關與操作，以及使用條件、播放、影片與設定的改變 [S131-L2、S132、S139、S162、S163、R53、R60]
+PluginUi ..> Shadowing : 轉達跟讀的開關與操作，以及使用條件、播放、影片與設定的改變 [S131-L2、S132、S139、S162、S163、R53、R60、C12]
 Shadowing ..> PluginSwitch : 判斷能不能使用 [S132-L1]
 Shadowing ..> CaptionFeed : 判斷能不能使用 [S132-L2]
 Shadowing ..> SubtitleTrack : 判斷能不能使用 [S132-L3]
@@ -936,22 +1081,29 @@ note left of PluginUi::showSettingsButton
 end note
 note left of PluginUi::showSettingsPanel
   按下設定按鈕時開啟；插件開關關閉時仍可開啟（S104、S118）
+  提供「快速切換」的開關，與「背景噪音」的開關、種類與音量，並顯示 settings 目前的值（S189、S192、R86）
+  列出 A「上一句」、S「重播本句」、D「下一句」，快速切換關閉時也列出（AC-01、R86）
+  下方多一行「跟讀時，S 是跳過這句或下一句，A、D 沒有作用」，同時寫出兩種模式的功能（S222、S224）
+  IF noiseUnplayable → 顯示「無法播放背景噪音」與「重試」（S199、AC-06、R86）
 end note
 note left of PluginUi::closeSettingsPanel
   按 Esc 或點設定面板以外的地方（S104）
+  觸發快速切換時不執行，設定面板維持開啟（S208）
 end note
 note left of PluginUi::showDragSelection
   拖曳中即時以選取中的底色標示 displaySentence.wordsBetween(from, to)，放開前不開啟解釋面板（S125、R31）
   放開 → explanationView.selectPhrase(…)；拖到字幕框外放開時以拖曳中最後經過的詞為終點（S125、Q16、R31）
   拖曳中換到下一條顯示句 → 取消這次的選取（S113、R31）
 end note
-note left of PluginUi::pressShadowingKey
-  按鍵與操作的對應取自 shadowingButtons：Space 重播、Q 錄音、R 對答案、E 合併下一句、S 跳過這句（S139、S145、S152、R60）；回傳這次按鍵是否不再交給 YouTube
-  IF 按住不放（repeated）→ 不執行任何操作；第一次按下時已由跟讀處理（shadowingKeyHeld），或影片因跟讀而停下時，也不交給 YouTube，例如按住 Space 重播、影片開始播放後不會又被暫停；按住 Q 開始錄音後沒有放開時不會停止錄音（S139、S145、R60）
-  否則依序判斷，並以 shadowingKeyHeld 記下這次按下有沒有由跟讀處理（S139、R60）
-  IF 正在輸入文字，或按著 Ctrl、Alt、Shift 或 Win → 不觸發跟讀，交給 YouTube（S139）
-  IF shadowing.isPausedByShadowing() 為否 → 不觸發跟讀，Space、Q、R 與 E 照原本的用途；跟讀開啟、播放中按 S 不切換句子（S139、S152）
-  IF 影片因跟讀而停下 → 都不交給 YouTube；操作不在 shadowing.availableActions() 內時沒有任何作用（S139）
+note left of PluginUi::pressKey
+  使用者按下按鍵時執行，跟讀與快速切換共用；回傳這次按鍵是否不再交給 YouTube（S139、S185、R60、R93）
+  IF 正在輸入文字（例如搜尋框、留言，S135），或按著 Ctrl、Alt、Shift 或 Win → 照原本的用途，交給 YouTube（S139、S185）
+  keyMode.canPress(key) 決定要不要處理；處理時 keyMode.press(key)，不交給 YouTube（S139、S181、S222、C12）
+  IF 按住不放（repeated）→ 不執行 keyMode.press(key)；第一次按下時已處理（handledKeyHeld），或 keyMode.canPress(key) 為是時，也不交給 YouTube，例如按住 Space 重播、影片開始播放後不會又被暫停；按住 Q 開始錄音後沒有放開時不會停止錄音（S139、S145、S186、R60、C12）
+  以 handledKeyHeld 記下這次按下有沒有處理（S139、S186、R60、R93）
+end note
+note left of PluginUi::shownShadowingButtons
+  目前顯示的整排跟讀按鈕（S139、S145、C12）
 end note
 note left of PluginUi::shadowingButtons
   建立 ShadowingButton，由左到右固定為重播（Space）、錄音（Q）、對答案（R）、合併下一句（E）、跳過這句（S）（S145、S152、AC-01、R60）
@@ -962,6 +1114,7 @@ note left of PluginUi::shadowingButtons
 end note
 note left of PluginUi::showShadowingSwitch
   在播放器控制列顯示可以按的「跟讀」，看得出目前是開啟或關閉（S131、R63）
+  keyMode = keyMode.shadowingSwitched(enabled)（S222、C12）
 end note
 note left of PluginUi::showShadowingUnavailable
   「跟讀」顯示為關閉且不能按，並說明不成立的條件（S132、AC-13、R61）
@@ -999,6 +1152,7 @@ note left of PluginDisplaySettings::setShowTranslation
 end note
 note left of PluginDisplaySettings::remember
   換影片、開新分頁與重新開啟瀏覽器後維持不變（S106、R17）
+  也記住快速切換的開關，以及背景噪音的開關、種類與音量（S200）
 end note
 note left of PluginDisplaySettings::isTranslationShown
   是否顯示字幕翻譯（S105、R16）
@@ -1011,6 +1165,10 @@ note left of Playback::resume
 end note
 note left of Playback::isPlaying
   播放中（S13、R5）
+  暫停或播放結束 → 否；緩衝時仍為是，緩衝另以 isBuffering() 判斷（R88）
+end note
+note left of Playback::isBuffering
+  影片沒有暫停，但在等待載入而沒有前進（S193、R88）
 end note
 note left of Playback::isAdPlaying
   廣告（S49、R5）
@@ -1137,6 +1295,7 @@ note right of BilingualSubtitle::show
   翻譯列顯示 sentence 的翻譯，同一字幕句的各條間持續顯示，下一句開始時換掉（S95、R21）
   IF displaySettings.isTranslationShown() 為否 → 只顯示原文，不顯示翻譯與翻譯提示（S105、R16）
   IF shadowingStatus.isActive() → 不顯示原文、翻譯與翻譯相關的提示（S135、R42、R43）
+  IF quickSwitch.isLeadingIn() → 不顯示前一句的字幕（S183、R85）
 end note
 note right of BilingualSubtitle::applyDisplaySettings
   IF 開關開啟 → 依新的「顯示字幕翻譯」立即重新顯示目前的顯示句（S105、R27）
@@ -1165,6 +1324,7 @@ note left of HoverPause::pointerEntered
   IF 開關關閉、廣告、滑鼠沒移動 → 不暫停（S3、S17、S59）
   IF userTookOver → 不暫停（S15）
   IF shadowingStatus.isActive() → 不暫停也不繼續播放（S140、R43）
+  快速切換後滑鼠仍停在字幕上 → 不再次暫停，直到離開後再次移入（S188）
 end note
 note left of HoverPause::pointerLeft
   IF pausedByPlugin 且面板沒開 → 繼續播放（S13、S14、S25、R3）
@@ -1173,6 +1333,7 @@ note left of HoverPause::pointerLeft
 end note
 note left of HoverPause::userPlayed
   滑鼠停在字幕上時使用者手動播放 → 記 userTookOver（S15、R3）
+  影片因滑鼠移入字幕而暫停時，快速切換使影片開始播放也視同手動播放（S188）
 end note
 note left of HoverPause::panelClosed
   IF 滑鼠不在字幕上且 pausedByPlugin → 繼續播放，否則維持（S25、R3）
@@ -1184,6 +1345,7 @@ end note
 
 note left of PluginSwitch::turnOn
   開啟，播放中立即生效（S2、S3）
+  關閉期間調整的快速切換與背景噪音設定，開啟後才作用（S209）
 end note
 note left of PluginSwitch::turnOff
   關閉，播放中立即生效（S2、S3）
@@ -1259,9 +1421,11 @@ note right of ExplanationView::askAi
   使用者要求時才執行；單字庫依使用者選的例句（S20、S45、R2）
   插件附上 context；網站單字庫沒有上下文（S103、R23）
   IF 面板已自動關閉，或已改以另一個詞為對象 → 捨棄等待中的結果，不顯示（S98、S126、R29）
+  面板因快速切換而關閉 → 捨棄等待中的結果（S187）
 end note
 note left of ExplanationView::close
   使用者按關閉按鈕、換影片或開啟跟讀時關閉；有自動關閉後仍保留關閉按鈕（S18、S97、S141）
+  快速切換改變影片前也執行，由這裡 panelDisplay.closePanel()；不改變影片時面板維持開啟（S187、R77）
 end note
 note left of ExplanationView::selectPhrase
   放開滑鼠左鍵時把 displaySentence.wordsBetween(from, to) 選為片語並開啟面板（S96、S125、R22）
@@ -1276,6 +1440,7 @@ note left of ExplanationView::pointerMoved
   IF leftButtonDown，或 word 在目前選取的內容上 → 不計時，正在計時的也取消（S125、S126）
   字幕換成下一條而滑鼠沒有移動 → 不執行，滑鼠移動後才重新計時（S128）
   IF shadowingStatus.isActive() → 不開啟解釋面板（S141、R43）
+  面板因快速切換而關閉後滑鼠仍停在原本的詞上 → 不再開啟，離開該詞再停留才開啟（S207）
 end note
 note left of ExplanationView::openDwelledWord
   IF pointerPosition.isPointerOnWord(word) → 以 word 與所在的顯示句 lookUp(…)；不到 0.3 秒就離開 → 不開啟（S126、R29）
@@ -1342,18 +1507,22 @@ note left of VocabularyCollector::offer
   IF shadowingStatus.isActive() → 不執行（S141、R43）
 end note
 note left of VocabularyCollector::add
-  book.add 失敗 →「加入失敗」與「重試」，不暫存（S38、R3）
+  請服務加入，由服務端的 VocabularyBook.add 執行；語言隨候選內容帶入（S35、S38、R92）
+  失敗 →「加入失敗」與「重試」，不暫存（S38、R3）
   新加入時不論加入的狀態，都把這次的顯示句存為例句（S100）
-  完成後 showEntryStatus(book.find(…) 的狀態)，標色也依它更新（S100、R35）
+  完成後 showEntryStatus(服務回覆的狀態)，標色也依它更新（S100、R35、R92）
   IF 內容其實已在單字庫 → 不重複加入，不更改狀態與例句，顯示的就是它實際的狀態（S100、R35）
   面板自動關閉時照常完成並更新單字庫與標色；關閉後才失敗不顯示訊息，維持原狀（S98、S116）
   IF shadowingStatus.isActive() → 不執行（S141、R43）
+  面板因快速切換而關閉時，已送出的照常完成並更新單字庫與標色（S187）
 end note
 note left of VocabularyCollector::switchStatus
-  entry.switchStatus 失敗 →「更新失敗」與「重試」（S38、R3）
+  請服務切換，由服務端的 VocabularyEntry.switchStatus 執行（S38、R7、R92）
+  失敗 →「更新失敗」與「重試」（S38、R3）
   只能切換為目前狀態以外的另一個狀態（S100）
-  IF 已熟練 → 記憶中且不是自動翻譯的字幕 → entry.addExample(這次的顯示句)；其餘不加例句（S101）
+  IF 已熟練 → 記憶中且不是自動翻譯的字幕 → 由服務端加入這次的顯示句為例句；其餘不加例句（S101、R92）
   面板自動關閉時照常完成；關閉後才失敗不顯示訊息，維持原狀（S98、S116）
+  面板因快速切換而關閉時，已送出的照常完成並更新單字庫與標色（S187）
 end note
 note left of VocabularyBook::addUnavailableReason
   IF 未選學習語言 →「請先到網站選擇學習語言」（S30、R3）
@@ -1421,6 +1590,7 @@ note left of StudyTimer::count
   暫停、緩衝、快轉、睡眠不計；重看、背景分頁、空檔要計；以實際時間計（S49、S71）
   依字幕語言與當地日期歸入，跨午夜分兩天；多分頁只計一次（S52、S54）
   跟讀停下的時間不計；跟讀時影片播放的部分（含重播）照原本的條件計入（S156）
+  快速切換重聽的時間照常計入，跳過的部分不計入（S215）
 end note
 note left of StudyTimer::hold
   讀不到音軌語言時暫記最多 10 秒，判定符合才計入（S50、R9）
@@ -1465,6 +1635,21 @@ note left of VocabularySize::learningCount
   記憶中數（S57）
 end note
 
+note left of DisplaySentence::isSpoken
+  原文只有聲音標示或音樂符號（例如「[Music]」「♪」）→ 否；同一條還有說話或歌詞的內容 → 真（S181、S203）
+end note
+note left of SubtitleTrack::sentenceBefore
+  整份字幕中排在它前面、isSpoken() 為真的最近一條（S181、S182）
+end note
+note left of SubtitleTrack::sentenceAfter
+  整份字幕中排在它後面、isSpoken() 為真的最近一條（S181、S182）
+end note
+note left of SubtitleTrack::firstSentence
+  整份字幕中 isSpoken() 為真的第一條；沒有任何一句時沒有結果（S184）
+end note
+note left of Playback::position
+  影片目前播放到的時間（S182）
+end note
 note left of LanguagePreference::apply
   套用網站上最新的內容（S63、R6）
 end note
@@ -1635,12 +1820,13 @@ note left of Shadowing::turnOn
   從目前這一句的開頭播放；目前沒有句子時從接下來的第一句開始（S133）
   explanationView.isOpen() 為真時先執行 explanationView.close()（S141）
   執行 bilingualSubtitle.refresh() 藏住正在顯示的字幕（S135、R50）
+  執行 shadowingScreen.showShadowingSwitch(是)（S131、R94）
   插件開關關閉後再打開時不自動執行，跟讀維持關閉（S142）
   不要求麥克風權限（S144）
 end note
 note left of Shadowing::turnOff
   使用者關閉跟讀、插件開關關閉或離開頁面時執行，先停止錄音（S142、S146）
-  執行 shadowingScreen.hideShadowing()，跟讀的畫面立刻消失（S142、R63）
+  執行 shadowingScreen.hideShadowing() 與 showShadowingSwitch(否)，跟讀的畫面立刻消失（S131、S142、R63、R94）
   影片停在原處，不繼續播放（S142）
   只關閉跟讀、插件開關仍開啟時，以 bilingualSubtitle.refresh() 恢復字幕平常的顯示（S142、R50）
   暫停作用期間也可以執行（S143）
@@ -1911,7 +2097,163 @@ note left of ShadowingSentence::markCounted
   記下這一句已計入跟讀句數（S157、R48）
 end note
 note left of Playback::playFrom
-  從指定的時間開始播放（S133）
+  從指定的時間開始播放，影片原本暫停時也開始播放（S133、S183）
+end note
+note left of QuickSwitchScreen::showSwitchHint
+  在畫面上短暫顯示提示，約 1 秒後消失；前一則還在時換成新的（S191）
+end note
+note left of NoiseScreen::showNoiseFailure
+  在設定面板顯示「無法播放背景噪音」與「重試」（S199）
+end note
+note left of NoiseScreen::clearNoiseFailure
+  移除「無法播放背景噪音」與「重試」（S199）
+end note
+note left of PluginDisplaySettings::setQuickSwitchEnabled
+  立即生效；關閉時只有快速切換不作用，其他功能不受影響（S189、S190）
+  插件開關關閉時仍可執行（S209）
+end note
+note left of PluginDisplaySettings::setNoiseEnabled
+  改變 noiseEnabled，噪音立即依新的設定播放或停止（S192、S196）
+  插件開關關閉時仍可執行（S209）
+end note
+note left of PluginDisplaySettings::chooseNoiseType
+  噪音立即換成新的種類（S192、S196）
+  插件開關或背景噪音關閉時仍可執行並記住（S209、S210）
+end note
+note left of PluginDisplaySettings::setNoiseVolume
+  以拖曳調整，每次最少 1%，噪音立即改變大小（S192、S196）
+  拖到底時停在 0% 或 100%（S192、Q1、R90）
+  調整 YouTube 的音量時不執行（S195）
+  插件開關或背景噪音關閉時仍可執行並記住（S209、S210）
+end note
+note left of QuickSwitch::goToPrevious
+  使用者按 A 時執行：switchTo(track.sentenceBefore(本句), 「上一句」)（S181、S191、R84）
+  IF 本句是第一句 → switchTo(本句, 「已經是第一句」)（S184、S191、R84）
+  IF 還沒播到第一句 → 只提示「還沒播到第一句」；沒有任何一句 → 只提示「沒有可以切換的句子」（S184、S191）
+end note
+note left of QuickSwitch::replayCurrent
+  使用者按 S 時執行：switchTo(本句, 「重播本句」)（S181、S191、R84）
+  IF 還沒播到第一句 → 只提示「還沒播到第一句」；沒有任何一句 → 只提示「沒有可以切換的句子」（S184、S191）
+end note
+note left of QuickSwitch::goToNext
+  使用者按 D 時執行：switchTo(track.sentenceAfter(本句), 「下一句」)（S181、S191、R84）
+  IF 還沒播到第一句 → switchTo(track.firstSentence(), 「下一句」)（S184、R84）
+  IF 本句是最後一句或影片播放結束 → 只提示「已經是最後一句」（S184、S191、S201）
+  IF 沒有任何一句 → 只提示「沒有可以切換的句子」（S184、S191）
+end note
+note left of QuickSwitch::switchTo
+  依序 hoverPause.userPlayed()、IF explanationPanel.isOpen() → close()（S187、S188、R84）
+  從 speechStartTime() 播放，可提早、最多 200 毫秒；第一句從影片開頭開始時不提早（S183、S204、R82）
+  記下切換到的句子，並以 hint 顯示提示；播完照常往下播（S182、S183、S191、R84）
+end note
+note left of QuickSwitch::isLeadingIn
+  切換後提早播放、還沒到切換到的句子出現的期間 → 真（S182、S183、R85）
+end note
+note left of QuickSwitch::currentSentence
+  IF isLeadingIn() → 前一次切換到的句子，連續按下時也以它為準（S182、R85）
+  否則 → track.sentenceAt(playback.position())；影片播放結束後就是最後一句（S182、S201、R83）
+  字幕語言或軌道換過 → 以切換後的字幕決定（S205）
+end note
+note left of QuickSwitch::isTriggerable
+  IF 插件開關或快速切換關閉、字幕沒打開或沒有內容、正在播放廣告 → 否（S185、S190）
+  輸入文字、修飾鍵與按住不放由 PluginUi.pressKey 判斷；跟讀開啟時不會問到這裡，跟讀開啟與關閉都不改變「快速切換」的設定（S185、S186、S222、S223、R93）
+end note
+note left of BackgroundNoise::refresh
+  影片的播放狀態（含緩衝與廣告的開始和結束）、YouTube 的音量、插件開關或背景噪音的設定改變，或使用者第一次操作頁面時執行（S193、S195、S196、S200、S214、R80、R88）
+  IF 插件開關與背景噪音都開啟，且影片正在播放 → play()，否則 → stop()（S193、R80）
+  不算正在播放：暫停（含滑鼠移到字幕上的暫停）與播放結束（isPlaying() 為否）、緩衝（isBuffering() 為是）、播放廣告（isAdPlaying() 為是）；恢復播放時再次 play()（S193、R88）
+  不要求有字幕，也不看學習語言；每個分頁依自己的影片執行（S198、S213）
+  IF 插件開關或背景噪音關閉 → 清除 unplayable，clearNoiseFailure()（Q3、R87）
+end note
+note left of BackgroundNoise::play
+  IF noiseOutput.isSoundAllowed() 為否 → 不播放，也不視為無法播放（S214、R79）
+  IF 選定的種類不是 playingType → 先 stop() 再 noiseOutput.play(種類, loudness())，同一時間只播放一種（S193、S196、R79）
+  IF 已在播放選定的種類 → noiseOutput.changeLoudness(loudness())（S195、S196、R79）
+  播放成功 → 記 playingType 為選定的種類，清除 unplayable，clearNoiseFailure()（S199、R79、R89）
+  播放失敗 → 不記 playingType，記 unplayable，影片照常，showNoiseFailure()；之後 retry() 或 refresh() 會再次 noiseOutput.play()（S199、R79、R89）
+end note
+note left of BackgroundNoise::stop
+  noiseOutput.stop()，清除 playingType（S193、S196、R79）
+end note
+note left of BackgroundNoise::loudness
+  YouTube 目前的音量 × 噪音音量的百分比；靜音或 0% → 0（S195）
+  不受播放速度與影片人聲大小影響（S211、S212）
+end note
+note left of BackgroundNoise::retry
+  使用者按「重試」時執行 refresh()（S199、R80）
+  IF 影片沒有在播放 → 不播放，訊息維持，恢復播放時再次播放（S199、Q2）
+end note
+note left of BackgroundNoise::isUnplayable
+  噪音是否無法播放（S199、R75）
+end note
+note left of VideoVolume::volume
+  讀取 YouTube 目前的音量（S195）
+end note
+note left of VideoVolume::isMuted
+  讀取 YouTube 是否靜音（S195）
+end note
+note left of NoiseOutput::isSoundAllowed
+  讀取瀏覽器目前准不准頁面發出聲音（S214）
+end note
+note left of NoiseOutput::play
+  疊加在影片的聲音上循環播放 noiseType，不改變影片的聲音與音量，速度不隨影片變速（S194、S197、S211、R79）
+  回傳是否播放成功（S199、R79）
+end note
+note left of NoiseOutput::changeLoudness
+  改變正在播放的噪音的大小（S195、S196、R79）
+end note
+note left of NoiseOutput::stop
+  停止正在播放的噪音（S193、R79）
+end note
+note left of BrowserNoiseOutput::isSoundAllowed
+  browser.isSoundAllowed()（S214、C11）
+end note
+note left of BrowserNoiseOutput::play
+  載入 noiseType 的音檔後 browser.emitSound(音檔, loudness, 循環)（S193、S197、C11）
+  載入或發出聲音失敗 → 回傳 false（S199、C11）
+end note
+note left of BrowserNoiseOutput::changeLoudness
+  browser.changeVolume(loudness)（S195、S196、C11）
+end note
+note left of BrowserNoiseOutput::stop
+  browser.stopSound()（S193、C11）
+end note
+note left of Browser::isSoundAllowed
+  使用者操作頁面之前可能不准發出聲音（S214、C11）
+end note
+note left of Browser::emitSound
+  以 volume 發出音檔的聲音，loop 為真時循環（S193、S197、C11）
+end note
+note left of Browser::changeVolume
+  改變正在發出的聲音的大小（S195、C11）
+end note
+note left of Browser::stopSound
+  停止發出聲音（S193、C11）
+end note
+note left of ExplanationPanel::isOpen
+  解釋面板是否開著（S187、R77）
+end note
+note left of ExplanationPanel::close
+  關閉解釋面板（S187、R77）
+end note
+note left of PluginDisplaySettings::isQuickSwitchEnabled
+  「快速切換」是否開啟（S185、R75）
+end note
+note left of PluginDisplaySettings::isNoiseEnabled
+  「背景噪音」是否開啟（S193、R75）
+end note
+note left of PluginDisplaySettings::getNoiseType
+  讀出選定的種類（S193、R75）
+end note
+note left of PluginDisplaySettings::getNoiseVolume
+  讀出噪音音量的百分比（S195、R75）
+end note
+note left of DisplaySentence::speechStartTime
+  第一個說出的字的時間；開頭是聲音標示時略過標示，沒有標示時等於 startTime()（S181、S183、S203、R82）
+end note
+note left of SubtitleTrack::sentenceAt
+  position 時正在顯示、isSpoken() 為真的那一條；沒有時是剛說完的那一條（S182、R83）
+  IF 還沒播到第一句或沒有任何一句 → 沒有結果（S184、R83）
 end note
 note left of Playback::currentTime
   影片目前播放到的時間，用來找出目前這一句（S133）
@@ -2017,8 +2359,46 @@ note left of ShadowingRecord::getLanguage
 end note
 
 note top of Website : 邊界：網站的頁面與操作（C-DREQ-01-6、R3）
-note top of PluginUi : 邊界：插件在播放器區域的畫面與滑鼠操作（C-DREQ-01-6、R3）
+note top of PluginUi : 邊界：插件在播放器區域的畫面、滑鼠與按鍵操作（C-DREQ-01-6、S181、R3、R76）；\n一開始的按鍵模式在建立時由外部給定（S222、C12）
+note top of KeyMode : 按鍵模式：使用者按下的按鍵由誰處理，依跟讀開啟或關閉而不同；屬於插件的畫面（S222、R60、C12）
+note bottom of QuickSwitchKeyMode
+  跟讀關閉時的按鍵；跟讀開啟時換成的模式在建立時由外部給定（S181、S222、C12）
+end note
+note bottom of ShadowingKeyMode
+  跟讀開啟時的按鍵，包含暫停作用與播放廣告的期間；跟讀關閉時換成的模式在建立時由外部給定（S139、S143、S222、C12）
+end note
+note left of KeyMode::canPress
+  預設行為：否，按鍵照原本的用途，交給 YouTube（S139、S185、C12）
+end note
+note left of KeyMode::press
+  執行這個按鍵在目前模式下的操作（S139、S181、C12）
+end note
+note left of KeyMode::shadowingSwitched
+  跟讀開啟或關閉後，回傳接下來的按鍵模式（S222、C12）
+end note
+note left of QuickSwitchKeyMode::canPress
+  是 A、S、D 其中之一，大寫鎖定時照樣算，而且 quickSwitch.isTriggerable()（S181、S185、S186、S223、C12）
+  快速切換或插件開關關閉、播放廣告時為否，按鍵照原本的用途（S185、S190、C12）
+end note
+note left of QuickSwitchKeyMode::press
+  A：goToPrevious()，S：replayCurrent()，D：goToNext()（S181、S222、S223、C12）
+end note
+note left of QuickSwitchKeyMode::shadowingSwitched
+  IF 跟讀開啟 → 跟讀開啟時換成的模式；否則維持自己（S222、C12）
+end note
+note left of ShadowingKeyMode::canPress
+  shadowing.isPausedByShadowing()，而且是 shownShadowingButtons 其中一個按鈕的按鍵（S139、S145、S152、C12）
+  播放中、暫停作用或播放廣告時為否：S 不切換句子，Space、Q、R 與 E 照原本的用途；A、D 沒有按鈕，一直沒有作用（S139、S143、S222、C12）
+end note
+note left of ShadowingKeyMode::press
+  按下這個按鍵的按鈕 ShadowingButton.press(shadowing)，S 是跳過這句或下一句；按鈕不能按時沒有任何作用（S139、S152、S222、C12）
+end note
+note left of ShadowingKeyMode::shadowingSwitched
+  IF 跟讀關閉 → 跟讀關閉時換成的模式；否則維持自己（S222、C12）
+end note
 note top of YouTube : 邊界：YouTube 播放器、字幕與音軌；原本的字幕在開關關閉時照常顯示（S3、C-DREQ-01-5、R3）
+note top of Browser : 邊界：第三方的瀏覽器，決定准不准頁面發出聲音（S214、C11）
+note top of BrowserNoiseOutput : 把瀏覽器發出聲音的能力轉成噪音的輸出；每一種噪音各有一個音檔（S192、S217、C11）
 note top of ChromeTranslator : 把 Chrome 內建的翻譯轉接成 MachineTranslator（S1、R4、C7）
 note top of Translator : 邊界：第三方依賴，Chrome 內建的機器翻譯；每一組來源語言與目標語言各用一個（S1、C7）
 note top of KuromojiTokenizer : 把 kuromoji 的斷詞結果轉接成 JapaneseTokenizer（S19、S40、R4、C8）
@@ -2031,6 +2411,10 @@ note top of LinguaFlowService : 邊界：只有一個實例，保存設定、單
 
 note top of BilingualSubtitle : 主動物件：驅動插件字幕的讀取、翻譯與顯示（S5、R3）
 note top of HoverPause : 主動物件：依滑鼠與面板事件控制暫停與繼續（S13、R3）
+note top of QuickSwitch : 主動物件：以按鍵驅動句子的切換；只有一個實例（S181、R84）
+note bottom of QuickSwitch : 三個按鍵共同：isTriggerable() 為否 → 不執行也不提示，按鍵照原本的用途（S185、S191、R78）；略過 isSpoken() 為否的顯示句，不限定字幕語言（S181）；只提示時影片與解釋面板都不變（S184、S187）；翻譯或服務無法使用、設定面板開著時照常執行，不改變設定（S206、S208）
+note top of BackgroundNoise : 主動物件：依影片的播放、開關與設定控制疊加在影片聲音上的循環聲音（S192、S193、S217、R80）
+note bottom of BackgroundNoise : 噪音的輸出由外部在建立時給定（C11）
 note top of StudyTimer : 主動物件：判定並計入觀看時間（S48、R2）
 note top of VocabularyEntry : 被動物件：更改母語時翻譯與其語言保持原樣；不記加入與更新時間（S64、S83）
 note top of Settings : 只有一個實例；母語同時是字幕翻譯與單字解釋的語言（S1）
@@ -2042,11 +2426,12 @@ note top of Dictionary : 必須提供英文與日文的辭典；查詢時只讀�
 note top of StudyTimeHistory : 只有一個實例；從第一筆到現在計入的全部學習時間紀錄（S130、R37）
 note top of StatisticsPeriod : 週從星期一開始；預設每天與今天；不提供每部影片的統計（S55、S56）
 note top of ExampleSentence : 單字庫項目的來源句（S84）
-note top of PluginDisplaySettings : 只有一個實例；從未操作過時為開啟；所有分頁共用；只存在插件；解釋面板的機器翻譯與解釋不受影響（S104、S105、S106）
-note top of DisplaySentence : 字幕的顯示單位，最多兩行、最多 7 秒；也是面板原句與例句的來源（S93、S122）
+note top of PluginDisplaySettings : 只有一個實例；從未操作過時顯示字幕翻譯為開啟、快速切換與背景噪音為關閉、種類為白噪音、音量 30%；所有分頁共用；只存在插件；解釋面板的機器翻譯與解釋不受影響（S104、S105、S106、S189、S192、S200）
+note top of DisplaySentence : 字幕的顯示單位，最多兩行、最多 7 秒；也是面板原句與例句的來源；同一份字幕中依出現的時間有前後順序（S93、S122、S216）
 note top of SubtitleSentence : 翻譯的單位，也是 AI 解釋的上下文（S121）
 note top of CaptionSegment : 只有自動產生的字幕才有每個字的時間；作為切成字幕句的來源，不直接顯示（S120）
 note top of ExplanationContext : 請 AI 解釋時附上的上下文：所屬字幕句與前後各一個字幕句（S103）
+note top of NoiseType : 白噪音、咖啡廳人聲、街道、雨聲；每一種各有來源與授權（S192、S217）
 note top of Script : 每行字數：CHINESE 16、KOREAN 16、JAPANESE 13、OTHER（英文與其他所有語言）42；每個語言都有一種（S93、Q15、R32）
 note top of StudyTimeRecord : 記錄一段計入的觀看時間（S85）
 note left of EcdictDictionary::explain

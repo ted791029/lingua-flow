@@ -100,6 +100,7 @@
   --radius-pill: 999px;
   --shadow-panel: 0 6px 20px oklch(0.18 0.005 260 / 0.28);
   --duration-feedback: 120ms;
+  --duration-hint: 1000ms;
   --duration-mark: 200ms;
   --duration-panel: 160ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);

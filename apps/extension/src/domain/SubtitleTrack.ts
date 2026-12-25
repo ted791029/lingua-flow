@@ -1,7 +1,10 @@
+import { Language } from 'core'
 import { CaptionSegment } from './CaptionSegment'
 import { CaptionSourceType } from './CaptionSourceType'
-import { isSpaceSeparated, type CaptionSegmentData } from './captionTrack'
+import type { DisplaySentence } from './DisplaySentence'
+import type { CaptionSegmentData } from './captionTrack'
 import { SubtitleSentence, type TrackTimeline } from './SubtitleSentence'
+import type { WordTiming } from './WordTiming'
 
 /** 句末標點：句號、問號、驚嘆號與刪節號，含全形與半形（FR-007）。 */
 const ENDINGS = new Set(['.', '?', '!', '…', '。', '．', '？', '！'])
@@ -127,6 +130,9 @@ function isAbbreviation(text: string, dot: number): boolean {
 
 /** 一份字幕軌：YouTube 提供的字幕段與它的語言，切成字幕句（R-01）。 */
 export class SubtitleTrack {
+  /** 有人說話的顯示句，依時間排列；第一次用到時切好。 */
+  private spoken: readonly DisplaySentence[] | undefined
+
   constructor(
     private readonly segments: readonly CaptionSegmentData[],
     private readonly language: string,
@@ -147,9 +153,43 @@ export class SubtitleTrack {
     return this.source === CaptionSourceType.AUTO_TRANSLATED
   }
 
+  /** `positionMs` 時正在顯示或剛說完的一條；還沒播到第一條或沒有任何一條時沒有。 */
+  sentenceAt(positionMs: number): DisplaySentence | undefined {
+    return this.spokenSentences().findLast(
+      (sentence) => sentence.startTime() <= positionMs,
+    )
+  }
+
+  /** 排在它前面最近的一條。 */
+  sentenceBefore(sentence: DisplaySentence): DisplaySentence | undefined {
+    return this.spokenSentences().findLast(
+      (other) => other.startTime() < sentence.startTime(),
+    )
+  }
+
+  /** 排在它後面最近的一條。 */
+  sentenceAfter(sentence: DisplaySentence): DisplaySentence | undefined {
+    return this.spokenSentences().find(
+      (other) => other.startTime() > sentence.startTime(),
+    )
+  }
+
+  firstSentence(): DisplaySentence | undefined {
+    return this.spokenSentences()[0]
+  }
+
+  private spokenSentences(): readonly DisplaySentence[] {
+    this.spoken ??= this.splitIntoSentences()
+      .flatMap((sentence, index) =>
+        sentence.splitIntoDisplaySentences(this.language, index),
+      )
+      .filter((sentence) => sentence.isSpoken())
+    return this.spoken
+  }
+
   /** 依句末標點、縮寫、段與段的間隔與說話的停頓切成字幕句。 */
   splitIntoSentences(): SubtitleSentence[] {
-    const joiner = isSpaceSeparated(this.language) ? ' ' : ''
+    const joiner = new Language(this.language).isSpaceSeparated() ? ' ' : ''
     const segments = this.segments
       .map((data) => new CaptionSegment(data, joiner))
       .filter((segment) => segment.getText() !== '')
@@ -234,7 +274,7 @@ export class SubtitleTrack {
   /** 自動產生的字幕沒有標點時，在說話的停頓切開。 */
   private cutAtPauses(track: JoinedTrack, cuts: Set<number>): void {
     const words = track.placed.flatMap(({ segment, charStart }) =>
-      segment.words.map((word, order) => {
+      segment.words.map((word: WordTiming, order) => {
         const nextChar = segment.words[order + 1]?.char ?? segment.text.length
         return {
           char: charStart + word.char,

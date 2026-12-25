@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:40:29+00:00",
+  "generated_at": "2026-12-24T14:18:56+00:00",
   "examples": {
     "backend/加入單字庫.feature::加入前，查詢辭典必須回傳加入時將存的翻譯::在英文句子點選單字 apple": {
       "file": "backend/加入單字庫.feature",
@@ -919,6 +919,12 @@
       "title": "英文原音的影片看英文字幕 10 分鐘、滑鼠停在字幕上 2 分鐘、切換日文字幕看 5 分鐘，把當前學習語言切換為日文後看日文原音影片的日文字幕 5 分鐘",
       "hash": "682319b8a6fd7a663dad4b25ed219376a898443f0e483c19645cfd1f5e30ffe1"
     },
+    "frontend/學習時間.feature::以快速切換重聽的播放時間必須計入學習時間::整部只有一句話的影片看 5 分鐘後，重播那一句，再繼續播放 3 分鐘": {
+      "file": "frontend/學習時間.feature",
+      "rule": "以快速切換重聽的播放時間必須計入學習時間",
+      "title": "整部只有一句話的影片看 5 分鐘後，重播那一句，再繼續播放 3 分鐘",
+      "hash": "7eda00fc804c98f14470cebacc4d40b771469df2e0d0d769da86b3590f6e3d7b"
+    },
     "frontend/學習時間.feature::切換回原本的學習語言後，必須顯示該語言保留的學習時間::看完英文與日文影片並把當前學習語言切換為日文後，再切換回英文": {
       "file": "frontend/學習時間.feature",
       "rule": "切換回原本的學習語言後，必須顯示該語言保留的學習時間",
@@ -1008,6 +1014,378 @@
       "rule": "總學習時數必須先加總再四捨五入到分鐘",
       "title": "昨天與今天各有英文紀錄 40 秒時打開網站",
       "hash": "3f90d99bb3cb4c9c4b342546f04acb8709490c9da8e9426415910753935fd9a6"
+    },
+    "frontend/快速切換.feature::使用者從未操作過時，快速切換必須為關閉::播放到第二句時開啟設定": {
+      "file": "frontend/快速切換.feature",
+      "rule": "使用者從未操作過時，快速切換必須為關閉",
+      "title": "播放到第二句時開啟設定",
+      "hash": "2fd9ca0d5af3653741cc0c8966aed6c2f2beb097d33758193e5066d5d34d53cb"
+    },
+    "frontend/快速切換.feature::快速切換關閉時，插件設定仍必須列出每個按鍵與功能::播放到第二句時開啟設定": {
+      "file": "frontend/快速切換.feature",
+      "rule": "快速切換關閉時，插件設定仍必須列出每個按鍵與功能",
+      "title": "播放到第二句時開啟設定",
+      "hash": "a302d663599a8872768c6d0741f05964239081eb33d3c3742cf6f6cf3e200c83"
+    },
+    "frontend/快速切換.feature::快速切換關閉時，按鍵不能切換句子::從未操作過快速切換時在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "快速切換關閉時，按鍵不能切換句子",
+      "title": "從未操作過快速切換時在第二句按「上一句」鍵",
+      "hash": "a94cdcf107a41c6e76b34d0e41352f7af4d77c82272beb9248c0ffb19f9146c2"
+    },
+    "frontend/快速切換.feature::快速切換關閉時，按鍵不能切換句子::打開快速切換後再關閉，在第二句按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "快速切換關閉時，按鍵不能切換句子",
+      "title": "打開快速切換後再關閉，在第二句按「下一句」鍵",
+      "hash": "d2e042cda9243ff2bc84ad982b1fc2329a286482b0ec434a8e6f4c81834e623d"
+    },
+    "frontend/快速切換.feature::插件開關關閉時，按鍵不能切換句子::快速切換已打開，關閉插件開關後在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "插件開關關閉時，按鍵不能切換句子",
+      "title": "快速切換已打開，關閉插件開關後在第二句按「上一句」鍵",
+      "hash": "2a59e3aeb1e0c7cb06b2c19f347ccf72f8a722810d62fb87bd30e61543198ae5"
+    },
+    "frontend/快速切換.feature::插件開關關閉時打開的快速切換，必須在打開插件開關後作用::插件開關關閉時打開快速切換，再打開插件開關並在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "插件開關關閉時打開的快速切換，必須在打開插件開關後作用",
+      "title": "插件開關關閉時打開快速切換，再打開插件開關並在第二句按「上一句」鍵",
+      "hash": "ad5cb6e02089f39405fbf34ad3d10c47fb2152f903546deae309b93a8f491166"
+    },
+    "frontend/快速切換.feature::快速切換的設定在重新開啟瀏覽器後必須保留::打開快速切換後重新開啟瀏覽器並開啟影片": {
+      "file": "frontend/快速切換.feature",
+      "rule": "快速切換的設定在重新開啟瀏覽器後必須保留",
+      "title": "打開快速切換後重新開啟瀏覽器並開啟影片",
+      "hash": "d9eb907d024c3e5b48adcd9cbbf22550685b8c78057ed9e899aa565bc3d11a83"
+    },
+    "frontend/快速切換.feature::回到上一句時，影片必須從上一句的開頭播放::打開快速切換後在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "回到上一句時，影片必須從上一句的開頭播放",
+      "title": "打開快速切換後在第二句按「上一句」鍵",
+      "hash": "f25b9143f6112233a43b9f5df915184ad6c4cdf871f9737a9cc40ba6f11a0d1b"
+    },
+    "frontend/快速切換.feature::跳到下一句時，影片必須從下一句的開頭播放::從第二句按「上一句」鍵回到第一句後按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "跳到下一句時，影片必須從下一句的開頭播放",
+      "title": "從第二句按「上一句」鍵回到第一句後按「下一句」鍵",
+      "hash": "fe91ac0c0426a871df31a8fcc6cf713c0455815aa99b371860e11f86a2cd9dee"
+    },
+    "frontend/快速切換.feature::重播本句時，影片必須從本句的開頭播放::從第一句按「下一句」鍵到第二句後按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "重播本句時，影片必須從本句的開頭播放",
+      "title": "從第一句按「下一句」鍵到第二句後按「重播本句」鍵",
+      "hash": "949b3b3ee9bfd891d154c92829860fbed8cb11d7a923584d2b1128fa482f590a"
+    },
+    "frontend/快速切換.feature::切換到的句子播完後，影片必須接著播放下一句::從第一句按「下一句」「重播本句」鍵後等這一句播完": {
+      "file": "frontend/快速切換.feature",
+      "rule": "切換到的句子播完後，影片必須接著播放下一句",
+      "title": "從第一句按「下一句」「重播本句」鍵後等這一句播完",
+      "hash": "8adad98de9d1cb411df94509a4523eaac1fc927a8d9e0f538779b7bc4caa5222"
+    },
+    "frontend/快速切換.feature::影片暫停時，快速切換必須讓影片從切換到的句子開始播放::影片因滑鼠停在字幕上而暫停、apple 的解釋面板開啟時按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "影片暫停時，快速切換必須讓影片從切換到的句子開始播放",
+      "title": "影片因滑鼠停在字幕上而暫停、apple 的解釋面板開啟時按「重播本句」鍵",
+      "hash": "3c0ddbea602e317b2b48fa5253d39ccf0f0033f4d906bbd5b1c0f62d566ff7b6"
+    },
+    "frontend/快速切換.feature::影片暫停時，快速切換必須讓影片從切換到的句子開始播放::使用者在第二句暫停影片後按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "影片暫停時，快速切換必須讓影片從切換到的句子開始播放",
+      "title": "使用者在第二句暫停影片後按「下一句」鍵",
+      "hash": "18a470677065106bc98b53ea6c22d1dead4e10657cc2fca9a1922b3c842e3849"
+    },
+    "frontend/快速切換.feature::連續觸發快速切換時，必須以前一次切換到的句子為本句::在第三句連續按兩次 A": {
+      "file": "frontend/快速切換.feature",
+      "rule": "連續觸發快速切換時，必須以前一次切換到的句子為本句",
+      "title": "在第三句連續按兩次 A",
+      "hash": "21d65ff3cb03ba64eab801954732dbe7bf0d6811e9a8032a84f91d92ff5164f4"
+    },
+    "frontend/快速切換.feature::按住按鍵不放時，只能切換一次::在第三句按住「上一句」鍵不放": {
+      "file": "frontend/快速切換.feature",
+      "rule": "按住按鍵不放時，只能切換一次",
+      "title": "在第三句按住「上一句」鍵不放",
+      "hash": "c56883e45f6383d5d1aff2e66ef578c9c7515e122e57d5e2e8aed32c77956310"
+    },
+    "frontend/快速切換.feature::大寫鎖定開啟時，快速切換必須照樣可用::大寫鎖定開啟時在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "大寫鎖定開啟時，快速切換必須照樣可用",
+      "title": "大寫鎖定開啟時在第二句按「上一句」鍵",
+      "hash": "d6a08cd03adbe1612d1daf1df76734ce437623f296412d1c203eb495cfebaed5"
+    },
+    "frontend/快速切換.feature::提早開始播放的期間，不能顯示前一句的字幕::本句緊接在前一句之後時按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "提早開始播放的期間，不能顯示前一句的字幕",
+      "title": "本句緊接在前一句之後時按「重播本句」鍵",
+      "hash": "05d015ba599eb2111515eb6393b900506328e03f29681a3163740ca71b5571ab"
+    },
+    "frontend/快速切換.feature::提早開始播放的期間，不能顯示前一句的字幕::本句是一句話分成兩條的第二條時按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "提早開始播放的期間，不能顯示前一句的字幕",
+      "title": "本句是一句話分成兩條的第二條時按「重播本句」鍵",
+      "hash": "36e0e23d033ce98e37c79d26602f7d1fdb8f9f8d31be6f0e2db1053cbe6b92f8"
+    },
+    "frontend/快速切換.feature::本句是第一句時，回到上一句必須從第一句的開頭播放::在 Street Coffee 的第一句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "本句是第一句時，回到上一句必須從第一句的開頭播放",
+      "title": "在 Street Coffee 的第一句按「上一句」鍵",
+      "hash": "1071f044937ea9cbc881f60210fd7410a1536248c8116233bf12ddaf3ba70fa7"
+    },
+    "frontend/快速切換.feature::本句是最後一句時，跳到下一句不能改變影片的位置與播放狀態::在 Street Coffee 從第一句按「下一句」鍵到最後一句後再按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "本句是最後一句時，跳到下一句不能改變影片的位置與播放狀態",
+      "title": "在 Street Coffee 從第一句按「下一句」鍵到最後一句後再按「下一句」鍵",
+      "hash": "2794b17c7ddc06fc7a37921cc316ab4cff0b59fd7acfbd263a0ff327d6378068"
+    },
+    "frontend/快速切換.feature::本句是最後一句時，跳到下一句不能改變影片的位置與播放狀態::使用者在 Street Coffee 的最後一句暫停影片後按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "本句是最後一句時，跳到下一句不能改變影片的位置與播放狀態",
+      "title": "使用者在 Street Coffee 的最後一句暫停影片後按「下一句」鍵",
+      "hash": "6174571811f58dcc424c8ada086995c19cc56bf8b7a8ea8ad20bb249f0637a13"
+    },
+    "frontend/快速切換.feature::影片播放結束後，本句必須是最後一句::Street Coffee 播放結束後按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "影片播放結束後，本句必須是最後一句",
+      "title": "Street Coffee 播放結束後按「重播本句」鍵",
+      "hash": "64ff2f12c97e844875c37d3d4c14641354b712930649b206e81abb6f0a6dfe4e"
+    },
+    "frontend/快速切換.feature::兩句之間沒有字幕時，本句必須是剛說完的那一句::第二句播完、第三句還沒開始時按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "兩句之間沒有字幕時，本句必須是剛說完的那一句",
+      "title": "第二句播完、第三句還沒開始時按「重播本句」鍵",
+      "hash": "ca066c30bcb0307ed6c252fd8a37781ab190aeb1eee132e00360ac88e4854eaa"
+    },
+    "frontend/快速切換.feature::畫面上的字幕沒有人說話時，本句必須是剛說完的那一句::畫面顯示 [Music] 時按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "畫面上的字幕沒有人說話時，本句必須是剛說完的那一句",
+      "title": "畫面顯示 [Music] 時按「重播本句」鍵",
+      "hash": "ba83e02145f0ceb9e59e87f0abf6cc5cddef33dfd73d75f77049ed79edb4d2f4"
+    },
+    "frontend/快速切換.feature::切換句子時，必須略過沒有人說話的字幕::前一條字幕是 [Music] 時在最後一句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "切換句子時，必須略過沒有人說話的字幕",
+      "title": "前一條字幕是 [Music] 時在最後一句按「上一句」鍵",
+      "hash": "2e433e5bb177f97d7eb4e43b29192194c8bdc36b8482a0914e7ff920160a7f59"
+    },
+    "frontend/快速切換.feature::切換句子時，必須略過沒有人說話的字幕::下一條字幕是 [Music] 時在第一句按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "切換句子時，必須略過沒有人說話的字幕",
+      "title": "下一條字幕是 [Music] 時在第一句按「下一句」鍵",
+      "hash": "daef57ed8900a58a6844a5d94eadcffca682aedd73d48f864d99765a28ae9efb"
+    },
+    "frontend/快速切換.feature::同一條字幕同時有聲音標示與說話內容時，必須算成一句::前一條字幕是 [Music] Hello everyone. 時在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "同一條字幕同時有聲音標示與說話內容時，必須算成一句",
+      "title": "前一條字幕是 [Music] Hello everyone. 時在第二句按「上一句」鍵",
+      "hash": "726dd32c8ba4c3180fd5468880dd6a1360256c31e1b831f3a5bb4aabcb10a3c6"
+    },
+    "frontend/快速切換.feature::一句分成多條依序顯示時，每一條必須各算一句::在一句話的第二條按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "一句分成多條依序顯示時，每一條必須各算一句",
+      "title": "在一句話的第二條按「上一句」鍵",
+      "hash": "ae4c53e947b4d1481fae8285b0dd8284f9c8ef33e5716d20e7b30590e5c24643"
+    },
+    "frontend/快速切換.feature::一句分成多條依序顯示時，每一條必須各算一句::在一句話的第一條按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "一句分成多條依序顯示時，每一條必須各算一句",
+      "title": "在一句話的第一條按「下一句」鍵",
+      "hash": "54352ba605d4a53b09cdaa3666803ee99ca36876dcfb20f79b5087611bc8be56"
+    },
+    "frontend/快速切換.feature::還沒播到第一句時，跳到下一句必須從第一句的開頭播放::開啟 Slow Start 後在第一句說出之前按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "還沒播到第一句時，跳到下一句必須從第一句的開頭播放",
+      "title": "開啟 Slow Start 後在第一句說出之前按「下一句」鍵",
+      "hash": "5feaf2c34dc0efe7a3b9a4034491db0570d98ebd0e22578c5866d000c6ae0823"
+    },
+    "frontend/快速切換.feature::還沒播到第一句時，回到上一句與重播本句不能改變影片的位置與播放狀態::開啟 Slow Start 後在第一句說出之前按「<功能>」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "還沒播到第一句時，回到上一句與重播本句不能改變影片的位置與播放狀態",
+      "title": "開啟 Slow Start 後在第一句說出之前按「<功能>」鍵",
+      "hash": "79a0c6e41477e1fd7bd309312944b7d5447cdd92c926e361e4dd87bb642ee798"
+    },
+    "frontend/快速切換.feature::整份字幕沒有人說話時，快速切換不能改變影片的位置與播放狀態::在字幕只有聲音標示與音樂符號的 Rainy Window 按「<功能>」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "整份字幕沒有人說話時，快速切換不能改變影片的位置與播放狀態",
+      "title": "在字幕只有聲音標示與音樂符號的 Rainy Window 按「<功能>」鍵",
+      "hash": "5b990794f1cec2c37f23a97bed92a5c8c79d44a0f8cbbf2602f712ec7c849cb5"
+    },
+    "frontend/快速切換.feature::切換 YouTube 字幕的語言後，快速切換必須依切換後的字幕切換句子::在英文字幕的 He left the room. 切換為日文字幕後按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "切換 YouTube 字幕的語言後，快速切換必須依切換後的字幕切換句子",
+      "title": "在英文字幕的 He left the room. 切換為日文字幕後按「重播本句」鍵",
+      "hash": "13e2d0e1662e8cc928fede375a10dea7445a281c195d272386fa23894e0c1d5b"
+    },
+    "frontend/快速切換.feature::服務無法連線或翻譯無法使用時，快速切換仍必須可用::服務無法連線時在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "服務無法連線或翻譯無法使用時，快速切換仍必須可用",
+      "title": "服務無法連線時在第二句按「上一句」鍵",
+      "hash": "5dc42f9146bec47d6fb09e53fb1f097f0472452271d00a4002025360d294876e"
+    },
+    "frontend/快速切換.feature::服務無法連線或翻譯無法使用時，快速切換仍必須可用::機器翻譯無法使用時在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "服務無法連線或翻譯無法使用時，快速切換仍必須可用",
+      "title": "機器翻譯無法使用時在第二句按「上一句」鍵",
+      "hash": "241ea90f12e02c64aff6f51f5265ca10e60ffb625023f3f69f56e4a4027b6b67"
+    },
+    "frontend/快速切換.feature::在設定面板開啟時切換句子，設定面板必須維持開啟::打開快速切換後不關閉設定面板，在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "在設定面板開啟時切換句子，設定面板必須維持開啟",
+      "title": "打開快速切換後不關閉設定面板，在第二句按「上一句」鍵",
+      "hash": "76bd78e915ebcae49bcea68b8e6ee7308610e5ba88cb138cc70ea169aec64c2f"
+    },
+    "frontend/快速切換.feature::在輸入框輸入文字時，輸入的文字必須完整出現::在第二句播完後到搜尋框輸入 asd": {
+      "file": "frontend/快速切換.feature",
+      "rule": "在輸入框輸入文字時，輸入的文字必須完整出現",
+      "title": "在第二句播完後到搜尋框輸入 asd",
+      "hash": "f326d71537b526994b5b3c7b44e37e0b499c5e3586f985fc5a0c10c0593be64e"
+    },
+    "frontend/快速切換.feature::在輸入框輸入文字時，按鍵不能切換句子::在第二句播完後到搜尋框輸入 asd": {
+      "file": "frontend/快速切換.feature",
+      "rule": "在輸入框輸入文字時，按鍵不能切換句子",
+      "title": "在第二句播完後到搜尋框輸入 asd",
+      "hash": "c2d24f82fd2cce061c69f2d4db92cd5fdf00de9500270ce49ee45d094b8e34af"
+    },
+    "frontend/快速切換.feature::同時按著修飾鍵時，按鍵不能切換句子::在第二句按住 <修飾鍵> 再按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "同時按著修飾鍵時，按鍵不能切換句子",
+      "title": "在第二句按住 <修飾鍵> 再按「上一句」鍵",
+      "hash": "b8e1c5da562a4e258780ca1c5cbf8d35b69a8bfb109cb227b8066bc26a323165"
+    },
+    "frontend/快速切換.feature::沒有字幕內容可用時，按鍵不能切換句子::在第二句關閉 YouTube 字幕後按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有字幕內容可用時，按鍵不能切換句子",
+      "title": "在第二句關閉 YouTube 字幕後按「上一句」鍵",
+      "hash": "d876801fc173c829db9cf2c658b4f740d11812e040fc0fbb7d8288f6869ebf8f"
+    },
+    "frontend/快速切換.feature::沒有字幕內容可用時，按鍵不能切換句子::在沒有字幕內容的 Silent Walk 按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有字幕內容可用時，按鍵不能切換句子",
+      "title": "在沒有字幕內容的 Silent Walk 按「重播本句」鍵",
+      "hash": "7f1e3aa491c911b9c314d15868152452600d223d7cf4199116337fe139d8b43e"
+    },
+    "frontend/快速切換.feature::播放廣告時，按鍵不能切換句子::在第二句開始播放廣告後按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "播放廣告時，按鍵不能切換句子",
+      "title": "在第二句開始播放廣告後按「上一句」鍵",
+      "hash": "b51e3687b94cd78af00f08c8d3331035af88434956efe8b4e0dbd8a224c8895c"
+    },
+    "frontend/快速切換.feature::沒有觸發快速切換時，按鍵必須照 YouTube 原本的用途::快速切換從未操作過時在 360 度影片按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有觸發快速切換時，按鍵必須照 YouTube 原本的用途",
+      "title": "快速切換從未操作過時在 360 度影片按「下一句」鍵",
+      "hash": "b1b9bfeab5f912819f5352faa94933d7808dcce99906095746ec08973e8f565a"
+    },
+    "frontend/快速切換.feature::沒有觸發快速切換時，按鍵必須照 YouTube 原本的用途::快速切換已打開、YouTube 字幕關閉時在 360 度影片按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有觸發快速切換時，按鍵必須照 YouTube 原本的用途",
+      "title": "快速切換已打開、YouTube 字幕關閉時在 360 度影片按「下一句」鍵",
+      "hash": "5103e0c0b5a352d560cdb749e2fc89b98d7af735afe2fa4a190a687b689e2d0b"
+    },
+    "frontend/快速切換.feature::觸發快速切換時，不能同時觸發 YouTube 對同一個按鍵的功能::快速切換已打開時在 360 度影片按「<功能>」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "觸發快速切換時，不能同時觸發 YouTube 對同一個按鍵的功能",
+      "title": "快速切換已打開時在 360 度影片按「<功能>」鍵",
+      "hash": "a125a44732db6ff8406ed3799cca40fd07a190fabd9f93928b34a858d80426ad"
+    },
+    "frontend/快速切換.feature::觸發快速切換時，畫面必須短暫顯示這次切換的提示::打開快速切換後在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "title": "打開快速切換後在第二句按「上一句」鍵",
+      "hash": "91d2f18ac7470a42ba19d5bd3669d0dba38157be818a21aa20515ea7197b9010"
+    },
+    "frontend/快速切換.feature::觸發快速切換時，畫面必須短暫顯示這次切換的提示::從第二句按「上一句」鍵回到第一句後按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "title": "從第二句按「上一句」鍵回到第一句後按「下一句」鍵",
+      "hash": "3861c4d8b7d65ba84cba7754394ae94ff6a6c5d5c3e39229c66e842ed34d054a"
+    },
+    "frontend/快速切換.feature::觸發快速切換時，畫面必須短暫顯示這次切換的提示::從第一句按「下一句」鍵到第二句後按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "title": "從第一句按「下一句」鍵到第二句後按「重播本句」鍵",
+      "hash": "457a8f3f9f702b9296f30665fc864a1e32905f5e5ba60411d0aa0d068ea80f87"
+    },
+    "frontend/快速切換.feature::觸發快速切換時，畫面必須短暫顯示這次切換的提示::畫面顯示 [Music] 時按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "title": "畫面顯示 [Music] 時按「重播本句」鍵",
+      "hash": "11369d0e1fe9c9e8017afd503338f59f72ffe0e048e379660f8bc97631e2ca33"
+    },
+    "frontend/快速切換.feature::觸發快速切換時，畫面必須短暫顯示這次切換的提示::前一條字幕是 [Music] 時在最後一句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "title": "前一條字幕是 [Music] 時在最後一句按「上一句」鍵",
+      "hash": "d2f0a8862613e6e72d3d8e5a701ecdca2e2810431b59d7f343c70cabccd12a0a"
+    },
+    "frontend/快速切換.feature::觸發快速切換時，畫面必須短暫顯示這次切換的提示::下一條字幕是 [Music] 時在第一句按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "觸發快速切換時，畫面必須短暫顯示這次切換的提示",
+      "title": "下一條字幕是 [Music] 時在第一句按「下一句」鍵",
+      "hash": "c1df4e749e9d85ffead2f9a9457b54d8c6eee9da7962c9db76daf346c0a768fd"
+    },
+    "frontend/快速切換.feature::沒有上一句或下一句可以切換時，提示必須說明原因::在 Street Coffee 的第一句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有上一句或下一句可以切換時，提示必須說明原因",
+      "title": "在 Street Coffee 的第一句按「上一句」鍵",
+      "hash": "7c1ba1a3f622f06bcd341ca76aeb3beaa3ed4b16ec54d54dfdd0ab1b35a47c25"
+    },
+    "frontend/快速切換.feature::沒有上一句或下一句可以切換時，提示必須說明原因::在 Street Coffee 從第一句按「下一句」鍵到最後一句後再按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有上一句或下一句可以切換時，提示必須說明原因",
+      "title": "在 Street Coffee 從第一句按「下一句」鍵到最後一句後再按「下一句」鍵",
+      "hash": "81de649806d3a9498cb2274f99a09d3dbbc5227f4cd41bded3085deafe0ade28"
+    },
+    "frontend/快速切換.feature::沒有上一句或下一句可以切換時，提示必須說明原因::開啟 Slow Start 後在第一句說出之前按「<功能>」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有上一句或下一句可以切換時，提示必須說明原因",
+      "title": "開啟 Slow Start 後在第一句說出之前按「<功能>」鍵",
+      "hash": "6a072ae369932123b13814764e85e1df42bc7f5d61afd67807f8ed54653be555"
+    },
+    "frontend/快速切換.feature::沒有上一句或下一句可以切換時，提示必須說明原因::在字幕只有聲音標示與音樂符號的 Rainy Window 按「<功能>」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有上一句或下一句可以切換時，提示必須說明原因",
+      "title": "在字幕只有聲音標示與音樂符號的 Rainy Window 按「<功能>」鍵",
+      "hash": "73d0faf5f88f9cb0869ab6357004832d166ccfe549e71241a560010d5b952f0c"
+    },
+    "frontend/快速切換.feature::提示還在時再次觸發快速切換，必須換成新的提示::在第二句按「上一句」鍵後，提示還在時按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "提示還在時再次觸發快速切換，必須換成新的提示",
+      "title": "在第二句按「上一句」鍵後，提示還在時按「下一句」鍵",
+      "hash": "225edddb03579f8def19af75a1d07e1deed30c13a58d0f0ed08ed14fc4b60764"
+    },
+    "frontend/快速切換.feature::沒有觸發快速切換時，不能顯示提示::從未操作過快速切換時在第二句按「上一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有觸發快速切換時，不能顯示提示",
+      "title": "從未操作過快速切換時在第二句按「上一句」鍵",
+      "hash": "555aa753fef604e522bed378e5f24837cbbe6ede0df84ffd90aee3c0857a37c4"
+    },
+    "frontend/快速切換.feature::沒有觸發快速切換時，不能顯示提示::快速切換已打開時到搜尋框輸入 asd": {
+      "file": "frontend/快速切換.feature",
+      "rule": "沒有觸發快速切換時，不能顯示提示",
+      "title": "快速切換已打開時到搜尋框輸入 asd",
+      "hash": "440054a6a1f53e20e56c471c13728b3a9371a37e1d5170225efa8e1a34294f67"
+    },
+    "frontend/快速切換.feature::快速切換改變影片時，解釋面板必須關閉::apple 的解釋面板開啟時按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "快速切換改變影片時，解釋面板必須關閉",
+      "title": "apple 的解釋面板開啟時按「重播本句」鍵",
+      "hash": "bcdffa160cda31de8eecc554614427ad2f2643191c1cd55cff5fc5c9be929163"
+    },
+    "frontend/快速切換.feature::快速切換沒有改變影片時，解釋面板必須維持開啟::在最後一句點選 coffee 後按「下一句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "快速切換沒有改變影片時，解釋面板必須維持開啟",
+      "title": "在最後一句點選 coffee 後按「下一句」鍵",
+      "hash": "01a5ba11552443e2727e03bac1102830a63288229cbce0ffcbaf2b082c14912f"
+    },
+    "frontend/快速切換.feature::解釋面板因快速切換而關閉時，必須捨棄等待中的 AI 解釋::等待 apple 的 AI 解釋時按「重播本句」鍵，再重新點選 apple 並等到原本的解釋應該回來的時間": {
+      "file": "frontend/快速切換.feature",
+      "rule": "解釋面板因快速切換而關閉時，必須捨棄等待中的 AI 解釋",
+      "title": "等待 apple 的 AI 解釋時按「重播本句」鍵，再重新點選 apple 並等到原本的解釋應該回來的時間",
+      "hash": "7b2a20297357786a0952354614789e1be87e37725033ed8d424da71277c1e8ac"
+    },
+    "frontend/快速切換.feature::解釋面板因快速切換而關閉時，已送出的加入必須照常完成::服務較慢回覆時以記憶中加入 apple 後按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "解釋面板因快速切換而關閉時，已送出的加入必須照常完成",
+      "title": "服務較慢回覆時以記憶中加入 apple 後按「重播本句」鍵",
+      "hash": "2108153385c895e85ef43e80b70747439405b9e0fb20d4de4f9bb9defc8e18c4"
     },
     "frontend/查詢解釋.feature::點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋::點選英文單字 apple": {
       "file": "frontend/查詢解釋.feature",
@@ -1309,6 +1687,12 @@
       "title": "滑鼠一直停在 apple 上時關閉解釋面板",
       "hash": "927895883f991b450b21ca11db364acdacfe9ca4f9c70807f391e383e0dddfdb"
     },
+    "frontend/查詢解釋.feature::解釋面板關閉後滑鼠沒有離開該單字時，面板不能再次開啟::滑鼠一直停在 apple 上時以快速切換重播本句": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "解釋面板關閉後滑鼠沒有離開該單字時，面板不能再次開啟",
+      "title": "滑鼠一直停在 apple 上時以快速切換重播本句",
+      "hash": "d87182e52ba7cc76c24e71630bb284641ace39b564fba9ad5ec854bfb89f9387"
+    },
     "frontend/查詢解釋.feature::滑鼠離開單字後再停在該單字上，解釋面板必須再次開啟::關閉 apple 的解釋面板後滑鼠離開 apple 再停回 apple 上": {
       "file": "frontend/查詢解釋.feature",
       "rule": "滑鼠離開單字後再停在該單字上，解釋面板必須再次開啟",
@@ -1387,11 +1771,23 @@
       "title": "滑鼠停在字幕上時使用者播放影片並播放到 Apple pie is great.",
       "hash": "2fc23fafd6df75854c86bc2ae636f5de3357ad25e9e37608be72b1a6f93d777a"
     },
+    "frontend/滑鼠暫停.feature::滑鼠停在字幕上時使用者手動播放後，插件不能再暫停影片::滑鼠停在字幕上時按「重播本句」鍵並播放到 Apple pie is great.": {
+      "file": "frontend/滑鼠暫停.feature",
+      "rule": "滑鼠停在字幕上時使用者手動播放後，插件不能再暫停影片",
+      "title": "滑鼠停在字幕上時按「重播本句」鍵並播放到 Apple pie is great.",
+      "hash": "fb2315928f5e2b50b604a615fab75575956db863aee419576d20eda8749e8b26"
+    },
     "frontend/滑鼠暫停.feature::滑鼠離開後再次移入字幕時，影片必須再次暫停::使用者在字幕上播放影片後滑鼠移開再移入": {
       "file": "frontend/滑鼠暫停.feature",
       "rule": "滑鼠離開後再次移入字幕時，影片必須再次暫停",
       "title": "使用者在字幕上播放影片後滑鼠移開再移入",
       "hash": "53923c879c36bdcb22cc5cb41022cfd364d5c6e007190f41492290423b5312a7"
+    },
+    "frontend/滑鼠暫停.feature::滑鼠離開後再次移入字幕時，影片必須再次暫停::滑鼠在字幕上、apple 的解釋面板開啟時按「重播本句」鍵後，滑鼠移開再移入": {
+      "file": "frontend/滑鼠暫停.feature",
+      "rule": "滑鼠離開後再次移入字幕時，影片必須再次暫停",
+      "title": "滑鼠在字幕上、apple 的解釋面板開啟時按「重播本句」鍵後，滑鼠移開再移入",
+      "hash": "88d1bf61ce589a48cde051d07e0f1d1a8b5d95ee2f2340b000bbe86fa5466d05"
     },
     "frontend/管理單字庫.feature::以狀態篩選時，必須只列出符合的項目::篩選記憶中": {
       "file": "frontend/管理單字庫.feature",
@@ -1728,6 +2124,312 @@
       "rule": "首頁的卡片不能重複顯示學習語言的名稱",
       "title": "當前學習語言是英文時打開網站",
       "hash": "b619197ffcb2e86295af4fcee6ca8b4f7a136723d168564e11d157be0ea8b1d5"
+    },
+    "frontend/背景噪音.feature::使用者從未操作過時，背景噪音必須為預設的設定::第一次開啟設定": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "使用者從未操作過時，背景噪音必須為預設的設定",
+      "title": "第一次開啟設定",
+      "hash": "844fb3eb980d188816d0b4f78f6705533871dee9560f182b764e4fe009292a8a"
+    },
+    "frontend/背景噪音.feature::背景噪音關閉時，不能播放背景噪音::第一次開啟設定": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音關閉時，不能播放背景噪音",
+      "title": "第一次開啟設定",
+      "hash": "ef4f8304cbdcb57ff01a934a4eb139fab2a0bed7ecb5793af9fcef82f9ecd5c0"
+    },
+    "frontend/背景噪音.feature::背景噪音關閉時，不能播放背景噪音::打開背景噪音後再關閉": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音關閉時，不能播放背景噪音",
+      "title": "打開背景噪音後再關閉",
+      "hash": "2f7cfebb06c47e87e2e7b509cb746aead21c353144d4660859f17a177025d3a8"
+    },
+    "frontend/背景噪音.feature::打開背景噪音後，播放中的影片必須聽得到選定的種類::第一次打開背景噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "打開背景噪音後，播放中的影片必須聽得到選定的種類",
+      "title": "第一次打開背景噪音",
+      "hash": "b322a506dce5696b8ad098dce9799ccd2a881273c228678350f5ce96978b4211"
+    },
+    "frontend/背景噪音.feature::打開背景噪音後，播放中的影片必須聽得到選定的種類::打開背景噪音後把噪音音量調到 40%": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "打開背景噪音後，播放中的影片必須聽得到選定的種類",
+      "title": "打開背景噪音後把噪音音量調到 40%",
+      "hash": "e44fe27ca291cb20e69b7cdeb52142ae15a11ada9c922ab9606e1f4ee4091216"
+    },
+    "frontend/背景噪音.feature::插件開關關閉時，不能播放背景噪音::背景噪音播放時關閉插件開關": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "插件開關關閉時，不能播放背景噪音",
+      "title": "背景噪音播放時關閉插件開關",
+      "hash": "a72b47497d39ed02cd068589f555b25a871c257dad9092c704fa3063cd9ecc10"
+    },
+    "frontend/背景噪音.feature::插件開關關閉時調整的背景噪音設定，必須在打開插件開關後作用::插件開關關閉時打開背景噪音並改為雨聲與 60%，再打開插件開關": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "插件開關關閉時調整的背景噪音設定，必須在打開插件開關後作用",
+      "title": "插件開關關閉時打開背景噪音並改為雨聲與 60%，再打開插件開關",
+      "hash": "17fa434604a696c3d882ce177bbce59093e2f9ac96377069020ae1c436b563ae"
+    },
+    "frontend/背景噪音.feature::背景噪音關閉時調整的種類與音量，必須在打開後作用::背景噪音關閉時改為雨聲與 60%，再打開背景噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音關閉時調整的種類與音量，必須在打開後作用",
+      "title": "背景噪音關閉時改為雨聲與 60%，再打開背景噪音",
+      "hash": "5a02472c4a6b945aeee62719858a6d16a775a56b7b72dbfe295a89235463d1d5"
+    },
+    "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::使用者暫停影片": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片沒有在播放時，背景噪音必須停止",
+      "title": "使用者暫停影片",
+      "hash": "eaa75ad4f356bfaa2e1e6f99f51c1ff51a82825c20bfdcdfc9252d708efe774c"
+    },
+    "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::滑鼠移到字幕上讓影片暫停": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片沒有在播放時，背景噪音必須停止",
+      "title": "滑鼠移到字幕上讓影片暫停",
+      "hash": "c963f1630a62cc1956d1492ad2e98315313279895bf4392631fe9d89bf00e690"
+    },
+    "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::影片開始緩衝": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片沒有在播放時，背景噪音必須停止",
+      "title": "影片開始緩衝",
+      "hash": "9964ee2c9616f247585fcc261f9b39ac5a11dfc81d51e229564eebdc12f6224e"
+    },
+    "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::影片開始播放廣告": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片沒有在播放時，背景噪音必須停止",
+      "title": "影片開始播放廣告",
+      "hash": "833f7a3826f3c31db46f78e799a8dd1919d42a6c6e830ee14f0ef2cf24664db3"
+    },
+    "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::影片播放到結束": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片沒有在播放時，背景噪音必須停止",
+      "title": "影片播放到結束",
+      "hash": "d3ee65f8f40b6a3637dc18b7acb69a28a1f3241a10212fcc93611d0f09e06d7a"
+    },
+    "frontend/背景噪音.feature::影片恢復播放時，背景噪音必須再次播放::使用者暫停影片後再播放": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片恢復播放時，背景噪音必須再次播放",
+      "title": "使用者暫停影片後再播放",
+      "hash": "806d7cd8755bd8aeb8a7e545512e3cd9634241e456427c9014ce2c787598cca7"
+    },
+    "frontend/背景噪音.feature::影片恢復播放時，背景噪音必須再次播放::滑鼠移到字幕上讓影片暫停後移開": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片恢復播放時，背景噪音必須再次播放",
+      "title": "滑鼠移到字幕上讓影片暫停後移開",
+      "hash": "bef7809c3e188378b0671626a7d2dc3a1a028fe28975104415296a3583643498"
+    },
+    "frontend/背景噪音.feature::影片恢復播放時，背景噪音必須再次播放::影片緩衝後恢復播放": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片恢復播放時，背景噪音必須再次播放",
+      "title": "影片緩衝後恢復播放",
+      "hash": "9bfdf8eb64bb8ad856556595a29aa9cf89a07411aca112b722d94d440493277d"
+    },
+    "frontend/背景噪音.feature::影片恢復播放時，背景噪音必須再次播放::廣告播放結束後回到影片": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片恢復播放時，背景噪音必須再次播放",
+      "title": "廣告播放結束後回到影片",
+      "hash": "a5a92d5c79f176b14caccf7483a5f189c39704df7d865c29f68998e9c96dba71"
+    },
+    "frontend/背景噪音.feature::更換背景噪音的種類後，只能播放新的種類::暫停再播放後，從白噪音改為雨聲並把噪音音量調到 60%": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "更換背景噪音的種類後，只能播放新的種類",
+      "title": "暫停再播放後，從白噪音改為雨聲並把噪音音量調到 60%",
+      "hash": "7af1b89a9cd640770c7591bbb19536da6d51bd4b56ea312fd9ba1bdd94779b4d"
+    },
+    "frontend/背景噪音.feature::更換背景噪音的種類後，只能播放新的種類::噪音音量 40% 時從白噪音改為街道": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "更換背景噪音的種類後，只能播放新的種類",
+      "title": "噪音音量 40% 時從白噪音改為街道",
+      "hash": "68a27924779ec88f1b309d829097c7220c31a156eb4b8aa3d3fd55a5a0bee2aa"
+    },
+    "frontend/背景噪音.feature::更換背景噪音的種類後，只能播放新的種類::從白噪音改為咖啡廳人聲": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "更換背景噪音的種類後，只能播放新的種類",
+      "title": "從白噪音改為咖啡廳人聲",
+      "hash": "f0d486b58a88ba48c09474febb0944c991b6a78992532424dd52b3f867c69b49"
+    },
+    "frontend/背景噪音.feature::更換背景噪音的種類後，大小必須維持不變::噪音音量 40% 時從白噪音改為街道": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "更換背景噪音的種類後，大小必須維持不變",
+      "title": "噪音音量 40% 時從白噪音改為街道",
+      "hash": "bb5780c307fc60c1f255cb5f25ed1032801ec7d60976e24ecc784a2d945aa201"
+    },
+    "frontend/背景噪音.feature::調整噪音音量後，背景噪音的大小必須立即改變::改為雨聲後把噪音音量從 30% 調到 60%": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "調整噪音音量後，背景噪音的大小必須立即改變",
+      "title": "改為雨聲後把噪音音量從 30% 調到 60%",
+      "hash": "411f7adbebbb60b29e694d6b4cdf07052ae665c5363f1fe74f312d99c5f24142"
+    },
+    "frontend/背景噪音.feature::噪音音量為最小時，不能聽到背景噪音::背景噪音播放時把噪音音量往左拖到底": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "噪音音量為最小時，不能聽到背景噪音",
+      "title": "背景噪音播放時把噪音音量往左拖到底",
+      "hash": "f5ca60752fdd3ecae532c4f4067772b5d6cc466393aacc017bf01e4094963241"
+    },
+    "frontend/背景噪音.feature::噪音音量拖到底時，必須停在可調範圍的兩端::噪音音量 40% 時一直往右拖到底": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "噪音音量拖到底時，必須停在可調範圍的兩端",
+      "title": "噪音音量 40% 時一直往右拖到底",
+      "hash": "c4e65c9ee314875a4fcea1fcb910cee6bbaf7bd9381ffad98bcdd6b492b83381"
+    },
+    "frontend/背景噪音.feature::噪音音量拖到底時，必須停在可調範圍的兩端::噪音音量 40% 時一直往左拖到底": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "噪音音量拖到底時，必須停在可調範圍的兩端",
+      "title": "噪音音量 40% 時一直往左拖到底",
+      "hash": "00ec4bc2f19a54eaa8479808bf8e539fea458acae4538c5dec72317a5756fce2"
+    },
+    "frontend/背景噪音.feature::背景噪音的設定在重新開啟瀏覽器後必須保留::改為雨聲與 60% 後重新開啟瀏覽器並開啟影片": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音的設定在重新開啟瀏覽器後必須保留",
+      "title": "改為雨聲與 60% 後重新開啟瀏覽器並開啟影片",
+      "hash": "a1d71d246dcdc24522461e32c13176ed1d55b89572fa323c0ddbcea39505d0de"
+    },
+    "frontend/背景噪音.feature::重新開啟瀏覽器後，已打開的背景噪音必須在播放影片時播放::改為雨聲與 60% 後重新開啟瀏覽器並開啟影片": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "重新開啟瀏覽器後，已打開的背景噪音必須在播放影片時播放",
+      "title": "改為雨聲與 60% 後重新開啟瀏覽器並開啟影片",
+      "hash": "e1cd1fee63e90e3730bca06dc2ae7436ec29d7c9dfe8fac56e82c3f8fc68ec8c"
+    },
+    "frontend/背景噪音.feature::播放背景噪音時，影片本身的音量不能改變::打開背景噪音後把噪音音量調到 40%": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "播放背景噪音時，影片本身的音量不能改變",
+      "title": "打開背景噪音後把噪音音量調到 40%",
+      "hash": "7c00a062c3edf6d683b05a96dab5a7ff1f2e266d7a2d2c628d0bd7bd9ede3428"
+    },
+    "frontend/背景噪音.feature::背景噪音的大小必須跟著 YouTube 的音量等比例改變::播放街道、噪音音量 40% 時把 YouTube 音量從 100% 調到 50%": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音的大小必須跟著 YouTube 的音量等比例改變",
+      "title": "播放街道、噪音音量 40% 時把 YouTube 音量從 100% 調到 50%",
+      "hash": "5bfe3fb22de0704006f258c6317e5bafaabab0a48d4e653754040260be2e5dda"
+    },
+    "frontend/背景噪音.feature::調整 YouTube 的音量時，插件設定的噪音音量不能改變::播放街道、噪音音量 40% 時把 YouTube 音量從 100% 調到 50%": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "調整 YouTube 的音量時，插件設定的噪音音量不能改變",
+      "title": "播放街道、噪音音量 40% 時把 YouTube 音量從 100% 調到 50%",
+      "hash": "3007e7b93f162af4263005075e4245d6d427e878ae6e902bdf00a23ce883bfda"
+    },
+    "frontend/背景噪音.feature::YouTube 靜音時，不能聽到背景噪音::YouTube 音量 50% 時靜音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "YouTube 靜音時，不能聽到背景噪音",
+      "title": "YouTube 音量 50% 時靜音",
+      "hash": "02c5c83435099440115657b7eff66f1a3386dadb604dd75167431a4328205b0f"
+    },
+    "frontend/背景噪音.feature::取消 YouTube 靜音後，必須再次聽到背景噪音::YouTube 音量 50% 時靜音再取消靜音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "取消 YouTube 靜音後，必須再次聽到背景噪音",
+      "title": "YouTube 音量 50% 時靜音再取消靜音",
+      "hash": "441dd2a6bee1fd00916905e1ccfce8a167046f41cd9333369c1a10c05c3bc1b4"
+    },
+    "frontend/背景噪音.feature::影片沒有字幕內容時，背景噪音必須照樣播放::背景噪音已打開時開啟沒有字幕內容的 Silent Walk": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片沒有字幕內容時，背景噪音必須照樣播放",
+      "title": "背景噪音已打開時開啟沒有字幕內容的 Silent Walk",
+      "hash": "8a17f809d552afcb3eca30f6505d319a2e75bcf557d7f19f5f8c40582d87966e"
+    },
+    "frontend/背景噪音.feature::服務無法連線時，背景噪音必須照常播放::服務無法連線時打開背景噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "服務無法連線時，背景噪音必須照常播放",
+      "title": "服務無法連線時打開背景噪音",
+      "hash": "f5abb9a52d14fca29c6606338486c0ef8f70f30db232685ef60a8e5db4328a94"
+    },
+    "frontend/背景噪音.feature::播放背景噪音時，不能連線到外部網站::第一次打開背景噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "播放背景噪音時，不能連線到外部網站",
+      "title": "第一次打開背景噪音",
+      "hash": "bd1d2819e362381a623f4f5501303f29634df751b11a6934c67ce3aea2c8c56c"
+    },
+    "frontend/背景噪音.feature::瀏覽器還不准發出聲音時，插件設定不能顯示無法播放的訊息::背景噪音已打開時重新開啟瀏覽器，開啟影片後開啟設定": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "瀏覽器還不准發出聲音時，插件設定不能顯示無法播放的訊息",
+      "title": "背景噪音已打開時重新開啟瀏覽器，開啟影片後開啟設定",
+      "hash": "9bf2f06f993305b09c1a2a505b7b072efbada857d6122fa74ac90f8cfac6bac2"
+    },
+    "frontend/背景噪音.feature::瀏覽器還不准發出聲音時，使用者第一次操作頁面後必須開始播放背景噪音::背景噪音已打開時重新開啟瀏覽器，開啟 Morning Talk 後點頁面的空白處": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "瀏覽器還不准發出聲音時，使用者第一次操作頁面後必須開始播放背景噪音",
+      "title": "背景噪音已打開時重新開啟瀏覽器，開啟 Morning Talk 後點頁面的空白處",
+      "hash": "0ed8c2841b8c12ef4bd9a8fe200895e47a7111397f70249d60a9020f1e7aca15"
+    },
+    "frontend/背景噪音.feature::瀏覽器還不准發出聲音時，使用者第一次操作頁面後必須開始播放背景噪音::背景噪音與快速切換都已打開時重新開啟瀏覽器，開啟 Slow Start 後在第一句說出之前按「重播本句」鍵": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "瀏覽器還不准發出聲音時，使用者第一次操作頁面後必須開始播放背景噪音",
+      "title": "背景噪音與快速切換都已打開時重新開啟瀏覽器，開啟 Slow Start 後在第一句說出之前按「重播本句」鍵",
+      "hash": "e4d51bec73feeae4efed7a818c7f2bb4f61c19d233ef5fa14c00047435051e04"
+    },
+    "frontend/背景噪音.feature::背景噪音無法播放時，影片必須照常播放::背景噪音無法播放時開啟沒有字幕內容的 Silent Walk": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音無法播放時，影片必須照常播放",
+      "title": "背景噪音無法播放時開啟沒有字幕內容的 Silent Walk",
+      "hash": "c8a224ae0b96d5677bf78fc3be6a3adfc0679eb724fc8d3f56da059748bc90dd"
+    },
+    "frontend/背景噪音.feature::背景噪音無法播放時，插件設定必須顯示無法播放的訊息與重試的操作::背景噪音無法播放時開啟沒有字幕內容的 Silent Walk": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音無法播放時，插件設定必須顯示無法播放的訊息與重試的操作",
+      "title": "背景噪音無法播放時開啟沒有字幕內容的 Silent Walk",
+      "hash": "aef1e03133befe0b385b309be79e39b255428ded2d71011405107b399ca6b68b"
+    },
+    "frontend/背景噪音.feature::重試成功後，必須聽得到背景噪音::在 Silent Walk 顯示無法播放，恢復可以播放後按重試": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "重試成功後，必須聽得到背景噪音",
+      "title": "在 Silent Walk 顯示無法播放，恢復可以播放後按重試",
+      "hash": "e810a3769a5205f110bc757d31787396842ca7632e7c8b2064caf0a53a6a4489"
+    },
+    "frontend/背景噪音.feature::背景噪音播放成功後，無法播放的訊息必須消失::在 Silent Walk 顯示無法播放，恢復可以播放後按重試": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音播放成功後，無法播放的訊息必須消失",
+      "title": "在 Silent Walk 顯示無法播放，恢復可以播放後按重試",
+      "hash": "8e878952a9026d05fdc602e16e716cd634675841cdcf17321afaa0884e4605ec"
+    },
+    "frontend/背景噪音.feature::背景噪音播放成功後，無法播放的訊息必須消失::影片暫停時按過重試後，使用者播放影片": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "背景噪音播放成功後，無法播放的訊息必須消失",
+      "title": "影片暫停時按過重試後，使用者播放影片",
+      "hash": "cd81cb1df43a5e1d199324291c5477cdac60995a9fd322326d7b5895393f816d"
+    },
+    "frontend/背景噪音.feature::影片沒有在播放時重試，不能播放背景噪音::顯示無法播放時暫停影片，恢復可以播放後按重試": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片沒有在播放時重試，不能播放背景噪音",
+      "title": "顯示無法播放時暫停影片，恢復可以播放後按重試",
+      "hash": "d07102e5b03093a5ff18be86fa80cc19e4a3dd592609e4464df0990dadf6e379"
+    },
+    "frontend/背景噪音.feature::影片沒有在播放時重試，無法播放的訊息必須維持顯示::顯示無法播放時暫停影片，恢復可以播放後按重試": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片沒有在播放時重試，無法播放的訊息必須維持顯示",
+      "title": "顯示無法播放時暫停影片，恢復可以播放後按重試",
+      "hash": "289b29898deab372e9731e89121c462204d74920a20ee79a9532cca95b830dc8"
+    },
+    "frontend/背景噪音.feature::影片恢復播放時，必須重新嘗試播放先前無法播放的背景噪音::影片暫停時按過重試後，使用者播放影片": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "影片恢復播放時，必須重新嘗試播放先前無法播放的背景噪音",
+      "title": "影片暫停時按過重試後，使用者播放影片",
+      "hash": "59e998e866bdf0e459f908d617fa73436ec964447f853dc1929b39e546ad7ea1"
+    },
+    "frontend/背景噪音.feature::關閉背景噪音後，無法播放的訊息必須消失::顯示無法播放時關閉背景噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "關閉背景噪音後，無法播放的訊息必須消失",
+      "title": "顯示無法播放時關閉背景噪音",
+      "hash": "a9a51b108562a235592287a5fd44ea8b0f76b7608d5cc6f8f28d6651fe47d775"
+    },
+    "frontend/背景噪音.feature::無法播放後再次打開背景噪音時，必須重新嘗試播放::仍然無法播放時關閉再打開背景噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "無法播放後再次打開背景噪音時，必須重新嘗試播放",
+      "title": "仍然無法播放時關閉再打開背景噪音",
+      "hash": "b83bc273667fd194efea0c078253bd70cd8b5f8bf6a69bc67e19e1954884ad44"
+    },
+    "frontend/背景噪音.feature::無法播放後再次打開背景噪音時，必須重新嘗試播放::關閉背景噪音後恢復可以播放，再打開背景噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "無法播放後再次打開背景噪音時，必須重新嘗試播放",
+      "title": "關閉背景噪音後恢復可以播放，再打開背景噪音",
+      "hash": "0d963d2e5277057f3668502bb0ce7793c78702c681d06d10fd89e5549b075211"
+    },
+    "frontend/背景噪音.feature::關閉插件開關後，無法播放的訊息必須消失::關閉再打開背景噪音而仍然顯示無法播放時，關閉插件開關": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "關閉插件開關後，無法播放的訊息必須消失",
+      "title": "關閉再打開背景噪音而仍然顯示無法播放時，關閉插件開關",
+      "hash": "10799d987f639ec3662f75a2d3451a6d62cf7159d32a98d723c17106967001fd"
+    },
+    "frontend/背景噪音.feature::無法播放後再次打開插件開關時，必須重新嘗試播放::關閉插件開關後恢復可以播放，再打開插件開關": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "無法播放後再次打開插件開關時，必須重新嘗試播放",
+      "title": "關閉插件開關後恢復可以播放，再打開插件開關",
+      "hash": "864c807b5e465b6c11c9605c457dd16d062eb497b5c9f263b430a8351b10956e"
     },
     "frontend/設定.feature::尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋::尚未選擇學習語言時點選 apple": {
       "file": "frontend/設定.feature",
@@ -2209,6 +2911,48 @@
       "title": "停在 Apple pie is great. 時按 <按鍵>",
       "hash": "87acf84509bdab1e16e6ee715ccfdd0cb1615efb2f31385d5f81dc15391af400"
     },
+    "frontend/跟讀.feature::跟讀開啟時，快速切換的按鍵不能觸發快速切換::快速切換已打開，跟讀播放 So long story short, we stayed home. 時按「<切換功能>」鍵": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀開啟時，快速切換的按鍵不能觸發快速切換",
+      "title": "快速切換已打開，跟讀播放 So long story short, we stayed home. 時按「<切換功能>」鍵",
+      "hash": "91741da514dab4fec45e0c14217ac7054a56b0f166c63c814a66d82b1640af17"
+    },
+    "frontend/跟讀.feature::跟讀開啟時，快速切換的按鍵不能觸發快速切換::快速切換已打開，跟讀停在 I ate an apple this morning. 時按「<切換功能>」鍵": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀開啟時，快速切換的按鍵不能觸發快速切換",
+      "title": "快速切換已打開，跟讀停在 I ate an apple this morning. 時按「<切換功能>」鍵",
+      "hash": "66ddfdfe164b048cbd07a0d798b44d40553843d6dd6b21f214e48ffa28ded4ff"
+    },
+    "frontend/跟讀.feature::跟讀開啟時，快速切換的按鍵不能觸發快速切換::快速切換已打開，跟讀因字幕切換為日文而暫停作用時按「<切換功能>」鍵": {
+      "file": "frontend/跟讀.feature",
+      "rule": "跟讀開啟時，快速切換的按鍵不能觸發快速切換",
+      "title": "快速切換已打開，跟讀因字幕切換為日文而暫停作用時按「<切換功能>」鍵",
+      "hash": "bfd968dac3525005b7eb5bdcc9bdce42aad44c85e28e363fa5dc68dffcbd96b1"
+    },
+    "frontend/跟讀.feature::快速切換打開時，跟讀停下後以按鍵跳過這句必須播放下一句::快速切換已打開，跟讀停在 I ate an apple this morning. 時按「跳過這句」鍵": {
+      "file": "frontend/跟讀.feature",
+      "rule": "快速切換打開時，跟讀停下後以按鍵跳過這句必須播放下一句",
+      "title": "快速切換已打開，跟讀停在 I ate an apple this morning. 時按「跳過這句」鍵",
+      "hash": "9671473302f52005d168ef0a9d2581f2abc9adea08bf5d1e6105ea92862b9607"
+    },
+    "frontend/跟讀.feature::關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態::快速切換原本已打開，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵": {
+      "file": "frontend/跟讀.feature",
+      "rule": "關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態",
+      "title": "快速切換原本已打開，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵",
+      "hash": "29e25d4298050ea48e41e0b433331fb5ae82115e2316ef0b3781af61944b79a4"
+    },
+    "frontend/跟讀.feature::關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態::快速切換從未操作過，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵": {
+      "file": "frontend/跟讀.feature",
+      "rule": "關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態",
+      "title": "快速切換從未操作過，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵",
+      "hash": "322b363c82af639d5fd9ec7b6c8cf18ef601c99da47ed3cb90ee5ab7b2dbaaa0"
+    },
+    "frontend/跟讀.feature::插件設定必須說明跟讀時的按鍵功能::觀看影片時開啟插件的設定": {
+      "file": "frontend/跟讀.feature",
+      "rule": "插件設定必須說明跟讀時的按鍵功能",
+      "title": "觀看影片時開啟插件的設定",
+      "hash": "18ce3a1c421a1b47bf01aaefb78bbf334be4ea71b2a294563425ce05e0776f02"
+    },
     "frontend/跟讀.feature::正在輸入文字時，跟讀的按鍵不能有作用::停在 I ate an apple this morning. 時在搜尋框輸入含有每個跟讀按鍵的文字": {
       "file": "frontend/跟讀.feature",
       "rule": "正在輸入文字時，跟讀的按鍵不能有作用",
@@ -2621,7 +3365,7 @@
       "file": "frontend/雙語字幕.feature",
       "rule": "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
       "title": "滑鼠第二次移到字幕上時關閉開關",
-      "hash": "eb008ee57a3d2318605ecb391094327f256dec9139c3c26fea62d092b6d70017"
+      "hash": "9fbb436ccf91a00e5b59adb09382956f2decdd6ee238d9fbf92a09f8a0330007"
     },
     "frontend/雙語字幕.feature::開關開啟時，插件字幕必須同時顯示原文與母語翻譯::打開開關後播放到 I ate an apple this morning.": {
       "file": "frontend/雙語字幕.feature",
@@ -2779,15 +3523,15 @@
       "title": "重新開啟瀏覽器後在插件的設定打開顯示字幕翻譯",
       "hash": "bba660dd092aee2571faf67dcb57c94c1f5b443121a0eac042a23008da005e3c"
     },
-    "frontend/雙語字幕.feature::按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變::關閉顯示字幕翻譯後按 Esc": {
+    "frontend/雙語字幕.feature::以按鍵關閉設定面板，或點設定面板以外的地方時，設定面板必須關閉且設定不變::關閉顯示字幕翻譯後以按鍵關閉設定面板": {
       "file": "frontend/雙語字幕.feature",
-      "rule": "按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變",
-      "title": "關閉顯示字幕翻譯後按 Esc",
-      "hash": "29659ef35b461629cd6887df48dc09b232b7065f0ed50d62054eeeb0955c85fc"
+      "rule": "以按鍵關閉設定面板，或點設定面板以外的地方時，設定面板必須關閉且設定不變",
+      "title": "關閉顯示字幕翻譯後以按鍵關閉設定面板",
+      "hash": "7e17c2148f1fcfb03cbe46c4f26a643c5137ab8a5d712a9711f7391663806744"
     },
-    "frontend/雙語字幕.feature::按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變::關閉顯示字幕翻譯後點設定面板以外的地方": {
+    "frontend/雙語字幕.feature::以按鍵關閉設定面板，或點設定面板以外的地方時，設定面板必須關閉且設定不變::關閉顯示字幕翻譯後點設定面板以外的地方": {
       "file": "frontend/雙語字幕.feature",
-      "rule": "按 Esc 或點設定面板以外的地方時，設定面板必須關閉且設定不變",
+      "rule": "以按鍵關閉設定面板，或點設定面板以外的地方時，設定面板必須關閉且設定不變",
       "title": "關閉顯示字幕翻譯後點設定面板以外的地方",
       "hash": "b16c05391613ff5ec42ae76c02a775b39e9580fc1e81e1fb9ccb5277aab91aa8"
     },

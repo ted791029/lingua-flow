@@ -1,0 +1,31 @@
+{
+  "id": "rainy-window",
+  "videoId": "rainy-window",
+  "title": "Rainy Window",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 1000,
+        "durationMs": 4000,
+        "text": "[Music]"
+      },
+      {
+        "startMs": 8000,
+        "durationMs": 4000,
+        "text": "♪"
+      }
+    ]
+  }
+}

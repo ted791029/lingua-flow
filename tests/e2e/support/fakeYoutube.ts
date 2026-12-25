@@ -22,6 +22,8 @@ export interface FakeVideo {
   readonly videoId: string
   readonly title: string
   readonly durationMs: number
+  /** 360 度影片：播放器提供 `getSphericalProperties()`，按 A、S、D 會轉動視角（20261223-190509/R-01）。 */
+  readonly spherical?: boolean
   readonly audioTrack: {
     id: string
     languageCode: string
@@ -54,6 +56,9 @@ export interface FakeYoutubeOptions {
   captionLanguage?: string
   translationLanguage?: string
 }
+
+/** `video.volume` 相對於播放器音量的比例：模擬 YouTube 的響度標準化（20261223-190509/R-03）。 */
+const LOUDNESS_NORMALIZATION = 0.5
 
 export function defaultOptions(): FakeYoutubeOptions {
   return { audioReadDelayMs: 0, captionDelayMs: 0, captionsOn: true }
@@ -151,7 +156,7 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   .ytp-right-controls { position: absolute; right: 12px; top: 0; height: 48px; display: flex; align-items: center; gap: 4px; }
   .ytp-right-controls .ytp-button { width: 36px; height: 36px; border: 0; background: #444; color: #fff; border-radius: 4px; }
 </style>
-<div id="masthead" style="height:40px"><input name="search_query" type="text" aria-label="Search"></div>
+<div id="masthead" style="height:40px"><input name="search_query" type="text" autocomplete="off" aria-label="Search"></div>
 <div id="movie_player" class="html5-video-player" tabindex="-1" style="position:relative;width:960px;height:540px;background:#000">
   <video class="html5-main-video" src="/fake-media/${video.id}.wav" muted playsinline style="width:100%;height:100%"></video>
   <div class="ytp-caption-window-container" style="position:absolute;left:0;right:0;bottom:60px;min-height:28px;text-align:center;color:#fff;font-size:20px"><span class="ytp-caption-segment"></span></div>
@@ -207,6 +212,62 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   }
   setInterval(renderOriginalCaption, 100)
 
+  // 播放器的音量與靜音和 video 元素分開：video.volume 是響度標準化後的值，video.muted 維持 true 讓影片能自動播放
+  let volume = 100
+  let muted = false
+  function applyVolume() {
+    media.volume = (volume / 100) * ${LOUDNESS_NORMALIZATION}
+    media.dispatchEvent(new Event('volumechange'))
+  }
+  player.getVolume = () => volume
+  player.isMuted = () => muted
+  player.setVolume = (value) => {
+    volume = Math.min(100, Math.max(0, Math.round(value)))
+    applyVolume()
+  }
+  player.mute = () => {
+    muted = true
+    applyVolume()
+  }
+  player.unMute = () => {
+    muted = false
+    applyVolume()
+  }
+
+  // 緩衝：位置停住但不是暫停（以播放速度 0 停住，結束時恢復原本的速度）
+  let rateBeforeBuffering = null
+  function startBuffering() {
+    if (rateBeforeBuffering !== null) return
+    rateBeforeBuffering = media.playbackRate
+    media.playbackRate = 0
+    media.dispatchEvent(new Event('waiting'))
+  }
+  function endBuffering() {
+    if (rateBeforeBuffering === null) return
+    media.playbackRate = rateBeforeBuffering
+    rateBeforeBuffering = null
+    media.dispatchEvent(new Event('playing'))
+  }
+
+  // 360 度影片：焦點不在輸入框時，A、D 轉動水平視角，S 轉動垂直視角
+  const view = { yaw: 0, pitch: 0, roll: 0, fov: 100 }
+  const receivedKeys = { a: 0, s: 0, d: 0 }
+  function applyVideo() {
+    endBuffering()
+    volume = 100
+    muted = false
+    applyVolume()
+    view.yaw = 0
+    view.pitch = 0
+    if (state.video.spherical) player.getSphericalProperties = () => ({ ...view })
+    else delete player.getSphericalProperties
+  }
+  applyVideo()
+
+  function isTyping(target) {
+    return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || !!(target && target.isContentEditable)
+  }
+
   // 與真實 YouTube 相同：點擊播放器（影片與字幕區，不含控制列）就切換播放與暫停（20261218-234241/R-03）
   player.addEventListener('click', (event) => {
     if (event.target.closest && event.target.closest('.ytp-chrome-bottom')) return
@@ -247,6 +308,18 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
     }
   }
 
+  // 記下收到的 A、S、D；360 度影片在焦點不在輸入框時轉動視角（20261223-190509/R-01）
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase()
+    if (!Object.hasOwn(receivedKeys, key)) return
+    receivedKeys[key] += 1
+    if (state.video.spherical && !isTyping(event.composedPath()[0])) {
+      if (key === 'a') view.yaw -= 10
+      if (key === 'd') view.yaw += 10
+      if (key === 's') view.pitch -= 10
+    }
+  })
+
   // YouTube 的鍵盤快捷鍵 k 與 Space：播放中則暫停，暫停中則播放。在 document 的冒泡階段監聽，
   // 插件在捕獲階段呼叫 stopImmediatePropagation() 時收不到（20261221-205519/R-06、R-08）
   document.addEventListener('keydown', (event) => {
@@ -273,9 +346,11 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
     if (state.translationLanguage) track.translationLanguage = { languageCode: state.translationLanguage }
     return track
   }
+  // 回傳的層級照真實播放器：最外層的 id 是串流編號，語言在內層的 id
   player.getAudioTrack = () => {
-    if (Date.now() - state.loadedAt < state.options.audioReadDelayMs) return { Xu: { id: 'und' } }
-    return { Xu: { id: state.audioId, isAutoDubbed: state.isAutoDubbed } }
+    const id = '251;ChEKBWFjb250EghvcmlnaW5hbAoICgNkcmM'
+    if (Date.now() - state.loadedAt < state.options.audioReadDelayMs) return { id, Xu: { id: 'und' } }
+    return { id, Xu: { id: state.audioId, isAutoDubbed: state.isAutoDubbed } }
   }
   player.getPlayerResponse = () => ({
     captions: {
@@ -292,6 +367,10 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   // 測試控制：由 Playwright 以 page.evaluate 呼叫
   window.__fakeYoutube = {
     state,
+    receivedKeys,
+    startBuffering,
+    endBuffering,
+    isBuffering: () => rateBeforeBuffering !== null,
     setCaptions(on, language, translationLanguage) {
       state.captionsOn = on
       if (!on) state.events = []
@@ -322,6 +401,7 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
       state.isAutoDubbed = options.isAutoDubbed ?? video.audioTrack.isAutoDubbed
       state.loadedAt = Date.now()
       media.src = '/fake-media/' + video.id + '.wav'
+      applyVideo()
       document.title = video.title + ' - YouTube'
       document.dispatchEvent(new Event('yt-navigate-finish'))
       return requestCaptions()

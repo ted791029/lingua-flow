@@ -198,6 +198,7 @@ export class SubtitleSentence {
         this,
         piece.from - this.from,
         this.lastWordOf(shown, piece.from, language),
+        (index) => this.timeline.timeAt(piece.from + index),
       )
     })
   }

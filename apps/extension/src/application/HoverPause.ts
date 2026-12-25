@@ -45,8 +45,21 @@ export class HoverPause {
     }
   }
 
-  /** 影片開始播放（含使用者與插件觸發的）：使用者自己播放時，由使用者接手。 */
-  userPlayed(): void {
+  /** 目前由使用者接手。 */
+  hasTakenOver(): boolean {
+    return this.userTookOver
+  }
+
+  /**
+   * 影片開始播放（含使用者與插件觸發的）：不是插件自己繼續播放的就由使用者接手。
+   * 快速切換改變影片之前帶入滑鼠是否在字幕框內：在框內改為使用者接手，不在框內改為未介入（UI-02「快速切換與滑鼠暫停」）。
+   */
+  userPlayed(switchedOnSubtitle?: boolean): void {
+    if (switchedOnSubtitle !== undefined) {
+      this.pausedByPlugin = false
+      this.userTookOver = switchedOnSubtitle
+      return
+    }
     if (this.ownPlay) {
       this.ownPlay = false
       return

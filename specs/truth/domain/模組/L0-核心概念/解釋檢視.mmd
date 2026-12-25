@@ -1,6 +1,6 @@
 classDiagram
-%% domain-design 標色：{"plan": "20261221-205519-shadowing-mode", "classes": ["ShadowingStatus"], "members": []}
-  note "<b>20261221-205519-shadowing-mode 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
+%% domain-design 標色：{"plan": "20261223-190509-playback-controls", "classes": ["ExplanationPanel"], "members": []}
+  note "<b>20261223-190509-playback-controls 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 0 核心概念模組：插件與網站共用的解釋檢視（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_0_核心概念模組_插件與網站共用的解釋檢視 {
@@ -28,6 +28,7 @@ classDiagram
       +isPointerOnWord(word: Word) bool
     }
   }
+  class ExplanationPanel["«interface»<br>ExplanationPanel"]
   class Word
   class DictionaryExplanation
   class AiExplanation
@@ -37,6 +38,7 @@ classDiagram
   class LanguagePreference["«interface»<br>LanguagePreference"]
   class ExplanationContext
   class ShadowingStatus["«interface»<br>ShadowingStatus"]
+  ExplanationPanel <|.. ExplanationView
   Selection "*" --> "1..*" Word
   ExplanationView "1" --> "0..1" Selection
   ExplanationView "*" --> "0..1" Word : 滑鼠下的詞
@@ -56,6 +58,7 @@ classDiagram
   style Selection fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style PanelDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style PointerPosition fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ExplanationPanel fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style Word fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style DictionaryExplanation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style AiExplanation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
@@ -65,4 +68,4 @@ classDiagram
   style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ExplanationContext fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
-  style ShadowingStatus stroke:#2563eb,stroke-width:4px
+  style ExplanationPanel stroke:#2563eb,stroke-width:4px

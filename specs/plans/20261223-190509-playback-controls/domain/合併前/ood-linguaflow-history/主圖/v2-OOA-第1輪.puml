@@ -1,0 +1,1502 @@
+@startuml ood-linguaflow
+hide empty members
+skinparam classAttributeIconSize 0
+
+' Ⓑ 初步精煉類別圖：只用設計原則精煉，不套模式。標籤 [S#-L#]、[S#-P#] 沿用 OOA 出處，[R#] 是本次精煉的改動：
+' R1 封裝：屬性一律私有（Language.spaceSeparated、Language.code、Word.baseForm、Video.pausedByPlugin、PluginSwitch.enabled、ExplanationView.open、VocabularyEntry.masteryStatus、VocabularyEntry.translation、VocabularyEntry.text、VocabularyEntry.reading、VocabularyEntry.entryType、SubtitleTrack.source、SubtitleSentence.original、SubtitleSentence.translation、SubtitleSentence.startTime、SubtitleSentence.endTime、CaptionSegment.text、CaptionSegment.startTime、CaptionSegment.endTime、Selection.text、DictionaryExplanation.firstMeaning、DictionaryExplanation.reading、ExampleSentence.text、ExampleSentence.addedAt、StudyTimeRecord.date、StudyTimeRecord.duration、AudioTrack.isAutoDubbed、StatisticsPeriod.unit、StatisticsPeriod.startDate）
+' R2 單一職責：標色、查詢解釋、補送各依主體拆出 VocabularyMarker、ExplanationQuery、UnsentStudyTime
+' R3 單一職責：邊界類別上的規則移到業務類別 BilingualSubtitle、HoverPause、VocabularyCollector（VocabularyCandidate）；Video 併入 HoverPause
+' R4 依賴反轉：辭典、AI 解釋、機器翻譯、日文斷詞改為抽象，由具體類別實作
+' R5 依賴反轉：畫面與 YouTube 由使用的一方宣告抽象，PluginUi、Website、YouTube 實作
+' R6 依賴反轉：跨部分的依賴改成抽象 LanguagePreference、MarkedWords、StudyTimeSink、StudyTimeStore、ServiceStatus
+' R7 區分主動和被動物件：Settings、VocabularyEntry、VocabularyBook 不再呼叫畫面，改回傳結果
+' R8 封裝：剛好的查詢，補上別的類別要讀的查詢
+' R9 封裝：只有自己呼叫的操作改私有
+' R10 承接需求：原形、詞條大小寫與日文讀音的取法（AC-31、AC-37、AC-38、AC-40）
+' R11 承接需求：操作補上要用的輸入
+' R12 萃取：listEntries 與 search 合成一個查詢
+' R13 封裝：例句的去重與上限移到擁有例句的 VocabularyEntry
+' R14 封裝：剛好的查詢，刪掉沒人呼叫的 lookUpDictionary、isPointerOnSubtitle 與沒有成員的 Browser
+' R15 封裝：屬性一律私有（Language.script、PluginDisplaySettings.showTranslation、DisplaySentence.original、WordTiming.startTime、WordTiming.endTime）
+' R16 封裝：剛好的查詢，補上顯示句、字的時間與顯示設定的查詢，刪掉沒人呼叫的 CaptionSegment.sourceType
+' R17 封裝：只有自己呼叫的 PluginDisplaySettings.remember 改私有
+' R18 封裝：依字數比例推算時間移到擁有時間與文字的 CaptionSegment
+' R19 封裝：每行字數移到擁有文字的 Language
+' R20 承接需求：三種文字以外的語言沒有 Script（Q15 的預設被推翻，由 R32 取代）
+' R21 承接需求：以顯示句為單位顯示，畫面拿到顯示句與它的詞
+' R22 承接需求：拖曳選取片語拿到所在的顯示句
+' R23 承接需求：請 AI 解釋附上上下文
+' R24 承接需求：選取連到所在的顯示句，取代 S18 的原句
+' R25 依賴反轉：自動關閉要問的滑鼠位置改成抽象 PointerPosition，PluginUi 實作
+' R26 承接需求：自動關閉時關閉畫面上的面板，暫停與繼續由畫面轉達
+' R27 承接需求：顯示字幕翻譯切換後立即套用
+' R28 承接需求：辭典的匯入由各辭典實作
+' R29 承接需求：滑鼠停在詞上 0.3 秒開啟或改換解釋面板（S126、S128、S129），自動關閉時停在另一個詞上不關閉（S97）
+' R30 封裝：剛好的查詢，停留與拖曳開啟面板時要讀的詞的文字與顯示句的語言
+' R31 承接需求：拖曳中標示涵蓋的詞，放開才開啟面板，字幕框外放開以最後經過的詞為終點（S125）
+' R32 承接需求：每個語言都有每行字數，韓文 16、英文與其他所有語言 42（Q15）
+' R33 承接需求：切句的停頓門檻與找不到切點時的切法（S93、Q13、Q14）
+' R34 承接需求：再次匯入辭典時整批取代同一種語言原本的內容（S109、Q17）
+' R35 承接需求：加入時內容其實已在單字庫，維持並顯示實際的狀態（S100）
+' R36 承接需求：片語分頁沒有符合條件的內容時的文字（S108）
+' R37 承接需求：首頁的總學習時數，加總全部紀錄由 StudyTimeHistory 負責（S130）
+' [C#] 是 Ⓒ 後半套模式的改動，C# 的編號就是衝突編號
+' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：Context 黃、抽象角色藍、具體角色綠
+
+class Website {
+  +showEntries(entries: VocabularyEntry[*], total: int, page: int)
+  +askToConfirm(entry: VocabularyEntry): bool
+  +showSameLanguageError()
+  +showError(message: string)
+  +showFailure(reason: string)
+  +showStatistics(period: StatisticsPeriod, minutes: int)
+  +showTotalStudyTime(minutes: int)
+  +showVocabularySize(size: VocabularySize)
+  +showChooseLanguagePrompt()
+  +showTab(entryType: EntryType)
+  +showTabCounts(wordCount: int, phraseCount: int)
+  +showEmptyTab(entryType: EntryType)
+}
+class PluginUi {
+  +showSettingsButton()
+  +showSettingsPanel(showTranslation: bool)
+  +closeSettingsPanel()
+  +showDragSelection(displaySentence: DisplaySentence, from: Word, to: Word)
+  +isTyping(): bool
+  +isModifierPressed(): bool
+  +isKeyHeld(): bool
+  +showSwitchHint(message: string)
+  +showNoiseFailure()
+  +clearNoiseFailure()
+}
+class YouTube {
+  +volume(): number
+  +isMuted(): bool
+}
+class Browser {
+  +isSoundAllowed(): bool
+}
+interface Playback {
+  +pause()
+  +resume()
+  +isPlaying(): bool
+  +isAdPlaying(): bool
+  +position(): number
+  +playFrom(position: number)
+}
+interface CaptionFeed {
+  +isSubtitleOn(): bool
+  +readSubtitle(): SubtitleTrack
+  +hideSubtitle()
+  +currentAudioTrack(): AudioTrack
+  +autoCaptionLanguage(): Language
+}
+interface SubtitleScreen {
+  +showSwitch(enabled: bool)
+  +showSubtitle(displaySentence: DisplaySentence, translation: string)
+  +showNotice(message: string)
+  +showServiceNotRunning()
+  +showSettingsUnreadable()
+}
+interface MarkScreen {
+  +mark(text: string, masteryStatus: MasteryStatus)
+}
+interface VocabularyActionDisplay {
+  +showAddUnavailable(reason: string)
+  +showTranslationToSave(translation: string)
+  +showEntryStatus(masteryStatus: MasteryStatus)
+  +showSaveFailure(message: string)
+}
+interface PanelDisplay {
+  +showPanel(content: string, sentence: string)
+  +showSetNativeLanguagePrompt()
+  +closePanel()
+}
+interface PointerPosition {
+  +isPointerOnSelectionOrPanel(selection: Selection): bool
+  +isPointerOnWord(word: Word): bool
+}
+interface ExplanationDisplay {
+  +showDictionaryExplanation(explanation: DictionaryExplanation)
+  +showBaseForm(baseForm: string)
+  +showMachineTranslation(translation: string)
+  +showAskAi()
+  +showNotInDictionary()
+  +showUntranslatable()
+  +showLoading()
+  +showAiExplanation(explanation: AiExplanation)
+  +showAiFailure()
+  +showLookUpFailure()
+}
+
+interface LanguagePreference {
+  +apply()
+  +isLoaded(): bool
+  +hasNativeLanguage(): bool
+  +hasLearningLanguage(): bool
+  +getNativeLanguage(): Language
+  +getLearningLanguage(): Language
+}
+class Settings {
+  +setNativeLanguage(language: Language): bool
+  +chooseLearningLanguage(language: Language): bool
+  +apply()
+  +isLoaded(): bool
+  +hasNativeLanguage(): bool
+  +hasLearningLanguage(): bool
+  +getNativeLanguage(): Language
+  +getLearningLanguage(): Language
+}
+class Language {
+  -spaceSeparated: bool
+  -code: string
+  -script: Script
+  +isSameAs(other: Language): bool
+  +isSpaceSeparated(): bool
+  +charsPerLine(): int
+}
+
+interface MachineTranslator <<interface>> <<C3 Strategy>> #CCFFFF {
+  {abstract} +translate(text: string, source: Language, target: Language): string
+  {abstract} +canTranslate(source: Language, target: Language): bool
+}
+class ChromeTranslator <<C3 ConcreteStrategy>> #CCFFCC {
+  +translate(text: string, source: Language, target: Language): string
+  +canTranslate(source: Language, target: Language): bool
+}
+interface JapaneseTokenizer <<interface>> <<C4 Strategy>> #CCFFFF {
+  {abstract} +tokenize(text: string): Word[*]
+  {abstract} +readingOf(text: string): string
+}
+class KuromojiTokenizer <<C4 ConcreteStrategy>> #CCFFCC {
+  +tokenize(text: string): Word[*]
+  +readingOf(text: string): string
+}
+interface Dictionary <<interface>> <<C1 Strategy>> #CCFFFF {
+  {abstract} +explain(text: string, language: Language): DictionaryExplanation
+  {abstract} +isAvailable(subtitleLanguage: Language, nativeLanguage: Language): bool
+  {abstract} +import()
+  {abstract} +isImported(): bool
+}
+class EcdictDictionary <<C1 ConcreteStrategy>> #CCFFCC {
+  +explain(text: string, language: Language): DictionaryExplanation
+  +isAvailable(subtitleLanguage: Language, nativeLanguage: Language): bool
+  +import()
+  +isImported(): bool
+}
+class WiktionaryDictionary <<C1 ConcreteStrategy>> #CCFFCC {
+  +explain(text: string, language: Language): DictionaryExplanation
+  +isAvailable(subtitleLanguage: Language, nativeLanguage: Language): bool
+  +import()
+  +isImported(): bool
+}
+interface AiService <<interface>> <<C2 Strategy>> #CCFFFF {
+  {abstract} +explain(text: string, sentence: string, context: ExplanationContext, language: Language): AiExplanation
+}
+class ClaudeAiService <<C2 ConcreteStrategy>> #CCFFCC {
+  +explain(text: string, sentence: string, context: ExplanationContext, language: Language): AiExplanation
+}
+
+class ExplanationView {
+  -open: bool
+  +lookUp(content: string, sentence: string, language: Language, baseForm: string)
+  +askAi(content: string, sentence: string, context: ExplanationContext)
+  +close()
+  +selectPhrase(displaySentence: DisplaySentence, from: Word, to: Word)
+  +pointerMoved(displaySentence: DisplaySentence, word: Word, leftButtonDown: bool)
+  -openDwelledWord(displaySentence: DisplaySentence, word: Word)
+  +autoClose()
+  +isOpen(): bool
+}
+class ExplanationQuery <<C1、C2、C3 Context>> #FFFFCC {
+  +lookUp(content: string, language: Language, nativeLanguage: Language, baseForm: string): DictionaryExplanation
+  +askAi(content: string, sentence: string, context: ExplanationContext, nativeLanguage: Language): AiExplanation
+}
+class Selection {
+  -text: string
+  +getText(): string
+}
+class Word {
+  -text: string
+  -baseForm: string
+  +getText(): string
+  +getBaseForm(): string
+}
+class DictionaryExplanation {
+  -firstMeaning: string
+  -reading: string
+  -headword: string
+  +getFirstMeaning(): string
+  +getReading(): string
+  +getHeadword(): string
+}
+class AiExplanation {
+}
+
+class VocabularyBook <<C4 Context>> #FFFFCC {
+  +add(candidate: VocabularyCandidate, masteryStatus: MasteryStatus, nativeLanguage: Language): bool
+  +addUnavailableReason(candidate: VocabularyCandidate, learningLanguage: Language): string
+  +find(text: string, language: Language): VocabularyEntry
+  +listEntries(language: Language, entryType: EntryType, masteryStatus: MasteryStatus, keyword: string, page: int): VocabularyEntry[*]
+  +countEntries(language: Language, entryType: EntryType, masteryStatus: MasteryStatus, keyword: string): int
+  +markedEntries(language: Language): VocabularyEntry[*]
+  +remove(entry: VocabularyEntry): bool
+  +size(language: Language): VocabularySize
+  +apply()
+}
+class VocabularyCollector {
+  +offer(candidate: VocabularyCandidate)
+  +add(masteryStatus: MasteryStatus): bool
+  +switchStatus(masteryStatus: MasteryStatus): bool
+}
+class VocabularyCandidate {
+  -text: string
+  -sentence: string
+  -language: Language
+  -autoTranslated: bool
+  -translation: string
+  -headword: string
+  -baseForm: string
+  -dictionaryReading: string
+  +getText(): string
+  +getSentence(): string
+  +getLanguage(): Language
+  +isAutoTranslated(): bool
+  +getTranslation(): string
+  +getHeadword(): string
+  +getBaseForm(): string
+  +getDictionaryReading(): string
+}
+class VocabularyEntry {
+  -masteryStatus: MasteryStatus
+  -translation: string
+  -text: string
+  -reading: string
+  -entryType: EntryType
+  -baseForm: string
+  +switchStatus(masteryStatus: MasteryStatus): bool
+  +editTranslation(translation: string, nativeLanguage: Language): bool
+  +addExample(text: string)
+  +getText(): string
+  +getTranslation(): string
+  +getMasteryStatus(): MasteryStatus
+  +getEntryType(): EntryType
+  +getReading(): string
+  +getBaseForm(): string
+  +getExamples(): ExampleSentence[*]
+}
+class ExampleSentence {
+  -text: string
+  -addedAt: date
+  +getText(): string
+  +getAddedAt(): date
+}
+class VocabularySize {
+  +total(): int
+  +masteredCount(): int
+  +learningCount(): int
+}
+interface MarkedWords {
+  +markedEntries(language: Language): VocabularyEntry[*]
+  +apply()
+}
+
+interface StudyTimeSink {
+  +add(record: StudyTimeRecord)
+}
+interface StudyTimeStore {
+  +save(record: StudyTimeRecord): bool
+}
+class UnsentStudyTime {
+  +add(record: StudyTimeRecord)
+  +resend()
+}
+class StudyTimeRecord {
+  -date: date
+  -duration: number
+  +getDate(): date
+  +getDuration(): number
+  +getLanguage(): Language
+}
+class StudyTimeHistory {
+  +totalMinutes(language: Language): int
+}
+class StatisticsPeriod {
+  -unit: PeriodUnit
+  -startDate: date
+  +totalMinutes(records: StudyTimeRecord[*], language: Language): int
+  +previous(): StatisticsPeriod
+  +getUnit(): PeriodUnit
+  +getStartDate(): date
+}
+
+interface ServiceStatus {
+  +isReachable(): bool
+}
+class LinguaFlowService {
+  +save(record: StudyTimeRecord): bool
+  +isReachable(): bool
+}
+
+class BilingualSubtitle <<C3 Context>> #FFFFCC {
+  +start()
+  +stop()
+  +show(sentence: SubtitleSentence, displaySentence: DisplaySentence)
+  +applyDisplaySettings()
+  +contextOf(displaySentence: DisplaySentence): ExplanationContext
+}
+class HoverPause {
+  -pausedByPlugin: bool
+  -userTookOver: bool
+  +pointerEntered(pointerMoved: bool)
+  +pointerLeft(panelOpen: bool)
+  +userPlayed()
+  +panelClosed(pointerOnSubtitle: bool)
+  +switchedOff()
+}
+class QuickSwitch {
+  +goToPrevious()
+  +replayCurrent()
+  +goToNext()
+  +currentSentence(): DisplaySentence
+  +isTriggerable(): bool
+}
+class BackgroundNoise {
+  unplayable: bool
+  +play()
+  +stop()
+  +loudness(): number
+  +retry()
+}
+class VocabularyMarker <<C4 Context>> #FFFFCC {
+  +highlight(sentence: SubtitleSentence)
+}
+class StudyTimer {
+  +count()
+  -hold(record: StudyTimeRecord)
+}
+class PluginSwitch {
+  -enabled: bool
+  +turnOn()
+  +turnOff()
+  -remember()
+  +isEnabled(): bool
+}
+class PluginDisplaySettings {
+  -showTranslation: bool
+  quickSwitchEnabled: bool
+  noiseEnabled: bool
+  noiseType: NoiseType
+  noiseVolume: int
+  +setShowTranslation(showTranslation: bool)
+  -remember()
+  +isTranslationShown(): bool
+  +setQuickSwitchEnabled(enabled: bool)
+  +setNoiseEnabled(enabled: bool)
+  +chooseNoiseType(noiseType: NoiseType)
+  +setNoiseVolume(noiseVolume: int)
+}
+class SubtitleTrack {
+  -source: CaptionSourceType
+  +splitIntoSentences(): SubtitleSentence[*]
+  +hasContent(): bool
+  +isAutoTranslated(): bool
+  +getLanguage(): Language
+  +sentenceBefore(displaySentence: DisplaySentence): DisplaySentence
+  +sentenceAfter(displaySentence: DisplaySentence): DisplaySentence
+  +firstSentence(): DisplaySentence
+}
+class SubtitleSentence <<C4 Context>> #FFFFCC {
+  -original: string
+  -translation: string
+  -startTime: number
+  -endTime: number
+  +isTranslationReady(): bool
+  +splitIntoWords(): Word[*]
+  +getOriginal(): string
+  +getTranslation(): string
+  +attachTranslation(translation: string)
+  +splitIntoDisplaySentences(): DisplaySentence[*]
+}
+class DisplaySentence {
+  -original: string
+  +startTime(): number
+  +endTime(): number
+  +getOriginal(): string
+  +getWords(): Word[*]
+  +wordsBetween(from: Word, to: Word): Word[*]
+  +getLanguage(): Language
+  +isSpoken(): bool
+}
+class WordTiming {
+  -startTime: number
+  -endTime: number
+  +getStartTime(): number
+  +getEndTime(): number
+}
+class ExplanationContext {
+  +getSentences(): string[*]
+}
+class CaptionSegment {
+  -text: string
+  -startTime: number
+  -endTime: number
+  +gapTo(next: CaptionSegment): number
+  +getText(): string
+  +timeAt(charOffset: int): number
+}
+class AudioTrack {
+  -isAutoDubbed: bool
+  +isAutoDubbed(): bool
+  +getLanguage(): Language
+}
+
+enum CaptionSourceType {
+  MANUAL
+  AUTO_GENERATED
+  AUTO_TRANSLATED
+}
+enum EntryType {
+  WORD
+  PHRASE
+}
+enum MasteryStatus {
+  MASTERED
+  LEARNING
+}
+enum Script {
+  CHINESE
+  KOREAN
+  JAPANESE
+  OTHER
+}
+enum PeriodUnit {
+  DAY
+  WEEK
+  MONTH
+}
+enum NoiseType {
+  WHITE_NOISE
+  CAFE_CHATTER
+  STREET
+  RAIN
+}
+
+LanguagePreference <|.. Settings : [R6]
+MarkedWords <|.. VocabularyBook : [R6]
+StudyTimeSink <|.. UnsentStudyTime : [R6]
+StudyTimeStore <|.. LinguaFlowService : [R6]
+ServiceStatus <|.. LinguaFlowService : [R6]
+MachineTranslator <|.. ChromeTranslator : [R4、C3]
+JapaneseTokenizer <|.. KuromojiTokenizer : [R4、C4]
+Dictionary <|.. EcdictDictionary : [R4、C1]
+Dictionary <|.. WiktionaryDictionary : [R4、C1]
+AiService <|.. ClaudeAiService : [R4、C2]
+Playback <|.. YouTube : [R5]
+CaptionFeed <|.. YouTube : [R5]
+SubtitleScreen <|.. PluginUi : [R5]
+MarkScreen <|.. PluginUi : [R5]
+VocabularyActionDisplay <|.. PluginUi : [R5]
+PanelDisplay <|.. PluginUi : [R5]
+ExplanationDisplay <|.. PluginUi : [R5]
+PanelDisplay <|.. Website : [S45-L1、R5]
+ExplanationDisplay <|.. Website : [S45-L1、R5]
+PointerPosition <|.. PluginUi : [R25]
+
+Settings "*" --> "0..1" Language : 母語 [S1-L1、S78-L1、S78-L2]
+Settings "*" --> "0..1" Language : 當前學習語言 [S28-L1]
+SubtitleTrack "*" --> "1" Language : [S5-L1]
+SubtitleTrack "1" --> "*" CaptionSegment : [S7-L1]
+SubtitleTrack "1" --> "*" SubtitleSentence : [S7-L2]
+SubtitleSentence "1..*" --> "1..*" CaptionSegment : [S93-L2]
+SubtitleSentence "1" --> "*" Word : [S18-L1]
+Selection "*" --> "1..*" Word : [S18-L2]
+ExplanationView "1" --> "0..1" Selection : [S18-L3]
+ExplanationView "*" --> "0..1" Word : 滑鼠下的詞 [S126-L1、R29]
+ExplanationView "*" --> "0..1" DictionaryExplanation : [S20-L2]
+ExplanationView "*" --> "0..1" AiExplanation : [S20-L4]
+VocabularyBook "1" --> "*" VocabularyEntry : [S3-L4、S29-L1]
+VocabularyEntry "*" --> "1" Language : [S29-L2]
+VocabularyEntry "*" --> "*" Language : 翻譯的語言 [S64-L1]
+VocabularyEntry "1" *--> "0..3" ExampleSentence : [S31-L2、S34-L1、S43-L1]
+VocabularyCollector "1" --> "0..1" VocabularyCandidate : [R3]
+StudyTimeRecord "*" --> "1" Language : [S39-L1、S52-L1]
+AudioTrack "*" --> "0..1" Language : [S48-L1]
+StudyTimeHistory "1" --> "*" StudyTimeRecord : 全部計入的時間 [S130-L1、R37]
+StudyTimer "*" --> "*" StudyTimeRecord : 暫記 [S50-L1]
+UnsentStudyTime "1" --> "*" StudyTimeRecord : 尚未送出 [S53-L1、R2]
+LinguaFlowService "1" --> "*" Settings : [S79-L1]
+LinguaFlowService "1" --> "*" VocabularyBook : [S79-L2]
+LinguaFlowService "1" --> "*" StudyTimeRecord : [S79-L3]
+SubtitleSentence "*" --> "*" Language : [S81-L1]
+VocabularyEntry "*" --> "1" MasteryStatus : masteryStatus [S29-P1]
+VocabularyEntry "*" --> "1" EntryType : entryType [S46-P2]
+SubtitleTrack "*" --> "1" CaptionSourceType : source [S5-P2]
+StatisticsPeriod "*" --> "1" PeriodUnit : unit [S55-P2]
+SubtitleSentence "1" -- "1..*" DisplaySentence : [S93-L1、S95-L1]
+SubtitleTrack "1" --> "*" WordTiming : [S94-L1]
+DisplaySentence "*" --> "*" WordTiming : [S94-L2]
+DisplaySentence "*" --> "1..*" CaptionSegment : [S94-L3]
+DisplaySentence "*" --> "*" Word : [S96-L1]
+Selection "*" --> "1" DisplaySentence : [S18-L4、S100-L1、S102-L1、R24]
+ExplanationContext "*" --> "1" DisplaySentence : [S103-L1]
+ExplanationContext "*" --> "0..2" SubtitleSentence : 前後 [S103-L3]
+Language "*" --> "1" Script : script [S93-P11、Q15、R20、R32]
+QuickSwitch "1" --> "0..1" DisplaySentence : 前一次切換到的句子 [S131-L2、S132-L2]
+PluginDisplaySettings "0..1" --> "1" NoiseType : noiseType [S142-P5]
+
+BilingualSubtitle ..> SubtitleScreen : 顯示開關、字幕與提示 [S2-L1、S5-L3、R3、R5]
+BilingualSubtitle ..> CaptionFeed : 讀取字幕 [S5-L2、R5]
+BilingualSubtitle ..> Playback : 播廣告時不顯示 [S59、R3]
+BilingualSubtitle ..> PluginSwitch : 開關開啟才顯示 [S3-L1、R3]
+BilingualSubtitle ..> LanguagePreference : 顯示字幕 [S12-L1、R3、R6]
+BilingualSubtitle ..> MarkedWords : 套用網站的更改 [S63、R6]
+BilingualSubtitle --> MachineTranslator : 顯示母語翻譯 [S5-L4、S6-L1、R3、C3]
+BilingualSubtitle ..> ServiceStatus : 提示服務未啟動 [S61-L1、R6]
+HoverPause ..> Playback : 暫停與繼續播放 [S25-L1、R3、R5]
+HoverPause ..> PluginSwitch : 開關開啟才暫停 [S3、R3]
+VocabularyMarker ..> PluginSwitch : 標色 [S3-L2、R2]
+VocabularyMarker ..> LanguagePreference : 當前學習語言 [S39、R2、R6]
+VocabularyMarker ..> MarkedWords : 取得單字庫項目 [S36、R2、R6]
+VocabularyMarker ..> MarkScreen : 標示 [S36-L1、R2、R5]
+VocabularyMarker --> JapaneseTokenizer : 比對單字 [S19-L1、R2、C4]
+StudyTimer ..> PluginSwitch : 計時 [S3-L3、S48-L2]
+StudyTimer ..> Playback : 播放中與廣告 [S48-L3、S49-L1、R5]
+StudyTimer ..> CaptionFeed : 字幕與音軌 [S48-L3、R5]
+StudyTimer ..> SubtitleTrack : 計時 [S48-L4]
+StudyTimer ..> LanguagePreference : 計時 [S48-L5、R6]
+StudyTimer ..> AudioTrack : 計時 [S48-L6]
+StudyTimer ..> StudyTimeSink : 計入時間 [S53-L1、R2、R6]
+UnsentStudyTime ..> StudyTimeStore : 補送 [S53-L2、R2、R6]
+SubtitleSentence --> JapaneseTokenizer : 切詞 [S19-L1、C4]
+ExplanationView ..> PanelDisplay : 顯示與關閉面板 [S18-L5、R5、S97、R26]
+ExplanationView ..> ExplanationDisplay : 傳給查詢顯示結果 [S20-L5、R5]
+ExplanationView ..> ExplanationQuery : 查詢與請 AI [S20-L1、S20-L3、R2]
+ExplanationView ..> LanguagePreference : 以母語解釋 [S20-L6、R6]
+ExplanationQuery --> Dictionary : 查詢辭典 [S20-L1、S26-L1、S26-L2、R2、R4、C1]
+ExplanationQuery --> AiService : 請 AI 解釋 [S20-L3、R2、C2]
+ExplanationQuery --> MachineTranslator : 查詢時翻譯選取內容 [S1-L3、S10-L1、S21-L1、R2、C3]
+ExplanationQuery ..> ExplanationDisplay : 顯示解釋 [S18-L5、S20-L5、R2、R5]
+VocabularyCollector ..> VocabularyBook : 加入、查詢是否已在單字庫 [S35-L1、R3]
+VocabularyCollector ..> VocabularyEntry : 切換狀態 [S38-L1、R3、R7]
+VocabularyCollector ..> VocabularyActionDisplay : 顯示加入的操作與結果 [S30-L1、R3、R5]
+VocabularyCollector ..> LanguagePreference : 母語與當前學習語言 [R3、R6]
+VocabularyBook ..> VocabularyCandidate : 加入 [S31-L1、S31-L3、R3]
+VocabularyBook --> JapaneseTokenizer : 依字面推得讀音 [S40、R10、C4]
+VocabularyBook ..> VocabularySize : 算詞彙量 [S57-L1]
+StatisticsPeriod ..> StudyTimeRecord : 加總期間的時間 [S55-L1]
+PluginUi ..> PluginSwitch : 顯示、開啟或關閉開關 [S2-L2]
+PluginUi ..> BilingualSubtitle : 轉達開關、播放與設定改變，取得上下文 [R3、S105、R27、S103、R23]
+PluginUi ..> HoverPause : 轉達滑鼠與面板事件，含自動關閉 [S13、R3、S99-L1、R26]
+PluginUi ..> ExplanationView : 查詢、轉達滑鼠下的詞與拖曳、關閉面板 [S18-L3、R3、S126、R29]
+PluginUi ..> VocabularyCollector : 加入與切換狀態 [S3-L2、R3]
+PluginUi ..> VocabularyMarker : 加入或切換後更新標示 [S36、R3]
+Website ..> Settings : 設定母語與學習語言 [S1-L2、S28-L2、R7]
+Website ..> VocabularyBook : 列出、刪除、詞彙量 [S40-L1、R7]
+Website ..> VocabularyEntry : 修改翻譯、切換狀態 [S44-L1、R7]
+Website ..> ExplanationView : 查看解釋 [S45-L1、S45-L2、R3]
+Website ..> StatisticsPeriod : 顯示 [S55-L2]
+Website ..> StudyTimeHistory : 顯示總學習時數 [S130-L2、R37]
+Website ..> VocabularySize : 顯示 [S57-L2]
+ExplanationView ..> Word : 拖曳選取片語 [S96-L2]
+ExplanationView ..> DisplaySentence : 拖曳選取片語、停留 [S96、R22、S126、R29]
+ExplanationView ..> PointerPosition : 自動關閉、停留 [S97-L1、R25、S126、R29]
+ExplanationView ..> ExplanationContext : 請 AI 時附上 [S103、R23]
+ExplanationQuery ..> ExplanationContext : 請 AI 解釋 [S103-L4]
+ClaudeAiService ..> ExplanationContext : 讀出上下文 [S103、R23]
+BilingualSubtitle ..> ExplanationContext : 建立上下文 [S103、R23]
+BilingualSubtitle ..> DisplaySentence : 以顯示句為單位顯示 [S93、S94、R21]
+PluginUi ..> PluginDisplaySettings : 調整顯示字幕翻譯、快速切換與背景噪音 [S104-L1、S139-P2、S142-P2]
+PluginUi ..> DisplaySentence : 標示拖曳中涵蓋的詞 [S125-L1、R31]
+BilingualSubtitle ..> PluginDisplaySettings : 顯示字幕 [S105-L1]
+PluginUi ..> QuickSwitch : 轉達按鍵 [S131-L1]
+QuickSwitch ..> SubtitleTrack : 找上一句與下一句 [S132-L1]
+QuickSwitch ..> Playback : 讀播放位置、從句子開頭播放 [S132-L3]
+QuickSwitch ..> PluginUi : 判斷輸入與修飾鍵、顯示提示 [S135-L1]
+QuickSwitch ..> PluginSwitch : 開關開啟才觸發 [S135-L2]
+QuickSwitch ..> PluginDisplaySettings : 快速切換開啟才觸發 [S135-L3]
+QuickSwitch ..> CaptionFeed : 字幕是否打開、讀取整份字幕 [S135-L4]
+QuickSwitch ..> ExplanationView : 切換前關閉解釋面板 [S137-L1]
+QuickSwitch ..> HoverPause : 視同手動播放 [S138-L1]
+BilingualSubtitle ..> QuickSwitch : 提早播放的期間不顯示前一句 [S133-L1]
+BackgroundNoise ..> PluginDisplaySettings : 讀開關、種類與音量 [S143-L1]
+BackgroundNoise ..> PluginSwitch : 開關開啟才播放 [S143-L2]
+BackgroundNoise ..> Playback : 影片播放中才播放 [S143-L3]
+BackgroundNoise ..> YouTube : 讀音量與靜音 [S145-L1]
+BackgroundNoise ..> PluginUi : 顯示與移除無法播放的訊息 [S149-L1]
+BackgroundNoise ..> Browser : 准不准發出聲音 [S164-L1]
+PluginUi ..> BackgroundNoise : 重試 [S149-L2]
+
+note left of Website::showEntries
+  每筆顯示單字或片語、翻譯、狀態與例句原文，每句例句分行（S40）
+  一次只顯示「單字」或「片語」一個分頁的列表，顯示總筆數與目前頁次（S46、S107）
+  切換後不再符合篩選條件的項目留在列表，直到重新篩選或換頁（S42）
+end note
+note left of Website::askToConfirm
+  確認（S43）
+end note
+note left of Website::showSameLanguageError
+  顯示「學習語言不能與母語相同」（S28）
+end note
+note left of Website::showError
+  顯示「翻譯不能是空白」（S44）
+end note
+note left of Website::showFailure
+  顯示失敗原因與「重試」（S47）
+end note
+note left of Website::showStatistics
+  顯示期間與分鐘數；0 分鐘時顯示「這段期間沒有學習紀錄」（S55）
+end note
+note left of Website::showTotalStudyTime
+  首頁的學習時間卡片顯示「總學習時數」，查看的期間改變時不變，切換學習語言時換成該語言的（S130、R37）
+  滿 60 分鐘 →「{時} 小時 {分} 分鐘」，剛好整數小時 →「{時} 小時」，不到 60 分鐘 →「{分} 分鐘」，沒有紀錄 →「0 分鐘」（S130）
+  尚未選擇學習語言 → 改用 showChooseLanguagePrompt（S77、S130）
+end note
+note left of Website::showVocabularySize
+  顯示（S57）
+end note
+note left of Website::showChooseLanguagePrompt
+  顯示「請先選擇學習語言」與前往設定的操作（S77、R3）
+end note
+note left of Website::showTab
+  一次只顯示一個分頁；打開時預設「單字」；兩個分頁各自保留頁次（S107）
+  篩選與搜尋同時套用到兩個分頁，切換時保留條件（S108）
+end note
+note left of Website::showTabCounts
+  兩個數字都是符合目前篩選與搜尋條件的筆數（S108）
+end note
+note left of Website::showEmptyTab
+  沒有內容時：「片語」分頁的說明提到以拖曳選取加入片語（S108）
+  篩選或搜尋沒有結果時：「單字」分頁顯示「沒有符合的單字」，「片語」分頁顯示「沒有符合的片語」（S108、R36）
+end note
+note left of PointerPosition::isPointerOnSelectionOrPanel
+  滑鼠是否在選取的內容（單字，或片語的所有詞）或解釋面板上（S97、R25）
+end note
+note left of PointerPosition::isPointerOnWord
+  滑鼠是否還在這個詞上；字幕換成下一條後，原本的詞已不在畫面上，答否（S126、S128、R29）
+end note
+note left of PluginUi::showSettingsButton
+  設定按鈕在控制列的開關旁（S104）
+end note
+note left of PluginUi::showSettingsPanel
+  按下設定按鈕時開啟；插件開關關閉時仍可開啟（S104、S118）
+  提供「快速切換」的開關，與「背景噪音」的開關、種類與音量，並顯示目前的值（S139、S142）
+end note
+note left of PluginUi::closeSettingsPanel
+  按 Esc 或點設定面板以外的地方（S104）
+  觸發快速切換時不執行，設定面板維持開啟（S158）
+end note
+note left of PluginUi::showDragSelection
+  拖曳中即時以選取中的底色標示 displaySentence.wordsBetween(from, to)，放開前不開啟解釋面板（S125、R31）
+  放開 → explanationView.selectPhrase(…)；拖到字幕框外放開時以拖曳中最後經過的詞為終點（S125、Q16、R31）
+  拖曳中換到下一條顯示句 → 取消這次的選取（S113、R31）
+end note
+note left of PluginDisplaySettings::setShowTranslation
+  打開或關閉顯示字幕翻譯，插件字幕立即依新設定顯示（S104、S105）
+  插件開關關閉時仍可執行（S118）
+end note
+note left of PluginDisplaySettings::remember
+  換影片、開新分頁與重新開啟瀏覽器後維持不變（S106、R17）
+  也記住快速切換的開關，以及背景噪音的開關、種類與音量（S150）
+end note
+note left of PluginDisplaySettings::isTranslationShown
+  是否顯示字幕翻譯（S105、R16）
+end note
+note left of Playback::pause
+  暫停影片（S3、S13、R5）
+end note
+note left of Playback::resume
+  從暫停處繼續播放（S13、R5）
+end note
+note left of Playback::isPlaying
+  播放中（S13、R5）
+end note
+note left of Playback::isAdPlaying
+  廣告（S49、R5）
+end note
+note left of CaptionFeed::isSubtitleOn
+  YouTube 字幕已打開（S5、R5）
+end note
+note left of CaptionFeed::readSubtitle
+  讀取 YouTube 目前顯示的字幕，不限語言（S5、R5）
+end note
+note left of CaptionFeed::hideSubtitle
+  隱藏 YouTube 原本的字幕（S5、R5）
+end note
+note left of CaptionFeed::currentAudioTrack
+  目前播放的音軌（S48、R5）
+end note
+note left of CaptionFeed::autoCaptionLanguage
+  影片自動產生字幕的語言（S48、R5）
+end note
+note left of SubtitleScreen::showSwitch
+  顯示在 YouTube 影片頁的播放器區域內（S2、R5）
+end note
+note left of SubtitleScreen::showSubtitle
+  顯示一條顯示句的原文與所屬字幕句的翻譯（S5、S93、S95、R5、R21）
+  原文以顯示句的詞顯示，可點選與拖曳（S96、R21）
+end note
+note left of SubtitleScreen::showNotice
+  顯示提示，不影響影片播放（S8、R5）
+end note
+note left of SubtitleScreen::showServiceNotRunning
+  「LinguaFlow 服務未啟動」與不能查詢辭典、請 AI、加入單字（S61、S76、R5）
+end note
+note left of SubtitleScreen::showSettingsUnreadable
+  提示無法讀取設定（S62、R5）
+end note
+note left of MarkScreen::mark
+  兩種不同的顏色分別標示「已熟練」與「記憶中」（S36、R5）
+end note
+note left of VocabularyActionDisplay::showAddUnavailable
+  面板不提供加入並說明原因（S30、R5）
+end note
+note left of VocabularyActionDisplay::showTranslationToSave
+  顯示將存的翻譯，留空時顯示空白，不能在面板修改（S31、R5）
+end note
+note left of VocabularyActionDisplay::showEntryStatus
+  顯示狀態：目前狀態的按鈕標示為目前的狀態且不能按（S35、S100、R5）
+end note
+note left of VocabularyActionDisplay::showSaveFailure
+  顯示訊息與「重試」（S38、R5）
+end note
+note left of PanelDisplay::showPanel
+  顯示選取的內容與所在的顯示句（S18、S102、R5）
+end note
+note left of PanelDisplay::showSetNativeLanguagePrompt
+  面板中提示到網站設定母語（S27、AC-30、R5）
+end note
+note left of PanelDisplay::closePanel
+  關閉畫面上的解釋面板（S97、R26）
+end note
+note left of ExplanationDisplay::showDictionaryExplanation
+  顯示辭典解釋（S20、R5）
+end note
+note left of ExplanationDisplay::showBaseForm
+  標出原形（S20、R5）
+end note
+note left of ExplanationDisplay::showMachineTranslation
+  顯示翻譯並標示「機器翻譯，僅供參考」（S21、R5）
+end note
+note left of ExplanationDisplay::showAskAi
+  提供請 AI 解釋（S21、R5）
+end note
+note left of ExplanationDisplay::showNotInDictionary
+  顯示「辭典沒有收錄」（S22、R5）
+end note
+note left of ExplanationDisplay::showUntranslatable
+  顯示「無法翻譯這個內容」（S22、R5）
+end note
+note left of ExplanationDisplay::showLoading
+  顯示載入中（S23、R5）
+end note
+note left of ExplanationDisplay::showAiExplanation
+  顯示 AI 依顯示句與上下文寫的解釋（S20、S103、R5）
+end note
+note left of ExplanationDisplay::showAiFailure
+  顯示「AI 解釋失敗」與「重試」（S23、R5）
+end note
+note left of ExplanationDisplay::showLookUpFailure
+  顯示「查詢失敗」與「重試」（S26、R5）
+end note
+
+note left of Settings::setNativeLanguage
+  更改（S1）
+  IF 等於當前學習語言 → 不改、回傳 false（S28、R7）
+end note
+note left of Settings::chooseLearningLanguage
+  選擇一種當前學習語言，選定後不能改回沒有（S28、Q1）
+  IF 與母語相同 → 不改、回傳 false（S28、R7）
+end note
+note left of Settings::apply
+  網站的更改在重新整理、換影片或重新打開開關後套用（S63）
+  服務無法連線時使用最近一次取得的內容（S61）
+end note
+note left of Settings::hasNativeLanguage
+  尚未設定母語（S12）
+end note
+note left of Language::isSameAs
+  地區不同的同一語言視為同一種，比對、歸類、計時與統計都適用（S11、S73）
+end note
+
+note left of BilingualSubtitle::start
+  載入影片頁、換影片或打開開關：套用設定與單字庫、讀取字幕（S63、R3）
+  IF 服務無法連線 → 提示服務未啟動，字幕照常（S61、S76）
+  IF 從未取得設定且連不上 → 只顯示原文並提示無法讀取設定（S62）
+  字幕切成字幕句再切成顯示句，後面的字幕句提前翻譯（S6、S93）
+  IF 字幕未打開 →「請開啟 YouTube 字幕」；沒有內容 →「這部影片目前沒有字幕內容」（S8）
+  隱藏 YouTube 原本的字幕（S5）
+  翻譯 → machineTranslator.translate(整句, 字幕語言, 母語)（S5、C3）
+end note
+note right of BilingualSubtitle::show
+  IF 開關關閉、廣告或字幕未打開 → 不顯示；換語言或軌道隨之更換（S3、S5、S59、R3）
+  IF 翻譯未準備好 →「正在準備翻譯」，好了自動顯示；無法翻成母語 →「無法翻譯這個語言」；失敗 →「翻譯失敗」，都只顯示原文（S9、S10）
+  IF 字幕語言與母語相同 → 只顯示原文；未設定母語 → 只顯示原文並提示到網站設定（S11、S12）
+  displaySentence 在 startTime() 出現，endTime() 或下一條出現時消失，一次不顯示多個字幕句（S93、S94、R21）
+  翻譯列顯示 sentence 的翻譯，同一字幕句的各條間持續顯示，下一句開始時換掉（S95、R21）
+  IF displaySettings.isTranslationShown() 為否 → 只顯示原文，不顯示翻譯與翻譯提示（S105、R16）
+  快速切換後提早播放、還沒到 quickSwitch.currentSentence() 開頭的期間 → 不顯示前一句的字幕（S133）
+end note
+note right of BilingualSubtitle::applyDisplaySettings
+  IF 開關開啟 → 依新的「顯示字幕翻譯」立即重新顯示目前的顯示句（S105、R27）
+  開關關閉時改的設定不影響字幕，開關開啟後才套用（S118、R27）
+end note
+note right of BilingualSubtitle::contextOf
+  建立 ExplanationContext：displaySentence、它所屬的字幕句的前一句與後一句（S103、R23）
+end note
+note right of BilingualSubtitle::stop
+  開關關閉時不顯示插件字幕，YouTube 原本的字幕照常（S3、R3）
+end note
+
+note left of HoverPause::pointerEntered
+  播放中滑鼠移入插件字幕 → 暫停並記 pausedByPlugin（S13、S14、R3）
+  IF 開關關閉、廣告、滑鼠沒移動 → 不暫停（S3、S17、S59）
+  IF userTookOver → 不暫停（S15）
+  快速切換後滑鼠仍停在字幕上 → 不再次暫停，直到離開後再次移入（S138）
+end note
+note left of HoverPause::pointerLeft
+  IF pausedByPlugin 且面板沒開 → 繼續播放（S13、S14、S25、R3）
+  清除 userTookOver（S15）
+end note
+note left of HoverPause::userPlayed
+  滑鼠停在字幕上時使用者手動播放 → 記 userTookOver（S15、R3）
+  影片因滑鼠移入字幕而暫停時，快速切換使影片開始播放也視同手動播放（S138）
+end note
+note left of HoverPause::panelClosed
+  IF 滑鼠不在字幕上且 pausedByPlugin → 繼續播放，否則維持（S25、R3）
+  面板自動關閉後也一樣（S99）
+end note
+note left of HoverPause::switchedOff
+  IF pausedByPlugin → 繼續播放（S16、R3）
+end note
+
+note left of PluginSwitch::turnOn
+  開啟，播放中立即生效（S2、S3）
+  關閉期間調整的快速切換與背景噪音設定，開啟後才作用（S159）
+end note
+note left of PluginSwitch::turnOff
+  關閉，播放中立即生效（S2、S3）
+end note
+note left of PluginSwitch::remember
+  換影片、開新分頁與重新開啟瀏覽器後狀態不變（S4、R9）
+end note
+note left of SubtitleTrack::splitIntoSentences
+  依句末標點切開，含一段中間的句末標點，一句可跨多段（S93）
+  縮寫與數字中的小數點不視為句末（S93）
+  相鄰兩段間隔超過 1 秒也視為句子結束（S93）
+  整份沒有句末標點時：自動產生的字幕在說話停頓 0.5 秒以上處切開，其他一段為一句（S93、Q13、R33）
+end note
+note left of SubtitleSentence::splitIntoDisplaySentences
+  IF 超過兩行（每行字數 language.charsPerLine()）或超過 7 秒 → 在標點後、連接詞或介系詞前切成多條（S93、Q15、R19）
+  找不到這些位置 → 在最接近上限的兩個詞之間切開（S93、Q14、R33）
+  每條最多兩行、最多 7 秒；否則整個字幕句就是一條顯示句（S93）
+end note
+note left of DisplaySentence::startTime
+  有每個字的時間 → 第一個字的 WordTiming.getStartTime()；否則 → 所在字幕段.timeAt(第一個字的位置)（S94、R18）
+end note
+note left of DisplaySentence::endTime
+  有每個字的時間 → 最後一個字的 WordTiming.getEndTime()；否則 → 所在字幕段.timeAt(最後一個字的結尾)（S94、R18）
+end note
+note left of DisplaySentence::getOriginal
+  讀出原文（S93、R16）
+end note
+note left of DisplaySentence::getWords
+  讀出這條顯示句的詞（S96-L1、R16）
+end note
+note left of DisplaySentence::wordsBetween
+  兩個詞之間（含兩端）相連的詞，由左往右或由右往左都可以（S96、R22）
+  任一個詞不在這條顯示句 → 沒有詞（S96、Q16、R22）
+end note
+note left of DisplaySentence::getLanguage
+  讀出所屬字幕句的語言，以詞或片語查詢時用（S81-L1、R30）
+end note
+note left of WordTiming::getStartTime
+  讀出這個字說出的時間（S94、R16）
+end note
+note left of WordTiming::getEndTime
+  讀出這個字說完的時間（S94、R16）
+end note
+note left of CaptionSegment::timeAt
+  依本段的開始與結束時間，按字數比例推算第 charOffset 字的時間（S94、R18）
+end note
+note left of ExplanationContext::getSentences
+  依序讀出前一句、所屬字幕句與後一句的原文，沒有前一句或後一句時略過（S103、R23）
+end note
+note left of SubtitleTrack::hasContent
+  沒有內容（S8）
+end note
+note left of SubtitleSentence::isTranslationReady
+  翻譯尚未準備好（S9）
+end note
+note left of SubtitleSentence::splitIntoWords
+  IF 不以空白分隔單字 → tokenizer.tokenize(original)，否則依空白切開（S19、C4）
+  以有完整意思的詞為單位，動詞與詞尾變化是同一詞（S19、R11）
+end note
+note left of CaptionSegment::gapTo
+  間隔（S7）
+end note
+
+note left of ExplanationView::lookUp
+  點選單字時立即開啟面板，不必等待；顯示選取內容與所在的顯示句（S18、S45、S102、S126、R2）
+  拖曳途中換到下一條顯示句 → 取消選取，不開面板（S113）
+  IF 無文字內容 → 不執行（S66）；片語無法跨兩條顯示句，不再只留第一句的部分（S114 取代 S65、R31）
+  IF 未設定母語 → 面板提示到網站設定母語，不查詢（S27、AC-30）
+  不因字幕語言或自動翻譯拒絕（S27）
+end note
+note right of ExplanationView::askAi
+  使用者要求時才執行；單字庫依使用者選的例句（S20、S45、R2）
+  插件附上 context；網站單字庫沒有上下文（S103、R23）
+  IF 面板已自動關閉，或已改以另一個詞為對象 → 捨棄等待中的結果，不顯示（S98、S126、R29）
+  面板因快速切換而關閉 → 捨棄等待中的結果（S137）
+end note
+note left of ExplanationView::close
+  使用者按關閉按鈕或換影片時關閉；有自動關閉後仍保留關閉按鈕（S18、S97）
+  快速切換時先關閉再切換；快速切換不改變影片時不執行，面板維持開啟（S137）
+end note
+note left of ExplanationView::selectPhrase
+  放開滑鼠左鍵時把 displaySentence.wordsBetween(from, to) 選為片語並開啟面板（S96、S125、R22）
+  兩個詞在同一條顯示句；由左往右或由右往左都可以（S96、Q16）
+  起點與終點是同一個詞 → 視為點選該詞（S96）
+end note
+note left of ExplanationView::pointerMoved
+  插件畫面在每次滑鼠移動與按下左鍵時轉達滑鼠下的詞，不在詞上時沒有 word（S126、R29）
+  換到另一個詞 → 重新計時 0.3 秒，停滿就 openDwelledWord；離開所有的詞 → 取消計時（S126）
+  同一個詞只計時一次：面板關閉後還沒離開該詞，不再開啟（S126）
+  IF leftButtonDown，或 word 在目前選取的內容上 → 不計時，正在計時的也取消（S125、S126）
+  字幕換成下一條而滑鼠沒有移動 → 不執行，滑鼠移動後才重新計時（S128）
+  面板因快速切換而關閉後滑鼠仍停在原本的詞上 → 不再開啟，離開該詞再停留才開啟（S157）
+end note
+note left of ExplanationView::openDwelledWord
+  IF pointerPosition.isPointerOnWord(word) → 以 word 與所在的顯示句 lookUp(…)；不到 0.3 秒就離開 → 不開啟（S126、R29）
+  面板已開啟 → 改以 word 為對象，捨棄等待中的 AI 結果（S126）
+  往面板移動、途中經過其他詞不到 0.3 秒 → 仍以原本的詞為對象（S129）
+  不自動請 AI（S126）
+end note
+note left of ExplanationView::autoClose
+  滑鼠同時離開選取的內容與面板持續 0.3 秒（pointerPosition.isPointerOnSelectionOrPanel）→ 關閉；0.3 秒內回來不關閉（S97、R25）
+  IF 計時結束時停在另一個詞上 → 不關閉，由停留改為該詞；在該詞沒停滿 0.3 秒就移到選取的內容與面板以外 → 關閉（S97、S126、R29）
+  等待中的 AI 結果捨棄；已送出的加入或切換照常完成（S98）
+  關閉 → panelDisplay.closePanel()（S97、R26）
+end note
+note left of ExplanationQuery::lookUp
+  有詞形變化 → 查原形並標出原形；以母語顯示（S20、S45、R2）
+  IF 沒有可用母語辭典或沒收錄 → 標示過的機器翻譯並提供請 AI（S21、S22、S24）
+  字幕語言與母語相同時不顯示機器翻譯（S21）
+  IF 無法機器翻譯 →「無法翻譯這個內容」並提供請 AI（S22、AC-29）
+  IF 查詢失敗 →「查詢失敗」與「重試」（S26）
+  可用（isAvailable）的辭典 → dictionary.explain(…)（S20、S21、C1）
+  機器翻譯 → machineTranslator.translate(…)（S21、C3）
+end note
+note right of ExplanationQuery::askAi
+  顯示載入中，依顯示句並附上 ExplanationContext（所屬字幕句與前後各一）以母語解釋；不得自動執行（S20、S23、S24、S103、R2）
+  網站單字庫仍依使用者選的一句例句（S103）
+  IF 失敗或超過 15 秒 →「AI 解釋失敗」與「重試」，保留已顯示的解釋（S23）
+  aiService.explain(…)（S20、C2）
+end note
+note left of Dictionary::explain
+  英文與日文的辭典（S20、S21、C1）
+end note
+note left of Dictionary::isAvailable
+  沒有可用的母語辭典（S21）
+  IF 尚未匯入（isImported 為否）→ 比照沒有可用的辭典（S109）
+end note
+note left of Dictionary::import
+  只在使用者手動執行指令時匯入，服務啟動時不自動匯入（S109、R28）
+  再次匯入 → 以新的內容整批取代同一種語言原本的內容（S109、Q17、R34）
+end note
+note left of Dictionary::isImported
+  辭典是否已匯入（S109、R28）
+end note
+note left of MachineTranslator::translate
+  字幕以字幕句為單位翻譯（S1、S95、R11）
+end note
+note left of MachineTranslator::canTranslate
+  無法翻成母語（S10）
+end note
+note left of JapaneseTokenizer::tokenize
+  為點選單位（S19）
+end note
+note left of JapaneseTokenizer::readingOf
+  依字面推得讀音，推不出為空（S40、AC-36、R10）
+end note
+note left of AiService::explain
+  依顯示句並參考 context（所屬字幕句與前後各一）以母語解釋（S20、S103、R23）
+  網站單字庫依使用者選的例句，沒有 context（S103、R23）
+end note
+
+note left of VocabularyCollector::offer
+  IF 不能加入 → 顯示原因，否則顯示將存的翻譯（S30、S31、R3）
+  只提供「記憶中」「已熟練」兩個按鈕，不提供再次加入（S100）
+  IF 已在單字庫 → 目前狀態的按鈕標示為目前的狀態且不能按（S35、S100）
+end note
+note left of VocabularyCollector::add
+  book.add 失敗 →「加入失敗」與「重試」，不暫存（S38、R3）
+  新加入時不論加入的狀態，都把這次的顯示句存為例句（S100）
+  完成後 showEntryStatus(book.find(…) 的狀態)，標色也依它更新（S100、R35）
+  IF 內容其實已在單字庫 → 不重複加入，不更改狀態與例句，顯示的就是它實際的狀態（S100、R35）
+  面板自動關閉時照常完成並更新單字庫與標色；關閉後才失敗不顯示訊息，維持原狀（S98、S116）
+  面板因快速切換而關閉時，已送出的照常完成並更新單字庫與標色（S137）
+end note
+note left of VocabularyCollector::switchStatus
+  entry.switchStatus 失敗 →「更新失敗」與「重試」（S38、R3）
+  只能切換為目前狀態以外的另一個狀態（S100）
+  IF 已熟練 → 記憶中且不是自動翻譯的字幕 → entry.addExample(這次的顯示句)；其餘不加例句（S101）
+  面板自動關閉時照常完成；關閉後才失敗不顯示訊息，維持原狀（S98、S116）
+  面板因快速切換而關閉時，已送出的照常完成並更新單字庫與標色（S137）
+end note
+note left of VocabularyBook::addUnavailableReason
+  IF 未選學習語言 →「請先到網站選擇學習語言」（S30、R3）
+  IF 非當前學習語言或自動翻譯 → 不可加入並說明原因（S29、S30、S39）
+end note
+note right of VocabularyBook::add
+  同語言不分大小寫是同一筆；已存在（含在別處加入、這裡還不知道）→ 不新增，狀態、例句與翻譯都不變（S32、S100、R11、R35）
+  加入後 find 與 markedEntries 取得的是這一筆實際的內容（S100、R35）
+  否則建立 VocabularyEntry，翻譯與母語照候選內容，不存機器翻譯（S31、S64）
+  辭典詞條即畫面詞本身 → 文字用詞條大小寫，否則畫面寫法（AC-31、R10）
+  辭典詞條即畫面詞本身 → 讀音用詞條讀音，否則 tokenizer.readingOf(文字)（S40、AC-37、AC-40、R10、C4）
+  原形記在項目上之後不變（AC-38、R10）
+end note
+note left of VocabularyBook::find
+  選取的內容已在單字庫（S35）
+end note
+note right of VocabularyBook::listEntries
+  當前學習語言全部項目，依類型分頁每頁 50 筆（S40、S46、R12）
+  狀態與文字可同時篩選，不分大小寫、部分符合；條件改變時兩個分頁都回第 1 頁（S41、S46、S108）
+  A 到 Z 不分大小寫；日文依讀音五十音，無讀音排最後依文字（S40）
+  不依加入或更新先後，切換狀態不改排列（S40）
+end note
+note left of VocabularyBook::countEntries
+  符合條件的總筆數（S46、R12）
+end note
+note left of VocabularyBook::markedEntries
+  服務無法連線時用最近一次取得的內容（S61、R6）
+end note
+note left of VocabularyBook::remove
+  使用者確認後刪除項目與例句，不可復原；失敗時維持原狀（S43、S47）
+end note
+note left of VocabularyBook::size
+  單字與片語各算一筆，沒有時為 0（S57、S58）
+end note
+note left of VocabularyBook::apply
+  網站的更改在影片頁重新整理、換影片或重開開關後套用（S63）
+end note
+note left of VocabularyEntry::switchStatus
+  已熟練與記憶中雙向切換，本身不增加例句，翻譯維持原本內容（S35、S42、S101）
+  失敗時維持原狀、回傳 false（S38、S47、R7）
+end note
+note left of VocabularyEntry::editTranslation
+  IF 空白 → 不改、回傳 false（S44、R7）
+  翻譯的語言記為修改當時的母語（Q12、R11）
+  失敗時維持原狀（S47）
+end note
+note left of VocabularyEntry::addExample
+  例句是選取內容所在的顯示句的原文（S102）
+  原文相同不重複存，超過 3 句刪最舊（S33、S34、R13）
+end note
+note left of VocabularyMarker::highlight
+  IF 開關關閉、非當前學習語言或未選學習語言 → 不執行（S3、S39、S77）
+  標示單字庫項目，同句重複全部標色（S36、S68）
+  單字與片語重疊兩者都看得到（S37）
+  多個片語重疊以較長者標示，同長取先出現者（S37、Q2）
+  日文 → tokenizer.tokenize(原文) 後比對（S19、C4）
+  片語橫跨兩條顯示句時兩條各自標示屬於它的部分（S114）
+end note
+
+note left of StudyTimer::count
+  開關開、播放中非廣告、字幕打開有內容、為當前學習語言非自動翻譯（S48、S49、S77）
+  非自動配音，字幕語言與目前音軌語言相同（S48、S70）
+  音軌語言取目前音軌，否則自動字幕語言，都無則不計（S48、S50）
+  暫停、緩衝、快轉、睡眠不計；重看、背景分頁、空檔要計；以實際時間計（S49、S71）
+  依字幕語言與當地日期歸入，跨午夜分兩天；多分頁只計一次（S52、S54）
+  快速切換重聽的時間照常計入，跳過的部分不計入（S165）
+end note
+note left of StudyTimer::hold
+  讀不到音軌語言時暫記最多 10 秒，判定符合才計入（S50、R9）
+end note
+note left of StudyTimeSink::add
+  收下計入的觀看時間（S53、R6）
+end note
+note left of UnsentStudyTime::add
+  暫存尚未送出的時間（S53、R2）
+end note
+note left of UnsentStudyTime::resend
+  服務無法連線或關閉分頁時暫存，恢復後補送到觀看當天，不重複計入（S53、R2）
+end note
+note left of StudyTimeStore::save
+  送到服務（S53、R6）
+end note
+note left of ServiceStatus::isReachable
+  LinguaFlow 服務無法連線時；服務啟動中、資料庫還沒準備好時也是（S61、S119、R6）
+end note
+note left of StudyTimeHistory::totalMinutes
+  該語言從第一筆紀錄到現在計入的時間總和，不受查看的期間影響（S130、R37）
+  先加總再四捨五入到分鐘；沒有紀錄時為 0（S130）
+end note
+note left of StatisticsPeriod::totalMinutes
+  加總該語言在期間內的時間，四捨五入到分鐘（S55、R11）
+end note
+note left of StatisticsPeriod::previous
+  查看先前的（S55）
+end note
+note left of VocabularySize::total
+  總數（S57）
+end note
+note left of VocabularySize::masteredCount
+  已熟練數（S57）
+end note
+note left of VocabularySize::learningCount
+  記憶中數（S57）
+end note
+
+note left of LanguagePreference::apply
+  套用網站上最新的內容（S63、R6）
+end note
+note left of LanguagePreference::isLoaded
+  是否取得過設定（S62、R6）
+end note
+note left of LanguagePreference::hasNativeLanguage
+  是否已設定母語（S12、R6）
+end note
+note left of LanguagePreference::hasLearningLanguage
+  是否已選擇學習語言（S77、R6）
+end note
+note left of LanguagePreference::getNativeLanguage
+  讀出母語（S1、R6）
+end note
+note left of LanguagePreference::getLearningLanguage
+  讀出當前學習語言（S28、R6）
+end note
+note left of Settings::isLoaded
+  是否取得過設定（S62、R6）
+end note
+note left of Settings::hasLearningLanguage
+  是否已選擇學習語言（S77、R6）
+end note
+note left of Settings::getNativeLanguage
+  讀出母語（S1、R6）
+end note
+note left of Settings::getLearningLanguage
+  讀出當前學習語言（S28、R6）
+end note
+note left of Language::isSpaceSeparated
+  是否以空白分隔單字（S19、R8）
+end note
+note left of Language::charsPerLine
+  依文字每行字數表，每個語言都有每行字數（S93、Q15、R19、R32）
+end note
+note left of ExplanationView::isOpen
+  面板是否開啟（S25、R8）
+end note
+note left of Selection::getText
+  讀出文字（S32、R8）
+end note
+note left of Word::getText
+  讀出畫面上的詞（S18、R30）
+end note
+note left of Word::getBaseForm
+  讀出原形（S20、R8）
+end note
+note left of DictionaryExplanation::getFirstMeaning
+  讀出第一個意思（S31、R8）
+end note
+note left of DictionaryExplanation::getReading
+  讀出讀音（S40、R8）
+end note
+note left of DictionaryExplanation::getHeadword
+  讀出詞條寫法（AC-31、R8）
+end note
+note left of VocabularyCandidate::getText
+  讀出文字（S32、R3）
+end note
+note left of VocabularyCandidate::getSentence
+  讀出選取內容所在的顯示句（S31、S102、R3、R24）
+end note
+note left of VocabularyCandidate::getLanguage
+  讀出語言（S29、R3）
+end note
+note left of VocabularyCandidate::isAutoTranslated
+  是否為 YouTube 自動翻譯（S29、R3）
+end note
+note left of VocabularyCandidate::getTranslation
+  讀出翻譯（S31、R3）
+end note
+note left of VocabularyCandidate::getHeadword
+  讀出詞條寫法（AC-31、R3）
+end note
+note left of VocabularyCandidate::getBaseForm
+  讀出原形（S20、R3）
+end note
+note left of VocabularyCandidate::getDictionaryReading
+  讀出面板辭典解釋的讀音（S40、R3）
+end note
+note left of VocabularyEntry::getText
+  讀出文字（S32、R8）
+end note
+note left of VocabularyEntry::getTranslation
+  讀出翻譯（S31、R8）
+end note
+note left of VocabularyEntry::getMasteryStatus
+  讀出狀態（S35、R8）
+end note
+note left of VocabularyEntry::getEntryType
+  讀出類型（S46、R8）
+end note
+note left of VocabularyEntry::getReading
+  讀出讀音（S40、R8）
+end note
+note left of VocabularyEntry::getBaseForm
+  讀出原形（S20、R8）
+end note
+note left of VocabularyEntry::getExamples
+  讀出例句（S40、R8）
+end note
+note left of ExampleSentence::getText
+  讀出文字（S32、R8）
+end note
+note left of ExampleSentence::getAddedAt
+  讀出加入時間（S34、R8）
+end note
+note left of MarkedWords::markedEntries
+  取得該語言要標示的項目（S36、R6）
+end note
+note left of MarkedWords::apply
+  套用網站上最新的內容（S63、R6）
+end note
+note left of StudyTimeRecord::getDate
+  讀出當地日期（S52、R8）
+end note
+note left of StudyTimeRecord::getDuration
+  讀出長度（S85、R8）
+end note
+note left of StudyTimeRecord::getLanguage
+  讀出歸入的語言（S52、R8）
+end note
+note left of StatisticsPeriod::getUnit
+  讀出期間單位（S55、R8）
+end note
+note left of StatisticsPeriod::getStartDate
+  讀出起始日期（S55、R8）
+end note
+note left of LinguaFlowService::save
+  保存計入的時間（S53、R6）
+end note
+note left of LinguaFlowService::isReachable
+  服務是否連得上（S61、R6）
+end note
+note left of PluginSwitch::isEnabled
+  開關是否開啟（S3、R8）
+end note
+note left of SubtitleTrack::isAutoTranslated
+  是否為 YouTube 自動翻譯（S29、R8）
+end note
+note left of SubtitleTrack::getLanguage
+  讀出字幕語言（S5、R8）
+end note
+note left of SubtitleSentence::getOriginal
+  讀出原文（S7、R8）
+end note
+note left of SubtitleSentence::getTranslation
+  讀出整句翻譯（S7、R8）
+end note
+note left of SubtitleSentence::attachTranslation
+  附上整句翻譯，同一字幕句的各條顯示句共用（S7、S95、R8）
+end note
+note left of CaptionSegment::getText
+  讀出文字（S32、R8）
+end note
+note left of AudioTrack::isAutoDubbed
+  是否為 YouTube 自動配音（S48、R8）
+end note
+note left of AudioTrack::getLanguage
+  讀出音軌語言，可能讀不到（S48、R8）
+end note
+
+note left of DisplaySentence::isSpoken
+  原文只有聲音標示或音樂符號（例如「[Music]」「♪」）→ 否；同一條還有說話或歌詞的內容 → 真（S131、S153）
+end note
+note left of SubtitleTrack::sentenceBefore
+  整份字幕中排在它前面、isSpoken() 為真的最近一條（S131、S132）
+end note
+note left of SubtitleTrack::sentenceAfter
+  整份字幕中排在它後面、isSpoken() 為真的最近一條（S131、S132）
+end note
+note left of SubtitleTrack::firstSentence
+  整份字幕中 isSpoken() 為真的第一條；沒有任何一句時沒有結果（S134）
+end note
+note left of Playback::position
+  影片目前播放到的時間（S132）
+end note
+note left of Playback::playFrom
+  從指定的時間開始播放，影片原本暫停時也開始播放（S133）
+end note
+note left of PluginUi::isTyping
+  使用者是否正在輸入文字，例如搜尋框、留言（S135）
+end note
+note left of PluginUi::isModifierPressed
+  是否同時按著 Ctrl、Alt、Shift 或 Win（S135）
+end note
+note left of PluginUi::isKeyHeld
+  這次按下是否為按住不放的重複（S136）
+end note
+note left of PluginUi::showSwitchHint
+  在畫面上短暫顯示提示，約 1 秒後消失；前一則還在時換成新的（S141）
+  isTriggerable() 為否 → 不執行（S141）
+end note
+note left of PluginUi::showNoiseFailure
+  在設定面板顯示「無法播放背景噪音」與「重試」（S149）
+end note
+note left of PluginUi::clearNoiseFailure
+  噪音播放成功後移除訊息與「重試」（S149）
+end note
+note left of PluginDisplaySettings::setQuickSwitchEnabled
+  立即生效；關閉時只有快速切換不作用，其他功能不受影響（S139、S140）
+  插件開關關閉時仍可執行（S159）
+end note
+note left of PluginDisplaySettings::setNoiseEnabled
+  改變 noiseEnabled，噪音立即依新的設定播放或停止（S142、S146）
+  插件開關關閉時仍可執行（S159）
+end note
+note left of PluginDisplaySettings::chooseNoiseType
+  噪音立即換成新的種類（S142、S146）
+  插件開關或背景噪音關閉時仍可執行並記住（S159、S160）
+end note
+note left of PluginDisplaySettings::setNoiseVolume
+  以百分比調整，噪音立即改變大小（S142、S146）
+  IF 不在 0%～100% → 不接受，維持原狀（S142、Q1）
+  調整 YouTube 的音量時不執行（S145）
+  插件開關或背景噪音關閉時仍可執行並記住（S159、S160）
+end note
+note left of QuickSwitch::goToPrevious
+  使用者按 A 時執行，從上一句的開頭播放，提示「上一句」（S131、S133、S141）
+  IF 本句是第一句 → 從第一句的開頭播放，提示「已經是第一句」（S134、S141）
+  IF 還沒播到第一句 → 影片不變，提示「還沒播到第一句」；沒有任何一句 → 影片不變，提示「沒有可以切換的句子」（S134、S141）
+  影片播放結束後以最後一句為本句（S151）
+end note
+note left of QuickSwitch::replayCurrent
+  使用者按 S 時執行，從本句的開頭播放，提示「重播本句」（S131、S133、S141）
+  IF 還沒播到第一句 → 影片不變，提示「還沒播到第一句」；沒有任何一句 → 影片不變，提示「沒有可以切換的句子」（S134、S141）
+  影片播放結束後以最後一句為本句（S151）
+end note
+note left of QuickSwitch::goToNext
+  使用者按 D 時執行，從下一句的開頭播放，提示「下一句」（S131、S133、S141）
+  IF 還沒播到第一句 → 從第一句的開頭播放（S134）
+  IF 本句是最後一句或影片播放結束 → 影片不變，提示「已經是最後一句」（S134、S141、S151）
+  IF 沒有任何一句 → 影片不變，提示「沒有可以切換的句子」（S134、S141）
+end note
+note left of QuickSwitch::currentSentence
+  畫面上正在顯示且 isSpoken() 為真的顯示句；沒有字幕或顯示的不算一句時，是剛說完的那一句（S132）
+  連續按下，或切換後該句的字幕還沒出現 → 前一次切換到的句子（S132）
+end note
+note left of QuickSwitch::isTriggerable
+  IF 正在輸入文字、按著修飾鍵、插件開關或快速切換關閉、字幕沒打開或沒有內容、正在播放廣告 → 否（S135、S140）
+end note
+note left of BackgroundNoise::play
+  播放選定的種類：背景噪音與插件開關都開啟，且影片正在播放（S143）
+  疊加在影片的聲音上，不改變影片的聲音與音量，同一時間只播放一種（S144、S146）
+  循環播放直到 stop()；影片恢復播放時再次執行；影片變速時速度不變（S143、S147、S161）
+  不要求有字幕，也不看學習語言；每個分頁依自己的影片執行（S148、S163）
+  IF 瀏覽器不准發出聲音 → 不播放、不視為無法播放，使用者第一次點擊頁面或按鍵後開始（S164）
+  IF 無法播放 → 記 unplayable，影片照常，showNoiseFailure()；播放成功 → 清除 unplayable，clearNoiseFailure()（S149）
+end note
+note left of BackgroundNoise::stop
+  影片暫停（含滑鼠移到字幕上）、緩衝、播放廣告或播放結束，或任一開關關閉時執行（S143）
+  更換種類時先停止原本的噪音（S146）
+end note
+note left of BackgroundNoise::loudness
+  YouTube 目前的音量 × 噪音音量的百分比；靜音或 0% → 0（S145）
+  不受播放速度與影片人聲大小影響（S161、S162）
+end note
+note left of BackgroundNoise::retry
+  使用者按「重試」時再次 play()（S149）
+  IF 影片沒有在播放 → 不播放，訊息維持，恢復播放時再次播放（S149、Q2）
+end note
+note left of YouTube::volume
+  讀取 YouTube 目前的音量（S145）
+end note
+note left of YouTube::isMuted
+  讀取 YouTube 是否靜音（S145）
+end note
+note left of Browser::isSoundAllowed
+  讀取瀏覽器目前准不准頁面發出聲音（S164）
+end note
+
+note top of Website : 邊界：網站的頁面與操作（C-DREQ-01-6、R3）
+note top of PluginUi : 邊界：插件在播放器區域的畫面與滑鼠操作（C-DREQ-01-6、R3）
+note top of YouTube : 邊界：YouTube 播放器、字幕與音軌；原本的字幕在開關關閉時照常顯示（S3、C-DREQ-01-5、R3）
+note top of Browser : 邊界：瀏覽器准不准頁面發出聲音（S164）
+note top of ChromeTranslator : 邊界：外部機器翻譯服務（S1、R4）
+note top of KuromojiTokenizer : 邊界：外部日文斷詞工具（S19、R4）
+note top of EcdictDictionary : 邊界：英文辭典來源（S21、R4）
+note top of WiktionaryDictionary : 邊界：日文辭典來源（S21、R4）
+note top of ClaudeAiService : 邊界：外部 AI 服務（S20、R4）
+note top of LinguaFlowService : 邊界：只有一個實例，保存設定、單字庫與學習時間的本機服務（S26、S79）
+
+note top of BilingualSubtitle : 主動物件：驅動插件字幕的讀取、翻譯與顯示（S5、R3）
+note top of HoverPause : 主動物件：依滑鼠與面板事件控制暫停與繼續（S13、R3）
+note top of QuickSwitch : 只有一個實例；以按鍵切換句子（S131）
+note bottom of QuickSwitch : 三個操作共同：isTriggerable() 為否 → 不執行，按鍵照原本的用途；按住不放只切換一次，大寫鎖定時照樣可用（S135、S136）；略過 isSpoken() 為否的顯示句，不限定字幕語言，以切換後的字幕決定句子（S131、S155）；開始播放的位置不晚於 startTime()，最多提早 200 毫秒，第一句從影片開頭開始時不提早，播完照常往下播（S133、S154）；翻譯或服務無法使用、設定面板開著時照常執行，不改變設定（S156、S158）
+note top of BackgroundNoise : 疊加在影片聲音上的循環聲音（S142、S167）
+note top of StudyTimer : 主動物件：判定並計入觀看時間（S48、R2）
+note top of VocabularyEntry : 被動物件：更改母語時翻譯與其語言保持原樣；不記加入與更新時間（S64、S83）
+note top of Settings : 只有一個實例；母語同時是字幕翻譯與單字解釋的語言（S1）
+note top of PluginSwitch : 只有一個實例；從未操作過時為關閉；所有分頁共用（S2、S4）
+note top of VocabularyBook : 只有一個實例；筆數不設上限（S3、S46）
+note top of Selection : 一個單字，或同一句中相連的兩個以上單字組成的片語；片語在同一條顯示句內（S18、S96）
+note top of Word : 不以空白分隔單字的語言中，以有完整意思的詞為點選單位（S19）
+note top of Dictionary : 必須提供英文與日文的辭典（S21）
+note top of StudyTimeHistory : 只有一個實例；從第一筆到現在計入的全部學習時間紀錄（S130、R37）
+note top of StatisticsPeriod : 週從星期一開始；預設每天與今天；不提供每部影片的統計（S55、S56）
+note top of ExampleSentence : 單字庫項目的來源句（S84）
+note top of PluginDisplaySettings : 只有一個實例；從未操作過時顯示字幕翻譯為開啟、快速切換與背景噪音為關閉、種類為白噪音、音量 30%；所有分頁共用；只存在插件；解釋面板的機器翻譯與解釋不受影響（S104、S105、S106、S139、S142、S150）
+note top of DisplaySentence : 字幕的顯示單位，最多兩行、最多 7 秒；也是面板原句與例句的來源；同一份字幕中依出現的時間有前後順序（S93、S122、S166）
+note top of SubtitleSentence : 翻譯的單位，也是 AI 解釋的上下文（S121）
+note top of CaptionSegment : 只有自動產生的字幕才有每個字的時間；作為切成字幕句的來源，不直接顯示（S120）
+note top of ExplanationContext : 請 AI 解釋時附上的上下文：所屬字幕句與前後各一個字幕句（S103）
+note top of NoiseType : 白噪音、咖啡廳人聲、街道、雨聲；每一種各有來源與授權（S142、S167）
+note top of Script : 每行字數：CHINESE 16、KOREAN 16、JAPANESE 13、OTHER（英文與其他所有語言）42；每個語言都有一種（S93、Q15、R32）
+note top of StudyTimeRecord : 記錄一段計入的觀看時間（S85）
+note left of EcdictDictionary::explain
+  查英文辭典（S21、C1）
+end note
+note left of EcdictDictionary::isAvailable
+  這套辭典能否以母語解釋這個字幕語言（S21、C1）
+end note
+note left of WiktionaryDictionary::explain
+  查日文辭典（S21、C1）
+end note
+note left of WiktionaryDictionary::isAvailable
+  這套辭典能否以母語解釋這個字幕語言（S21、C1）
+end note
+note left of ClaudeAiService::explain
+  向目前的 AI 供應商取得依顯示句與 context.getSentences() 的解釋（S20、S87、S103、C2、R23）
+end note
+note left of EcdictDictionary::import
+  匯入英文辭典的來源資料，再次匯入時整批取代原本的英文辭典（S109、Q17、C1、R28、R34）
+end note
+note left of EcdictDictionary::isImported
+  英文辭典是否已匯入（S109、C1、R28）
+end note
+note left of WiktionaryDictionary::import
+  匯入日文辭典的來源資料，再次匯入時整批取代原本的日文辭典（S109、Q17、C1、R28、R34）
+end note
+note left of WiktionaryDictionary::isImported
+  日文辭典是否已匯入（S109、C1、R28）
+end note
+note left of ChromeTranslator::translate
+  以目前的翻譯服務翻譯（S1、S88、C3）
+end note
+note left of ChromeTranslator::canTranslate
+  目前的翻譯服務能否翻成母語（S10、C3）
+end note
+note left of KuromojiTokenizer::tokenize
+  以目前的斷詞工具切詞（S19、S89、C4）
+end note
+note left of KuromojiTokenizer::readingOf
+  以目前的斷詞工具推得讀音，推不出為空（S40、C4）
+end note
+note top of ExplanationQuery : 辭典、AI 服務、翻譯服務由外部在建立時給定（S86、S87、S88、C1、C2、C3）
+note bottom of BilingualSubtitle : 翻譯服務由外部在建立時給定（S88、C3）
+note bottom of SubtitleSentence : 斷詞工具由外部在建立時給定（S89、C4）
+note bottom of VocabularyMarker : 斷詞工具由外部在建立時給定（S89、C4）
+note bottom of VocabularyBook : 斷詞工具由外部在建立時給定（S89、C4）
+@enduml

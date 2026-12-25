@@ -1,10 +1,13 @@
-import { createBdd } from 'playwright-bdd'
+import { createBdd, type DataTable } from 'playwright-bdd'
 import {
   assertControlBar,
+  assertKeyHelp,
   assertNoTranslationHints,
   assertOriginalOnly,
   assertSetting,
   assertSettingsPanelClosed,
+  assertSettingsPanelOpen,
+  assertShadowingKeyHelp,
   clickOutsideSettings,
   openSettings,
   pressEscape,
@@ -33,8 +36,23 @@ Step('打開插件設定的 {string}', async ({ world }, 設定項目: string) =
   await setSetting(world, 設定項目, true)
 })
 
-Step('按 Esc', async ({ world }) => {
+Step('關閉插件的設定', async ({ world }) => {
   await pressEscape(world)
+})
+
+Then('插件的設定面板維持開啟', async ({ world }) => {
+  await assertSettingsPanelOpen(world)
+})
+
+Then('插件設定列出下列按鍵說明：', async ({ world }, dataTable: DataTable) => {
+  await assertKeyHelp(
+    world,
+    dataTable.hashes().map((row) => ({ key: row['按鍵'], name: row['功能'] })),
+  )
+})
+
+Then('插件設定顯示跟讀的按鍵說明 {string}', async ({ world }, 說明: string) => {
+  await assertShadowingKeyHelp(world, 說明)
 })
 
 Step('點設定面板以外的地方', async ({ world }) => {

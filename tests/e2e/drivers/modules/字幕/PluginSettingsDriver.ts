@@ -14,6 +14,8 @@ import type { World } from '../../shared/World'
 /** 設定面板中的項目名稱與定位（20261218-234241/UI-01）。 */
 const SETTING_ITEMS: ReadonlyMap<string, string> = new Map([
   ['顯示字幕翻譯', 'ext-settings-show-translation'],
+  ['快速切換', 'ext-settings-quick-switch'],
+  ['背景噪音', 'ext-settings-noise'],
 ])
 
 const TRANSLATION_HINTS = [
@@ -123,8 +125,13 @@ export async function assertControlBar(world: World): Promise<void> {
   await assertControlBarGroup(videoPageOf(world))
 }
 
+/** 設定面板已經開啟時不點（再點一次會關閉面板）。 */
 export async function openSettings(world: World): Promise<void> {
-  await openPanel(world, videoPageOf(world))
+  const page = videoPageOf(world)
+  if ((await page.getByTestId('ext-settings-panel').count()) === 0) {
+    await openPanel(world, page)
+  }
+  await assertSettingsPanelOpen(world)
 }
 
 export async function setSetting(
@@ -144,6 +151,95 @@ export async function pressEscape(world: World): Promise<void> {
   const page = videoPageOf(world)
   await page.keyboard.press('Escape')
   await settleFrames(page)
+}
+
+export async function assertSettingsPanelOpen(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  await expect(page.getByTestId('ext-settings-panel')).toBeVisible({
+    timeout: UI_TIMEOUT_MS,
+  })
+  await expect(page.getByTestId('ext-settings-button')).toHaveAttribute(
+    'aria-expanded',
+    'true',
+    { timeout: UI_TIMEOUT_MS },
+  )
+}
+
+interface KeyHelp {
+  readonly key: string
+  readonly name: string
+}
+
+async function assertKeyItems(
+  page: Page,
+  rows: readonly KeyHelp[],
+): Promise<void> {
+  const items = page
+    .getByTestId('ext-settings-keys')
+    .getByTestId('ext-settings-key-item')
+  await expect(items).toHaveCount(rows.length, { timeout: UI_TIMEOUT_MS })
+  await expect(items.getByTestId('ext-settings-key')).toHaveText(
+    rows.map((row) => row.key),
+  )
+  await expect(items.getByTestId('ext-settings-key-name')).toHaveText(
+    rows.map((row) => row.name),
+  )
+}
+
+export async function assertKeyHelp(
+  world: World,
+  rows: readonly KeyHelp[],
+): Promise<void> {
+  const page = videoPageOf(world)
+  if ((await page.getByTestId('ext-settings-panel').count()) === 0) {
+    await openPanel(world, page)
+  }
+  await assertKeyItems(page, rows)
+  // 跨視角：另開一個分頁開啟同一部影片，列出相同的按鍵說明
+  await withSettingsInNewTab(world, (tab) => assertKeyItems(tab, rows))
+}
+
+async function withSettingsInNewTab(
+  world: World,
+  check: (tab: Page) => Promise<void>,
+): Promise<void> {
+  const video = world.currentVideo
+  if (video === undefined) {
+    throw new Error('還沒有開啟影片')
+  }
+  const tab = await world.browser.context.newPage()
+  try {
+    await world.youtube.open(tab, video)
+    await waitForSwitch(tab)
+    await tab.getByTestId('ext-settings-button').click()
+    await check(tab)
+  } finally {
+    await tab.close()
+  }
+}
+
+async function assertShadowingKeysNote(page: Page, text: string) {
+  const note = page
+    .getByTestId('ext-settings-content')
+    .getByText(text, { exact: true })
+  await expect(note).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  const keys = await page.getByTestId('ext-settings-keys').boundingBox()
+  const box = await note.boundingBox()
+  if (keys === null || box === null) {
+    throw new Error('找不到按鍵說明')
+  }
+  expect(box.y, '在按鍵說明的下方').toBeGreaterThanOrEqual(
+    keys.y + keys.height - 1,
+  )
+}
+
+/** 按鍵說明下方寫出跟讀時的按鍵功能；另開一個分頁也一樣。 */
+export async function assertShadowingKeyHelp(
+  world: World,
+  text: string,
+): Promise<void> {
+  await assertShadowingKeysNote(videoPageOf(world), text)
+  await withSettingsInNewTab(world, (tab) => assertShadowingKeysNote(tab, text))
 }
 
 /** 點播放器以外、設定面板與設定按鈕都不涵蓋的頁面空白處（頁面左上角的邊界）。 */

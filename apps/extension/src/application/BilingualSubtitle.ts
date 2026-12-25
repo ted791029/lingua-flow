@@ -26,6 +26,7 @@ import type { SubtitleSentence } from '../domain/SubtitleSentence'
 import type { TextSegment } from '../domain/textSegment'
 import { TranslationStatus } from '../domain/TranslationStatus'
 import type { HoverPause } from './HoverPause'
+import type { QuickSwitch } from './QuickSwitch'
 import type {
   SentenceTranslation,
   ShadowingContent,
@@ -44,6 +45,7 @@ import type { ServiceStatus } from './port/ServiceStatus'
 import type { VocabularyService } from './port/VocabularyService'
 import type {
   DisplaySettingsStore,
+  NoiseSettings,
   SettingsResult,
   SettingsSync,
   SwitchStore,
@@ -179,6 +181,10 @@ export class BilingualSubtitle implements ShadowingSubtitles {
   /** 解釋面板的加入區。 */
   readonly addArea: VocabularyActions
 
+  private quickSwitch: QuickSwitch | undefined
+  /** 插件開關或背景噪音的設定改變時通知。 */
+  private noiseListener: (() => void) | undefined
+
   constructor(private readonly ports: BilingualSubtitlePorts) {
     this.translation = new SubtitleTranslation(ports.translator)
     this.collector = new VocabularyCollector(
@@ -256,6 +262,12 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       ports.displaySettings.setShowTranslation(on)
       this.applyDisplaySettings()
     })
+    ports.displaySettingsStore.onQuickSwitchChange((on) =>
+      this.applyQuickSwitchSetting(on),
+    )
+    ports.displaySettingsStore.onNoiseSettingsChange((changed) =>
+      this.applyNoiseSettings(changed),
+    )
   }
 
   /** 目前畫面上的顯示句；沒有字幕或跟讀作用中時為 null。 */
@@ -402,6 +414,16 @@ export class BilingualSubtitle implements ShadowingSubtitles {
         .readShowTranslation()
         .catch(() => true),
     )
+    this.ports.displaySettings.setQuickSwitchEnabled(
+      await this.ports.displaySettingsStore
+        .readQuickSwitchEnabled()
+        .catch(() => false),
+    )
+    this.applyNoiseSettings(
+      await this.ports.displaySettingsStore
+        .readNoiseSettings()
+        .catch(() => ({})),
+    )
     this.applySwitch(await this.ports.switchStore.read().catch(() => false))
     await this.syncSettings()
   }
@@ -432,6 +454,37 @@ export class BilingualSubtitle implements ShadowingSubtitles {
     const { screen, displaySettings } = this.ports
     screen.showTranslationSetting(displaySettings.isTranslationShown())
     this.refresh()
+  }
+
+  /** 快速切換提早播放的期間不顯示前一句。 */
+  useQuickSwitch(quickSwitch: QuickSwitch): void {
+    this.quickSwitch = quickSwitch
+  }
+
+  /** 「快速切換」改變（使用者切換或其他分頁同步）：套用並更新設定面板。 */
+  applyQuickSwitchSetting(enabled: boolean): void {
+    this.ports.displaySettings.setQuickSwitchEnabled(enabled)
+    this.ports.screen.showQuickSwitchSetting(enabled)
+  }
+
+  onNoiseConditionsChange(listener: () => void): void {
+    this.noiseListener = listener
+  }
+
+  /** 背景噪音的設定改變（使用者調整或其他分頁同步）：套用並更新設定面板。 */
+  applyNoiseSettings(changed: Partial<NoiseSettings>): void {
+    const { displaySettings, screen } = this.ports
+    if (changed.enabled !== undefined) {
+      displaySettings.setNoiseEnabled(changed.enabled)
+    }
+    if (changed.type !== undefined) {
+      displaySettings.chooseNoiseType(changed.type)
+    }
+    if (changed.volume !== undefined) {
+      displaySettings.setNoiseVolume(changed.volume)
+    }
+    screen.showNoiseSettings(changed)
+    this.noiseListener?.()
   }
 
   /** 已取得設定；從未取得過時，查詢前要先重新取得。 */
@@ -595,6 +648,7 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       this.ports.hover.switchedOff()
     }
     this.refresh()
+    this.noiseListener?.()
   }
 
   /** 取得設定與單字庫；連不上時提示服務未啟動，並使用上次的內容。 */
@@ -754,12 +808,30 @@ export class BilingualSubtitle implements ShadowingSubtitles {
     ) {
       this.held = null
     }
-    const found =
-      positionMs === null
+    const playing =
+      positionMs === null || this.held !== null
         ? undefined
-        : this.held === null
-          ? sentenceAt(content.displays, positionMs)
-          : { sentence: this.held.display }
+        : sentenceAt(content.displays, positionMs)
+    if (
+      positionMs !== null &&
+      playing !== undefined &&
+      this.quickSwitch?.isLeadingIn() === true
+    ) {
+      // 位置還在前一句：不顯示它；切換到的句子與它同屬一個字幕句時只留翻譯列
+      this.shown = null
+      const next = content.displays[playing.index + 1]
+      return {
+        switchOn: true,
+        notice: null,
+        serviceNotice: this.serviceNotice,
+        subtitle:
+          next?.sentenceIndex === playing.sentence.sentenceIndex
+            ? this.gap(content, positionMs, language)
+            : null,
+        hideOriginalCaption: true,
+      }
+    }
+    const found = this.held === null ? playing : { sentence: this.held.display }
     if (found === undefined) {
       this.shown = null
       return {

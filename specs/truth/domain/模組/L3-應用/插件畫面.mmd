@@ -1,33 +1,49 @@
 classDiagram
-%% domain-design 標色：{"plan": "20261221-205519-shadowing-mode", "classes": ["ShadowingButton", "ShadowingScreen", "Shadowing", "ShadowingResult", "ShadowingAction", "RecordingStatus", "ShadowingCondition", "TranslationStatus", "SelfCheckReason"], "members": [["PluginUi", "members", "shadowingKeyHeld"], ["PluginUi", "methods", "pressShadowingKey"], ["PluginUi", "methods", "shadowingButtons"], ["PluginUi", "methods", "showShadowingSwitch"], ["PluginUi", "methods", "showShadowingUnavailable"], ["PluginUi", "methods", "showShadowingSuspended"], ["PluginUi", "methods", "showShadowingPrompt"], ["PluginUi", "methods", "showShadowingActions"], ["PluginUi", "methods", "showShadowingResult"], ["PluginUi", "methods", "showRecordingTime"], ["PluginUi", "methods", "showNothingHeard"], ["PluginUi", "methods", "showSelfCheckReason"], ["PluginUi", "methods", "showTranslationStatus"]]}
-  note "<b>20261221-205519-shadowing-mode 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
+%% domain-design 標色：{"plan": "20261223-190509-playback-controls", "classes": ["KeyMode", "QuickSwitchKeyMode", "ShadowingKeyMode", "QuickSwitchScreen", "NoiseScreen", "QuickSwitch", "BackgroundNoise"], "members": [["PluginUi", "members", "handledKeyHeld"], ["PluginUi", "methods", "pressKey"], ["PluginUi", "methods", "shownShadowingButtons"]]}
+  note "<b>20261223-190509-playback-controls 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 3 插件畫面（C-DREQ-01-6：呈現方式會變）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_3_插件畫面 {
     class PluginUi {
-      -🔵shadowingKeyHeld: bool
+      -🔵handledKeyHeld: bool
       +showSettingsButton()
-      +showSettingsPanel(showTranslation: bool)
+      +showSettingsPanel(settings: PluginDisplaySettings, noiseUnplayable: bool)
       +closeSettingsPanel()
       +showDragSelection(displaySentence: DisplaySentence, from: Word, to: Word)
-      +🔵pressShadowingKey(key: string, typing: bool, modifierDown: bool, repeated: bool) bool
-      -🔵shadowingButtons(available: ShadowingAction[], recordingStatus: RecordingStatus, answerShown: bool) ShadowingButton[]
-      +🔵showShadowingSwitch(enabled: bool)
-      +🔵showShadowingUnavailable(condition: ShadowingCondition)
-      +🔵showShadowingSuspended(condition: ShadowingCondition)
-      +🔵showShadowingPrompt()
-      +🔵showShadowingActions(available: ShadowingAction[], recordingStatus: RecordingStatus, answerShown: bool)
-      +🔵showShadowingResult(result: ShadowingResult)
-      +🔵showRecordingTime(duration: number)
-      +🔵showNothingHeard()
-      +🔵showSelfCheckReason(reason: SelfCheckReason)
-      +🔵showTranslationStatus(status: TranslationStatus)
+      +🔵pressKey(key: string, typing: bool, modifierDown: bool, repeated: bool) bool
+      +🔵shownShadowingButtons() ShadowingButton[]
+      -shadowingButtons(available: ShadowingAction[], recordingStatus: RecordingStatus, answerShown: bool) ShadowingButton[]
+      +showShadowingSwitch(enabled: bool)
+      +showShadowingUnavailable(condition: ShadowingCondition)
+      +showShadowingSuspended(condition: ShadowingCondition)
+      +showShadowingPrompt()
+      +showShadowingActions(available: ShadowingAction[], recordingStatus: RecordingStatus, answerShown: bool)
+      +showShadowingResult(result: ShadowingResult)
+      +showRecordingTime(duration: number)
+      +showNothingHeard()
+      +showSelfCheckReason(reason: SelfCheckReason)
+      +showTranslationStatus(status: TranslationStatus)
     }
     class ShadowingButton {
       -label: string
       -key: string
       -enabled: bool
       +isEnabled() bool
+    }
+    class KeyMode["«abstract»<br>KeyMode"] {
+      +canPress(key: string) bool
+      +press(key: string)*
+      +shadowingSwitched(enabled: bool)* KeyMode
+    }
+    class QuickSwitchKeyMode {
+      +canPress(key: string) bool
+      +press(key: string)
+      +shadowingSwitched(enabled: bool) KeyMode
+    }
+    class ShadowingKeyMode {
+      +canPress(key: string) bool
+      +press(key: string)
+      +shadowingSwitched(enabled: bool) KeyMode
     }
   }
   class SubtitleScreen["«interface»<br>SubtitleScreen"]
@@ -36,6 +52,8 @@ classDiagram
   class PanelDisplay["«interface»<br>PanelDisplay"]
   class ExplanationDisplay["«interface»<br>ExplanationDisplay"]
   class PointerPosition["«interface»<br>PointerPosition"]
+  class QuickSwitchScreen["«interface»<br>QuickSwitchScreen"]
+  class NoiseScreen["«interface»<br>NoiseScreen"]
   class ShadowingScreen["«interface»<br>ShadowingScreen"]
   class PluginSwitch
   class BilingualSubtitle
@@ -45,7 +63,9 @@ classDiagram
   class VocabularyMarker
   class PluginDisplaySettings
   class DisplaySentence
+  class QuickSwitch
   class Shadowing
+  class BackgroundNoise
   class ShadowingResult
   class ShadowingAction["«enumeration»<br>ShadowingAction"]
   class RecordingStatus["«enumeration»<br>RecordingStatus"]
@@ -58,6 +78,8 @@ classDiagram
   PanelDisplay <|.. PluginUi
   ExplanationDisplay <|.. PluginUi
   PointerPosition <|.. PluginUi
+  QuickSwitchScreen <|.. PluginUi
+  NoiseScreen <|.. PluginUi
   ShadowingScreen <|.. PluginUi
   PluginUi ..> PluginSwitch : 顯示、開啟或關閉開關
   PluginUi ..> BilingualSubtitle : 轉達開關、播放與設定改變，取得上下文
@@ -65,8 +87,18 @@ classDiagram
   PluginUi ..> ExplanationView : 查詢、轉達滑鼠下的詞與拖曳、關閉面板
   PluginUi ..> VocabularyCollector : 加入與切換狀態
   PluginUi ..> VocabularyMarker : 加入或切換後更新標示
-  PluginUi ..> PluginDisplaySettings : 打開或關閉顯示字幕翻譯
+  PluginUi ..> PluginDisplaySettings : 調整顯示字幕翻譯、快速切換與背景噪音
   PluginUi ..> DisplaySentence : 標示拖曳中涵蓋的詞
+  PluginUi "1" -- "1" KeyMode : keyMode
+  KeyMode <|-- QuickSwitchKeyMode
+  KeyMode <|-- ShadowingKeyMode
+  QuickSwitchKeyMode "1" --> "1" KeyMode : 跟讀開啟時換成的模式
+  ShadowingKeyMode "1" --> "1" KeyMode : 跟讀關閉時換成的模式
+  QuickSwitchKeyMode ..> QuickSwitch : 判斷能不能觸發、切換句子
+  ShadowingKeyMode ..> Shadowing : 影片是不是因跟讀而停下，執行停下時的操作
+  ShadowingKeyMode ..> ShadowingButton : 按下這個按鍵的按鈕
+  ShadowingKeyMode ..> PluginUi : 取得目前顯示的按鈕
+  PluginUi ..> BackgroundNoise : 轉達影片、音量、開關與設定改變，重試，讀無法播放的狀態
   PluginUi ..> Shadowing : 轉達跟讀的開關與操作，以及使用條件、播放、影片與設定的改變
   PluginUi ..> ShadowingResult : 顯示結果
   PluginUi ..> ShadowingButton : 顯示按鈕
@@ -78,12 +110,17 @@ classDiagram
   PluginUi ..> SelfCheckReason : 說明改成自己核對的原因
   style PluginUi fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style ShadowingButton fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style KeyMode fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style QuickSwitchKeyMode fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingKeyMode fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style SubtitleScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style MarkScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style VocabularyActionDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style PanelDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ExplanationDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style PointerPosition fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style QuickSwitchScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style NoiseScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ShadowingScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style PluginSwitch fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style BilingualSubtitle fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
@@ -93,19 +130,19 @@ classDiagram
   style VocabularyMarker fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style PluginDisplaySettings fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style DisplaySentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style QuickSwitch fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style Shadowing fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style BackgroundNoise fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style ShadowingResult fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style ShadowingAction fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style RecordingStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style ShadowingCondition fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style TranslationStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style SelfCheckReason fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
-  style ShadowingButton stroke:#2563eb,stroke-width:4px
-  style ShadowingScreen stroke:#2563eb,stroke-width:4px
-  style Shadowing stroke:#2563eb,stroke-width:4px
-  style ShadowingResult stroke:#2563eb,stroke-width:4px
-  style ShadowingAction stroke:#2563eb,stroke-width:4px
-  style RecordingStatus stroke:#2563eb,stroke-width:4px
-  style ShadowingCondition stroke:#2563eb,stroke-width:4px
-  style TranslationStatus stroke:#2563eb,stroke-width:4px
-  style SelfCheckReason stroke:#2563eb,stroke-width:4px
+  style KeyMode stroke:#2563eb,stroke-width:4px
+  style QuickSwitchKeyMode stroke:#2563eb,stroke-width:4px
+  style ShadowingKeyMode stroke:#2563eb,stroke-width:4px
+  style QuickSwitchScreen stroke:#2563eb,stroke-width:4px
+  style NoiseScreen stroke:#2563eb,stroke-width:4px
+  style QuickSwitch stroke:#2563eb,stroke-width:4px
+  style BackgroundNoise stroke:#2563eb,stroke-width:4px
