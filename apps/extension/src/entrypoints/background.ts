@@ -24,9 +24,12 @@ import { RESEND_MESSAGE } from '../adapter/messaging/flushTracker'
 import { ToWordsSpeller } from '../adapter/numbers/toWordsSpeller'
 import { ChromeStudyTimeOutbox } from '../adapter/storage/pendingStore'
 import { ChromeShadowingOutbox } from '../adapter/storage/shadowingOutbox'
+import { INTERFACE_TEXTS_MESSAGE } from '../adapter/messaging/backgroundInterfaceTexts'
 import { SYNC_MESSAGE } from '../adapter/messaging/backgroundSync'
+import { ChromeInterfaceTextStore } from '../adapter/storage/interfaceTextStore'
 import { ChromeSettingsCache } from '../adapter/storage/settingsCache'
 import { KuromojiTokenizer } from '../adapter/tokenizer/kuromoji/kuromojiTokenizer'
+import { syncInterfaceTexts } from '../application/syncInterfaceTexts'
 import { syncSettings } from '../application/syncSettings'
 import { UnsentShadowing } from '../application/UnsentShadowing'
 import { UnsentStudyTime } from '../application/UnsentStudyTime'
@@ -40,6 +43,7 @@ const RESEND_ALARM = 'linguaflow-resend'
 export default defineBackground(() => {
   const api = new LinguaFlowService(createServiceEndpoint())
   const cache = new ChromeSettingsCache()
+  const interfaceTexts = new ChromeInterfaceTextStore()
   // kuromoji 組路徑時會把連續的 / 合併，完整網址的 // 會被破壞，所以給相對於插件根目錄的路徑
   const tokenizer = new KuromojiTokenizer(() => '/dict/')
   const comparison = new AnswerComparison(tokenizer, new ToWordsSpeller())
@@ -148,6 +152,11 @@ export default defineBackground(() => {
         }
         case SYNC_MESSAGE:
           void syncSettings(api, cache).then(sendResponse)
+          return true
+        case INTERFACE_TEXTS_MESSAGE:
+          void syncInterfaceTexts(api, interfaceTexts)
+            .then((texts) => sendResponse(texts?.toContent() ?? null))
+            .catch(() => sendResponse(null))
           return true
         case LOOKUP_MESSAGE:
           void api.lookUpDictionary(request.request as never).then(sendResponse)

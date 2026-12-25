@@ -1,16 +1,17 @@
+import type { InterfaceTextCode } from 'core'
 import type { Shadowing } from '../application/Shadowing'
 import { ShadowingAction } from '../domain/ShadowingAction'
 
-/** 停下時整排按鈕的其中一個：文字、按鍵、能不能按與按下時執行的操作（20261221-205519/UI-04）。 */
+/** 停下時整排按鈕的其中一個：文字的代號、按鍵、能不能按與按下時執行的操作（20261221-205519/UI-04）。 */
 export class ShadowingButton {
   constructor(
     readonly action: ShadowingAction,
-    private readonly label: string,
+    private readonly label: InterfaceTextCode,
     private readonly key: string,
     private readonly enabled: boolean,
   ) {}
 
-  getLabel(): string {
+  getLabel(): InterfaceTextCode {
     return this.label
   }
 

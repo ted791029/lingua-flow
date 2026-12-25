@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 class LayerRulesTest {
 
-    private static final List<String> CONTEXTS = List.of("settings", "lookup", "vocabulary", "studytime", "shadowing");
+    private static final List<String> CONTEXTS = List.of("settings", "lookup", "vocabulary", "studytime", "shadowing", "interfacetext");
 
     private static JavaClasses classes;
 
@@ -60,7 +60,8 @@ class LayerRulesTest {
                 .resideInAnyPackage("..domain..")
                 .should()
                 .dependOnClassesThat()
-                .resideInAnyPackage("org.springframework..", "jakarta.persistence..", "com.fasterxml.jackson..")
+                .resideInAnyPackage("org.springframework..", "jakarta.persistence..", "com.fasterxml.jackson..",
+                        "com.ibm.icu..")
                 .allowEmptyShould(true)
                 .check(classes);
     }

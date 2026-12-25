@@ -3,6 +3,8 @@ package linguaflow.database.shared;
 import java.sql.SQLException;
 
 import io.cucumber.java.en.Given;
+import linguaflow.database.drivers.modules.介面語言.InterfaceTextTableDriver;
+import linguaflow.database.drivers.modules.介面語言.InterfaceTextTableDriver.TextKey;
 import linguaflow.database.drivers.modules.單字庫.VocabularyTableDriver;
 import linguaflow.database.drivers.modules.學習時間.StudyTimeTableDriver;
 import linguaflow.database.drivers.modules.跟讀句數.ShadowingTableDriver;
@@ -15,9 +17,11 @@ public class 系統狀態 {
     private final StudyTimeTableDriver studyTime;
 
     private final ShadowingTableDriver shadowing;
+    private final InterfaceTextTableDriver interfaceTexts;
 
     public 系統狀態(DatabaseDriver database, VocabularyTableDriver vocabulary, StudyTimeTableDriver studyTime,
-            ShadowingTableDriver shadowing) {
+            ShadowingTableDriver shadowing, InterfaceTextTableDriver interfaceTexts) {
+        this.interfaceTexts = interfaceTexts;
         this.shadowing = shadowing;
         this.database = database;
         this.vocabulary = vocabulary;
@@ -45,6 +49,11 @@ public class 系統狀態 {
             case "已有一筆跟讀紀錄" -> {
                 database.clearUserData();
                 shadowing.writeRecord("紀錄一");
+            }
+            // 只有法文的選單文字「首頁」是 Accueil（匯入介面翻譯.feature 起點句上方的 `# 預設值：` 註解）
+            case "已有一段介面翻譯" -> {
+                interfaceTexts.restoreToMigrated();
+                interfaceTexts.writeText(new TextKey("fr", "website.nav.home"), "Accueil");
             }
             default -> throw new IllegalArgumentException("尚未支援的前置狀態：" + 前置狀態);
         }

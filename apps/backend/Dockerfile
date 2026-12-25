@@ -20,9 +20,11 @@ RUN npm run build --workspace apps/website
 
 # 2. 建置後端 jar
 FROM maven:3.9.11-eclipse-temurin-17 AS backend
-WORKDIR /build
+# 目錄與 repo 相同：pom.xml 以相對路徑納入 packages/core/shared 的內建翻譯檔（20261225-153802/R-02）
+WORKDIR /build/apps/backend
 COPY apps/backend/pom.xml .
 RUN mvn -B -q dependency:go-offline
+COPY packages/core/shared /build/packages/core/shared
 COPY apps/backend/src src
 RUN mvn -B -q -DskipTests package
 
@@ -30,8 +32,12 @@ RUN mvn -B -q -DskipTests package
 FROM eclipse-temurin:17-jre
 RUN groupadd --system linguaflow && useradd --system --gid linguaflow --no-create-home linguaflow
 WORKDIR /app
-COPY --from=backend /build/target/backend-*.jar app.jar
+COPY --from=backend /build/apps/backend/target/backend-*.jar app.jar
 COPY --from=website /build/apps/website/dist website
+# 版本識別（20261225-153802/R-04）：jar 與網站的內容改變才不同，後端啟動時據以決定要不要覆蓋內建翻譯；Spring Boot 自動讀取 ./config/
+RUN mkdir config \
+    && release="$(find app.jar website -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)" \
+    && printf 'linguaflow:\n  release: "%s"\n' "$release" > config/application.yml
 # 容器內監聽所有介面，對外的連接埠由 docker-compose.yml 只發布在主機的 127.0.0.1
 ENV SERVER_ADDRESS=0.0.0.0 \
     WEBSITE_DIR=/app/website

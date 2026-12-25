@@ -24,6 +24,13 @@
 | 標題與標籤的字型檔 | `@fontsource/courier-prime` | 套件 | ^5.3.1 | 20261218-234241/R-07 |
 | 內文的字型檔 | `@fontsource/source-sans-3` | 套件 | ^5.3.2 | 20261218-234241/R-07 |
 | 元件樣式 | 把設計原型的 CSS 規則逐條搬進元件的樣式檔，只改選擇器，並註明來源原型 | 自行實作 | — | 20261218-234241/R-08 |
+| 介面文字的格式與套用 | `intl-messageformat` | 套件 | ^13.0.0 | 20261225-153802/R-01 |
+| 介面文字的補字 | 依介面語言、英文、繁體中文、隨產品附上的備用文字的順序逐段尋找，每段以它實際的語言套用單複數 | 自行實作 | — | 20261225-153802/R-01、20261225-153802/R-03 |
+| 內建翻譯與備用文字 | 每種語言一份 JSON，後端匯入資料庫與前端打包備用文字共用同一份繁體中文，代號的型別由它推得 | 自行實作 | — | 20261225-153802/R-02 |
+| 語言名稱 | `Intl.DisplayNames`，少數名稱以對照表修正 | 自行實作 | — | 20261225-153802/R-05 |
+| 日期與星期的顯示 | `Intl.DateTimeFormat` | 內建 | — | 20261225-153802/R-05 |
+| 中日韓文字的字型 | 以 `lang` 標示語言，`:lang()` 選用電腦內建的對應字型 | 自行實作 | — | 20261225-153802/R-05 |
+| 服務錯誤的說明 | 以錯誤代碼選出介面文字 | 自行實作 | — | 20261225-153802/R-06 |
 
 ## 插件
 
@@ -57,6 +64,7 @@
 | 學習時間累計 | 取實際時間與影片前進時間較小值的取樣累計，跨分頁只計一處 | 自行實作 | — | 20261125-220826/R-13 |
 | 學習時間補送 | `chrome.alarms` 定時送出暫存紀錄 | 內建 | — | 20261125-220826/R-13 |
 | 設定與單字庫同步 | 載入影片頁時取得設定與當前學習語言的整份單字庫，失敗時沿用上次內容 | 自行實作 | — | 20261125-220826/R-14 |
+| 介面文字的同步 | 與設定一起取得並整批保存在 `chrome.storage.local`，內容腳本只在重新載入、換影片與重新打開開關時換用 | 自行實作 | — | 20261225-153802/R-03 |
 | 跟讀的逐句停下 | 記住目前跟讀句的狀態機；以 `requestAnimationFrame` 與 `timeupdate` 比對影片位置，到達由顯示句與最後一個字推算的時間點就暫停 | 自行實作 | — | 20261221-205519/R-05 |
 | 跟讀的按鍵 | 在頁面最外層的捕獲階段攔截按鍵，只在影片因跟讀停下時執行並擋下 YouTube 原本的功能 | 自行實作 | — | 20261221-205519/R-06 |
 | 麥克風收音 | `getUserMedia()` | 內建 | — | 20261221-205519/R-01 |
@@ -78,6 +86,7 @@
 | 版面與導覽 | 版面路由中以 `NavLink` 標示目前頁的側邊選單，720px 以下改為選單在上的單欄 | 自行實作 | — | 20261218-234241/R-06 |
 | 單字庫分頁 | WAI-ARIA 分頁模式，分頁、篩選、搜尋與各分頁的頁次保存在網址的查詢參數 | 自行實作 | — | 20261218-234241/R-06 |
 | 資料取得 | 以 `fetch` 統一處理載入、空狀態、錯誤與重試的 React hook | 自行實作 | — | 20261125-220826/R-15 |
+| 介面文字的載入與切換 | 取得介面文字後才繪製畫面，儲存母語後取得完整內容才整批換上，上次的內容保存在 `localStorage` | 自行實作 | — | 20261225-153802/R-03 |
 | 樣式 | CSS Modules ＋ CSS 自訂屬性 | 內建 | — | 20261125-220826/R-15、20261218-234241/R-08 |
 
 ## 後端
@@ -97,6 +106,10 @@
 | 語言歸類 | 以 BCP 47 主語言子標籤歸類 | 自行實作 | — | 20261125-220826/R-04 |
 | 辭典匯入 | 串流讀取 ECDICT 與中文維基詞典（日文含 `ruby` 的讀音）並批次寫入的一次性命令 | 自行實作 | — | 20261125-220826/R-05 |
 | 簡體轉臺灣繁體 | `com.github.houbb:opencc4j` | 套件 | 1.14.0 | 20261125-220826/R-02、20261125-220826/R-05 |
+| 翻譯檔的文字檢查 | `com.ibm.icu:icu4j` | 套件 | 79.1 | 20261225-153802/R-01、20261225-153802/R-04 |
+| 介面翻譯匯入 | 全部檢查通過後以一筆交易整份取代一種語言的一次性命令 | 自行實作 | — | 20261225-153802/R-04 |
+| 內建翻譯的更新 | 啟動時比對版本識別，不同才重新匯入內建語言 | 自行實作 | — | 20261225-153802/R-04 |
+| 介面文字的取得 | 依母語決定介面語言，分層回覆介面語言的文字與補上的英文、繁體中文 | 自行實作 | — | 20261225-153802/R-03 |
 | 英文原形 | 依 ECDICT 的詞形變化欄位取得原形 | 自行實作 | — | 20261125-220826/R-06 |
 | 日文原形與讀音 | `com.atilika.kuromoji:kuromoji-ipadic` | 套件 | 0.9.0 | 20261125-220826/R-02、20261125-220826/R-06、20261125-220826/R-21 |
 | 原形的保存 | 加入單字庫時記下原形，網站以記下的原形查詢 | 自行實作 | — | 20261125-220826/R-06 |
@@ -111,7 +124,7 @@
 
 | 項目 | 技術 | 類型 | 版本 | 研究紀錄 |
 |------|------|------|------|----------|
-| 後端與網站的 image | 三階段建置：`node:24-bookworm-slim` 建置網站、`maven:3.9.11-eclipse-temurin-17` 建置 jar、`eclipse-temurin:17-jre` 執行 | 自行實作 | — | 20261218-234241/R-10 |
+| 後端與網站的 image | 三階段建置：`node:24-bookworm-slim` 建置網站、`maven:3.9.11-eclipse-temurin-17` 建置 jar、`eclipse-temurin:17-jre` 執行並寫下版本識別 | 自行實作 | — | 20261218-234241/R-10、20261225-153802/R-04 |
 | 一個指令啟動與停止 | Docker Compose 的資料庫與後端兩個服務，後端等資料庫的健康檢查通過才啟動，資料存在具名 volume | 自行實作 | — | 20261218-234241/R-10 |
 | 來源檢查 | 檢查請求的主機與來源是否在允許清單 | 自行實作 | — | 20261125-220826/R-16 |
 
@@ -154,10 +167,10 @@
 | Workspace | 相依類型 | 套件與版本 |
 |-----------|----------|------------|
 | `apps/backend` | parent | `org.springframework.boot:spring-boot-starter-parent@3.4.1` |
-| `apps/backend` | compile | `org.springframework.boot:spring-boot-starter-web@3.4.1`、`org.springframework.boot:spring-boot-starter-validation@3.4.1`、`org.springframework.boot:spring-boot-starter-data-jpa@3.4.1`、`org.flywaydb:flyway-mysql@10.20.1`、`com.anthropic:anthropic-java@3.14.0`、`com.atilika.kuromoji:kuromoji-ipadic@0.9.0`、`com.github.houbb:opencc4j@1.14.0` |
+| `apps/backend` | compile | `org.springframework.boot:spring-boot-starter-web@3.4.1`、`org.springframework.boot:spring-boot-starter-validation@3.4.1`、`org.springframework.boot:spring-boot-starter-data-jpa@3.4.1`、`org.flywaydb:flyway-mysql@10.20.1`、`com.anthropic:anthropic-java@3.14.0`、`com.atilika.kuromoji:kuromoji-ipadic@0.9.0`、`com.github.houbb:opencc4j@1.14.0`、`com.ibm.icu:icu4j@79.1` |
 | `apps/backend` | runtime | `com.mysql:mysql-connector-j@9.1.0` |
 | `apps/backend` | test | `io.cucumber:cucumber-java@7.15.0`、`io.cucumber:cucumber-spring@7.15.0`、`io.cucumber:cucumber-junit-platform-engine@7.15.0`、`org.junit.platform:junit-platform-suite@1.11.4`、`org.springframework.boot:spring-boot-starter-test@3.4.1`、`com.tngtech.archunit:archunit@1.5.1` |
-| `packages/core` | dependencies | — |
+| `packages/core` | dependencies | `intl-messageformat@^13.0.0` |
 | `apps/extension` | dependencies | `core@*`、`react@^19.3.1`、`react-dom@^19.3.1`、`@sglkc/kuromoji@^1.1.0`、`to-words@^7.7.4` |
 | `apps/extension` | devDependencies | `wxt@^0.21.5`、`@wxt-dev/module-react@^1.2.2`、`@types/chrome@^0.3.8` |
 | `apps/website` | dependencies | `core@*`、`react@^19.3.1`、`react-dom@^19.3.1`、`react-router@^8.5.3` |

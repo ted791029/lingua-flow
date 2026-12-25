@@ -1,6 +1,7 @@
 /* 分頁標籤：「單字」「片語」加筆數，選取中的標籤下方是主色底線（DESIGN.md「分頁標籤」）；字型與高度在 base.css */
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
   margin: var(--space-6) 0 0;
   border-bottom: 1px solid var(--color-line);
@@ -11,6 +12,7 @@
   align-items: center;
   gap: var(--space-1);
   margin-bottom: -1px;
+  padding-block: 0;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;

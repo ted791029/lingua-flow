@@ -56,6 +56,14 @@
 
 字型引入方式：拉丁字母、數字與標點使用 Courier Prime（SIL Open Font License 1.1，400、700 兩個字重）與 Source Sans 3（SIL Open Font License 1.1，可變字重 400～600），以 `@font-face` 自行託管 woff2，`font-display: swap`；網站由 LinguaFlow 服務提供字型檔，插件打包在插件內，不向外部字型服務請求。中文使用電腦內建的正黑體或蘋方，不另外載入。全站數字使用 `font-variant-numeric: lining-nums`，統計、頁次與計數器另加 `tabular-nums`。字幕原文與面板中 `lang="ja"` 的內容，把中文字型改為 `"Yu Gothic UI", "Hiragino Sans", "Noto Sans JP"`，讓漢字以日文字形顯示。插件在 YouTube 頁面中，根字級被 YouTube 設為 10px，插件的字級一律用 `px` 與 `cqi`，不用 `rem`。
 
+介面文字依介面語言選用電腦內建的中日韓字型（20261225-153802/NFR-007）：上表的字型是繁體中文與其他語言使用的值，其中 `"Microsoft JhengHei", "PingFang TC", "Noto Sans TC"` 這一段，在標示為下列語言的內容中換成對應的字型，前面的拉丁字型與最後的通用字型不變。
+
+- `lang="zh-Hans"`：`"Microsoft YaHei", "PingFang SC", "Noto Sans SC"`
+- `lang="ja"`：`"Yu Gothic UI", "Hiragino Sans", "Noto Sans JP"`
+- `lang="ko"`：`"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR"`
+
+網站的 `html` 與插件的 Shadow DOM 宿主標示介面語言；與介面語言不同的內容（例句、解釋、補上的英文、語言選單的每個選項）各自標示自己的語言，並套用該語言的字型（20261225-153802/NFR-008）。
+
 ## 間距與版面
 
 | token | 值 | 用途 |
@@ -74,6 +82,8 @@
 | `--control-height` | `40px` | 網站按鈕、輸入框、選單的高度；插件面板的按鈕與選單為 `32px` |
 
 斷點：首頁的兩張統計卡片不論寬度都上下排（20261221-205519/FR-032）。網站在 `960px` 以下時，單字庫列表由四欄改為上下排（第一行是原文、翻譯與狀態，例句在下方），因為左側選單佔去 `--sidebar-width`；在 `720px` 以下時，左側選單改為排在內容上方的一列，篩選列由一列改為兩列；在 `600px` 以下時，「學習時間與跟讀」卡片的兩個總數改為上下排，期間區的欄名排到內容上方。插件依播放器寬度（container query）縮放字幕字級；播放器寬度 `640px` 以下時，跟讀的提示與按鈕列、錄音指示改用窄版的排法（見各元件）。
+
+文字長度：介面文字在不同語言的長度不同，每個畫面都要完整顯示（20261225-153802/NFR-005）。元件寫的高度是一行文字時的高度，文字放不下時換行、元件跟著長高，不縮小字級、不以省略號截斷；同一列的項目放不下時整個項目換到下一列。沒有空格可以斷行的長詞在詞中斷行。原生選單的寬度不超過所在的欄位。
 
 ## 圓角
 
@@ -137,7 +147,7 @@
 
 ### 插件設定按鈕
 
-- **外觀**：控制列上插件按鈕組最右邊的圖示按鈕，`28px` 見方、透明底、`--radius-control` 圓角，中間是 20px 的 Lucide `sliders-horizontal` 圖示，顏色為 `--color-caption-text`；`aria-label="LinguaFlow 設定"`，以 `aria-expanded` 表示設定面板是否開啟。
+- **外觀**：控制列上插件按鈕組最右邊的圖示按鈕，`28px` 見方、透明底、`--radius-control` 圓角，中間是 20px 的 Lucide `sliders-horizontal` 圖示，顏色為 `--color-caption-text`；名稱依介面文件（繁體中文為「LinguaFlow 設定」），以 `aria-expanded` 表示設定面板是否開啟。
 - **狀態**：一般、滑鼠移入（底色 `oklch(0.98 0 0 / 0.16)`）、設定面板開啟中（底色 `oklch(0.98 0 0 / 0.16)`）、鍵盤焦點（`2px` 的 `--color-caption-text` 外框，位移 `2px`）。
 
 ### 插件設定面板
@@ -217,7 +227,7 @@
 
 ### 網站導覽
 
-- **外觀**：每一頁左側固定的選單，寬 `--sidebar-width`、高度為整個視窗，`--color-paper` 底、右邊一條 `1px` 的 `--color-line`，上下 `--space-6`、左右 `--space-4` 內距；頂端是「LinguaFlow」文字（`--text-section`），下方相隔 `--space-6` 由上而下是「首頁」「單字庫」「設定」三個連結，每個高 `--control-height`、左右 `--space-3` 內距、`--radius-control` 圓角、`--text-label`，彼此相隔 `--space-1`；以 `<nav aria-label="主要導覽">` 包住，目前頁加 `aria-current="page"`。內容區在選單右側的空間中，最寬 `--page-max`、置中。`720px` 以下改為內容上方的一列：左側是「LinguaFlow」，右側是三個連結，底下一條 `1px` 的 `--color-line`，內容排在它下方。
+- **外觀**：每一頁左側固定的選單，寬 `--sidebar-width`、高度為整個視窗，`--color-paper` 底、右邊一條 `1px` 的 `--color-line`，上下 `--space-6`、左右 `--space-4` 內距；頂端是「LinguaFlow」文字（`--text-section`），下方相隔 `--space-6` 由上而下是「首頁」「單字庫」「設定」三個連結，每個高 `--control-height`、左右 `--space-3` 內距、`--radius-control` 圓角、`--text-label`，彼此相隔 `--space-1`；以 `<nav>` 包住、名稱依介面文件（繁體中文為「主要導覽」），目前頁加 `aria-current="page"`。內容區在選單右側的空間中，最寬 `--page-max`、置中。`720px` 以下改為內容上方的一列：左側是「LinguaFlow」，右側是三個連結，底下一條 `1px` 的 `--color-line`，內容排在它下方。
 - **狀態**：一般（石墨色字、透明底）、目前頁（`--color-primary` 底、`--color-on-primary` 字，像按下的錄音機按鍵）、滑鼠移入（非目前頁時底色為 `--color-surface`）、鍵盤焦點（`2px` 的 `--color-primary` 外框，位移 `2px`）。
 
 ### 頁首
@@ -276,6 +286,7 @@
 - 要：網站中的狀態一律同時寫出狀態文字，不只靠顏色。
 - 要：打字機字只用在標題、標籤、單字與數字；字幕、例句、解釋與說明用黑體。
 - 要：插件的字級用 `px` 與 `cqi`，不用 `rem`。
+- 要：元件段落引用的文字是繁體中文介面的例子，其他介面語言換成對應的翻譯，外觀不變（20261225-153802/FR-003）。
 - 不要：在字幕上加動畫、陰影、外框或標籤條紋，字幕的位置與大小由介面文件固定。
 - 不要：用鼓勵性的裝飾，例如連續天數、徽章、進度環或彩帶；計數器只顯示總數，不做跳動或達標提示。
 - 不要：把單字庫項目包成卡片，或在列表區塊外再加一層外框。

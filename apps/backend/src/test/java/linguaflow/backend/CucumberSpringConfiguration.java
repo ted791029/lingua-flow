@@ -25,6 +25,9 @@ import org.springframework.test.context.ActiveProfiles;
         StudyTimeDriver.class, VocabularyCountsDriver.class, AccessDriver.class,
         linguaflow.backend.drivers.modules.服務.DictionaryImportDriver.class,
         linguaflow.backend.drivers.modules.跟讀句數.ShadowingDriver.class,
+        linguaflow.backend.drivers.modules.介面語言.InterfaceTextDriver.class,
+        linguaflow.backend.drivers.modules.介面語言.TranslationImportDriver.class,
+        linguaflow.backend.drivers.modules.介面語言.ProductUpdateDriver.class,
         linguaflow.backend.drivers.shared.PeriodViews.class})
 public class CucumberSpringConfiguration {
 }

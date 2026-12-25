@@ -4,7 +4,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.sql.DataSource;
 
@@ -51,16 +53,19 @@ public class TestDatabaseDriver {
     private final DataSource dataSource;
     private final String userSchema;
     private final String dictSchema;
+    private final String release;
 
     public TestDatabaseDriver(
             JdbcTemplate jdbc,
             DataSource dataSource,
             @Value("${spring.flyway.placeholders.user_schema}") String userSchema,
-            @Value("${spring.flyway.placeholders.dict_schema}") String dictSchema) {
+            @Value("${spring.flyway.placeholders.dict_schema}") String dictSchema,
+            @Value("${linguaflow.release}") String release) {
         this.jdbc = jdbc;
         this.dataSource = dataSource;
         this.userSchema = userSchema;
         this.dictSchema = dictSchema;
+        this.release = release;
     }
 
     /** 清空單字庫、學習時間與跟讀紀錄，並把設定唯一一列的母語與當前學習語言都改為空。 */
@@ -70,6 +75,98 @@ public class TestDatabaseDriver {
         jdbc.update("DELETE FROM " + userSchema + ".study_time_records");
         jdbc.update("DELETE FROM " + userSchema + ".shadowing_records");
         jdbc.update("UPDATE " + userSchema + ".settings SET native_language = NULL, learning_language = NULL WHERE id = 1");
+    }
+
+    /**
+     * 還原所有 Example 共用的介面翻譯（20261225-153802/R-07）：在同一筆交易刪除內建以外的語言、把內建語言換成內建翻譯檔的內容，
+     * 並把上次匯入內建翻譯的版本識別設為測試中的應用程式使用的識別。
+     */
+    public void restoreInterfaceTexts() {
+        try (Connection connection = dataSource.getConnection()) {
+            connection.setAutoCommit(false);
+            try {
+                restoreInterfaceTexts(connection);
+                connection.commit();
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            } finally {
+                connection.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("還原介面翻譯失敗", e);
+        }
+    }
+
+    private void restoreInterfaceTexts(Connection connection) throws SQLException {
+        List<String> builtIns = InterfaceTranslationFiles.BUILT_IN_LANGUAGES;
+        String marks = String.join(", ", java.util.Collections.nCopies(builtIns.size(), "?"));
+        try (PreparedStatement others = connection.prepareStatement(
+                "DELETE FROM " + userSchema + ".interface_texts WHERE language NOT IN (" + marks + ")");
+                PreparedStatement clear = connection.prepareStatement(
+                        "DELETE FROM " + userSchema + ".interface_texts WHERE language = ?");
+                PreparedStatement insert = connection.prepareStatement(
+                        "INSERT INTO " + userSchema + ".interface_texts (language, code, content) VALUES (?, ?, ?)");
+                PreparedStatement mark = connection.prepareStatement(
+                        "UPDATE " + userSchema + ".builtin_translation_release SET imported_release = ? WHERE id = 1")) {
+            for (int i = 0; i < builtIns.size(); i++) {
+                others.setString(i + 1, builtIns.get(i));
+            }
+            others.executeUpdate();
+            for (String language : builtIns) {
+                Map<String, String> texts = InterfaceTranslationFiles.builtIn(language);
+                if (interfaceTexts(connection, language).equals(texts)) {
+                    continue;
+                }
+                clear.setString(1, language);
+                clear.executeUpdate();
+                for (Map.Entry<String, String> text : texts.entrySet()) {
+                    insert.setString(1, language);
+                    insert.setString(2, text.getKey());
+                    insert.setString(3, text.getValue());
+                    insert.addBatch();
+                }
+                insert.executeBatch();
+            }
+            mark.setString(1, release);
+            mark.executeUpdate();
+        }
+    }
+
+    /** 以新的資料庫連線讀 {@code interface_texts} 中某種語言的所有列，代號對文字；沒有列時為空。 */
+    public Map<String, String> freshInterfaceTexts(String languageTag) {
+        try (Connection connection = dataSource.getConnection()) {
+            return interfaceTexts(connection, languageTag);
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取 interface_texts 失敗", e);
+        }
+    }
+
+    /** 以新的資料庫連線讀上次匯入內建翻譯的版本識別。 */
+    public String freshImportedRelease() {
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement("SELECT imported_release FROM " + userSchema
+                        + ".builtin_translation_release WHERE id = 1");
+                ResultSet rows = statement.executeQuery()) {
+            rows.next();
+            return rows.getString(1);
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取 builtin_translation_release 失敗", e);
+        }
+    }
+
+    private Map<String, String> interfaceTexts(Connection connection, String languageTag) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(
+                "SELECT code, content FROM " + userSchema + ".interface_texts WHERE language = ?")) {
+            statement.setString(1, languageTag);
+            Map<String, String> texts = new LinkedHashMap<>();
+            try (ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    texts.put(rows.getString(1), rows.getString(2));
+                }
+            }
+            return texts;
+        }
     }
 
     /** 在資料庫直接放一筆英文單字（探針）：用來確認尚未選擇學習語言時，列表為空是因為沒有學習語言，而不是單字庫本來就空。 */

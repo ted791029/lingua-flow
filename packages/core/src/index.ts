@@ -90,3 +90,15 @@ export {
   ShadowingHistory,
   type ShadowingEntry,
 } from './domain/ShadowingHistory'
+export type { InterfaceTextSource } from './application/port/InterfaceTextSource'
+export { InterfaceTextKeeper } from './application/InterfaceTextKeeper'
+export type {
+  InterfaceTextCode,
+  InterfaceTextValues,
+  Phrase,
+} from './domain/InterfaceText'
+export {
+  InterfaceTexts,
+  isInterfaceTextsContent,
+  type InterfaceTextsContent,
+} from './domain/InterfaceTexts'

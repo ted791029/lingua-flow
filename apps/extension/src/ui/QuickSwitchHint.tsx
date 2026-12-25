@@ -1,5 +1,5 @@
 import type { SwitchHint } from '../application/port/QuickSwitchScreen'
-import { strings } from './strings'
+import { Text } from './interfaceTexts'
 
 /** 播放器上方的快速切換提示；外層的狀態區一直存在，輔助科技才會播報（UI-04）。 */
 export function QuickSwitchHint({
@@ -15,7 +15,7 @@ export function QuickSwitchHint({
     >
       {message !== null && (
         <div className="lf-switch-hint" data-testid="ext-quick-switch-hint">
-          {strings.switchHints[message]}
+          <Text code={`extension.quickSwitch.${message}`} />
         </div>
       )}
     </div>

@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from 'react'
 import {
   ExplanationQuery,
   ExplanationView,
+  Language,
   Selection,
   Settings,
   type VocabularyType,
@@ -9,9 +10,12 @@ import {
   type DictionaryExplanation,
   type DictionaryResult,
   type ExplanationDisplay,
+  type InterfaceTextCode,
+  type InterfaceTextKeeper,
   type LanguageSettings,
   type LoadingArea,
   type PanelDisplay,
+  type Phrase,
   type ShadowingHistory,
   type ShadowingStatus,
   type StatisticsPeriod,
@@ -25,16 +29,11 @@ import {
   ServiceAiExplainer,
 } from '../adapter/api/entryExplanation'
 import type { VocabularyEntry } from '../adapter/api/vocabularyApi'
-import { serviceMessages } from '../adapter/api/serviceMessages'
 import { settingsApi, type SettingsReply } from '../adapter/api/settingsApi'
 import { ChromeTranslator } from '../adapter/translator/chrome/ChromeTranslator'
-import { languageName } from './languages'
+import { failureDetail } from './failures'
+import { useInterfaceTextKeeper } from './interfaceTexts'
 import { labelOf } from './period'
-import {
-  settingsStrings,
-  statsStrings,
-  vocabularyStrings as text,
-} from './strings'
 
 /** 解釋區中辭典的狀態。 */
 export type EntryLookup =
@@ -82,8 +81,8 @@ export interface WebsiteView {
 
 /** 錯誤的標題與說明。 */
 export interface ErrorNotice {
-  readonly title: string
-  readonly detail: string
+  readonly title: Phrase
+  readonly detail: Phrase
 }
 
 /** 儲存語言失敗；`retryLanguage` 為可以重試的語言，母語與學習語言相同時為 null。 */
@@ -97,7 +96,7 @@ export type SaveOutcome =
   | {
       readonly status: 'saved'
       readonly settings: LanguageSettings
-      readonly message: string
+      readonly message: Phrase
     }
   | { readonly status: 'failed'; readonly error: SaveError }
 
@@ -111,7 +110,7 @@ const NO_SHADOWING: ShadowingStatus = { isActive: () => false }
 export interface TotalTimePart {
   readonly kind: 'hours' | 'minutes'
   readonly value: string
-  readonly unit: string
+  readonly unit: Phrase
 }
 
 /** 總學習時數分成的窗：不足 60 分鐘只有分鐘，剛好整數小時只有小時。 */
@@ -123,14 +122,20 @@ function totalTimeParts(minutes: number): readonly TotalTimePart[] {
     parts.push({
       kind: 'hours',
       value: String(hours),
-      unit: statsStrings.hoursUnit,
+      unit: {
+        code: 'website.home.total.hoursUnit',
+        values: { count: hours },
+      },
     })
   }
   if (rest > 0 || hours === 0) {
     parts.push({
       kind: 'minutes',
       value: String(rest),
-      unit: statsStrings.minutes,
+      unit: {
+        code: 'website.home.total.minutesUnit',
+        values: { count: rest },
+      },
     })
   }
   return parts
@@ -151,7 +156,10 @@ export class Website implements PanelDisplay, ExplanationDisplay {
   /** 展開中的單字解釋；沒有展開時為 null。 */
   private entryExplanation: ExplanationView | null = null
 
-  constructor(tab: VocabularyType = 'word') {
+  constructor(
+    private readonly interfaceTexts: InterfaceTextKeeper,
+    tab: VocabularyType = 'word',
+  ) {
     this.current = { tab, explanation: null, confirmation: null }
   }
 
@@ -178,12 +186,20 @@ export class Website implements PanelDisplay, ExplanationDisplay {
     phraseCount: number,
   ): ReadonlyArray<{
     readonly type: VocabularyType
-    readonly label: string
+    readonly label: Phrase
     readonly count: number
   }> {
     return [
-      { type: 'word', label: text.words, count: wordCount },
-      { type: 'phrase', label: text.phrases, count: phraseCount },
+      {
+        type: 'word',
+        label: { code: 'website.vocabulary.tabs.word' },
+        count: wordCount,
+      },
+      {
+        type: 'phrase',
+        label: { code: 'website.vocabulary.tabs.phrase' },
+        count: phraseCount,
+      },
     ]
   }
 
@@ -197,8 +213,14 @@ export class Website implements PanelDisplay, ExplanationDisplay {
     const pages = Math.max(1, Math.ceil(total / pageSize))
     return {
       entries,
-      total: text.total(total),
-      position: text.page(page, pages),
+      total: {
+        code: 'website.vocabulary.list.total',
+        values: { count: total },
+      } satisfies Phrase,
+      position: {
+        code: 'website.vocabulary.paging.position',
+        values: { page, pages },
+      } satisfies Phrase,
       pages,
       hasPrevious: page > 1,
       hasNext: page < pages,
@@ -209,12 +231,15 @@ export class Website implements PanelDisplay, ExplanationDisplay {
   showEmptyTab(
     entryType: VocabularyType,
     filtered: boolean,
-  ): { readonly title: string; readonly detail: string | null } {
+  ): { readonly title: Phrase; readonly detail: Phrase | null } {
     return filtered
-      ? { title: text.noMatch[entryType], detail: null }
+      ? {
+          title: { code: `website.vocabulary.${entryType}NoMatch` },
+          detail: null,
+        }
       : {
-          title: text.sectionEmpty[entryType],
-          detail: text.sectionEmptyDetail[entryType],
+          title: { code: `website.vocabulary.${entryType}Empty.title` },
+          detail: { code: `website.vocabulary.${entryType}Empty.detail` },
         }
   }
 
@@ -253,21 +278,27 @@ export class Website implements PanelDisplay, ExplanationDisplay {
 
   // 首頁的統計與語言設定
 
-  /** 期間的標題、一種語言在這段期間的學習時間與沒有紀錄的說明。 */
+  /** 期間的標題（分成可以換行的幾段）、一種語言在這段期間的學習時間與沒有紀錄的說明。 */
   showStatistics(
     period: StatisticsPeriod,
     records: readonly StudyTimeEntry[],
     language: string,
     hasRecords: boolean,
   ) {
-    const minutes = period.totalMinutes(records, language)
     return {
-      label: labelOf(period, statsStrings.currentPrefix),
+      label: labelOf(period, this.interfaceTexts.currentTexts()),
       time: {
-        label: statsStrings.timeItemLabel,
-        value: `${minutes} ${statsStrings.minutes}`,
+        label: { code: 'website.home.period.timeLabel' },
+        value: {
+          code: 'website.home.period.minutes',
+          values: { count: period.totalMinutes(records, language) },
+        },
       },
-      empty: hasRecords ? null : statsStrings.timeEmpty,
+      empty: hasRecords ? null : { code: 'website.home.time.empty' },
+    } satisfies {
+      label: readonly string[]
+      time: { label: Phrase; value: Phrase }
+      empty: Phrase | null
     }
   }
 
@@ -278,54 +309,64 @@ export class Website implements PanelDisplay, ExplanationDisplay {
     language: string,
   ) {
     return {
-      label: statsStrings.shadowingItemLabel,
-      value: `${history.countIn(period, language)} ${statsStrings.sentencesUnit}`,
-    }
+      label: { code: 'website.home.period.shadowingLabel' },
+      value: {
+        code: 'website.home.period.sentences',
+        values: { count: history.countIn(period, language) },
+      },
+    } satisfies { label: Phrase; value: Phrase }
   }
 
   /** 一種語言的總學習時數，不受查看的期間影響。 */
   showTotalStudyTime(history: StudyTimeHistory, language: string) {
     return {
-      label: statsStrings.totalLabel,
+      label: { code: 'website.home.total.time' } satisfies Phrase,
       parts: totalTimeParts(history.totalMinutes(language)),
     }
   }
 
   /** 一種語言的總跟讀句數，不受查看的期間影響。 */
   showTotalShadowingCount(history: ShadowingHistory, language: string) {
+    const count = history.totalCount(language)
     return {
-      label: statsStrings.totalShadowingLabel,
-      count: String(history.totalCount(language)),
-      unit: statsStrings.sentencesUnit,
+      label: { code: 'website.home.total.shadowing' } satisfies Phrase,
+      count: String(count),
+      unit: {
+        code: 'website.home.total.sentencesUnit',
+        values: { count },
+      } satisfies Phrase,
     }
   }
 
   showVocabularySize(size: VocabularySize) {
     return {
-      total: { label: statsStrings.countTotal, count: size.total() },
+      total: {
+        label: { code: 'website.home.count.total' },
+        count: size.total(),
+      },
       memorizing: {
-        label: statsStrings.countMemorizing,
+        label: { code: 'common.status.memorizing' },
         count: size.learningCount(),
       },
       mastered: {
-        label: statsStrings.countMastered,
+        label: { code: 'common.status.mastered' },
         count: size.masteredCount(),
       },
-    }
+    } satisfies Record<string, { label: Phrase; count: number }>
   }
 
   /** 尚未選擇學習語言的提示：說明為什麼沒有內容，並連到設定頁。 */
   showChooseLanguagePrompt(area: 'time' | 'count' | 'vocabulary') {
-    const details = {
-      time: statsStrings.timeNoLearningDetail,
-      count: statsStrings.countNoLearningDetail,
-      vocabulary: text.noLearningDetail,
+    const details: Record<typeof area, InterfaceTextCode> = {
+      time: 'website.home.time.noLearningDetail',
+      count: 'website.home.count.noLearningDetail',
+      vocabulary: 'website.vocabulary.noLearningDetail',
     }
     return {
-      title: statsStrings.noLearningTitle,
-      detail: details[area],
-      linkLabel: statsStrings.openSettings,
-    }
+      title: { code: 'website.chooseLearning.title' },
+      detail: { code: details[area] },
+      linkLabel: { code: 'website.openSettings' },
+    } satisfies Record<string, Phrase>
   }
 
   // 語言設定
@@ -335,56 +376,112 @@ export class Website implements PanelDisplay, ExplanationDisplay {
     this.settings.apply(settings)
   }
 
-  /** 儲存母語；和目前的學習語言相同時不更改。 */
+  /** 儲存母語並換上新的介面語言；和目前的學習語言相同時不更改。 */
   async saveNativeLanguage(language: string): Promise<SaveOutcome> {
-    return this.saved(
-      await settingsApi.setNativeLanguage(language),
-      language,
-      settingsStrings.nativeChanged(languageName(language)),
-      () =>
-        settingsStrings.nativeConflictDetail(
-          languageName(this.settings.getLearningLanguage() ?? ''),
-        ),
+    const reply = await settingsApi.setNativeLanguage(language)
+    if (reply.status !== 'ok') {
+      return this.saveFailed(
+        reply,
+        language,
+        'website.settings.native.conflictDetail',
+        this.settings.getLearningLanguage(),
+      )
+    }
+    this.applySettings(reply.settings)
+    const updated = await this.interfaceTexts.refresh()
+    return {
+      status: 'saved',
+      settings: reply.settings,
+      message: updated
+        ? this.showNativeLanguageSaved(
+            new Language(language),
+            this.interfaceTexts.currentTexts().interfaceLanguage().getTag() ===
+              language,
+          )
+        : this.showInterfaceNotUpdated(language),
+    }
+  }
+
+  /** 母語已更改；沒有這種語言的介面時說明先以英文顯示。 */
+  private showNativeLanguageSaved(
+    language: Language,
+    interfaceAvailable: boolean,
+  ): Phrase {
+    return this.withLanguage(
+      interfaceAvailable
+        ? 'website.settings.native.changed'
+        : 'website.settings.native.changedWithoutInterface',
+      language.getTag(),
     )
+  }
+
+  /** 母語已更改，但介面文字無法更新，維持原本的介面語言。 */
+  private showInterfaceNotUpdated(language: string): Phrase {
+    return this.withLanguage(
+      'website.settings.native.interfaceUpdateFailed',
+      language,
+    )
+  }
+
+  /** 變動內容只有語言名稱的文字，名稱以目前的介面語言寫出。 */
+  private withLanguage(
+    code: InterfaceTextCode,
+    language: string | null,
+  ): Phrase {
+    const texts = this.interfaceTexts.currentTexts()
+    return {
+      code,
+      values: {
+        language: language === null ? '' : texts.languageName(language, code),
+      },
+    }
   }
 
   /** 儲存學習語言；和目前的母語相同時不更改。 */
   async saveLearningLanguage(language: string): Promise<SaveOutcome> {
-    const message = this.settings.hasLearningLanguage()
-      ? settingsStrings.learningSwitched(languageName(language))
-      : settingsStrings.learningChosen(languageName(language))
-    return this.saved(
-      await settingsApi.setLearningLanguage(language),
-      language,
-      message,
-      () =>
-        settingsStrings.learningConflictDetail(
-          languageName(this.settings.getNativeLanguage() ?? ''),
-        ),
-    )
+    const switching = this.settings.hasLearningLanguage()
+    const reply = await settingsApi.setLearningLanguage(language)
+    if (reply.status !== 'ok') {
+      return this.saveFailed(
+        reply,
+        language,
+        'website.settings.learning.conflictDetail',
+        this.settings.getNativeLanguage(),
+      )
+    }
+    this.applySettings(reply.settings)
+    return {
+      status: 'saved',
+      settings: reply.settings,
+      message: this.withLanguage(
+        switching
+          ? 'website.settings.learning.switched'
+          : 'website.settings.learning.chosen',
+        language,
+      ),
+    }
   }
 
-  private saved(
-    reply: SettingsReply,
+  /** 儲存失敗：和 `conflicting` 是同一種語言時說明是哪一種，其他原因可以重試。 */
+  private saveFailed(
+    reply: Exclude<SettingsReply, { status: 'ok' }>,
     language: string,
-    message: string,
-    conflictDetail: () => string,
+    conflictDetail: InterfaceTextCode,
+    conflicting: string | null,
   ): SaveOutcome {
-    if (reply.status === 'ok') {
-      this.applySettings(reply.settings)
-      return { status: 'saved', settings: reply.settings, message }
-    }
     return {
       status: 'failed',
       error:
         reply.status === 'conflict'
           ? {
-              notice: this.showSameLanguageError(conflictDetail()),
+              notice: this.showSameLanguageError(
+                this.withLanguage(conflictDetail, conflicting),
+              ),
               retryLanguage: null,
             }
           : {
               notice: this.showFailure(
-                settingsStrings.saveFailed,
+                'website.settings.saveFailed',
                 reply.reason,
               ),
               retryLanguage: language,
@@ -395,18 +492,21 @@ export class Website implements PanelDisplay, ExplanationDisplay {
   // 錯誤
 
   /** 母語與學習語言相同，設定沒有更改；`detail` 說明是哪一個語言。 */
-  showSameLanguageError(detail: string): ErrorNotice {
-    return { title: settingsStrings.conflictTitle, detail }
+  showSameLanguageError(detail: Phrase): ErrorNotice {
+    return { title: { code: 'website.settings.conflict' }, detail }
   }
 
-  /** 輸入的內容不能使用；`message` 說明原因。 */
-  showError(message: string): ErrorNotice {
-    return { title: message, detail: text.blankTranslationDetail }
+  /** 輸入的內容不能使用；`title` 說明原因。 */
+  showError(title: InterfaceTextCode): ErrorNotice {
+    return {
+      title: { code: title },
+      detail: { code: 'website.vocabulary.translation.blankDetail' },
+    }
   }
 
-  /** 操作失敗，可以重試；`title` 為失敗的操作，`reason` 為原因。 */
-  showFailure(title: string, reason: string): ErrorNotice {
-    return { title, detail: reason }
+  /** 操作失敗，可以重試；`title` 為失敗的操作，`reason` 為原因的代碼。 */
+  showFailure(title: InterfaceTextCode, reason: string): ErrorNotice {
+    return { title: { code: title }, detail: { code: failureDetail(reason) } }
   }
 
   // 解釋區
@@ -513,16 +613,9 @@ export class Website implements PanelDisplay, ExplanationDisplay {
     this.updateExplanation({ baseForm })
   }
 
-  showLookUpFailure(reason: 'unreachable' | 'error', message?: string): void {
+  showLookUpFailure(reason: 'unreachable' | 'error', code?: string): void {
     this.updateExplanation({
-      lookup: {
-        kind: 'failed',
-        reason:
-          message ??
-          (reason === 'unreachable'
-            ? serviceMessages.unreachable
-            : serviceMessages.serviceError),
-      },
+      lookup: { kind: 'failed', reason: code ?? reason },
     })
   }
 
@@ -579,5 +672,6 @@ export function useWebsiteView(website: Website): WebsiteView {
 
 /** 一個頁面的畫面；頁面存在期間是同一個。 */
 export function useWebsite(tab?: VocabularyType): Website {
-  return useState(() => new Website(tab))[0]
+  const interfaceTexts = useInterfaceTextKeeper()
+  return useState(() => new Website(interfaceTexts, tab))[0]
 }

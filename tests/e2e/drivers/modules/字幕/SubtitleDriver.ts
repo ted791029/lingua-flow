@@ -2,6 +2,7 @@ import { expect } from '@playwright/test'
 import { expectedTranslation } from '../../shared/translations'
 import { advancePluginClock } from '../../shared/PluginControl'
 import { api } from '../../shared/ApiClient'
+import { findBuiltInText } from '../../shared/interfaceTranslations'
 import { languageTag } from '../../shared/languages'
 import {
   captionState,
@@ -18,12 +19,15 @@ import type { World } from '../../shared/World'
 
 const ORIGINAL_CAPTION = '.ytp-caption-window-container'
 
-/** 提示出現前要先推進插件時鐘（毫秒，0 為不用等）：沒有字幕內容的提示要等 5 秒（20261125-220826/UI-02「空狀態」）。 */
-const NOTICE_WAITS: ReadonlyMap<string, number> = new Map([
-  ['請開啟 YouTube 字幕', 0],
-  ['這部影片目前沒有字幕內容', 5_000],
-  ['LinguaFlow 服務未啟動', 3_000],
-])
+/** 各提示的標題出現前要先推進插件時鐘（毫秒，0 為不用等）：沒有字幕內容的提示要等 5 秒（20261125-220826/UI-02「空狀態」）。 */
+const NOTICE_WAITS = {
+  'extension.notice.captionsOff': 0,
+  'extension.notice.noContent': 5_000,
+  'extension.notice.unreachable': 3_000,
+} as const
+const NOTICE_CODES = Object.keys(NOTICE_WAITS) as ReadonlyArray<
+  keyof typeof NOTICE_WAITS
+>
 
 export async function assertOnlyOriginalCaption(world: World): Promise<void> {
   const page = videoPageOf(world)
@@ -126,10 +130,7 @@ const NOTICE_POLL_INTERVAL_MS = 200
 const NOTICE_POLL_TIMEOUT_MS = 15_000
 
 async function readNotice(world: World, title: string): Promise<void> {
-  const wait = NOTICE_WAITS.get(title)
-  if (wait === undefined) {
-    throw new Error(`尚未支援的畫面提示：${title}`)
-  }
+  const wait = NOTICE_WAITS[findBuiltInText(title, NOTICE_CODES).code]
   const page = videoPageOf(world)
   const notice = page
     .getByTestId('ext-caption-notice-title')

@@ -14,6 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 @SpringBootTest(classes = LinguaFlowApplication.class, webEnvironment = WebEnvironment.NONE)
 @ActiveProfiles("test")
 @Import({DatabaseDriver.class, VocabularyTableDriver.class, StudyTimeTableDriver.class,
-        linguaflow.database.drivers.modules.跟讀句數.ShadowingTableDriver.class})
+        linguaflow.database.drivers.modules.跟讀句數.ShadowingTableDriver.class,
+        linguaflow.database.drivers.modules.介面語言.InterfaceTextTableDriver.class})
 public class CucumberSpringConfiguration {
 }

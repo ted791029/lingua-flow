@@ -2,8 +2,8 @@ Project linguaflow {
   Note: '''
     # 資料模型
 
-    資料模型依模組分成 設定.dbml、單字庫.dbml、學習時間.dbml、跟讀句數.dbml、查詢解釋.dbml 五個檔，由本檔匯入。
-    設定、單字庫、學習時間與跟讀句數的資料表是使用者資料，放在 schema linguaflow；查詢解釋的資料表是辭典，放在同一個 MySQL 的 schema linguaflow_dict，與使用者資料沒有關聯，可整批重新匯入。
+    資料模型依模組分成 設定.dbml、單字庫.dbml、學習時間.dbml、跟讀句數.dbml、介面文字.dbml、查詢解釋.dbml 六個檔，由本檔匯入。
+    設定、單字庫、學習時間與跟讀句數的資料表是使用者資料，介面文字的資料表是介面翻譯，包含使用者匯入的語言，都放在 schema linguaflow；查詢解釋的資料表是辭典，放在同一個 MySQL 的 schema linguaflow_dict，與使用者資料沒有關聯，可整批重新匯入。
     所有資料表的字元集為 utf8mb4、定序為 utf8mb4_bin。時間一律為 UTC，日期一律為使用者的當地日期。
 
     ## 交易邊界
@@ -17,6 +17,9 @@ Project linguaflow {
     | 收下一批學習時間紀錄 | 插入多筆 study_time_records | 整批回滾；主鍵擋下已收下的紀錄 |
     | 收下一批跟讀紀錄 | 插入多筆 shadowing_records | 整批回滾；主鍵擋下已收下的紀錄 |
     | 匯入一種語言的辭典 | 刪除該語言的 dictionary_entries 與 dictionary_inflections，再插入匯入檔的內容 | 整批回滾，保留匯入前的辭典 |
+    | 匯入一種語言的介面翻譯 | 刪除該語言的 interface_texts，再插入翻譯檔的內容 | 整筆回滾，保留該語言匯入前的介面翻譯 |
+    | 更新內建翻譯 | 刪除 5 種內建語言的 interface_texts，再插入產品附上的內容；更新 builtin_translation_release（imported_release） | 整筆回滾，5 種語言的介面翻譯與版本識別都維持原內容 |
+    | 取得介面文字 | 只讀取 settings（native_language）與 interface_texts 中介面語言、英文、繁體中文的列，全部讀到同一個時間點的內容 | 沒有寫入，不需要回滾 |
   '''
 }
 
@@ -24,4 +27,5 @@ reuse * from './設定'
 reuse * from './單字庫'
 reuse * from './學習時間'
 reuse * from './跟讀句數'
+reuse * from './介面文字'
 reuse * from './查詢解釋'

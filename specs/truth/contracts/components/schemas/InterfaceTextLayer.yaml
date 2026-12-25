@@ -1,0 +1,16 @@
+type: object
+description: 同一種語言的一層介面文字
+required:
+  - language
+  - texts
+properties:
+  language:
+    $ref: ./LanguageTag.yaml
+    description: 這一層文字實際的語言
+  texts:
+    type: object
+    minProperties: 1
+    description: 鍵為文字的代號，值為 ICU MessageFormat 字串；只含前面各層都沒有的代號
+    additionalProperties:
+      type: string
+      minLength: 1

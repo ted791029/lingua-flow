@@ -55,7 +55,7 @@ export class ExplanationQuery {
     if (outcome.status !== 'ok') {
       display.showLookUpFailure(
         outcome.status,
-        outcome.status === 'error' ? outcome.message : undefined,
+        outcome.status === 'error' ? outcome.code : undefined,
       )
       return { kind: 'failed' }
     }

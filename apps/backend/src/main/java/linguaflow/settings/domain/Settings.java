@@ -3,6 +3,7 @@ package linguaflow.settings.domain;
 import java.util.Optional;
 
 import linguaflow.shared.domain.Language;
+import linguaflow.shared.domain.LanguagePreference;
 
 /** 使用者的設定：母語與當前學習語言，只有一份。學習語言只保存主語言子標籤。 */
 public final class Settings implements LanguagePreference {

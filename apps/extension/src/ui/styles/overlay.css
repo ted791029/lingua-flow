@@ -35,11 +35,33 @@
   display: grid;
   gap: var(--space-2, 8px);
   width: min(320px, 46%);
+  /* 上方 12px，下方到控制列上緣再留 12px；放不下時在提示區內捲動 */
+  max-height: calc(100% - 72px);
+  overflow-y: auto;
   pointer-events: none;
+}
+
+.lf-notices:focus-visible {
+  outline: 2px solid var(--color-caption-text, #fff);
+  outline-offset: 2px;
+}
+
+/* 文字長度（DESIGN.md「文字長度」，20261225-153802/NFR-005）：放不下時換行、元件長高，不以省略號截斷 */
+.lf-notice,
+.lf-subtitle,
+.lf-panel,
+.lf-switch-hint,
+.lf-settings-title,
+.lf-settings-note,
+.lf-settings-error strong,
+.lf-settings-key > span,
+.lf-settings-row > :first-child {
+  overflow-wrap: anywhere;
 }
 
 .lf-notice {
   position: relative;
+  min-width: 0;
   padding: var(--space-3, 12px);
   border-left: 3px solid var(--color-primary, #222);
   border-radius: var(--radius-surface, 4px);
@@ -105,13 +127,6 @@
   max-width: 13em;
 }
 
-.lf-original:lang(ja),
-.lf-panel :lang(ja) {
-  font-family:
-    'LinguaFlow Source Sans 3', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
-    sans-serif;
-}
-
 .lf-translation,
 .lf-status {
   margin-top: var(--space-2, 8px);
@@ -136,7 +151,8 @@
 .lf-caption-button {
   display: inline-flex;
   align-items: center;
-  height: 28px;
+  min-height: 28px;
+  max-width: 100%;
   margin-top: var(--space-1, 4px);
   padding: 0 var(--space-3, 12px);
   border: 1px solid var(--color-caption-translation, #ee9);
@@ -393,7 +409,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
+  min-height: 32px;
+  max-width: 100%;
   padding: 0 var(--space-3, 12px);
   border: 1px solid var(--color-border-control, #888);
   border-radius: var(--radius-control, 3px);
@@ -541,6 +558,10 @@
   line-height: var(--text-panel-body-line-height, 1.55);
 }
 
+.lf-settings-row > :first-child {
+  min-width: 0;
+}
+
 .lf-settings-group + .lf-settings-group {
   margin-top: var(--space-3, 12px);
   padding-top: var(--space-3, 12px);
@@ -588,8 +609,8 @@
 }
 
 .lf-settings-error button {
-  flex: none;
-  height: 32px;
+  flex: 0 1 auto;
+  min-height: 32px;
   padding: 0 var(--space-3, 12px);
   border: 1px solid var(--color-border-control, #888);
   border-radius: var(--radius-control, 4px);
@@ -614,6 +635,8 @@
 
 /* 種類的選單與噪音音量目前的百分比（只供閱讀） */
 .lf-settings-row select {
+  min-width: 0;
+  max-width: 65%;
   height: 32px;
   padding: 0 var(--space-1, 4px);
   border: 1px solid var(--color-border-control, #888);
@@ -677,11 +700,11 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1, 4px);
-  white-space: nowrap;
 }
 
 .lf-settings-key kbd {
   display: inline-grid;
+  flex: none;
   place-items: center;
   width: 20px;
   height: 20px;
@@ -705,6 +728,7 @@
 }
 
 .lf-switch-hint {
+  max-width: calc(100% - 24px);
   padding: var(--space-2, 8px) var(--space-3, 12px);
   border-radius: var(--radius-caption, 4px);
   background: var(--color-caption-scrim, rgb(0 0 0 / 0.85));
@@ -713,7 +737,7 @@
   font-size: var(--text-caption-translation-font-size, 16px);
   font-weight: var(--text-caption-translation-font-weight, 400);
   line-height: var(--text-caption-translation-line-height, 1.4);
-  white-space: nowrap;
+  text-align: center;
 }
 
 .lf-toggle {

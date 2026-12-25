@@ -6,4 +6,6 @@ package-lock.json
 yarn.lock
 pnpm-lock.yaml
 specs/
+# 刻意寫錯格式的翻譯檔，用來測試匯入時的說明
+tests/test-data/interface-translations/ja-malformed.json
 .claude/

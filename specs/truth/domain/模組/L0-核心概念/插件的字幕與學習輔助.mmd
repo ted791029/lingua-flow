@@ -1,6 +1,4 @@
 classDiagram
-%% domain-design 標色：{"plan": "20261223-190509-playback-controls", "classes": ["QuickSwitch", "QuickSwitchScreen", "ExplanationPanel", "BackgroundNoise", "NoiseType", "NoiseScreen", "VideoVolume", "NoiseOutput"], "members": [["SubtitleTrack", "methods", "sentenceBefore"], ["SubtitleTrack", "methods", "sentenceAfter"], ["SubtitleTrack", "methods", "firstSentence"], ["SubtitleTrack", "methods", "sentenceAt"], ["Playback", "methods", "isBuffering"], ["Playback", "methods", "position"], ["PluginDisplaySettings", "members", "quickSwitchEnabled"], ["PluginDisplaySettings", "members", "noiseEnabled"], ["PluginDisplaySettings", "members", "noiseType"], ["PluginDisplaySettings", "members", "noiseVolume"], ["PluginDisplaySettings", "methods", "setQuickSwitchEnabled"], ["PluginDisplaySettings", "methods", "setNoiseEnabled"], ["PluginDisplaySettings", "methods", "chooseNoiseType"], ["PluginDisplaySettings", "methods", "setNoiseVolume"], ["PluginDisplaySettings", "methods", "isQuickSwitchEnabled"], ["PluginDisplaySettings", "methods", "isNoiseEnabled"], ["DisplaySentence", "methods", "isSpoken"], ["DisplaySentence", "methods", "speechStartTime"]]}
-  note "<b>20261223-190509-playback-controls 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_0_核心概念模組_插件的字幕與學習輔助 {
@@ -42,10 +40,10 @@ classDiagram
       +splitIntoSentences() SubtitleSentence[]
       +hasContent() bool
       +isAutoTranslated() bool
-      +🔵sentenceBefore(displaySentence: DisplaySentence) DisplaySentence
-      +🔵sentenceAfter(displaySentence: DisplaySentence) DisplaySentence
-      +🔵firstSentence() DisplaySentence
-      +🔵sentenceAt(position: number) DisplaySentence
+      +sentenceBefore(displaySentence: DisplaySentence) DisplaySentence
+      +sentenceAfter(displaySentence: DisplaySentence) DisplaySentence
+      +firstSentence() DisplaySentence
+      +sentenceAt(position: number) DisplaySentence
     }
     class SubtitleSentence {
       -original: string
@@ -77,11 +75,11 @@ classDiagram
       +pause()
       +resume()
       +isPlaying() bool
-      +🔵isBuffering() bool
+      +isBuffering() bool
       +isAdPlaying() bool
       +playFrom(time: number)
       +currentTime() number
-      +🔵position() number
+      +position() number
     }
     class CaptionFeed["«interface»<br>CaptionFeed"] {
       +isSubtitleOn() bool
@@ -106,19 +104,19 @@ classDiagram
     }
     class PluginDisplaySettings {
       -showTranslation: bool
-      -🔵quickSwitchEnabled: bool
-      -🔵noiseEnabled: bool
-      -🔵noiseType: NoiseType
-      -🔵noiseVolume: int
+      -quickSwitchEnabled: bool
+      -noiseEnabled: bool
+      -noiseType: NoiseType
+      -noiseVolume: int
       +setShowTranslation(showTranslation: bool)
       -remember()
       +isTranslationShown() bool
-      +🔵setQuickSwitchEnabled(enabled: bool)
-      +🔵setNoiseEnabled(enabled: bool)
-      +🔵chooseNoiseType(noiseType: NoiseType)
-      +🔵setNoiseVolume(noiseVolume: int)
-      +🔵isQuickSwitchEnabled() bool
-      +🔵isNoiseEnabled() bool
+      +setQuickSwitchEnabled(enabled: bool)
+      +setNoiseEnabled(enabled: bool)
+      +chooseNoiseType(noiseType: NoiseType)
+      +setNoiseVolume(noiseVolume: int)
+      +isQuickSwitchEnabled() bool
+      +isNoiseEnabled() bool
     }
     class DisplaySentence {
       -original: string
@@ -127,8 +125,8 @@ classDiagram
       +wordsBetween(from: Word, to: Word) Word[]
       +hasDialogue() bool
       +gapTo(next: DisplaySentence) number
-      +🔵isSpoken() bool
-      +🔵speechStartTime() number
+      +isSpoken() bool
+      +speechStartTime() number
     }
     class WordTiming {
       -startTime: number
@@ -298,11 +296,3 @@ classDiagram
   style StudyTimeSink fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
-  style QuickSwitch stroke:#2563eb,stroke-width:4px
-  style QuickSwitchScreen stroke:#2563eb,stroke-width:4px
-  style ExplanationPanel stroke:#2563eb,stroke-width:4px
-  style BackgroundNoise stroke:#2563eb,stroke-width:4px
-  style NoiseType stroke:#2563eb,stroke-width:4px
-  style NoiseScreen stroke:#2563eb,stroke-width:4px
-  style VideoVolume stroke:#2563eb,stroke-width:4px
-  style NoiseOutput stroke:#2563eb,stroke-width:4px

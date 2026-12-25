@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import type { TranslationState } from 'core'
 import type { VocabularyEntry } from '../../adapter/api/vocabularyApi'
-import { vocabularyStrings as text } from '../strings'
+import { Text, useText } from '../interfaceTexts'
+import { failureDetail } from '../failures'
 import type { ExplanationArea } from '../Website'
 import shared from '../styles/shared.module.css'
 import styles from './EntryExplanation.module.css'
@@ -20,7 +21,7 @@ function Translation({
     case 'loading':
       return (
         <p role="status" data-testid="web-explain-translation-loading">
-          {text.translating}
+          <Text code="common.machineTranslation.loading" />
         </p>
       )
     case 'text':
@@ -36,7 +37,7 @@ function Translation({
             className={styles.tag}
             data-testid="web-explain-translation-label"
           >
-            {text.translationLabel}
+            <Text code="common.machineTranslation.label" />
           </span>
         </p>
       )
@@ -48,10 +49,10 @@ function Translation({
             role="alert"
             data-testid="web-explain-translation-error"
           >
-            {text.untranslatable}
+            <Text code="common.machineTranslation.failed" />
           </p>
           <p data-testid="web-explain-translation-error-detail">
-            {text.untranslatableDetail}
+            <Text code="website.vocabulary.explain.untranslatableDetail" />
           </p>
         </div>
       )
@@ -70,6 +71,7 @@ export function EntryExplanation({
   readonly onRetryLookUp: () => void
   readonly onRetryAi: (sentence: string) => void
 }) {
+  const t = useText()
   const { ai, baseForm, lookup, nativeLanguage, translation } = explanation
   const dictionary = lookup.kind === 'done' ? lookup.dictionary : null
   return (
@@ -77,24 +79,24 @@ export function EntryExplanation({
       className={styles.explain}
       data-testid="web-explain"
       role="group"
-      aria-label={text.explainName(entry.text)}
+      aria-label={t('website.vocabulary.explain.name', { text: entry.text })}
     >
       {lookup.kind === 'noNative' && (
         <div>
           <p className={styles.title} data-testid="web-explain-no-native">
-            {text.noNativeTitle}
+            <Text code="website.vocabulary.explain.noNative" />
           </p>
           <p data-testid="web-explain-no-native-detail">
-            {text.noNativeDetail}
+            <Text code="website.vocabulary.explain.noNativeDetail" />
           </p>
           <Link to="/settings" data-testid="web-explain-open-settings">
-            {text.openSettingsLink}
+            <Text code="website.openSettings" />
           </Link>
         </div>
       )}
       {lookup.kind === 'loading' && (
         <p role="status" data-testid="web-explain-loading">
-          {text.lookingUp}
+          <Text code="common.dictionary.loading" />
         </p>
       )}
       {lookup.kind === 'failed' && (
@@ -104,22 +106,22 @@ export function EntryExplanation({
               className={shared.errorTitle}
               data-testid="web-explain-lookup-error"
             >
-              {text.lookupFailed}
+              <Text code="common.dictionary.failed" />
             </div>
             <div
               className={shared.errorDetail}
               data-testid="web-explain-lookup-error-detail"
             >
-              {lookup.reason}
+              <Text code={failureDetail(lookup.reason)} />
             </div>
           </div>
           <button
             type="button"
             data-testid="web-explain-lookup-retry"
-            aria-label={text.lookupRetryName}
+            aria-label={t('common.dictionary.retryName')}
             onClick={onRetryLookUp}
           >
-            {text.itemRetry}
+            <Text code="common.retry" />
           </button>
         </div>
       )}
@@ -129,20 +131,29 @@ export function EntryExplanation({
             className={styles.heading}
             data-testid="web-explain-dictionary-title"
           >
-            {text.dictionaryTitle}
+            <Text code="common.dictionary.title" />
           </h3>
           {dictionary.result === 'not_found' ? (
             <div data-testid="web-explain-dictionary-missing">
-              {text.dictionaryMissing}
+              <Text code="common.dictionary.missing" />
             </div>
           ) : (
             <>
               {baseForm !== null && (
                 <p>
-                  {text.lemma}
-                  <b data-testid="web-explain-lemma" lang={entry.language}>
-                    {baseForm}
-                  </b>
+                  <Text
+                    code="common.dictionary.lemma"
+                    values={{
+                      lemma: (
+                        <b
+                          data-testid="web-explain-lemma"
+                          lang={entry.language}
+                        >
+                          {baseForm}
+                        </b>
+                      ),
+                    }}
+                  />
                 </p>
               )}
               {dictionary.phonetic !== null && (
@@ -173,17 +184,26 @@ export function EntryExplanation({
       {ai.kind !== 'idle' && (
         <div className={styles.ai}>
           <h3 className={styles.heading} data-testid="web-explain-ai-title">
-            {text.aiTitle}
+            <Text code="common.ai.title" />
           </h3>
           <p>
-            {text.aiSentence}
-            <span data-testid="web-explain-ai-sentence" lang={entry.language}>
-              {ai.sentence}
-            </span>
+            <Text
+              code="website.vocabulary.explain.aiSentence"
+              values={{
+                sentence: (
+                  <span
+                    data-testid="web-explain-ai-sentence"
+                    lang={entry.language}
+                  >
+                    {ai.sentence}
+                  </span>
+                ),
+              }}
+            />
           </p>
           {ai.kind === 'loading' && (
             <p role="status" data-testid="web-explain-ai-loading">
-              {text.aiLoading}
+              <Text code="common.ai.loading" />
             </p>
           )}
           {ai.kind === 'result' && (
@@ -203,22 +223,22 @@ export function EntryExplanation({
               className={shared.errorTitle}
               data-testid="web-explain-ai-error"
             >
-              {text.aiFailed}
+              <Text code="common.ai.failed" />
             </div>
             <div
               className={shared.errorDetail}
               data-testid="web-explain-ai-error-detail"
             >
-              {text.aiFailedDetail}
+              <Text code="common.ai.failedDetail" />
             </div>
           </div>
           <button
             type="button"
             data-testid="web-explain-ai-retry"
-            aria-label={text.aiRetryName}
+            aria-label={t('common.ai.retryName')}
             onClick={() => onRetryAi(ai.sentence)}
           >
-            {text.itemRetry}
+            <Text code="common.retry" />
           </button>
         </div>
       )}

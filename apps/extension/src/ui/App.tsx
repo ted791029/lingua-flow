@@ -1,29 +1,58 @@
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
 } from 'react'
 import { SubtitleOverlay, wordIndexOf } from './SubtitleOverlay'
 import { ExplanationPanel } from './ExplanationPanel'
-import { usePluginView, type PluginUi, type ScreenPosition } from './PluginUi'
+import {
+  usePluginView,
+  type PluginUi,
+  type PluginView,
+  type ScreenPosition,
+} from './PluginUi'
 import { SettingsPanel } from './SettingsPanel'
 import { QuickSwitchHint } from './QuickSwitchHint'
 import { ShadowingBox } from './ShadowingBox'
-import {
-  conditionText,
-  recordingTimeText,
-  shadowingStrings,
-} from './shadowingStrings'
+import { Notices } from './Notices'
+import { useInterfaceLanguage, useInterfaceTexts } from './interfaceTexts'
+import { announcementText, recordingTimeText } from './shadowingTexts'
 import { CONTROLS_HOST_ID } from '../adapter/youtube/controlBar'
 import { YouTube } from '../adapter/youtube/YouTube'
-import { strings } from './strings'
+
+/** 介面文字取得之前先不顯示插件自己的文字；原文、翻譯與標色不等（20261225-153802/UI-01「等待」）。 */
+function withoutTexts(view: PluginView): PluginView {
+  const { subtitle } = view
+  const kind = subtitle?.translation.kind
+  const showsText = kind !== undefined && kind !== 'none' && kind !== 'text'
+  return {
+    ...view,
+    settingsPanel: null,
+    switchHint: null,
+    notice: null,
+    serviceNotice: null,
+    subtitle:
+      subtitle === null || !showsText
+        ? subtitle
+        : subtitle.gap === true
+          ? null
+          : { ...subtitle, translation: { kind: 'none' } },
+    panel: null,
+    shadowing: { ...view.shadowing, suspended: null, box: null },
+  }
+}
 
 export function App({ ui }: { readonly ui: PluginUi }) {
-  const view = usePluginView(ui)
+  const current = usePluginView(ui)
+  const view = current.textsReady ? current : withoutTexts(current)
+  const texts = useInterfaceTexts()
   const settingsOpen = view.settingsPanel !== null
   const rootRef = useRef<HTMLDivElement>(null)
+  const language = useInterfaceLanguage(rootRef)
   const settingsRef = useRef<HTMLDivElement>(null)
   const [settingsStyle, setSettingsStyle] = useState<CSSProperties>({})
   const [panelStyle, setPanelStyle] = useState<CSSProperties>({})
@@ -242,98 +271,14 @@ export function App({ ui }: { readonly ui: PluginUi }) {
   }, [ui])
 
   return (
-    <div className="lf-root" lang="zh-Hant" ref={rootRef}>
-      <div className="lf-notices">
-        {view.serviceNotice !== null && (
-          <div
-            className="lf-notice lf-service-notice"
-            data-testid="ext-service-notice"
-            role="status"
-          >
-            <button
-              type="button"
-              className="lf-notice-close"
-              data-testid="ext-service-notice-close"
-              aria-label={strings.serviceNoticeCloseName}
-              onClick={() => ui.dismissServiceNotice()}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
-            <div
-              className="lf-notice-title"
-              data-testid="ext-service-notice-title"
-            >
-              {view.serviceNotice === 'unreachable'
-                ? strings.serviceUnreachableTitle
-                : strings.serviceErrorTitle}
-            </div>
-            <div data-testid="ext-service-notice-detail">
-              {view.serviceNotice === 'unreachable'
-                ? strings.serviceUnreachableDetail
-                : strings.serviceErrorDetail}
-            </div>
-          </div>
-        )}
-        {view.notice !== null && (
-          <div
-            className="lf-notice"
-            data-testid="ext-caption-notice"
-            role="status"
-          >
-            <div
-              className="lf-notice-title"
-              data-testid="ext-caption-notice-title"
-            >
-              {view.notice === 'captionsOff'
-                ? strings.captionsOffTitle
-                : strings.noContentTitle}
-            </div>
-            <div data-testid="ext-caption-notice-detail">
-              {view.notice === 'captionsOff'
-                ? strings.captionsOffDetail
-                : strings.noContentDetail}
-            </div>
-          </div>
-        )}
-        {view.shadowing.suspended !== null && (
-          <div
-            className="lf-notice"
-            data-testid="ext-shadowing-notice"
-            role="status"
-          >
-            <div
-              className="lf-notice-title"
-              data-testid="ext-shadowing-notice-title"
-            >
-              {shadowingStrings.noticeTitle}
-            </div>
-            <div data-testid="ext-shadowing-notice-detail">
-              <span data-testid="ext-shadowing-paused-reason">
-                {conditionText(view.shadowing.suspended)[0]}
-              </span>
-              。{conditionText(view.shadowing.suspended)[1]}
-              {shadowingStrings.noticeSuffix}
-            </div>
-          </div>
-        )}
-      </div>
+    <div className="lf-root" lang={language} ref={rootRef}>
+      <Notices view={view} onDismiss={() => ui.dismissServiceNotice()} />
       {view.subtitle !== null && (
         <SubtitleOverlay
           ref={subtitleRef}
           subtitle={view.subtitle}
           dragSelection={view.dragSelection}
+          textsReady={current.textsReady}
           ui={ui}
         />
       )}
@@ -345,17 +290,29 @@ export function App({ ui }: { readonly ui: PluginUi }) {
       )}
       {view.shadowing.recordingSeconds !== null && (
         <div className="lf-recording" data-testid="ext-recording">
-          <span className="lf-visually-hidden">
-            {shadowingStrings.recordingPrefix}
-          </span>
           <span
             className="lf-recording-dot"
             data-testid="ext-recording-dot"
             aria-hidden="true"
           />
-          <span data-testid="ext-recording-time">
-            {recordingTimeText(view.shadowing.recordingSeconds)}
-          </span>
+          {texts
+            .textOf('extension.shadowing.recordingTime')
+            .displayParts<ReactNode>({
+              time: (
+                <span data-testid="ext-recording-time">
+                  {recordingTimeText(view.shadowing.recordingSeconds)}
+                </span>
+              ),
+            })
+            .map((part, index) =>
+              typeof part === 'string' ? (
+                <span key={index} className="lf-visually-hidden">
+                  {part}
+                </span>
+              ) : (
+                <Fragment key={index}>{part}</Fragment>
+              ),
+            )}
         </div>
       )}
       <div
@@ -363,7 +320,8 @@ export function App({ ui }: { readonly ui: PluginUi }) {
         data-testid="ext-shadowing-announcement"
         aria-live="polite"
       >
-        {view.shadowing.announcement}
+        {view.shadowing.announcement !== null &&
+          announcementText(texts, view.shadowing.announcement)}
       </div>
       {view.settingsPanel !== null && (
         <div className="lf-settings-anchor" style={settingsStyle}>

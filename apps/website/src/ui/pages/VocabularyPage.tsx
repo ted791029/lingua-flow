@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { VocabularyType } from 'core'
+import type { Phrase, VocabularyType } from 'core'
 import { DeleteDialog } from '../components/DeleteDialog'
 import { LanguagePrompt } from '../components/LanguagePrompt'
 import { VocabularySection } from '../components/VocabularySection'
@@ -11,8 +11,13 @@ import {
   type VocabularyPage as Page,
 } from '../../adapter/api/vocabularyApi'
 import type { Settings } from '../../adapter/api/settingsApi'
-import { languageName } from '../languages'
-import { vocabularyStrings as text } from '../strings'
+import { failureDetail } from '../failures'
+import {
+  Text,
+  useFilledAttributes,
+  useInterfaceTexts,
+  useText,
+} from '../interfaceTexts'
 import { useWebsite, useWebsiteView } from '../Website'
 import { readUrl, writeUrl } from './vocabularyUrl'
 import shared from '../styles/shared.module.css'
@@ -63,6 +68,9 @@ type Phase =
   | { readonly kind: 'ready'; readonly settings: Settings }
 
 export function VocabularyPage() {
+  const t = useText()
+  const filled = useFilledAttributes()
+  const texts = useInterfaceTexts()
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const [sections, setSections] = useState<
@@ -79,7 +87,7 @@ export function VocabularyPage() {
   )
   const [searchText, setSearchText] = useState(initial.conditions.search)
   const [explainId, setExplainId] = useState<number | null>(null)
-  const [announcement, setAnnouncement] = useState('')
+  const [announcement, setAnnouncement] = useState<Phrase | null>(null)
   const conditionsRef = useRef<ListConditions>(initial.conditions)
   /** 第一次載入要列出的頁次；載入完成前改變條件時回到第 1 頁。 */
   const firstPages = useRef<Record<VocabularyType, number>>(initial.pages)
@@ -284,7 +292,10 @@ export function VocabularyPage() {
         if (explainId === entry.id) {
           collapse()
         }
-        setAnnouncement(text.deleted(entry.text))
+        setAnnouncement({
+          code: 'website.vocabulary.delete.done',
+          values: { text: entry.text },
+        })
         // 重新列出所在區塊目前的頁次：該筆與它的翻譯、例句已刪除，另一個區塊不動
         await fetchSection(
           entry.type,
@@ -310,14 +321,20 @@ export function VocabularyPage() {
     <main className={styles.page} data-testid="web-vocab-page">
       <div className={styles.header}>
         <h1 className={styles.title} data-testid="web-page-title">
-          {text.pageTitle}
+          <Text code="website.nav.vocabulary" />
         </h1>
         {learning !== null && (
           <p className={styles.language} data-testid="web-header-language">
-            {text.learningLanguage}
-            <span data-testid="web-vocab-current-language">
-              {languageName(learning)}
-            </span>
+            <Text
+              code="website.learningLanguage"
+              values={{
+                language: (
+                  <span data-testid="web-vocab-current-language">
+                    {texts.languageName(learning, 'website.learningLanguage')}
+                  </span>
+                ),
+              }}
+            />
           </p>
         )}
       </div>
@@ -325,7 +342,7 @@ export function VocabularyPage() {
         <div className={`${shared.row} ${styles.controls}`}>
           <select
             data-testid="web-vocab-filter-status"
-            aria-label={text.filterName}
+            aria-label={t('website.vocabulary.filter.name')}
             value={conditions.status}
             onChange={(event) =>
               applyConditions({
@@ -334,15 +351,22 @@ export function VocabularyPage() {
               })
             }
           >
-            <option value="">{text.filterOptions.all}</option>
-            <option value="memorizing">{text.filterOptions.memorizing}</option>
-            <option value="mastered">{text.filterOptions.mastered}</option>
+            <option value="" {...filled('website.vocabulary.filter.all')}>
+              {t('website.vocabulary.filter.all')}
+            </option>
+            <option value="memorizing" {...filled('common.status.memorizing')}>
+              {t('common.status.memorizing')}
+            </option>
+            <option value="mastered" {...filled('common.status.mastered')}>
+              {t('common.status.mastered')}
+            </option>
           </select>
           <input
             type="search"
             data-testid="web-vocab-search"
-            aria-label={text.searchName}
-            placeholder={text.searchName}
+            aria-label={t('website.vocabulary.search.name')}
+            placeholder={t('website.vocabulary.search.name')}
+            {...filled('website.vocabulary.search.name')}
             value={searchText}
             onChange={(event) => changeSearch(event.target.value)}
             onKeyDown={(event) => {
@@ -356,7 +380,7 @@ export function VocabularyPage() {
       {phase.kind === 'loading' && (
         <div className={`${shared.box} ${shared.state} ${styles.block}`}>
           <p role="status" data-testid="web-vocab-loading">
-            {text.loading}
+            <Text code="common.loading" />
           </p>
         </div>
       )}
@@ -369,22 +393,22 @@ export function VocabularyPage() {
               className={shared.stateTitle}
               data-testid="web-vocab-load-error"
             >
-              {text.loadErrorTitle}
+              <Text code="website.vocabulary.load.failed" />
             </div>
             <span
               className={shared.stateDetail}
               data-testid="web-vocab-load-error-detail"
             >
-              {phase.reason}
+              <Text code={failureDetail(phase.reason)} />
             </span>
           </div>
           <button
             type="button"
             data-testid="web-vocab-load-retry"
-            aria-label={text.loadRetryName}
+            aria-label={t('website.vocabulary.load.retryName')}
             onClick={retry}
           >
-            {text.loadRetry}
+            <Text code="common.retry" />
           </button>
         </div>
       )}
@@ -402,9 +426,11 @@ export function VocabularyPage() {
       {phase.kind === 'ready' && learning !== null && libraryEmpty && (
         <div className={`${shared.box} ${styles.block} ${styles.empty}`}>
           <div className={styles.emptyTitle} data-testid="web-vocab-empty">
-            {text.emptyTitle}
+            <Text code="website.vocabulary.empty.title" />
           </div>
-          <p data-testid="web-vocab-empty-detail">{text.emptyDetail}</p>
+          <p data-testid="web-vocab-empty-detail">
+            <Text code="website.vocabulary.empty.detail" />
+          </p>
         </div>
       )}
       {phase.kind === 'ready' && learning !== null && !libraryEmpty && (
@@ -467,7 +493,7 @@ export function VocabularyPage() {
         role="status"
         data-testid="web-vocab-announcement"
       >
-        {announcement}
+        {announcement !== null && <Text {...announcement} />}
       </p>
     </main>
   )

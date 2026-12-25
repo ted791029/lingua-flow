@@ -1,3 +1,8 @@
+import {
+  InterfaceTexts,
+  isInterfaceTextsContent,
+  type InterfaceTextSource,
+} from 'core'
 import type {
   VocabularyItem,
   VocabularyStatus,
@@ -34,7 +39,12 @@ const HTTP_CREATED = 201
 
 /** 背景服務呼叫 LinguaFlow 後端的 API 用戶端：存學習時間紀錄（save）與確認服務連不連得上（isReachable）。 */
 export class LinguaFlowService
-  implements SettingsApi, StudyTimeStore, ShadowingStore, ServiceStatus
+  implements
+    SettingsApi,
+    StudyTimeStore,
+    ShadowingStore,
+    ServiceStatus,
+    InterfaceTextSource
 {
   constructor(private readonly endpoint: ServiceEndpoint) {}
 
@@ -45,6 +55,20 @@ export class LinguaFlowService
       undefined,
       REQUEST_TIMEOUT_MS,
     )
+  }
+
+  /** 依目前的母語決定的介面文字；取不到或內容不完整時失敗。 */
+  async fetchTexts(): Promise<InterfaceTexts> {
+    const reply = await this.request<unknown>(
+      'GET',
+      '/api/interface-texts',
+      undefined,
+      REQUEST_TIMEOUT_MS,
+    )
+    if (reply.status !== 'ok' || !isInterfaceTextsContent(reply.value)) {
+      throw new Error('無法取得介面文字')
+    }
+    return new InterfaceTexts(reply.value)
   }
 
   getAllVocabulary(): Promise<
@@ -183,7 +207,7 @@ export class LinguaFlowService
           code?: string
         } | null
         return typeof error?.code === 'string'
-          ? { status: 'error', message: error.code }
+          ? { status: 'error', code: error.code }
           : { status: 'error' }
       }
       return {

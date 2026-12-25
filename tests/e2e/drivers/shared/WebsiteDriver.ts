@@ -8,12 +8,32 @@ import type { World } from './World'
 export async function websitePageOf(world: World): Promise<Page> {
   let page = world.websitePage
   if (page === undefined || page.isClosed()) {
-    page = await world.browser.context.newPage()
-    // 網站分頁的時鐘與插件測試版的時鐘同一刻，「今天」「本週」才與插件記下的觀看當天一致
-    await page.clock.setFixedTime(FIXED_NOW)
+    page = await newWebsitePage(world)
     world.websitePage = page
   }
   return page
+}
+
+/** 同一個瀏覽器情境的新分頁；時鐘與插件測試版同一刻，「今天」「本週」才與插件記下的觀看當天一致。 */
+async function newWebsitePage(world: World): Promise<Page> {
+  const page = await world.browser.context.newPage()
+  await page.clock.setFixedTime(FIXED_NOW)
+  return page
+}
+
+/** 跨視角確認：另開一個網站分頁前往 `path` 做檢查後關閉；目前的網站分頁不受影響。 */
+export async function inAnotherWebsitePage(
+  world: World,
+  path: string,
+  check: (page: Page) => Promise<void>,
+): Promise<void> {
+  const page = await newWebsitePage(world)
+  try {
+    await page.goto(`${BACKEND_URL}${path}`)
+    await check(page)
+  } finally {
+    await page.close()
+  }
 }
 
 /** 在網站分頁前往 `path`。 */
@@ -33,4 +53,11 @@ export async function openSettingsPage(world: World): Promise<Page> {
     timeout: UI_TIMEOUT_MS,
   })
   return page
+}
+
+/** 側邊選單三個連結的文字，依畫面順序。 */
+export async function navTexts(page: Page): Promise<string[]> {
+  const links = page.getByTestId('web-nav').getByRole('link')
+  await expect(links).toHaveCount(3, { timeout: UI_TIMEOUT_MS })
+  return links.allTextContents()
 }

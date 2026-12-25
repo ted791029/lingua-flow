@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import { BACKEND_URL } from '../../../support/env'
 import { api } from '../../shared/ApiClient'
+import { builtInTranslation } from '../../shared/interfaceTranslations'
 import { languageTag } from '../../shared/languages'
 import { UI_TIMEOUT_MS } from '../../shared/VideoDriver'
 import type { World } from '../../shared/World'
@@ -310,6 +311,23 @@ export async function addBulkEntries(
 // 列表斷言
 // ---------------------------------------------------------------------------------------------
 
+/** 項目的狀態，與它在目前介面語言看得到的文字。 */
+async function assertStatus(
+  page: Page,
+  row: Locator,
+  status: string,
+): Promise<void> {
+  const value = statusValue(status)
+  const label = row.getByTestId('web-vocab-status')
+  await expect(label).toHaveAttribute('data-status', value)
+  const interfaceLanguage = await page.evaluate(
+    () => document.documentElement.lang,
+  )
+  await expect(label).toHaveText(
+    builtInTranslation(interfaceLanguage)[`common.status.${value}`] ?? '',
+  )
+}
+
 /** 比對一個分頁面板內的項目與表格（回應斷言）與同條件的 API 第 1 頁（再讀確認）。 */
 async function assertPanelItems(
   world: World,
@@ -328,12 +346,7 @@ async function assertPanelItems(
     await expect(row.getByTestId('web-vocab-translation')).toHaveText(
       item.translation,
     )
-    const status = row.getByTestId('web-vocab-status')
-    await expect(status).toHaveText(item.status)
-    await expect(status).toHaveAttribute(
-      'data-status',
-      statusValue(item.status),
-    )
+    await assertStatus(page, row, item.status)
     await expect(row.getByTestId('web-example-item')).toHaveCount(
       item.examples.length,
     )
@@ -557,9 +570,7 @@ export async function assertItem(
     item.translation,
     { timeout: UI_TIMEOUT_MS },
   )
-  const status = row.getByTestId('web-vocab-status')
-  await expect(status).toHaveText(item.status)
-  await expect(status).toHaveAttribute('data-status', statusValue(item.status))
+  await assertStatus(page, row, item.status)
   await expect(row.getByTestId('web-example-item')).toHaveCount(
     item.examples.length,
   )
@@ -686,3 +697,49 @@ export async function editTranslation(
 }
 
 export { itemOf, websitePage as websitePageForVocabulary }
+
+/** 選取中的分頁逐筆顯示的原文、翻譯與狀態文字，並再讀 GET /api/vocabulary 確認。 */
+export async function assertVocabularyTexts(
+  world: World,
+  rows: ReadonlyArray<Record<string, string>>,
+): Promise<void> {
+  const page = await websitePage(world)
+  const name = await selectedTab(page)
+  await waitForPanelContent(page, name)
+  const items = page
+    .getByTestId(PANEL_TESTIDS[name])
+    .getByTestId('web-vocab-item')
+  await expect(items).toHaveCount(rows.length, { timeout: UI_TIMEOUT_MS })
+  const { items: saved } = await apiPage(TAB_TYPES[name], new URLSearchParams())
+  expect(saved).toHaveLength(rows.length)
+  for (const [index, row] of rows.entries()) {
+    const item = items.nth(index)
+    const status = item.getByTestId('web-vocab-status')
+    await expect(item.getByTestId('web-vocab-text')).toHaveText(row['原文'])
+    await expect(item.getByTestId('web-vocab-translation')).toHaveText(
+      row['翻譯'],
+    )
+    await expect(status).toHaveText(row['狀態的文字'])
+    expect(saved[index]).toMatchObject({
+      text: row['原文'],
+      translation: row['翻譯'],
+      status: await status.getAttribute('data-status'),
+    })
+  }
+}
+
+/** 該分頁以介面語言寫出的整段筆數；還沒有選取時先切換過去。 */
+export async function assertTotalText(
+  world: World,
+  tab: string,
+  text: string,
+): Promise<void> {
+  const page = await websitePage(world)
+  const name = tabOf(tab)
+  await activateTab(page, name)
+  await expect(
+    page.getByTestId(PANEL_TESTIDS[name]).getByTestId('web-vocab-total'),
+  ).toHaveText(text, { timeout: UI_TIMEOUT_MS })
+  const { total } = await apiPage(TAB_TYPES[name], new URLSearchParams())
+  expect(total).toBe(Number.parseInt(text, 10))
+}

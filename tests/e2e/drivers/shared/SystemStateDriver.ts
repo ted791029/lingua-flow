@@ -1,8 +1,9 @@
 import { expect } from '@playwright/test'
-import { clearUserData } from '../../support/db'
+import { clearUserData, restoreInterfaceTexts } from '../../support/db'
 import { control } from '../../support/control'
 import { api } from './ApiClient'
 import { openVideo, videoPageOf, UI_TIMEOUT_MS } from './VideoDriver'
+import { BUILT_IN_TRANSLATIONS } from './interfaceTranslations'
 import { resetShadowingFakes } from './PluginControl'
 import { writeSwitch } from '../modules/字幕/SwitchDriver'
 import { loadVideoByTitle } from '../../support/fakeYoutube'
@@ -27,13 +28,15 @@ interface ServiceSetup {
   readonly learning?: boolean
 }
 
-/** 清空使用者資料、重設假服務，再以 API 建立設定。 */
+/** 清空使用者資料、還原介面翻譯、重設假服務，再以 API 建立設定。 */
 async function prepareService(setup: ServiceSetup = {}): Promise<void> {
   await clearUserData()
+  await restoreInterfaceTexts(BUILT_IN_TRANSLATIONS)
   await control.resetClaude()
   await control.setClaudeMode('success')
   await control.startService()
   await control.setServiceDelay(0)
+  await control.setInterfaceTextsFault({ kind: 'none' })
   await control.clearRelayRequests()
   if (setup.native !== false) {
     await putOk('/api/settings/native-language', {

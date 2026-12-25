@@ -21,8 +21,15 @@ import io.cucumber.spring.ScenarioScope;
 @ScenarioScope
 public class DatabaseDriver {
 
-    /** 一次被資料庫拒絕的寫入：攔截到的錯誤，以及寫入前後用來查證沒有寫入的列數。 */
-    public record Rejection(Throwable error, long rowsBefore, RowCount recount) {
+    /** 一次被資料庫拒絕的寫入：攔截到的錯誤，以及寫入前後用來查證沒有寫入的列數與內容。 */
+    public record Rejection(Throwable error, long rowsBefore, RowCount recount, String contentBefore,
+            Content reread) {
+    }
+
+    /** 以新的連線讀取這次要寫的那一列目前的內容；沒有這一列時為 null。 */
+    @FunctionalInterface
+    public interface Content {
+        String read() throws SQLException;
     }
 
     /** 以新的連線讀取某個條件下的列數。 */
@@ -95,14 +102,20 @@ public class DatabaseDriver {
 
     /** 寫入前記下列數並寫入；預期被資料庫拒絕，攔截錯誤保存起來。 */
     public void attemptRejectedWrite(RowCount recount, Write write) throws SQLException {
+        attemptRejectedWrite(recount, () -> null, write);
+    }
+
+    /** 寫入前記下列數與那一列的內容並寫入；預期被資料庫拒絕，攔截錯誤保存起來。 */
+    public void attemptRejectedWrite(RowCount recount, Content reread, Write write) throws SQLException {
         long before = recount.read();
+        String contentBefore = reread.read();
         Throwable error = null;
         try {
             write(write);
         } catch (SQLException | RuntimeException e) {
             error = e;
         }
-        rejection = new Rejection(error, before, recount);
+        rejection = new Rejection(error, before, recount, contentBefore, reread);
     }
 
     /** 這個 Example 最近一次被拒絕的寫入。 */

@@ -1,10 +1,6 @@
 import type { AiExplanationRequest, DictionaryResult } from 'core'
 import type { Settings } from './settingsApi'
-import {
-  failureReason,
-  serviceMessages,
-  type ServiceError,
-} from './serviceMessages'
+import { failureReason, UNREACHABLE, type ServiceError } from './failureReason'
 
 /** 單字庫項目的一句例句（契約的 ExampleSentence）。 */
 export interface ExampleSentence {
@@ -65,7 +61,7 @@ async function call<T>(
   } catch {
     return {
       status: 'failed',
-      reason: serviceMessages.unreachable,
+      reason: UNREACHABLE,
     }
   }
 }

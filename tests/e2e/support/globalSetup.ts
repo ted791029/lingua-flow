@@ -2,15 +2,8 @@ import { execFileSync, spawn } from 'node:child_process'
 import type { FullConfig } from '@playwright/test'
 import { assertPortsFree } from './backendPort'
 import { startControlServer } from './control'
-import {
-  BACKEND_DIR,
-  ECDICT,
-  importDictionary,
-  JAPANESE,
-  JAR,
-  JVM_ARGS,
-  schemaArgs,
-} from './dictionaryImport'
+import { BACKEND_DIR, JAR, JVM_ARGS, schemaArgs } from './backendCommand'
+import { ECDICT, importDictionary, JAPANESE } from './dictionaryImport'
 import { environmentOf, ROOT_DIR } from './env'
 import globalTeardown from './globalTeardown'
 import { running, WorkerServices } from './state'

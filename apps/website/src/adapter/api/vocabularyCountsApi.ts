@@ -1,9 +1,5 @@
 import type { ApiReply } from './vocabularyApi'
-import {
-  failureReason,
-  serviceMessages,
-  type ServiceError,
-} from './serviceMessages'
+import { failureReason, UNREACHABLE, type ServiceError } from './failureReason'
 
 /** 當前學習語言的詞彙量（契約的 VocabularyCounts）。 */
 export interface VocabularyCounts {
@@ -36,7 +32,7 @@ export const vocabularyCountsApi = {
     } catch {
       return {
         status: 'failed',
-        reason: serviceMessages.unreachable,
+        reason: UNREACHABLE,
       }
     }
   },

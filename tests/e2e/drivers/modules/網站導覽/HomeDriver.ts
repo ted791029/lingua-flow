@@ -6,6 +6,7 @@ import { gotoWebsite, websitePageOf } from '../../shared/WebsiteDriver'
 import type { World } from '../../shared/World'
 
 async function openAndWait(world: World, path: string): Promise<void> {
+  world.nativeChange = undefined
   const page = await gotoWebsite(world, path)
   await expect(page.getByTestId('web-nav')).toBeVisible({
     timeout: UI_TIMEOUT_MS,

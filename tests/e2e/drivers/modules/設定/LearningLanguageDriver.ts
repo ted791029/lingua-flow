@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test'
 import { api } from '../../shared/ApiClient'
+import { languageTag } from '../../shared/languages'
 import { UI_TIMEOUT_MS } from '../../shared/VideoDriver'
 import {
   gotoWebsite,
@@ -23,7 +24,7 @@ export async function chooseLearningLanguage(
   })
   await page
     .getByTestId('web-learning-select')
-    .selectOption({ label: language })
+    .selectOption(languageTag(language))
   const saved = page.waitForResponse(
     (response) =>
       response.url().endsWith('/api/settings/learning-language') &&
@@ -83,10 +84,17 @@ export async function assertCannotClearLearningLanguage(
   const select = page.getByTestId('web-learning-select')
   await expect(select.locator('option[value=""]')).toHaveCount(0)
   await expect(page.getByTestId('web-learning-empty')).toHaveCount(0)
-  const selected = await select.locator('option:checked').textContent()
-  await expect(page.getByTestId('web-learning-current')).toHaveText(
-    selected ?? '',
+  const { learningLanguage } = await api.settings()
+  await expect(select).toHaveValue(learningLanguage ?? '')
+  // 選項以各語言自己的文字顯示，目前的語言則是以介面語言寫出的名稱
+  const name = await page.evaluate(
+    (tag) =>
+      new Intl.DisplayNames(document.documentElement.lang, {
+        type: 'language',
+      }).of(tag),
+    learningLanguage ?? '',
   )
+  await expect(page.getByTestId('web-learning-current')).toHaveText(name ?? '')
   // 跨視角：重新整理網站分頁，不算進這次操作
   await gotoWebsite(world, '/settings')
   await expect(page.getByTestId('web-settings-loading')).toHaveCount(0, {
@@ -96,5 +104,6 @@ export async function assertCannotClearLearningLanguage(
     page.getByTestId('web-learning-select').locator('option[value=""]'),
   ).toHaveCount(0)
   await expect(page.getByTestId('web-learning-empty')).toHaveCount(0)
+  expect(learningLanguage).not.toBeNull()
   expect((await api.settings()).learningLanguage).not.toBeNull()
 }

@@ -31,6 +31,16 @@ const restrictedSyntax = [
   },
 ]
 
+// 中文、日文與韓文的文字；開發者才看得到的 Error 訊息不在此限
+const CJK = '/[\\u3040-\\u30ff\\u3400-\\u9fff\\uac00-\\ud7af]/'
+const fixedTextMessage =
+  '介面文字必須以代號從翻譯檔取得（packages/core/shared/translations），不得直接寫在 ui'
+const fixedTextSyntax = [
+  `:not(NewExpression) > Literal[value=${CJK}]`,
+  `JSXText[value=${CJK}]`,
+  `:not(NewExpression) > TemplateLiteral > TemplateElement[value.raw=${CJK}]`,
+].map((selector) => ({ selector, message: fixedTextMessage }))
+
 const layerImports = (patterns, message) => ({
   patterns: [{ group: patterns, message }],
 })
@@ -152,6 +162,14 @@ export default tseslint.config(
           'core 的 domain 不得依賴 application、框架、extension 與 website',
         ),
       ],
+    },
+  },
+
+  // 網站與插件的畫面不得直接寫介面文字（20261225-153802/NFR-009）
+  {
+    files: ['apps/website/src/ui/**', 'apps/extension/src/ui/**'],
+    rules: {
+      'no-restricted-syntax': ['error', ...fixedTextSyntax],
     },
   },
 

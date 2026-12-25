@@ -1,15 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
-import { otherStatus } from 'core'
+import { otherStatus, type Phrase } from 'core'
 import {
   vocabularyApi,
   type VocabularyEntry,
 } from '../../adapter/api/vocabularyApi'
-import { vocabularyStrings as text } from '../strings'
+import { Text, useText } from '../interfaceTexts'
 import type { ExplanationArea, Website } from '../Website'
 import { EntryExplanation } from './EntryExplanation'
 import { TranslationEditor } from './TranslationEditor'
 import shared from '../styles/shared.module.css'
 import styles from './VocabularyRow.module.css'
+
+/** 切換狀態的按鈕、它的名稱與完成後的說明：每種狀態各一段文字，不拼接。 */
+const SWITCH = {
+  memorizing: 'website.vocabulary.toggle.toMemorizing',
+  mastered: 'website.vocabulary.toggle.toMastered',
+} as const
+const SWITCH_NAME = {
+  memorizing: 'website.vocabulary.toggle.toMemorizingName',
+  mastered: 'website.vocabulary.toggle.toMasteredName',
+} as const
+const DONE = {
+  memorizing: 'website.vocabulary.toggle.doneMemorizing',
+  mastered: 'website.vocabulary.toggle.doneMastered',
+} as const
 
 /** 單字庫的一筆（UI-06）：原文、翻譯（可修改）、狀態（可切換）、例句、刪除與查看解釋。 */
 export function VocabularyRow({
@@ -34,8 +48,9 @@ export function VocabularyRow({
   readonly onAskAi: (sentence: string) => void
   readonly onDelete: (entry: VocabularyEntry, button: HTMLButtonElement) => void
   readonly onChanged: (entry: VocabularyEntry) => void
-  readonly announce: (message: string) => void
+  readonly announce: (message: Phrase) => void
 }) {
+  const t = useText()
   const [toggle, setToggle] = useState<
     | { readonly kind: 'idle' }
     | { readonly kind: 'busy' }
@@ -65,7 +80,10 @@ export function VocabularyRow({
     }
     setToggle({ kind: 'idle' })
     onChanged({ ...entry, status: reply.value.status })
-    announce(text.toggled(entry.text, text.status[reply.value.status]))
+    announce({
+      code: DONE[reply.value.status],
+      values: { text: entry.text },
+    })
   }
 
   const saveTranslation = async (
@@ -80,19 +98,21 @@ export function VocabularyRow({
       translation: reply.value.translation,
       translationLanguage: reply.value.translationLanguage,
     })
-    announce(text.translationSaved)
+    announce({ code: 'website.vocabulary.translation.saved' })
     return null
   }
 
   const hasTranslation = entry.translation !== null && entry.translation !== ''
   const failure =
     toggle.kind === 'failed'
-      ? website.showFailure(text.itemFailed, toggle.reason)
+      ? website.showFailure('common.updateFailed', toggle.reason)
       : null
   return (
     <li className={styles.item} data-testid="web-vocab-item">
       <div>
-        <span className={styles.srOnly}>{text.cellNames.text}</span>
+        <span className={styles.srOnly}>
+          <Text code="website.vocabulary.cell.text" />
+        </span>
         <h2
           className={styles.word}
           data-testid="web-vocab-text"
@@ -102,7 +122,9 @@ export function VocabularyRow({
         </h2>
       </div>
       <div className={styles.translationCell}>
-        <span className={styles.srOnly}>{text.cellNames.translation}</span>
+        <span className={styles.srOnly}>
+          <Text code="website.vocabulary.cell.translation" />
+        </span>
         <span
           className={styles.translation}
           data-testid="web-vocab-translation"
@@ -132,28 +154,42 @@ export function VocabularyRow({
               data-testid="web-vocab-translation-edit"
               aria-label={
                 hasTranslation
-                  ? text.editName(entry.text)
-                  : text.fillName(entry.text)
+                  ? t('website.vocabulary.translation.editName', {
+                      text: entry.text,
+                    })
+                  : t('website.vocabulary.translation.fillName', {
+                      text: entry.text,
+                    })
               }
               onClick={() => setEditing(true)}
             >
-              {hasTranslation ? text.editTranslation : text.fillTranslation}
+              <Text
+                code={
+                  hasTranslation
+                    ? 'website.vocabulary.translation.edit'
+                    : 'website.vocabulary.translation.fill'
+                }
+              />
             </button>
           </div>
         )}
       </div>
       <div>
-        <span className={styles.srOnly}>{text.cellNames.status}</span>
+        <span className={styles.srOnly}>
+          <Text code="website.vocabulary.cell.status" />
+        </span>
         <span
           className={styles.status}
           data-testid="web-vocab-status"
           data-status={entry.status}
         >
-          {text.status[entry.status]}
+          <Text code={`common.status.${entry.status}`} />
         </span>
       </div>
       <div className={styles.exampleCell}>
-        <span className={styles.srOnly}>{text.cellNames.examples}</span>
+        <span className={styles.srOnly}>
+          <Text code="website.vocabulary.cell.examples" />
+        </span>
         <ul className={styles.examples}>
           {entry.examples.map((example) => (
             <li key={example.id} data-testid="web-example-item">
@@ -165,11 +201,13 @@ export function VocabularyRow({
                   <button
                     type="button"
                     data-testid="web-explain-ai-request"
-                    aria-label={text.aiRequestName(example.original)}
+                    aria-label={t('website.vocabulary.explain.askAiName', {
+                      sentence: example.original,
+                    })}
                     disabled={explanation.ai.kind === 'loading'}
                     onClick={() => onAskAi(example.original)}
                   >
-                    {text.aiRequest}
+                    <Text code="website.vocabulary.explain.askAi" />
                   </button>
                 </div>
               )}
@@ -180,11 +218,13 @@ export function VocabularyRow({
           <button
             type="button"
             data-testid="web-vocab-toggle-status"
-            aria-label={text.toggleName(entry.text, text.status[other])}
+            aria-label={t(SWITCH_NAME[other], { text: entry.text })}
             disabled={toggle.kind === 'busy'}
             onClick={() => void switchStatus()}
           >
-            {toggle.kind === 'busy' ? text.saving : text.toggle[other]}
+            <Text
+              code={toggle.kind === 'busy' ? 'common.saving' : SWITCH[other]}
+            />
           </button>
           <button
             type="button"
@@ -192,17 +232,25 @@ export function VocabularyRow({
             aria-expanded={explainOpen}
             onClick={() => onToggleExplain(entry)}
           >
-            {explainOpen ? text.collapse : text.explain}
+            <Text
+              code={
+                explainOpen
+                  ? 'website.vocabulary.explain.close'
+                  : 'website.vocabulary.explain.open'
+              }
+            />
           </button>
           <button
             type="button"
             className={shared.dangerText}
             data-testid="web-vocab-delete"
-            aria-label={text.deleteName(entry.text)}
+            aria-label={t('website.vocabulary.delete.name', {
+              text: entry.text,
+            })}
             disabled={toggle.kind === 'busy'}
             onClick={(event) => onDelete(entry, event.currentTarget)}
           >
-            {text.delete}
+            <Text code="website.vocabulary.delete.button" />
           </button>
         </div>
       </div>
@@ -213,22 +261,22 @@ export function VocabularyRow({
               className={shared.errorTitle}
               data-testid="web-vocab-item-error"
             >
-              {failure.title}
+              <Text {...failure.title} />
             </div>
             <div
               className={shared.errorDetail}
               data-testid="web-vocab-item-error-detail"
             >
-              {failure.detail}
+              <Text {...failure.detail} />
             </div>
             <div className={shared.row}>
               <button
                 type="button"
                 data-testid="web-vocab-item-retry"
-                aria-label={text.itemRetryName}
+                aria-label={t('common.retrySwitchStatus')}
                 onClick={() => void switchStatus()}
               >
-                {text.itemRetry}
+                <Text code="common.retry" />
               </button>
             </div>
           </div>

@@ -1,6 +1,24 @@
 import { forwardRef, useEffect, useId, useRef, type Ref } from 'react'
+import type { InterfaceTextCode } from 'core'
 import { NoiseType } from '../domain/NoiseType'
-import { strings } from './strings'
+import { Text, useFilledAttributes, useText } from './interfaceTexts'
+
+/** 快速切換的按鍵與功能。 */
+const SWITCH_KEYS: ReadonlyArray<{
+  readonly key: string
+  readonly name: InterfaceTextCode
+}> = [
+  { key: 'A', name: 'extension.quickSwitch.previous' },
+  { key: 'S', name: 'extension.quickSwitch.replay' },
+  { key: 'D', name: 'extension.quickSwitch.next' },
+]
+
+const NOISE_NAMES: Readonly<Record<NoiseType, InterfaceTextCode>> = {
+  [NoiseType.WHITE_NOISE]: 'extension.settings.noiseWhite',
+  [NoiseType.CAFE_CHATTER]: 'extension.settings.noiseCafe',
+  [NoiseType.STREET]: 'extension.settings.noiseStreet',
+  [NoiseType.RAIN]: 'extension.settings.noiseRain',
+}
 
 interface NoiseSettingsProps {
   readonly noiseEnabled: boolean
@@ -31,6 +49,8 @@ function NoiseSettingsGroup({
   noiseUnplayable,
   onNoiseRetry,
 }: NoiseSettingsProps) {
+  const t = useText()
+  const filled = useFilledAttributes()
   const typeId = useId()
   const volumeId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -47,7 +67,7 @@ function NoiseSettingsGroup({
   return (
     <div className="lf-settings-group">
       <SettingToggle
-        label={strings.noiseLabel}
+        label="extension.settings.noise"
         testId="ext-settings-noise"
         checked={noiseEnabled}
         onChange={onNoiseEnabled}
@@ -56,13 +76,13 @@ function NoiseSettingsGroup({
       {noiseUnplayable && (
         <div className="lf-settings-error">
           <strong role="alert" data-testid="ext-settings-noise-error">
-            {strings.noiseError}
+            <Text code="extension.settings.noiseFailed" />
           </strong>
           <button
             type="button"
             ref={retryRef}
             data-testid="ext-settings-noise-retry"
-            aria-label={strings.noiseRetryName}
+            aria-label={t('extension.settings.noiseRetryName')}
             onFocus={() => (retryFocused.current = true)}
             onBlur={(event) => {
               if (event.relatedTarget !== null) {
@@ -71,13 +91,13 @@ function NoiseSettingsGroup({
             }}
             onClick={onNoiseRetry}
           >
-            {strings.noiseRetry}
+            <Text code="common.retry" />
           </button>
         </div>
       )}
       <div className="lf-settings-row">
         <label htmlFor={typeId} data-testid="ext-settings-noise-type-label">
-          {strings.noiseTypeLabel}
+          <Text code="extension.settings.noiseType" />
         </label>
         <select
           id={typeId}
@@ -86,15 +106,15 @@ function NoiseSettingsGroup({
           onChange={(event) => onNoiseType(event.target.value as NoiseType)}
         >
           {Object.values(NoiseType).map((type) => (
-            <option key={type} value={type}>
-              {strings.noiseTypes[type]}
+            <option key={type} value={type} {...filled(NOISE_NAMES[type])}>
+              {t(NOISE_NAMES[type])}
             </option>
           ))}
         </select>
       </div>
       <div className="lf-settings-row">
         <label htmlFor={volumeId} data-testid="ext-settings-noise-volume-label">
-          {strings.noiseVolumeLabel}
+          <Text code="extension.settings.noiseVolume" />
         </label>
         <span
           className="lf-settings-value"
@@ -127,7 +147,7 @@ function SettingToggle({
   onChange,
   ref,
 }: {
-  readonly label: string
+  readonly label: InterfaceTextCode
   readonly testId: string
   readonly checked: boolean
   readonly onChange: (on: boolean) => void
@@ -137,7 +157,7 @@ function SettingToggle({
   return (
     <div className="lf-settings-row">
       <span id={labelId} data-testid={`${testId}-label`}>
-        {label}
+        <Text code={label} />
       </span>
       <button
         type="button"
@@ -165,6 +185,7 @@ export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(
     },
     ref,
   ) {
+    const t = useText()
     const toggleRef = useRef<HTMLButtonElement>(null)
     // 開啟時焦點移到「顯示字幕翻譯」的切換開關
     useEffect(() => toggleRef.current?.focus(), [])
@@ -175,7 +196,7 @@ export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(
         data-testid="ext-settings-panel"
         data-lf-settings=""
         role="dialog"
-        aria-label={strings.settingsTitle}
+        aria-label={t('extension.settings.title')}
         ref={ref}
         // 焦點在設定控制項上時，按鍵不觸發 YouTube 的快捷鍵
         onKeyDown={(event) => {
@@ -185,12 +206,12 @@ export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(
         }}
       >
         <p className="lf-settings-title" data-testid="ext-settings-title">
-          {strings.settingsTitle}
+          <Text code="extension.settings.title" />
         </p>
         <div className="lf-settings-content" data-testid="ext-settings-content">
           <div className="lf-settings-group">
             <SettingToggle
-              label={strings.showTranslationLabel}
+              label="extension.settings.showTranslation"
               testId="ext-settings-show-translation"
               checked={showTranslation}
               onChange={onShowTranslation}
@@ -199,24 +220,31 @@ export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(
           </div>
           <div className="lf-settings-group">
             <SettingToggle
-              label={strings.quickSwitchLabel}
+              label="extension.settings.quickSwitch"
               testId="ext-settings-quick-switch"
               checked={quickSwitchEnabled}
               onChange={onQuickSwitch}
             />
             <div className="lf-settings-keys" data-testid="ext-settings-keys">
-              {strings.switchKeys.map(({ key, name }) => (
+              {SWITCH_KEYS.map(({ key, name }) => (
                 <span
                   key={key}
                   className="lf-settings-key"
                   data-testid="ext-settings-key-item"
                 >
                   <kbd data-testid="ext-settings-key">{key}</kbd>
-                  <span data-testid="ext-settings-key-name">{name}</span>
+                  <span data-testid="ext-settings-key-name">
+                    <Text code={name} />
+                  </span>
                 </span>
               ))}
             </div>
-            <p className="lf-settings-note">{strings.shadowingKeys}</p>
+            <p
+              className="lf-settings-note"
+              data-testid="ext-settings-shadowing-keys"
+            >
+              <Text code="extension.settings.shadowingKeys" />
+            </p>
           </div>
           <NoiseSettingsGroup {...noise} />
         </div>

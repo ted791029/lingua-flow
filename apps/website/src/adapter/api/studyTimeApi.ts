@@ -1,9 +1,5 @@
 import type { ApiReply } from './vocabularyApi'
-import {
-  failureReason,
-  serviceMessages,
-  type ServiceError,
-} from './serviceMessages'
+import { failureReason, UNREACHABLE, type ServiceError } from './failureReason'
 
 /** 當前學習語言在一段期間的學習時間（契約的 StudyTimeSummary）。 */
 export interface StudyTimeSummary {
@@ -43,7 +39,7 @@ export const studyTimeApi = {
     } catch {
       return {
         status: 'failed',
-        reason: serviceMessages.unreachable,
+        reason: UNREACHABLE,
       }
     }
   },

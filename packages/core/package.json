@@ -3,5 +3,12 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "exports": "./src/index.ts"
+  "exports": {
+    ".": "./src/index.ts",
+    "./translations/zh-Hant.json": "./shared/translations/zh-Hant.json",
+    "./native-languages.json": "./shared/native-languages.json"
+  },
+  "dependencies": {
+    "intl-messageformat": "^13.0.0"
+  }
 }

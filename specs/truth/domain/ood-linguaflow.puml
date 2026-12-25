@@ -96,7 +96,7 @@ skinparam classAttributeIconSize 0
 ' R93 萃取：跟讀與快速切換的按鍵走同一條路，pressShadowingKey 與快速切換的按鍵判斷合成 PluginUi.pressKey；快速切換不再判斷輸入裝置，也不再認得跟讀（取代合併時加的 R91 與 ShadowingSwitch）
 ' R94 承接需求：開啟或關閉跟讀時傳達目前是開啟或關閉（S131）
 ' [C#] 是 Ⓒ 後半套模式的改動，C# 的編號就是衝突編號；關係線上的 C2–C5 是同一個地方之前的編號，只供追溯，現在的模式依序是 C6–C9；C1 已移除（R71）
-' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181 起是 20261223-190509-playback-controls
+' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181 起是 20261223-190509-playback-controls，S225 起是 20261225-153802-multilingual-ui（快速畫圖，S# 在 domain/需求.md）
 ' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：Context 黃、抽象角色（目標）藍、具體角色（Adapter）綠、第三方依賴（Adaptee）灰，Client 沒有顏色
 
 class Website {
@@ -114,6 +114,8 @@ class Website {
   +showEmptyTab(entryType: EntryType)
   +showShadowingCount(count: int)
   +showTotalShadowingCount(count: int)
+  +showNativeLanguageSaved(language: Language, interfaceAvailable: bool)
+  +showInterfaceNotUpdated()
 }
 class PluginUi <<C12 Context>> #FFFFCC {
   -handledKeyHeld: bool
@@ -269,6 +271,9 @@ class Language {
   +isSameAs(other: Language): bool
   +isSpaceSeparated(): bool
   +charsPerLine(): int
+  +nameIn(displayLanguage: Language): string
+  +isRightToLeft(): bool
+  +isNativeSelectable(): bool
 }
 
 interface MachineTranslator <<interface>> <<C7 目標>> #CCFFFF {
@@ -463,6 +468,52 @@ class LinguaFlowService {
   +save(record: StudyTimeRecord): bool
   +isReachable(): bool
   +saveShadowing(record: ShadowingRecord): bool
+}
+
+interface InterfaceTextSource {
+  +fetchTexts(): InterfaceTexts
+}
+class InterfaceTextKeeper {
+  +refresh(): bool
+  +currentTexts(): InterfaceTexts
+}
+class InterfaceTexts {
+  +interfaceLanguage(): Language
+  +textOf(code: string): InterfaceText
+}
+class InterfaceText {
+  -code: string
+  -content: string
+  +getCode(): string
+  +getLanguage(): Language
+  +hasSamePlaceholdersAs(original: InterfaceText): bool
+  +display(values: string[*]): string
+}
+class InterfaceTranslation {
+  -builtIn: bool
+  +textOf(code: string): InterfaceText
+  +codes(): string[*]
+}
+class InterfaceTranslationBook {
+  -importedRelease: string
+  +interfaceLanguage(preference: LanguagePreference): Language
+  +textsFor(preference: LanguagePreference): InterfaceTexts
+  +import(file: TranslationFile): TranslationImportResult
+  +updateBuiltIns(files: TranslationFile[*], release: string)
+}
+class TranslationFile {
+  +problems(original: InterfaceTranslation): string[*]
+  +missingCodes(original: InterfaceTranslation): string[*]
+  +unusedCodes(original: InterfaceTranslation): string[*]
+}
+class TranslationImportResult {
+  -problems: string[*]
+  -missingCodes: string[*]
+  -unusedCodes: string[*]
+  +isImported(): bool
+  +getProblems(): string[*]
+  +getMissingCodes(): string[*]
+  +getUnusedCodes(): string[*]
 }
 
 class BilingualSubtitle <<C7 Client>> {
@@ -810,6 +861,25 @@ enum NoiseType {
   RAIN
 }
 
+InterfaceTextSource <|.. LinguaFlowService : [S238]
+InterfaceTextKeeper --> "1" InterfaceTextSource : 取得最新的介面文字 [S237、S238]
+InterfaceTextKeeper "1" --> "1" InterfaceTexts : 目前使用的介面文字 [S238、S239]
+InterfaceTexts "1" --> "1..*" InterfaceText : 每段實際顯示的文字 [S227]
+InterfaceTexts "*" --> "1" Language : 介面語言 [S225]
+InterfaceText "*" --> "1" Language : 所屬語言 [S251]
+InterfaceTranslationBook "1" --> "5..*" InterfaceTranslation : [S226、S253]
+InterfaceTranslation "*" --> "1" Language : [S253]
+InterfaceTranslation "1" --> "*" InterfaceText : [S252、S254]
+InterfaceTranslationBook ..> LanguagePreference : 由母語決定介面語言 [S225]
+InterfaceTranslationBook ..> InterfaceTexts : 補字後建立 [S227]
+InterfaceTranslationBook ..> TranslationFile : 檢查後整份取代 [S242、S243]
+InterfaceTranslationBook ..> TranslationImportResult : 匯入的結果 [S243、S244、S245]
+TranslationFile "*" --> "1" Language : [S240]
+TranslationFile "1" --> "*" InterfaceText : [S254]
+TranslationFile ..> InterfaceTranslation : 和繁體中文的原文比對 [S243、S244、S245]
+PluginUi --> "1" InterfaceTextKeeper : 顯示介面文字，在套用設定的時機更新 [S237]
+Website --> "1" InterfaceTextKeeper : 顯示介面文字，儲存母語後更新 [S230、S236]
+Website ..> Language : 選單以各語言自己的文字顯示 [S234]
 LanguagePreference <|.. Settings : [R6]
 MarkedWords <|.. VocabularyBook : [R6]
 StudyTimeSink <|.. UnsentStudyTime : [R6]
@@ -2407,7 +2477,7 @@ note top of EcdictDictionary : 邊界：英文辭典來源；匯入時才讀來�
 note top of WiktionaryDictionary : 邊界：日文辭典來源；匯入時才讀來源資料，查詢時只讀已匯入的內容（S21、S109、R4、R71）
 note top of ClaudeAiService : 把 Claude API 的訊息轉接成 AiService（S20、R4、C6）
 note top of AnthropicClient : 邊界：第三方依賴，外部 AI 服務 Claude API 的官方 SDK；收一則訊息，回一則訊息（S20、C6）
-note top of LinguaFlowService : 邊界：只有一個實例，保存設定、單字庫、學習時間與跟讀句數的本機服務；設定與單字庫由服務保管，插件與網站以 API 取得內容，不持有 VocabularyBook 與服務端的 Settings（S26、S79、S159、R66）
+note top of LinguaFlowService : 邊界：只有一個實例，保存設定、單字庫、學習時間、跟讀句數與介面翻譯的本機服務；設定與單字庫由服務保管，插件與網站以 API 取得內容，不持有 VocabularyBook 與服務端的 Settings（S26、S79、S159、R66）
 
 note top of BilingualSubtitle : 主動物件：驅動插件字幕的讀取、翻譯與顯示（S5、R3）
 note top of HoverPause : 主動物件：依滑鼠與面板事件控制暫停與繼續（S13、R3）
@@ -2540,5 +2610,97 @@ note top of RecordingStatus : 這次停下後的錄音狀態：還沒錄、錄�
 note top of ShadowingCondition : 跟讀的使用條件，依原文順序；尚未選擇學習語言時 SUBTITLE_IN_LEARNING_LANGUAGE 不成立，讀不到音軌語言時 AUDIO_MATCHES_SUBTITLE 不成立（S132、Q1、R61）
 note top of TranslationStatus : 字幕句的翻譯能不能顯示，以及不能顯示的原因（S165、S166、R62）
 note top of AnswerComparison : 比對的規則，不認得語音辨識服務，只拿聽到的文字（S148、S149、S180、R47）
+note left of Website::showNativeLanguageSaved
+  以新的介面語言顯示儲存成功（S230）
+  沒有這種語言的介面翻譯時，另外說明先以英文顯示、字幕仍會翻成這種語言（S232）
+end note
+note left of Website::showInterfaceNotUpdated
+  說明母語已儲存、介面文字無法更新，可以重新整理再試（S236）
+end note
+note left of Language::nameIn
+  以指定的語言寫出這種語言的名稱；語言選單以這種語言自己寫出，其他地方以介面語言寫出（S234、S235）
+end note
+note left of Language::isRightToLeft
+  是否由右往左書寫：阿拉伯文、希伯來文（S247）
+end note
+note left of Language::isNativeSelectable
+  是否在母語可選的語言中（S240、S243）
+end note
+note left of InterfaceTextSource::fetchTexts
+  取得依目前母語決定的介面文字；取不到時沒有結果（S225、S238）
+end note
+note left of InterfaceTextKeeper::refresh
+  取得最新的介面文字，成功時整批換上並保留，回傳 true
+  IF 取不到 → 維持目前的介面文字，回傳 false（S231、S236、S238）
+end note
+note left of InterfaceTextKeeper::currentTexts
+  目前使用的介面文字；從未取得過時是隨產品附上的繁體中文（S238、S239）
+end note
+note left of InterfaceTexts::interfaceLanguage
+  介面語言（S225）
+end note
+note left of InterfaceTexts::textOf
+  這個代號要顯示的文字，已依介面語言、英文、繁體中文的順序補好
+  IF 都沒有 → 用隨產品附上的繁體中文，不顯示空白或代號（S227、S256、S258）
+end note
+note left of InterfaceText::getCode
+  讀出代號（S251）
+end note
+note left of InterfaceText::getLanguage
+  這段文字實際的語言，補上的文字和介面語言不同（S227、S251）
+end note
+note left of InterfaceText::hasSamePlaceholdersAs
+  變動內容的名稱與種類是否和原文相同（S243）
+end note
+note left of InterfaceText::display
+  放入變動內容，依這段文字的語言套用語序與單複數（S251）
+end note
+note left of InterfaceTranslation::textOf
+  這個代號的文字，沒有翻譯時沒有結果（S252、S254）
+end note
+note left of InterfaceTranslation::codes
+  有翻譯的代號（S254）
+end note
+note left of InterfaceTranslationBook::interfaceLanguage
+  IF 尚未設定母語 → 繁體中文
+  ELSE IF 母語有介面翻譯 → 母語
+  ELSE → 英文（S225、S257）
+end note
+note left of InterfaceTranslationBook::textsFor
+  決定介面語言後，逐段依介面語言、英文、繁體中文的順序取第一個有的文字（S225、S227）
+end note
+note left of InterfaceTranslationBook::import
+  IF TranslationFile.problems 有內容 → 不匯入，原本的翻譯不變（S243、S247）
+  ELSE → 整份取代這種語言原本的翻譯，不影響其他語言；沒有使用的代號不保存（S242、S245）
+end note
+note left of InterfaceTranslationBook::updateBuiltIns
+  IF release 和 importedRelease 相同 → 不動
+  ELSE → 整份覆蓋 5 種內建語言並記下 release，其他語言不變（S226、S246）
+end note
+note left of TranslationFile::problems
+  不能匯入的每個原因與位置：語言不是母語可選的語言、由右往左書寫、文字格式不正確、變動內容和原文不同（S243、S247）
+end note
+note left of TranslationFile::missingCodes
+  原文有、翻譯檔沒有或空白的代號（S244）
+end note
+note left of TranslationFile::unusedCodes
+  翻譯檔有、產品沒有使用的代號（S245）
+end note
+note left of TranslationImportResult::isImported
+  沒有不能匯入的原因（S243）
+end note
+note left of TranslationImportResult::getProblems
+  讀出不能匯入的原因（S243）
+end note
+note left of TranslationImportResult::getMissingCodes
+  讀出缺少的代號（S244）
+end note
+note left of TranslationImportResult::getUnusedCodes
+  讀出略過的代號（S245）
+end note
+note top of InterfaceText : 網站或插件顯示的一段文字；字幕原文、例句、單字庫的翻譯、產品名稱與按鍵名稱不是介面文字（S228、S248、S250）
+note top of InterfaceTranslation : 一種語言的介面翻譯，每段文字最多一份；內建語言隨產品附上（S252、S253）
+note top of InterfaceTranslationBook : 主動物件：只有一個實例，在本機服務中保存所有語言的介面翻譯；繁體中文是產品使用的全部代號與變動內容的基準（S226、S253）
+note top of InterfaceTextKeeper : 主動物件：插件與網站各自保留目前使用的介面文字，只在 refresh 時改變（S237、S238、S259）
 note top of ShadowingCounter : 判定要不要計入跟讀句數（S156、S157、R46）
 @enduml

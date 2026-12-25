@@ -28,6 +28,14 @@ const STATES: Readonly<Record<string, string>> = {
     'vocabulary@phrases-empty',
   '匯入辭典／辭典尚未匯入時以記憶中加入 apple，執行辭典匯入指令後在單字庫查看 apple 的解釋':
     'vocabulary@explain-no-translation',
+  '網站介面語言／介面是日文時把母語改為當前學習語言英文':
+    'settings@ja-native-conflict',
+  '網站介面語言／把母語改為還沒有介面翻譯的法文後從設定點選側邊選單的 Vocabulary':
+    'vocabulary@en-list',
+  '匯入介面翻譯／匯入過缺少「單字庫」的法文翻譯檔後匯入完整的法文翻譯檔，再重新整理網站':
+    'settings@en-current',
+  '匯入介面翻譯／母語是日文時匯入少了語言名稱位置的日文翻譯檔，再重新整理網站':
+    'settings@ja-current',
 }
 
 /** 這個測試停住的原型狀態；`titlePath` 是 Playwright 的標題路徑（檔案、Feature、Rule、Example）。 */

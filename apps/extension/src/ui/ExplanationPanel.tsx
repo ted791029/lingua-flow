@@ -7,12 +7,19 @@ import {
 } from 'react'
 import type {
   AddUnavailableReason,
+  InterfaceTextCode,
+  InterfaceTexts,
   LookupState,
+  Phrase,
+  SaveCompletion,
   TranslationState,
   VocabularyStatus,
 } from 'core'
+import { failureDetail } from './failures'
+import { Text, useInterfaceTexts, useText } from './interfaceTexts'
 import type { PanelView } from './PluginUi'
-import { languageName, statusName, strings } from './strings'
+import { setScrollable } from './scrollable'
+import { phraseWithLanguages, SETTINGS_URL, STATUS_NAMES } from './texts'
 
 /** 面板上的按鈕轉達給流程的操作。 */
 export interface PanelActions {
@@ -35,8 +42,8 @@ function Notice({
 }: {
   readonly role: 'alert' | 'status'
   readonly error?: boolean
-  readonly title: string
-  readonly detail: string
+  readonly title: InterfaceTextCode
+  readonly detail: Phrase
   readonly titleId: string
   readonly detailId?: string
   readonly action?: ReactNode
@@ -45,10 +52,10 @@ function Notice({
     <>
       <div role={role} className={error ? 'lf-panel-error' : undefined}>
         <strong className="lf-panel-notice-title" data-testid={titleId}>
-          {title}
+          <Text code={title} />
         </strong>
         <p className="lf-panel-notice-detail" data-testid={detailId}>
-          {detail}
+          <Text {...detail} />
         </p>
       </div>
       {action}
@@ -58,16 +65,20 @@ function Notice({
 
 function Lookup({
   lookup,
+  nativeLanguage,
   actions,
 }: {
   readonly lookup: LookupState
+  /** 辭典解釋使用的語言。 */
+  readonly nativeLanguage: string | null
   readonly actions: PanelActions
 }) {
+  const t = useText()
   switch (lookup.kind) {
     case 'loading':
       return (
         <p role="status" data-testid="ext-panel-lookup-loading">
-          {strings.lookupLoading}
+          <Text code="common.dictionary.loading" />
         </p>
       )
     case 'skipped':
@@ -76,18 +87,18 @@ function Lookup({
       return (
         <Notice
           role="status"
-          title={strings.panelNoNativeTitle}
-          detail={strings.panelNoNativeDetail}
+          title="extension.noNative"
+          detail={{ code: 'extension.panel.noNativeDetail' }}
           titleId="ext-panel-no-native"
           action={
             <a
               className="lf-panel-button"
               data-testid="ext-panel-open-settings"
-              href={strings.settingsUrl}
+              href={SETTINGS_URL}
               target="_blank"
               rel="noreferrer"
             >
-              {strings.openSettings}
+              <Text code="extension.openSettings" />
             </a>
           }
         />
@@ -97,12 +108,13 @@ function Lookup({
         <Notice
           role="alert"
           error
-          title={strings.lookupErrorTitle}
-          detail={
-            lookup.reason === 'unreachable'
-              ? strings.lookupUnreachable
-              : strings.lookupServiceError
-          }
+          title="common.dictionary.failed"
+          detail={{
+            code:
+              lookup.reason === 'unreachable'
+                ? 'common.error.unreachable'
+                : 'common.error.service',
+          }}
           titleId="ext-panel-lookup-error"
           detailId="ext-panel-lookup-error-detail"
           action={
@@ -110,10 +122,10 @@ function Lookup({
               type="button"
               className="lf-panel-button"
               data-testid="ext-panel-lookup-retry"
-              aria-label={strings.retryLookupName}
+              aria-label={t('common.dictionary.retryName')}
               onClick={() => actions.retryLookUp()}
             >
-              {strings.retry}
+              <Text code="common.retry" />
             </button>
           }
         />
@@ -123,9 +135,11 @@ function Lookup({
       if (dictionary.result === 'not_found') {
         return (
           <>
-            <h3 className="lf-panel-title">{strings.dictionaryTitle}</h3>
+            <h3 className="lf-panel-title">
+              <Text code="common.dictionary.title" />
+            </h3>
             <p data-testid="ext-panel-dictionary-missing">
-              {strings.dictionaryMissing}
+              <Text code="common.dictionary.missing" />
             </p>
           </>
         )
@@ -135,14 +149,21 @@ function Lookup({
       }
       return (
         <>
-          <h3 className="lf-panel-title">{strings.dictionaryTitle}</h3>
+          <h3 className="lf-panel-title">
+            <Text code="common.dictionary.title" />
+          </h3>
           {dictionary.phonetic !== null && <span>{dictionary.phonetic}</span>}
           {dictionary.senses.map((sense, index) => (
             <p key={index}>
               {sense.partOfSpeech !== null && (
                 <span className="lf-panel-pos">{sense.partOfSpeech} </span>
               )}
-              <span data-testid="ext-panel-dictionary">{sense.definition}</span>
+              <span
+                data-testid="ext-panel-dictionary"
+                lang={nativeLanguage ?? undefined}
+              >
+                {sense.definition}
+              </span>
             </p>
           ))}
         </>
@@ -164,7 +185,7 @@ function Translation({
     case 'loading':
       return (
         <p role="status" data-testid="ext-panel-translation-loading">
-          {strings.translationLoading}
+          <Text code="common.machineTranslation.loading" />
         </p>
       )
     case 'text':
@@ -180,7 +201,7 @@ function Translation({
             className="lf-panel-tag"
             data-testid="ext-panel-translation-label"
           >
-            {strings.translationLabel}
+            <Text code="common.machineTranslation.label" />
           </span>
         </p>
       )
@@ -188,8 +209,8 @@ function Translation({
       return (
         <Notice
           role="alert"
-          title={strings.translationErrorTitle}
-          detail={strings.translationErrorDetail}
+          title="common.machineTranslation.failed"
+          detail={{ code: 'extension.panel.untranslatableDetail' }}
           titleId="ext-panel-translation-error"
         />
       )
@@ -202,13 +223,15 @@ function AiResult({ view }: { readonly view: PanelView }) {
     case 'loading':
       return (
         <p role="status" data-testid="ext-panel-ai-loading">
-          {strings.aiLoading}
+          <Text code="common.ai.loading" />
         </p>
       )
     case 'result':
       return (
         <>
-          <h3 className="lf-panel-title">{strings.aiTitle}</h3>
+          <h3 className="lf-panel-title">
+            <Text code="common.ai.title" />
+          </h3>
           <p
             className="lf-panel-ai"
             data-testid="ext-panel-ai-result"
@@ -230,13 +253,14 @@ function Ai({
   readonly view: PanelView
   readonly actions: PanelActions
 }) {
+  const t = useText()
   if (view.ai.kind === 'failed') {
     return (
       <Notice
         role="alert"
         error
-        title={strings.aiErrorTitle}
-        detail={strings.aiErrorDetail}
+        title="common.ai.failed"
+        detail={{ code: 'common.ai.failedDetail' }}
         titleId="ext-panel-ai-error"
         detailId="ext-panel-ai-error-detail"
         action={
@@ -244,10 +268,10 @@ function Ai({
             type="button"
             className="lf-panel-button"
             data-testid="ext-panel-ai-retry"
-            aria-label={strings.retryAiName}
+            aria-label={t('common.ai.retryName')}
             onClick={() => actions.askAi()}
           >
-            {strings.retry}
+            <Text code="common.retry" />
           </button>
         }
       />
@@ -265,7 +289,7 @@ function Ai({
             disabled={view.ai.kind === 'loading'}
             onClick={() => actions.askAi()}
           >
-            {strings.aiRequest}
+            <Text code="extension.panel.askAi" />
           </button>
         </div>
       )}
@@ -273,34 +297,60 @@ function Ai({
   )
 }
 
-function reasonText(reason: AddUnavailableReason): string {
+/** 不能加入單字庫的原因。 */
+function reasonText(
+  texts: InterfaceTexts,
+  reason: AddUnavailableReason,
+): Phrase {
   switch (reason.kind) {
     case 'noSettings':
-      return strings.reasonNoSettings
+      return { code: 'extension.settingsUnavailable' }
     case 'noLearningLanguage':
-      return strings.reasonNoLearning
+      return { code: 'extension.panel.chooseLearning' }
     case 'notLearningLanguage':
-      return strings.reasonNotLearning(languageName(reason.language))
+      return phraseWithLanguages(texts, 'extension.panel.notLearning', {
+        language: reason.language,
+      })
     case 'autoTranslated':
-      return strings.reasonAutoTranslated
+      return { code: 'extension.panel.autoTranslated' }
   }
 }
 
-/** 加入或切換失敗的原因：內容已被刪除、語言已不是學習語言要分別說明（20261125-220826/UI 共用約定「失敗原因」）。 */
-function saveFailureText(
-  save: Extract<PanelView['save'], { kind: 'failed' }>,
-  language: string,
-): string {
-  if (save.reason === 'unreachable') {
-    return strings.lookupUnreachable
-  }
-  if (save.code === 'entry_not_found') {
-    return strings.entryDeleted
-  }
-  if (save.code === 'not_learning_language') {
-    return strings.languageNoLongerLearning(languageName(language))
-  }
-  return strings.lookupServiceError
+/** 按鈕的名稱：加入、目前的狀態或切換；每種狀態各一段文字。 */
+const BUTTON_NAMES: Readonly<
+  Record<
+    VocabularyStatus,
+    Readonly<Record<'add' | 'current' | 'switch', InterfaceTextCode>>
+  >
+> = {
+  memorizing: {
+    add: 'extension.panel.addMemorizingName',
+    current: 'extension.panel.currentMemorizingName',
+    switch: 'extension.panel.switchToMemorizingName',
+  },
+  mastered: {
+    add: 'extension.panel.addMasteredName',
+    current: 'extension.panel.currentMasteredName',
+    switch: 'extension.panel.switchToMasteredName',
+  },
+}
+
+/** 完成加入或切換後的播報。 */
+const COMPLETIONS: Readonly<
+  Record<SaveCompletion, Readonly<Record<VocabularyStatus, InterfaceTextCode>>>
+> = {
+  added: {
+    memorizing: 'extension.panel.addedMemorizing',
+    mastered: 'extension.panel.addedMastered',
+  },
+  alreadyAdded: {
+    memorizing: 'extension.panel.alreadyMemorizing',
+    mastered: 'extension.panel.alreadyMastered',
+  },
+  switched: {
+    memorizing: 'extension.panel.switchedMemorizing',
+    mastered: 'extension.panel.switchedMastered',
+  },
 }
 
 const SAVE_LINE_ID = 'lf-save-translation'
@@ -313,6 +363,8 @@ function AddArea({
   readonly view: PanelView
   readonly actions: PanelActions
 }) {
+  const t = useText()
+  const texts = useInterfaceTexts()
   const { add, save } = view
   const busy = save.kind === 'saving'
   const saveLine = (() => {
@@ -323,40 +375,54 @@ function AddArea({
     ) {
       return null
     }
-    const text = add.translationToSave ?? strings.lookupLoading
     return (
       <span className="lf-panel-save-line" id={SAVE_LINE_ID}>
-        {strings.saveTranslationLabel}
-        <span
-          data-testid="ext-panel-save-translation"
-          lang={view.nativeLanguage ?? undefined}
-        >
-          {text}
-        </span>
+        <Text
+          code="extension.panel.saveAs"
+          values={{
+            translation:
+              add.translationToSave === null ? (
+                <span data-testid="ext-panel-save-translation">
+                  <Text code="common.dictionary.loading" />
+                </span>
+              ) : (
+                <span
+                  data-testid="ext-panel-save-translation"
+                  lang={view.nativeLanguage ?? undefined}
+                >
+                  {add.translationToSave}
+                </span>
+              ),
+          }}
+        />
       </span>
     )
   })()
-  const buttonName = (status: 'memorizing' | 'mastered') => {
-    const name = statusName(status)
+  const buttonName = (status: VocabularyStatus) => {
+    const names = BUTTON_NAMES[status]
     if (add.status === null) {
-      return strings.addName(name)
+      return t(names.add)
     }
-    return add.status === status
-      ? strings.currentStatusName(name)
-      : strings.switchStatusName(name)
+    return t(add.status === status ? names.current : names.switch)
   }
   return (
     <>
       {add.status !== null && (
         <p>
-          {strings.vocabularyStatusLabel}
-          <span
-            className="lf-panel-vocab-status"
-            data-testid="ext-panel-vocab-status"
-            data-status={add.status}
-          >
-            {statusName(add.status)}
-          </span>
+          <Text
+            code="extension.panel.vocabularyStatus"
+            values={{
+              status: (
+                <span
+                  className="lf-panel-vocab-status"
+                  data-testid="ext-panel-vocab-status"
+                  data-status={add.status}
+                >
+                  <Text code={STATUS_NAMES[add.status]} />
+                </span>
+              ),
+            }}
+          />
         </p>
       )}
       {add.canChoose && (
@@ -375,9 +441,7 @@ function AddArea({
                 disabled={busy || current}
                 onClick={() => actions.chooseStatus(status)}
               >
-                {status === 'memorizing'
-                  ? strings.addMemorizing
-                  : strings.addMastered}
+                <Text code={STATUS_NAMES[status]} />
               </button>
             )
           })}
@@ -390,12 +454,12 @@ function AddArea({
           className="lf-panel-reason"
           data-testid="ext-panel-add-reason"
         >
-          {reasonText(reason)}
+          <Text {...reasonText(texts, reason)} />
         </p>
       ))}
       {busy && (
         <p role="status" data-testid="ext-panel-save-loading">
-          {strings.saving}
+          <Text code="common.saving" />
         </p>
       )}
       {save.kind === 'failed' && (
@@ -404,10 +468,10 @@ function AddArea({
           error
           title={
             save.operation === 'add'
-              ? strings.addFailedTitle
-              : strings.switchFailedTitle
+              ? 'extension.panel.addFailed'
+              : 'common.updateFailed'
           }
-          detail={saveFailureText(save, view.selection.language)}
+          detail={failureDetail(texts, save, view.selection.language)}
           titleId="ext-panel-save-error"
           detailId="ext-panel-save-error-detail"
           action={
@@ -415,14 +479,14 @@ function AddArea({
               type="button"
               className="lf-panel-button"
               data-testid="ext-panel-save-retry"
-              aria-label={
+              aria-label={t(
                 save.operation === 'add'
-                  ? strings.retryAddName
-                  : strings.retrySwitchName
-              }
+                  ? 'extension.panel.retryAddName'
+                  : 'common.retrySwitchStatus',
+              )}
               onClick={() => actions.retrySaving()}
             >
-              {strings.retry}
+              <Text code="common.retry" />
             </button>
           }
         />
@@ -431,24 +495,12 @@ function AddArea({
   )
 }
 
-/** 放不下的區塊可以用鍵盤聚焦後捲動。 */
-function setScrollable(element: HTMLElement, name: string | null) {
-  if (name === null) {
-    element.removeAttribute('tabindex')
-    element.removeAttribute('role')
-    element.removeAttribute('aria-label')
-    return
-  }
-  element.tabIndex = 0
-  element.setAttribute('role', 'group')
-  element.setAttribute('aria-label', name)
-}
-
 /**
  * 內容超過最大高度時只捲動中間；中間不到一行高時改為除了關閉鈕以外一起捲動，剛失敗時捲到失敗的標題
  * （20261218-234241/UI-03「內容超過最大高度」）。同一個選取的內容更新時保留捲動的位置，換成另一個詞時回到頂端。
  */
 function useFittedCard(view: PanelView) {
+  const t = useText()
   const cardRef = useRef<HTMLDivElement>(null)
   const allRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -478,9 +530,9 @@ function useFittedCard(view: PanelView) {
     card.classList.toggle('lf-tight', tight)
     setScrollable(
       content,
-      overflowing && !tight ? strings.panelContentName : null,
+      overflowing && !tight ? t('extension.panel.contentName') : null,
     )
-    setScrollable(all, tight ? strings.panelAllName : null)
+    setScrollable(all, tight ? t('extension.panel.allName') : null)
     all.scrollTop = kept.all
     content.scrollTop = kept.content
 
@@ -509,6 +561,7 @@ export const ExplanationPanel = forwardRef<
     readonly style?: CSSProperties
   }
 >(function ExplanationPanel({ view, actions, style }, ref) {
+  const t = useText()
   const { cardRef, allRef, contentRef } = useFittedCard(view)
   const { baseForm, completion, lookup, selection } = view
   return (
@@ -516,7 +569,7 @@ export const ExplanationPanel = forwardRef<
       className="lf-panel"
       data-testid="ext-panel"
       role="dialog"
-      aria-label={strings.panelName}
+      aria-label={t('extension.panel.name')}
       style={style}
       ref={ref}
     >
@@ -526,17 +579,15 @@ export const ExplanationPanel = forwardRef<
         role="status"
       >
         {completion === null
-          ? strings.panelAnnouncement(selection.text)
-          : strings.saveCompletion[completion.kind](
-              statusName(completion.status),
-            )}
+          ? t('extension.panel.opened', { text: selection.text })
+          : t(COMPLETIONS[completion.kind][completion.status])}
       </div>
       <div className="lf-panel-card" ref={cardRef}>
         <button
           type="button"
           className="lf-panel-close"
           data-testid="ext-panel-close"
-          aria-label={strings.panelCloseName}
+          aria-label={t('extension.panel.closeName')}
           onClick={() => actions.dismissPanel()}
         >
           <svg
@@ -564,10 +615,19 @@ export const ExplanationPanel = forwardRef<
             </h2>
             {baseForm !== null && (
               <p className="lf-panel-lemma">
-                {strings.lemmaLabel}
-                <b data-testid="ext-panel-lemma" lang={selection.language}>
-                  {baseForm}
-                </b>
+                <Text
+                  code="common.dictionary.lemma"
+                  values={{
+                    lemma: (
+                      <b
+                        data-testid="ext-panel-lemma"
+                        lang={selection.language}
+                      >
+                        {baseForm}
+                      </b>
+                    ),
+                  }}
+                />
               </p>
             )}
           </div>
@@ -584,7 +644,11 @@ export const ExplanationPanel = forwardRef<
               {selection.sentence}
             </p>
             <section className="lf-panel-section">
-              <Lookup lookup={lookup} actions={actions} />
+              <Lookup
+                lookup={lookup}
+                nativeLanguage={view.nativeLanguage}
+                actions={actions}
+              />
               <Translation
                 translation={view.translation}
                 nativeLanguage={view.nativeLanguage}
