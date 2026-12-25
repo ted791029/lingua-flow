@@ -1,8 +1,4 @@
-import {
-  failureReason,
-  serviceMessages,
-  type ServiceError,
-} from './serviceMessages'
+import { failureReason, UNREACHABLE, type ServiceError } from './failureReason'
 
 /** 設定（契約的 Settings）：母語與當前學習語言，尚未設定或選擇時為 null。 */
 export interface Settings {
@@ -48,7 +44,7 @@ async function call(
   } catch {
     return {
       status: 'failed',
-      reason: serviceMessages.unreachable,
+      reason: UNREACHABLE,
     }
   }
 }

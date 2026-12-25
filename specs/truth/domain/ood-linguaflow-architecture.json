@@ -148,6 +148,22 @@
    ]
   },
   {
+   "id": "L0I",
+   "title": "Level 0 核心概念模組：介面文字（S225、S240）",
+   "name": "介面文字",
+   "desc": "介面語言的決定、補字與保留的規則\n翻譯檔的檢查與匯入、取得介面文字的抽象",
+   "classes": [
+    "InterfaceTextSource",
+    "InterfaceTextKeeper",
+    "InterfaceTexts",
+    "InterfaceText",
+    "InterfaceTranslation",
+    "InterfaceTranslationBook",
+    "TranslationFile",
+    "TranslationImportResult"
+   ]
+  },
+  {
    "id": "P1",
    "title": "Level 1 辭典插件（C-DREQ-01-1：可抽換）",
    "name": "辭典插件",
@@ -267,6 +283,7 @@
   "L0S_L0E": "L0E",
   "L0S_L0R": "L0R",
   "L0S_L0C": "L0C",
+  "L0S_L0I": "L0I",
   "L0S_P3": "P3",
   "L0S_P4": "P4",
   "L0S_A2": "A2",
@@ -306,6 +323,10 @@
   "L0C_L0C": "L0C",
   "L0C_A2": "A2",
   "L0C_A3": "A3",
+  "L0I_L0I": "L0I",
+  "L0I_A1": "A1",
+  "L0I_A2": "A2",
+  "L0I_A3": "A3",
   "P2_P2": "P2",
   "P3_P3": "P3",
   "P4_P4": "P4",
@@ -337,6 +358,7 @@
    "L0C <.. L0R : 計入跟讀句數",
    "L0S <.. L0C : 語言",
    "L0T <.. L0C : 查看的期間",
+   "L0S <.. L0I : 語言、母語",
    "L0Q <|.. P1 : 擴充實作（Dictionary）",
    "L0Q <|.. P2 : 擴充實作（AiService）",
    "L0S <|.. P3 : 擴充實作（MachineTranslator）",
@@ -353,6 +375,9 @@
    "L0T <|.. A3 : StudyTimeStore",
    "L0P <|.. A3 : ServiceStatus",
    "L0C <|.. A3 : ShadowingStore",
+   "L0I <|.. A3 : InterfaceTextSource",
+   "L0I <.. A1 : 顯示與更新介面文字",
+   "L0I <.. A2 : 顯示與更新介面文字",
    "L0R <|.. A4 : Microphone",
    "L0P <|.. A5 : NoiseOutput",
    "A4 <.[#gray]. P6 : 取得收音的音軌",
@@ -364,6 +389,7 @@
    "L0E <.[#green]. Client",
    "L0R <.[#green]. Client",
    "L0C <.[#green]. Client",
+   "L0I <.[#green]. Client",
    "P1 <.[#green]. Client",
    "P2 <.[#green]. Client",
    "P3 <.[#green]. Client",
@@ -380,6 +406,7 @@
    "  噪音的輸出由 Client 建立後交給 BackgroundNoise（C11）",
    "  兩種按鍵模式由 Client 建立，互相給定後把平常的模式交給 PluginUi（C12）",
    "  辭典匯入指令也是進入點，只呼叫 Dictionary.import（S109）",
+   "  介面翻譯的匯入指令也是進入點，只呼叫 InterfaceTranslationBook.import；服務啟動時呼叫 updateBuiltIns（S240、S246）",
    "  沒有 Level 2 門面：沒有「希望能夠簡化」的句子，組裝由 Client 做",
    "end note"
   ]

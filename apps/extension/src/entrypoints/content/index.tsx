@@ -8,7 +8,7 @@ import {
 } from '#platform'
 import { createTranslator } from '#translator'
 import { createRoot } from 'react-dom/client'
-import { Settings, type ShadowingStatus } from 'core'
+import { InterfaceTextKeeper, Settings, type ShadowingStatus } from 'core'
 import {
   BackgroundAiExplainer,
   BackgroundDictionaryLookup,
@@ -24,6 +24,7 @@ import {
 import { FlushTracker } from '../../adapter/messaging/flushTracker'
 import { BrowserNoiseOutput } from '../../adapter/noise/BrowserNoiseOutput'
 import { PageCaptionFeed } from '../../adapter/messaging/PageCaptionFeed'
+import { BackgroundInterfaceTextSource } from '../../adapter/messaging/backgroundInterfaceTexts'
 import { BackgroundSettingsSync } from '../../adapter/messaging/backgroundSync'
 import { PageBridge } from '../../adapter/messaging/bridge'
 import { ChromeDisplaySettingsStore } from '../../adapter/storage/displaySettingsStore'
@@ -47,14 +48,17 @@ import { PluginSwitch } from '../../domain/PluginSwitch'
 import { ShadowingCounter } from '../../domain/ShadowingCounter'
 import { App } from '../../ui/App'
 import { ControlBar } from '../../ui/ControlBar'
+import { InterfaceTextProvider } from '../../ui/interfaceTexts'
 import type { KeyMode } from '../../ui/KeyMode'
 import { PluginUi } from '../../ui/PluginUi'
 import { QuickSwitchKeyMode } from '../../ui/QuickSwitchKeyMode'
 import { ShadowingKeyMode } from '../../ui/ShadowingKeyMode'
 import { registerFonts } from '../../ui/fonts'
 import '../../ui/styles/tokens.css'
+import '../../ui/styles/languages.css'
 import '../../ui/styles/overlay.css'
 import controlsCss from '../../ui/styles/controls.css?inline'
+import languagesCss from '../../ui/styles/languages.css?inline'
 import tokensCss from '../../ui/styles/tokens.css?inline'
 
 const PLAYER_SELECTOR = '#movie_player'
@@ -77,7 +81,10 @@ export default defineContentScript({
     // 先接好頁面環境腳本的訊息，再注入腳本
     const clock = createClock()
     const source = new PageBridge()
-    const pluginUi = new PluginUi(clock)
+    const interfaceTexts = new InterfaceTextKeeper(
+      new BackgroundInterfaceTextSource(),
+    )
+    const pluginUi = new PluginUi(clock, interfaceTexts)
     const youtube = new YouTube()
     // 先於其他用例接收字幕與播放器狀態，其他用例收到通知時讀到的才是新的內容
     const captions = new PageCaptionFeed(source)
@@ -182,6 +189,7 @@ export default defineContentScript({
         quickSwitch,
         pluginSwitch,
         displaySettings,
+        preference,
         hover,
         explanation: session.explanation,
         collector: session.collector,
@@ -225,6 +233,10 @@ export default defineContentScript({
     }
 
     void session.start()
+
+    // 介面文字和設定、單字庫在相同的時機取得，但分開進行，字幕不等它（20261225-153802/R-04）
+    void pluginUi.refreshInterfaceTexts()
+    source.onNavigate(() => void pluginUi.refreshInterfaceTexts())
 
     // 換影片或開始播放廣告時收起快速切換的提示
     source.onNavigate(() => pluginUi.clearSwitchHint())
@@ -279,16 +291,22 @@ export default defineContentScript({
       }
       if (controlBar) return
       controlBar = mountControlBar({
-        css: tokensCss.replace(/:root/g, ':host') + controlsCss,
+        css: tokensCss.replace(/:root/g, ':host') + languagesCss + controlsCss,
         render: (container) => {
           const root = createRoot(container)
-          root.render(<ControlBar ui={pluginUi} />)
+          root.render(
+            <InterfaceTextProvider value={interfaceTexts}>
+              <ControlBar ui={pluginUi} />
+            </InterfaceTextProvider>,
+          )
           return () => root.unmount()
         },
       })
       pluginUi.showSettingsButton()
     }
 
+    // 建立中又收到換頁時不能再建立一份，否則畫面上會有兩組插件畫面
+    let mounting = false
     const mountWhenWatching = async () => {
       mountControlBarWhenWatching()
       try {
@@ -297,7 +315,8 @@ export default defineContentScript({
           ui = undefined
           return
         }
-        if (ui) return
+        if (ui || mounting) return
+        mounting = true
         ui = await createShadowRootUi(ctx, {
           name: 'linguaflow-root',
           mode: 'open',
@@ -307,7 +326,11 @@ export default defineContentScript({
           // host 的定位與疊放順序寫在 overlay.css 的 :host（inline style 會被 WXT 的重置蓋掉）
           onMount: (container) => {
             const root = createRoot(container)
-            root.render(<App ui={pluginUi} />)
+            root.render(
+              <InterfaceTextProvider value={interfaceTexts}>
+                <App ui={pluginUi} />
+              </InterfaceTextProvider>,
+            )
             // 點選與拖曳在插件字幕與面板上不能讓 YouTube 切換播放
             for (const type of ['mousedown', 'mouseup', 'click', 'dblclick']) {
               ui?.shadowHost.addEventListener(type, (event) =>
@@ -317,6 +340,8 @@ export default defineContentScript({
             return root
           },
           onRemove: (root) => root?.unmount(),
+        }).finally(() => {
+          mounting = false
         })
         ui.autoMount()
       } catch {

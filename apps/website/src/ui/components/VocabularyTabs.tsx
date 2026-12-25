@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react'
 import type { VocabularyType } from 'core'
-import { vocabularyStrings as text } from '../strings'
+import { Text, useText } from '../interfaceTexts'
 import type { Website } from '../Website'
 import styles from './VocabularyTabs.module.css'
 
@@ -19,6 +19,7 @@ export function VocabularyTabs({
   readonly tabs: ReturnType<Website['showTabCounts']>
   readonly onSelect: (tab: VocabularyType, focus: boolean) => void
 }) {
+  const t = useText()
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
@@ -29,7 +30,7 @@ export function VocabularyTabs({
     <div
       className={styles.tabs}
       role="tablist"
-      aria-label={text.tabsName}
+      aria-label={t('website.vocabulary.tabs.name')}
       data-testid="web-vocab-tabs"
     >
       {tabs.map((tab) => (
@@ -46,7 +47,7 @@ export function VocabularyTabs({
           onClick={() => onSelect(tab.type, false)}
           onKeyDown={onKeyDown}
         >
-          {tab.label}
+          <Text {...tab.label} />
           <span className={styles.count} data-testid="web-vocab-tab-count">
             {tab.count}
           </span>

@@ -1,0 +1,26 @@
+type: object
+description: 目前的介面語言與全部介面文字
+required:
+  - interfaceLanguage
+  - layers
+properties:
+  interfaceLanguage:
+    $ref: ./LanguageTag.yaml
+    description: 介面語言；和母語不同時，表示母語沒有介面翻譯或尚未設定母語
+  layers:
+    type: array
+    minItems: 1
+    maxItems: 3
+    description: 依尋找順序排列的各層文字，依序為介面語言、補上的英文、補上的繁體中文；沒有文字的層不列出
+    items:
+      $ref: ./InterfaceTextLayer.yaml
+examples:
+  - interfaceLanguage: fr
+    layers:
+      - language: fr
+        texts:
+          website.nav.home: Accueil
+          website.nav.settings: Paramètres
+      - language: en
+        texts:
+          website.nav.vocabulary: Vocabulary

@@ -57,4 +57,28 @@ export async function clearUserData(): Promise<void> {
   }
 }
 
+/** 還原介面翻譯：在一筆交易中清掉所有語言，再寫入內建翻譯；內建翻譯的版本紀錄不變。 */
+export async function restoreInterfaceTexts(
+  translations: ReadonlyMap<string, Readonly<Record<string, string>>>,
+): Promise<void> {
+  const rows = [...translations].flatMap(([language, texts]) =>
+    Object.entries(texts).map(([code, content]) => [language, code, content]),
+  )
+  const connection = await db().getConnection()
+  try {
+    await connection.beginTransaction()
+    await connection.query(`DELETE FROM \`${USER_SCHEMA}\`.interface_texts`)
+    await connection.query(
+      `INSERT INTO \`${USER_SCHEMA}\`.interface_texts (language, code, content) VALUES ?`,
+      [rows],
+    )
+    await connection.commit()
+  } catch (error) {
+    await connection.rollback()
+    throw error
+  } finally {
+    connection.release()
+  }
+}
+
 export { DICT_SCHEMA, USER_SCHEMA }

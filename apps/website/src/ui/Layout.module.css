@@ -24,7 +24,7 @@
 
 .nav {
   display: flex;
-  flex-direction: column;
+  flex-flow: column wrap;
   gap: var(--space-1);
   margin-top: var(--space-6);
 }
@@ -41,6 +41,7 @@
   font-size: var(--text-label-font-size);
   font-weight: var(--text-label-font-weight);
   line-height: var(--text-label-line-height);
+  overflow-wrap: anywhere;
   transition:
     background-color var(--duration-feedback) var(--ease-out),
     color var(--duration-feedback) var(--ease-out);

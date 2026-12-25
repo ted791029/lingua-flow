@@ -1,0 +1,399 @@
+{
+  "generated_at": "2026-12-25T11:19:58+00:00",
+  "acceptance": {
+    "AC-06": {
+      "hash": "800add10f871b887dd6e3720f6505307169e3c988b389e7eea22da435898d3a8",
+      "text": "    Example: AC-06 母語是法文時匯入完整的法文翻譯檔，重新整理網站與影片頁\n      When 在網站把母語改為 \"法文\"\n      Then 側邊選單依序顯示 \"Home、Vocabulary、Settings\"\n      When 匯入 \"法文\" 的介面翻譯檔\n      Then 介面翻譯匯入成功\n      When 重新整理網站\n      Then 側邊選單依序顯示 \"Accueil、Vocabulaire、Paramètres\"\n      When 重新整理影片頁\n      And 開啟插件的設定\n      Then 插件設定顯示下列文字：\n        | 項目         | 文字                                 |\n        | 標題         | Paramètres de LinguaFlow             |\n        | 顯示字幕翻譯 | Afficher la traduction des sous-titres |\n        | 快速切換     | Navigation rapide                    |\n",
+      "groups": 4
+    },
+    "AC-07": {
+      "hash": "982e3bbbe5fb1fe8d9bf2a0b1701440633d7a7e2c31b4fd4b01e6dc28b2a4c8f",
+      "text": "    Example: AC-07 母語是法文時匯入缺少「單字庫」的法文翻譯檔，再匯入完整的法文翻譯檔\n      Given 在網站把母語改為 \"法文\"\n      When 匯入缺少選單文字 \"單字庫\" 的 \"法文\" 介面翻譯檔\n      Then 介面翻譯匯入成功，並列出缺少選單文字 \"單字庫\"\n      When 重新整理網站\n      Then 側邊選單依序顯示 \"Accueil、Vocabulary、Paramètres\"\n      When 匯入 \"法文\" 的介面翻譯檔\n      Then 介面翻譯匯入成功\n      When 重新整理網站\n      Then 側邊選單依序顯示 \"Accueil、Vocabulaire、Paramètres\"\n",
+      "groups": 4
+    },
+    "AC-08": {
+      "hash": "1d1669882fa701add7dbc4ae188b96e58703874ee9e34279e687ad1491510714",
+      "text": "    Example: AC-08 母語是日文時依序匯入格式錯誤的日文翻譯檔，與少了語言名稱位置的日文翻譯檔\n      Given 在網站把母語改為 \"日文\"\n      When 匯入格式錯誤的 \"日文\" 介面翻譯檔\n      Then 介面翻譯匯入失敗，並說明格式錯誤的位置\n      When 重新整理網站\n      Then 側邊選單依序顯示 \"ホーム、単語帳、設定\"\n      # 預設值：「母語已改為○○」這一段的○○是會變動的語言名稱，翻譯檔中的這一段沒有寫出它的位置\n      When 匯入 \"母語已改為○○\" 少了語言名稱位置的 \"日文\" 介面翻譯檔\n      Then 介面翻譯匯入失敗，並指出是 \"母語已改為○○\" 這一段\n      When 重新整理網站\n      Then 側邊選單依序顯示 \"ホーム、単語帳、設定\"",
+      "groups": 4
+    },
+    "AC-03": {
+      "hash": "5ba965bf1221365a319abc4a339b8a42bd743996efc73879b8f68e8ddc94fb4f",
+      "text": "    Example: AC-03 看影片時在網站把母語改為日文，重新整理影片頁後服務無法連線，再重新整理一次\n      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開\n      # 預設值：正在播放影片 \"Morning Talk\"，YouTube 字幕已打開並選擇英文；英文依序為 \"I ate an apple this morning.\"、\"Apple pie is great.\"、\"Let's call it a day.\"，另有日文 \"映画を見に行きました。\"\n      Given 系統處於 \"觀看英文影片\"\n      When 在網站把母語改為 \"日文\"\n      And 開啟插件的設定\n      Then 插件設定顯示下列文字：\n        | 項目         | 文字            |\n        | 標題         | LinguaFlow 設定 |\n        | 顯示字幕翻譯 | 顯示字幕翻譯    |\n        | 快速切換     | 快速切換        |\n      When 重新整理影片頁\n      And 開啟插件的設定\n      Then 插件設定顯示下列文字：\n        | 項目         | 文字              |\n        | 標題         | LinguaFlow の設定 |\n        | 顯示字幕翻譯 | 字幕の翻訳を表示  |\n        | 快速切換     | クイック切り替え  |\n      When LinguaFlow 服務無法連線\n      And 重新整理影片頁\n      Then 畫面提示 \"LinguaFlow サービスが起動していません\"\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕的翻譯語言為 \"日文\"\n      And 影片為 \"播放中\"\n",
+      "groups": 4
+    },
+    "AC-04": {
+      "hash": "8da1eeea94e692c683b0dd72cf09274df9b9e0f1884f337dff63ecc10826d451",
+      "text": "    Example: AC-04 母語是日文、第一次使用插件時服務無法連線，恢復連線後重新整理影片頁\n      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關從未操作過\n      # 預設值：影片 \"Morning Talk\" 是英文原音，YouTube 字幕已打開並選擇英文，其中一句是 \"I ate an apple this morning.\"\n      Given 系統處於 \"設定完成\"\n      And 在網站把母語改為 \"日文\"\n      And LinguaFlow 服務無法連線\n      When 開啟影片 \"Morning Talk\"\n      And 打開插件開關\n      Then 畫面提示 \"LinguaFlow 服務未啟動\"\n      When LinguaFlow 服務恢復連線\n      And 重新整理影片頁\n      And 開啟插件的設定\n      Then 插件設定顯示下列文字：\n        | 項目         | 文字              |\n        | 標題         | LinguaFlow の設定 |\n        | 顯示字幕翻譯 | 字幕の翻訳を表示  |\n        | 快速切換     | クイック切り替え  |\n",
+      "groups": 2
+    },
+    "AC-05": {
+      "hash": "a9d8ca9f807dafa689faa685000bd4accd8cdd2ae1ff421819641162b378f2a4",
+      "text": "    Example: AC-05 把母語改為還沒有介面翻譯的法文後重新整理影片頁\n      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開\n      # 預設值：正在播放影片 \"Morning Talk\"，YouTube 字幕已打開並選擇英文；英文依序為 \"I ate an apple this morning.\"、\"Apple pie is great.\"、\"Let's call it a day.\"，另有日文 \"映画を見に行きました。\"\n      Given 系統處於 \"觀看英文影片\"\n      When 在網站把母語改為 \"法文\"\n      And 重新整理影片頁\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      Then 插件字幕的翻譯語言為 \"法文\"\n      When 開啟插件的設定\n      Then 插件設定顯示下列文字：\n        | 項目         | 文字                       |\n        | 標題         | LinguaFlow settings        |\n        | 顯示字幕翻譯 | Show subtitle translations |\n        | 快速切換     | Quick switch               |",
+      "groups": 2
+    },
+    "AC-01": {
+      "hash": "c713aa7f5bc06c4d53100cb8918f7012349f82d3a2350072ba076d208455c6d8",
+      "text": "    Example: AC-01 把母語從繁體中文改為日文並查看單字庫，再到設定把母語改為學習語言英文\n      When 打開網站\n      Then 側邊選單依序顯示 \"首頁、單字庫、設定\"\n      When 在網站把母語改為 \"日文\"\n      Then 側邊選單依序顯示 \"ホーム、単語帳、設定\"\n      And 設定頁說明 \"母語を日本語に変更しました。動画ページを再読み込みすると反映されます。\"\n      When 點選側邊選單的 \"単語帳\"\n      Then 網站顯示 \"単語帳\"\n      And 單字庫以下列文字顯示項目：\n        | 原文  | 翻譯 | 狀態的文字 |\n        | apple | 蘋果 | 暗記中     |\n        | home  | 家   | 習得済み   |\n      When 在網站把母語改為 \"英文\"\n      Then 設定頁顯示 \"学習言語と母語を同じにすることはできません\"\n      And 側邊選單依序顯示 \"ホーム、単語帳、設定\"\n      And 母語的選單以下列名稱顯示語言：\n        | 語言     | 名稱     |\n        | 繁體中文 | 繁體中文 |\n        | 簡體中文 | 简体中文 |\n        | 英文     | English  |\n        | 日文     | 日本語   |\n        | 韓文     | 한국어   |\n",
+      "groups": 4
+    },
+    "AC-02": {
+      "hash": "b9001f8ec3e3a51f97ed5ebb3c89163e36b1d3eb2d4fb859d1839a40e28b31d8",
+      "text": "    Example: AC-02 把母語改為還沒有介面翻譯的法文後查看單字庫\n      When 在網站把母語改為 \"法文\"\n      Then 側邊選單依序顯示 \"Home、Vocabulary、Settings\"\n      And 設定頁說明 \"The interface is not available in French yet, so it is shown in English. Subtitles are still translated into French.\"\n      When 點選側邊選單的 \"Vocabulary\"\n      Then 單字庫以下列文字顯示項目：\n        | 原文  | 翻譯 | 狀態的文字 |\n        | apple | 蘋果 | Memorizing |\n        | home  | 家   | Mastered   |",
+      "groups": 2
+    }
+  },
+  "coverage": [
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "網站必須以母語顯示介面文字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語有介面翻譯時，介面語言必須是母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "儲存母語後，網站必須立即換成新的介面語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語已更改的說明必須以新的介面語言顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語有介面翻譯時，介面語言必須是母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "切換頁面後，網站必須維持目前的介面語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "單字庫的狀態必須以介面語言顯示，存進單字庫的翻譯不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "更改母語被拒絕時，介面語言不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語的選單必須以各語言自己的文字顯示語言名稱",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "網站介面語言.feature",
+      "rule": "更改母語被拒絕時，介面語言不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "設定.feature",
+      "rule": "學習語言不能與母語相同",
+      "change": "無"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語沒有介面翻譯時，網站必須以英文顯示並說明原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語沒有介面翻譯時，介面語言必須是英文",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "單字庫的狀態必須以介面語言顯示，存進單字庫的翻譯不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "插件介面語言.feature",
+      "rule": "重新整理影片頁之前，插件必須維持原本的介面語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "插件介面語言.feature",
+      "rule": "重新整理影片頁、換影片或重新打開插件開關後，插件必須換成母語的介面",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語有介面翻譯時，介面語言必須是母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "插件介面語言.feature",
+      "rule": "服務無法連線時，插件必須以上次取得的介面語言顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "插件介面語言.feature",
+      "rule": "服務無法連線時，插件字幕必須照常翻成母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "插件介面語言.feature",
+      "rule": "從未取得過介面文字時，插件必須以繁體中文顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "插件介面語言.feature",
+      "rule": "重新整理影片頁、換影片或重新打開插件開關後，插件必須換成母語的介面",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語有介面翻譯時，介面語言必須是母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "插件介面語言.feature",
+      "rule": "母語沒有介面翻譯時，插件字幕仍必須翻成母語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "插件介面語言.feature",
+      "rule": "母語沒有介面翻譯時，插件必須以英文顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語沒有介面翻譯時，介面語言必須是英文",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語沒有介面翻譯時，網站必須以英文顯示並說明原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "網站介面語言.feature",
+      "rule": "母語沒有介面翻譯時，介面語言必須是英文",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入介面翻譯後，介面語言必須換成那個語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入介面翻譯後，重新整理的網站必須以那個語言顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入介面翻譯後，介面語言必須換成那個語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入介面翻譯後，重新整理的影片頁必須以那個語言顯示插件",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入介面翻譯後，介面語言必須換成那個語言",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "翻譯檔缺少的文字必須在匯入後列出",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入的翻譯缺少的文字，網站必須以英文顯示",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "介面語言缺少的文字必須以英文補上，英文也沒有時必須以繁體中文補上",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "格式錯誤的翻譯檔必須被拒絕並說明位置",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入失敗後，原本的介面文字不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入失敗後，原本的介面文字不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "變動內容和原文不同的翻譯檔必須被拒絕並指出是哪一段",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入失敗後，原本的介面文字不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "匯入介面翻譯.feature",
+      "rule": "匯入失敗後，原本的介面文字不能改變",
+      "change": "ADD"
+    }
+  ]
+}

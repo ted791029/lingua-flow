@@ -9,9 +9,7 @@ import type {
 import { vocabularyApi, type ApiReply } from './vocabularyApi'
 
 function outcomeOf<T>(reply: ApiReply<T>): ServiceOutcome<T> {
-  return reply.status === 'ok'
-    ? reply
-    : { status: 'error', message: reply.reason }
+  return reply.status === 'ok' ? reply : { status: 'error', code: reply.reason }
 }
 
 /** 查詢單字庫中一筆內容的辭典解釋：服務以該筆加入時記下的原形查詢，所以以它的編號而不是文字查。 */

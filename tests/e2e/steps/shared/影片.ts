@@ -17,7 +17,7 @@ import {
   playToEnd,
   playToSentence,
   playToWord,
-  reloadVideoPage,
+  reloadVideoPageAsUser,
   startAd,
   switchCaptionTrack,
   typeInSearchBox,
@@ -34,7 +34,7 @@ Step('開啟影片 {string}', async ({ world }, 影片: string) => {
 })
 
 Step('重新整理影片頁', async ({ world }) => {
-  await reloadVideoPage(world)
+  await reloadVideoPageAsUser(world)
 })
 
 Step('影片播放到句子 {string}', async ({ world }, 句子: string) => {

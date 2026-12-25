@@ -5,13 +5,23 @@ import type { WordRange } from '../application/selectWord'
 import { charsPerLine } from '../domain/SubtitleSentence'
 import type { TextSegment } from '../domain/textSegment'
 import type { PluginUi, SubtitleView } from './PluginUi'
-import { languageName, statusName, strings } from './strings'
+import { Text, useInterfaceTexts, useText } from './interfaceTexts'
+import {
+  NO_NATIVE_NOTICE,
+  notice,
+  PREPARING_NOTICE,
+  SETTINGS_URL,
+  STATUS_NAMES,
+  unsupportedNotice,
+  type Notice,
+} from './texts'
 
 function TranslationRow({
   translation,
 }: {
   readonly translation: SubtitleView['translation']
 }) {
+  const texts = useInterfaceTexts()
   switch (translation.kind) {
     case 'none':
       return null
@@ -26,47 +36,48 @@ function TranslationRow({
         </div>
       )
     case 'preparing':
-      return (
-        <Status
-          title={strings.preparingTitle}
-          detail={strings.preparingDetail}
-        />
-      )
+      return <Status notice={PREPARING_NOTICE} />
     case 'awaitingGesture':
       return (
         <Status
-          title={strings.preparingTitle}
-          detail={strings.awaitingGestureDetail}
+          notice={notice(
+            'extension.subtitle.preparing',
+            'extension.subtitle.gestureDetail',
+          )}
         />
       )
     case 'unavailable':
       return (
         <Status
-          title={strings.unavailableTitle}
-          detail={strings.unavailableDetail(
-            languageName(translation.sourceLanguage),
-            languageName(translation.nativeLanguage),
+          notice={unsupportedNotice(
+            texts,
+            translation.sourceLanguage,
+            translation.nativeLanguage,
           )}
         />
       )
     case 'failed':
       return (
-        <Status title={strings.failedTitle} detail={strings.failedDetail} />
+        <Status
+          notice={notice(
+            'extension.subtitle.failed',
+            'extension.subtitle.failedDetail',
+          )}
+        />
       )
     case 'noNative':
       return (
         <Status
-          title={strings.noNativeTitle}
-          detail={strings.noNativeDetail}
+          notice={NO_NATIVE_NOTICE}
           action={
             <a
               className="lf-caption-button"
               data-testid="ext-subtitle-open-settings"
-              href={strings.settingsUrl}
+              href={SETTINGS_URL}
               target="_blank"
               rel="noreferrer"
             >
-              {strings.openSettings}
+              <Text code="extension.openSettings" />
             </a>
           }
         />
@@ -74,30 +85,32 @@ function TranslationRow({
     case 'noSettings':
       return (
         <Status
-          title={strings.noSettingsTitle}
-          detail={strings.noSettingsDetail}
+          notice={notice(
+            'extension.settingsUnavailable',
+            'extension.settingsUnavailableDetail',
+          )}
         />
       )
   }
 }
 
 function Status({
-  title,
-  detail,
+  notice: { title, detail },
   action,
 }: {
-  readonly title: string
-  readonly detail: string
+  readonly notice: Notice
   readonly action?: ReactNode
 }) {
   return (
     <div className="lf-status">
-      <div data-testid="ext-subtitle-status">{title}</div>
+      <div data-testid="ext-subtitle-status">
+        <Text {...title} />
+      </div>
       <div
         className="lf-status-detail"
         data-testid="ext-subtitle-status-detail"
       >
-        {detail}
+        <Text {...detail} />
       </div>
       {action}
     </div>
@@ -108,6 +121,8 @@ interface SubtitleOverlayProps {
   readonly subtitle: SubtitleView
   /** 拖曳中涵蓋的詞：即時標示為選取中。 */
   readonly dragSelection: WordRange | null
+  /** 介面文字取得後才為 true；取得之前標色照常，但不顯示狀態的說明。 */
+  readonly textsReady: boolean
   /** 點選一個詞或拖曳選取相連的詞時轉達。 */
   readonly ui: PluginUi
 }
@@ -147,7 +162,13 @@ function lineBreakIndex(
 }
 
 /** 原文：詞是可點選的元素，其餘（空白與標點）維持純文字，整句的文字內容仍等於原文。 */
-function OriginalText({ subtitle, dragSelection, ui }: SubtitleOverlayProps) {
+function OriginalText({
+  subtitle,
+  dragSelection,
+  textsReady,
+  ui,
+}: SubtitleOverlayProps) {
+  const t = useText()
   const anchor = useRef(0)
   const segments = subtitle.segments
   if (segments === null) {
@@ -243,7 +264,11 @@ function OriginalText({ subtitle, dragSelection, ui }: SubtitleOverlayProps) {
                   ? 'true'
                   : undefined
               }
-              title={status === undefined ? undefined : statusName(status)}
+              title={
+                status === undefined || !textsReady
+                  ? undefined
+                  : t(STATUS_NAMES[status])
+              }
               onMouseDown={(event) => startDrag(index, event)}
             >
               {segment.text}
@@ -266,7 +291,9 @@ function OriginalText({ subtitle, dragSelection, ui }: SubtitleOverlayProps) {
             className="lf-phrase"
             data-testid="ext-subtitle-phrase"
             data-status={group.phrase.status}
-            title={statusName(group.phrase.status)}
+            title={
+              textsReady ? t(STATUS_NAMES[group.phrase.status]) : undefined
+            }
           >
             {parts}
           </span>

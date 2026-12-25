@@ -90,6 +90,15 @@ export async function reloadVideoPage(world: World): Promise<void> {
   await applyInjectedFaults(world, page)
 }
 
+/** 使用者重新整理影片頁：和 YouTube 相同，載入後影片自動從頭播放；重新整理前已暫停時維持暫停。 */
+export async function reloadVideoPageAsUser(world: World): Promise<void> {
+  const wasPlaying = !(await isPaused(videoPageOf(world)))
+  await reloadVideoPage(world)
+  if (wasPlaying) {
+    await playFromStart(videoPageOf(world))
+  }
+}
+
 interface CaptionState {
   readonly on: boolean
   readonly language: string

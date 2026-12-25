@@ -134,6 +134,16 @@ export async function openSettings(world: World): Promise<void> {
   await assertSettingsPanelOpen(world)
 }
 
+/** 再按一次設定按鈕，關閉設定面板。 */
+export async function closeSettings(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  await ensureControlsVisible(world)
+  await page.getByTestId('ext-settings-button').click()
+  await expect(page.getByTestId('ext-settings-panel')).toHaveCount(0, {
+    timeout: UI_TIMEOUT_MS,
+  })
+}
+
 export async function setSetting(
   world: World,
   item: string,

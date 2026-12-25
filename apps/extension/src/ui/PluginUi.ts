@@ -7,6 +7,9 @@ import {
   type DictionaryExplanation,
   type ExplanationDisplay,
   type ExplanationView,
+  type InterfaceTextCode,
+  type InterfaceTextKeeper,
+  type LanguagePreference,
   type LoadingArea,
   type LookupState,
   type MasteryStatus,
@@ -68,7 +71,6 @@ import type { ShadowingResult } from '../domain/ShadowingResult'
 import type { TranslationStatus } from '../domain/TranslationStatus'
 import type { KeyMode } from './KeyMode'
 import { ShadowingButton } from './ShadowingButton'
-import { announcementText, shadowingStrings } from './shadowingStrings'
 
 /** 畫面上的顯示句，連同翻譯列與單字庫的標示。 */
 export interface SubtitleView extends ShownSentence {
@@ -124,6 +126,8 @@ export interface PanelView {
 export interface ShadowingBoxView {
   /** 結果；還沒按「對答案」時為 null，顯示提示。 */
   readonly result: ShadowingResult | null
+  /** 結果中翻譯的語言。 */
+  readonly nativeLanguage: string | null
   /** 翻譯還不能顯示時的狀況。 */
   readonly translationStatus: {
     readonly status: TranslationStatus
@@ -150,12 +154,13 @@ export interface ShadowingView {
   readonly box: ShadowingBoxView | null
   /** 錄音中已錄的秒數；沒有在錄音時為 null。 */
   readonly recordingSeconds: number | null
-  /** 供讀螢幕軟體讀出的文字。 */
-  readonly announcement: string
+  /** 供讀螢幕軟體讀出的狀況；還沒有時為 null。 */
+  readonly announcement: ShadowingAnnouncement | null
 }
 
 const EMPTY_BOX: ShadowingBoxView = {
   result: null,
+  nativeLanguage: null,
   translationStatus: null,
   nothingHeard: false,
   selfCheck: null,
@@ -164,6 +169,8 @@ const EMPTY_BOX: ShadowingBoxView = {
 
 /** 插件在影片頁的整個畫面。 */
 export interface PluginView {
+  /** 介面文字已經取得（或確定取不到），可以顯示插件自己的文字。 */
+  readonly textsReady: boolean
   readonly switchOn: boolean
   readonly settingsButtonShown: boolean
   /** 設定面板；沒有打開時為 null。 */
@@ -210,6 +217,7 @@ export interface PluginControls {
   readonly quickSwitch: QuickSwitch
   readonly pluginSwitch: PluginSwitch
   readonly displaySettings: PluginDisplaySettings
+  readonly preference: LanguagePreference
   readonly hover: HoverPause
   readonly explanation: ExplanationView
   readonly collector: VocabularyCollector
@@ -241,6 +249,7 @@ export class PluginUi
   /** 這次按下已由插件處理：按住期間影片開始播放或條件改變後，重複的按鍵仍要攔下。 */
   private handledKeyHeld = false
   private current: PluginView = {
+    textsReady: false,
     switchOn: false,
     settingsButtonShown: false,
     settingsPanel: null,
@@ -257,7 +266,7 @@ export class PluginUi
       suspended: null,
       box: null,
       recordingSeconds: null,
-      announcement: '',
+      announcement: null,
     },
   }
   private readonly listeners = new Set<() => void>()
@@ -273,7 +282,10 @@ export class PluginUi
   private subtitleHover: () => boolean = () => false
   private cancelHint: CancelTimer | undefined
 
-  constructor(private readonly clock: Clock) {}
+  constructor(
+    private readonly clock: Clock,
+    private readonly interfaceTexts: InterfaceTextKeeper,
+  ) {}
 
   view(): PluginView {
     return this.current
@@ -300,6 +312,17 @@ export class PluginUi
   userActed(): void {
     this.controls?.subtitle.userActed()
     this.allowNoise()
+  }
+
+  /**
+   * 載入影片頁、換影片與打開插件開關時取得最新的介面文字，整批換上；取不到時維持目前的文字。
+   * 字幕、翻譯與標色不等它；第一次取得之前不顯示插件自己的文字。
+   */
+  async refreshInterfaceTexts(): Promise<void> {
+    await this.interfaceTexts.refresh()
+    if (!this.current.textsReady) {
+      this.update({ textsReady: true })
+    }
   }
 
   // 按鍵
@@ -342,7 +365,7 @@ export class PluginUi
     subtitle.switchChanged()
     await saved
     if (on) {
-      await subtitle.syncSettings()
+      await Promise.all([subtitle.syncSettings(), this.refreshInterfaceTexts()])
     }
   }
 
@@ -1010,30 +1033,33 @@ export class PluginUi
     recordingStatus: RecordingStatus,
     answerShown: boolean,
   ): ShadowingButton[] {
-    const button = (action: ShadowingAction, label: string, key: string) =>
-      new ShadowingButton(action, label, key, available.includes(action))
+    const button = (
+      action: ShadowingAction,
+      label: InterfaceTextCode,
+      key: string,
+    ) => new ShadowingButton(action, label, key, available.includes(action))
     const record =
       recordingStatus === RecordingStatus.RECORDING
         ? button(
             ShadowingAction.STOP_RECORDING,
-            shadowingStrings.stopRecording,
+            'extension.shadowing.stopRecording',
             'Q',
           )
         : button(
             ShadowingAction.START_RECORDING,
             recordingStatus === RecordingStatus.RECORDED
-              ? shadowingStrings.recordAgain
-              : shadowingStrings.startRecording,
+              ? 'extension.shadowing.recordAgain'
+              : 'extension.shadowing.startRecording',
             'Q',
           )
     return [
-      button(ShadowingAction.REPLAY, shadowingStrings.replay, 'Space'),
+      button(ShadowingAction.REPLAY, 'extension.shadowing.replay', 'Space'),
       record,
-      button(ShadowingAction.SHOW_ANSWER, shadowingStrings.check, 'R'),
-      button(ShadowingAction.MERGE_NEXT, shadowingStrings.merge, 'E'),
+      button(ShadowingAction.SHOW_ANSWER, 'extension.shadowing.check', 'R'),
+      button(ShadowingAction.MERGE_NEXT, 'extension.shadowing.merge', 'E'),
       button(
         ShadowingAction.GO_TO_NEXT,
-        answerShown ? shadowingStrings.next : shadowingStrings.skip,
+        answerShown ? 'extension.shadowing.next' : 'extension.shadowing.skip',
         'S',
       ),
     ]
@@ -1042,6 +1068,7 @@ export class PluginUi
   showShadowingResult(result: ShadowingResult): void {
     this.showBox({
       result,
+      nativeLanguage: this.controls?.preference.getNativeLanguage() ?? null,
       translationStatus: null,
       nothingHeard: false,
       selfCheck: null,
@@ -1083,7 +1110,7 @@ export class PluginUi
   }
 
   announceShadowing(announcement: ShadowingAnnouncement): void {
-    this.updateShadowing({ announcement: announcementText(announcement) })
+    this.updateShadowing({ announcement })
   }
 
   private showBox(change: Partial<ShadowingBoxView>): void {

@@ -1,0 +1,82 @@
+classDiagram
+%% domain-design 標色：{"plan": "20261225-153802-multilingual-ui", "classes": ["InterfaceTextSource", "InterfaceTextKeeper", "InterfaceTexts", "InterfaceText", "InterfaceTranslation", "InterfaceTranslationBook", "TranslationFile", "TranslationImportResult"], "members": []}
+  note "<b>20261225-153802-multilingual-ui 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
+  %% Level 0 核心概念模組：介面文字（S225、S240）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_介面文字 {
+    class InterfaceTextSource["«interface»<br>InterfaceTextSource"] {
+      +fetchTexts() InterfaceTexts
+    }
+    class InterfaceTextKeeper {
+      +refresh() bool
+      +currentTexts() InterfaceTexts
+    }
+    class InterfaceTexts {
+      +interfaceLanguage() Language
+      +textOf(code: string) InterfaceText
+    }
+    class InterfaceText {
+      -code: string
+      -content: string
+      +hasSamePlaceholdersAs(original: InterfaceText) bool
+      +display(values: string[]) string
+    }
+    class InterfaceTranslation {
+      -builtIn: bool
+      +textOf(code: string) InterfaceText
+      +codes() string[]
+    }
+    class InterfaceTranslationBook {
+      -importedRelease: string
+      +interfaceLanguage(preference: LanguagePreference) Language
+      +textsFor(preference: LanguagePreference) InterfaceTexts
+      +import(file: TranslationFile) TranslationImportResult
+      +updateBuiltIns(files: TranslationFile[], release: string)
+    }
+    class TranslationFile {
+      +problems(original: InterfaceTranslation) string[]
+      +missingCodes(original: InterfaceTranslation) string[]
+      +unusedCodes(original: InterfaceTranslation) string[]
+    }
+    class TranslationImportResult {
+      -problems: string[]
+      -missingCodes: string[]
+      -unusedCodes: string[]
+      +isImported() bool
+    }
+  }
+  class Language
+  class LanguagePreference["«interface»<br>LanguagePreference"]
+  InterfaceTextKeeper --> "1" InterfaceTextSource : 取得最新的介面文字
+  InterfaceTextKeeper "1" --> "1" InterfaceTexts : 目前使用的介面文字
+  InterfaceTexts "1" --> "1..*" InterfaceText : 每段實際顯示的文字
+  InterfaceTexts "*" --> "1" Language : 介面語言
+  InterfaceText "*" --> "1" Language : 所屬語言
+  InterfaceTranslationBook "1" --> "5..*" InterfaceTranslation
+  InterfaceTranslation "*" --> "1" Language
+  InterfaceTranslation "1" --> "*" InterfaceText
+  InterfaceTranslationBook ..> LanguagePreference : 由母語決定介面語言
+  InterfaceTranslationBook ..> InterfaceTexts : 補字後建立
+  InterfaceTranslationBook ..> TranslationFile : 檢查後整份取代
+  InterfaceTranslationBook ..> TranslationImportResult : 匯入的結果
+  TranslationFile "*" --> "1" Language
+  TranslationFile "1" --> "*" InterfaceText
+  TranslationFile ..> InterfaceTranslation : 和繁體中文的原文比對
+  style InterfaceTextSource fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style InterfaceTextKeeper fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style InterfaceTexts fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style InterfaceText fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style InterfaceTranslation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style InterfaceTranslationBook fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style TranslationFile fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style TranslationImportResult fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style InterfaceTextSource stroke:#2563eb,stroke-width:4px
+  style InterfaceTextKeeper stroke:#2563eb,stroke-width:4px
+  style InterfaceTexts stroke:#2563eb,stroke-width:4px
+  style InterfaceText stroke:#2563eb,stroke-width:4px
+  style InterfaceTranslation stroke:#2563eb,stroke-width:4px
+  style InterfaceTranslationBook stroke:#2563eb,stroke-width:4px
+  style TranslationFile stroke:#2563eb,stroke-width:4px
+  style TranslationImportResult stroke:#2563eb,stroke-width:4px

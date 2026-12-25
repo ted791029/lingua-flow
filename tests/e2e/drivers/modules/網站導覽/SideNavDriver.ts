@@ -1,48 +1,64 @@
 import { expect, type Page } from '@playwright/test'
+import { findBuiltInText } from '../../shared/interfaceTranslations'
 import { UI_TIMEOUT_MS } from '../../shared/VideoDriver'
 import { websitePageOf } from '../../shared/WebsiteDriver'
 import type { World } from '../../shared/World'
 
-type SitePage = '首頁' | '單字庫' | '設定'
-
 interface PageInfo {
   readonly route: string
+  readonly navCode: NavCode
   readonly navTestId: string
   readonly pageTestId: string
   readonly loadingTestIds: readonly string[]
-  readonly title: string
 }
 
-const PAGES: Readonly<Record<SitePage, PageInfo>> = {
-  首頁: {
+type NavCode =
+  'website.nav.home' | 'website.nav.vocabulary' | 'website.nav.settings'
+
+const PAGES: readonly PageInfo[] = [
+  {
     route: '/',
+    navCode: 'website.nav.home',
     navTestId: 'web-nav-home',
     pageTestId: 'web-stats-page',
     loadingTestIds: ['web-time-loading', 'web-count-loading'],
-    title: '首頁｜LinguaFlow',
   },
-  單字庫: {
+  {
     route: '/vocabulary',
+    navCode: 'website.nav.vocabulary',
     navTestId: 'web-nav-vocabulary',
     pageTestId: 'web-vocab-page',
     loadingTestIds: ['web-vocab-loading'],
-    title: '單字庫｜LinguaFlow',
   },
-  設定: {
+  {
     route: '/settings',
+    navCode: 'website.nav.settings',
     navTestId: 'web-nav-settings',
     pageTestId: 'web-settings-page',
     loadingTestIds: ['web-settings-loading'],
-    title: '設定｜LinguaFlow',
   },
-}
+]
 
+/** 側邊選單的文字所指的頁面，任何一種內建語言的文字都可以。 */
 function infoOf(name: string): PageInfo {
-  const info = PAGES[name as SitePage]
+  const { code } = findBuiltInText(
+    name,
+    PAGES.map((page) => page.navCode),
+  )
+  const info = PAGES.find((page) => page.navCode === code)
   if (info === undefined) {
     throw new Error(`網站沒有這一頁：${name}`)
   }
   return info
+}
+
+/** 分頁標題：和頁面名稱同一種語言的寫法。 */
+function titleOf(name: string): string {
+  const { translation } = findBuiltInText(
+    name,
+    PAGES.map((page) => page.navCode),
+  )
+  return (translation['website.documentTitle'] ?? '').replace('{page}', name)
 }
 
 function pathOf(page: Page): string {
@@ -68,7 +84,10 @@ async function waitForPage(page: Page, info: PageInfo): Promise<void> {
 export async function clickNav(world: World, name: string): Promise<void> {
   const info = infoOf(name)
   const page = await websitePageOf(world)
-  await page.getByTestId(info.navTestId).click()
+  const link = page.getByTestId(info.navTestId)
+  await expect(link).toHaveText(name, { timeout: UI_TIMEOUT_MS })
+  world.nativeChange = undefined
+  await link.click()
   await waitForPage(page, info)
 }
 
@@ -115,12 +134,12 @@ async function assertShowing(page: Page, name: string): Promise<void> {
   await expect(page.getByTestId(info.pageTestId)).toBeVisible({
     timeout: UI_TIMEOUT_MS,
   })
-  for (const [other, otherInfo] of Object.entries(PAGES)) {
-    if (other !== name) {
-      await expect(page.getByTestId(otherInfo.pageTestId)).toHaveCount(0)
+  for (const other of PAGES) {
+    if (other !== info) {
+      await expect(page.getByTestId(other.pageTestId)).toHaveCount(0)
     }
   }
-  await expect(page).toHaveTitle(info.title)
+  await expect(page).toHaveTitle(titleOf(name))
 }
 
 /** 網站顯示該頁：路由、頁面元素與分頁標題；重新整理後仍相同。 */
@@ -139,7 +158,7 @@ async function assertCurrentNav(page: Page, name: string): Promise<void> {
   await expect(page.getByTestId('web-nav')).toBeVisible({
     timeout: UI_TIMEOUT_MS,
   })
-  for (const other of Object.values(PAGES)) {
+  for (const other of PAGES) {
     const link = page.getByTestId(other.navTestId)
     if (other === info) {
       await expect(link).toHaveAttribute('aria-current', 'page', {

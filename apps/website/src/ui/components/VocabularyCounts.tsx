@@ -1,7 +1,7 @@
 import { VocabularySize } from 'core'
 import { vocabularyCountsApi } from '../../adapter/api/vocabularyCountsApi'
 import { fromReply, useApiResource } from '../hooks/useApiResource'
-import { statsStrings as text } from '../strings'
+import { Text } from '../interfaceTexts'
 import type { Website } from '../Website'
 import { ResourceState } from './ResourceState'
 import styles from './VocabularyCounts.module.css'
@@ -16,10 +16,8 @@ export function VocabularyCounts({ website }: { readonly website: Website }) {
   return (
     <ResourceState
       state={state}
-      loadingText={text.loading}
-      errorTitle={text.countErrorTitle}
-      retryLabel={text.loadRetry}
-      retryName={text.countRetryName}
+      errorTitle={'website.home.count.failed'}
+      retryName={'website.home.count.retryName'}
       onRetry={retry}
       testIds={{
         loading: 'web-count-loading',
@@ -35,7 +33,9 @@ export function VocabularyCounts({ website }: { readonly website: Website }) {
         return (
           <dl className={styles.count} data-testid="web-count-summary">
             <div className={styles.total}>
-              <dt data-testid="web-count-total-label">{total.label}</dt>
+              <dt data-testid="web-count-total-label">
+                <Text {...total.label} />
+              </dt>
               <dd data-testid="web-count-total">{total.count}</dd>
             </div>
             <div className={styles.item}>
@@ -44,7 +44,7 @@ export function VocabularyCounts({ website }: { readonly website: Website }) {
                   className={`${styles.status} ${styles.memorizing}`}
                   data-testid="web-count-memorizing-label"
                 >
-                  {memorizing.label}
+                  <Text {...memorizing.label} />
                 </span>
               </dt>
               <dd data-testid="web-count-memorizing">{memorizing.count}</dd>
@@ -55,7 +55,7 @@ export function VocabularyCounts({ website }: { readonly website: Website }) {
                   className={`${styles.status} ${styles.mastered}`}
                   data-testid="web-count-mastered-label"
                 >
-                  {mastered.label}
+                  <Text {...mastered.label} />
                 </span>
               </dt>
               <dd data-testid="web-count-mastered">{mastered.count}</dd>

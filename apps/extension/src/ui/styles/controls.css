@@ -181,6 +181,7 @@
   inset: auto;
   width: max-content;
   max-width: 300px;
+  overflow-wrap: anywhere;
   margin: 0;
   padding: var(--space-1, 4px) var(--space-2, 8px);
   border: 0;

@@ -28,7 +28,7 @@
   font-size: var(--text-label-font-size);
   font-weight: var(--text-label-font-weight);
   line-height: var(--text-label-line-height);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .controls {

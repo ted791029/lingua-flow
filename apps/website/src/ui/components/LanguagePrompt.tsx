@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { Text } from '../interfaceTexts'
 import type { Website } from '../Website'
 import shared from '../styles/shared.module.css'
 import styles from './LanguagePrompt.module.css'
@@ -24,17 +25,17 @@ export function LanguagePrompt({
       }
     >
       <div className={styles.title} data-testid={testIds.title}>
-        {prompt.title}
+        <Text {...prompt.title} />
       </div>
       <p className={styles.detail} data-testid={testIds.detail}>
-        {prompt.detail}
+        <Text {...prompt.detail} />
       </p>
       <Link
         to="/settings"
         className={shared.buttonLink}
         data-testid={testIds.link}
       >
-        {prompt.linkLabel}
+        <Text {...prompt.linkLabel} />
       </Link>
     </div>
   )

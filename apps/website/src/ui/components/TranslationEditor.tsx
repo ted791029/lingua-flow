@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { vocabularyStrings as text } from '../strings'
+import { Text, useText } from '../interfaceTexts'
 import type { ErrorNotice, Website } from '../Website'
 import shared from '../styles/shared.module.css'
 import styles from './TranslationEditor.module.css'
@@ -19,6 +19,7 @@ export function TranslationEditor({
   readonly onSave: (translation: string) => Promise<string | null>
   readonly onClose: (saved: boolean) => void
 }) {
+  const t = useText()
   const [value, setValue] = useState(initial)
   const [error, setError] = useState<{
     readonly notice: ErrorNotice
@@ -37,7 +38,7 @@ export function TranslationEditor({
     const trimmed = value.trim()
     if (trimmed === '') {
       setError({
-        notice: website.showError(text.blankTranslation),
+        notice: website.showError('website.vocabulary.translation.blank'),
         retryable: false,
       })
       return
@@ -53,7 +54,10 @@ export function TranslationEditor({
       onClose(true)
     } else {
       setError({
-        notice: website.showFailure(text.saveFailed, reason),
+        notice: website.showFailure(
+          'website.vocabulary.translation.saveFailed',
+          reason,
+        ),
         retryable: true,
       })
     }
@@ -72,7 +76,9 @@ export function TranslationEditor({
         ref={input}
         className={styles.input}
         data-testid="web-vocab-translation-input"
-        aria-label={text.translationInputName(entryText)}
+        aria-label={t('website.vocabulary.translation.inputName', {
+          text: entryText,
+        })}
         aria-invalid={error !== null}
         aria-describedby={error !== null ? errorId : undefined}
         value={value}
@@ -90,20 +96,24 @@ export function TranslationEditor({
           type="button"
           className={shared.primary}
           data-testid="web-vocab-translation-save"
-          aria-label={text.saveName}
+          aria-label={t('website.vocabulary.translation.saveName')}
           disabled={saving}
           onClick={() => void save()}
         >
-          {saving ? text.saving : text.save}
+          <Text
+            code={
+              saving ? 'common.saving' : 'website.vocabulary.translation.save'
+            }
+          />
         </button>
         <button
           type="button"
           data-testid="web-vocab-translation-cancel"
-          aria-label={text.cancelName}
+          aria-label={t('website.vocabulary.translation.cancelName')}
           disabled={saving}
           onClick={() => onClose(false)}
         >
-          {text.cancel}
+          <Text code="website.vocabulary.translation.cancel" />
         </button>
       </div>
       {error !== null && (
@@ -112,23 +122,23 @@ export function TranslationEditor({
             className={shared.errorTitle}
             data-testid="web-vocab-translation-error"
           >
-            {error.notice.title}
+            <Text {...error.notice.title} />
           </div>
           <div
             className={shared.errorDetail}
             data-testid="web-vocab-translation-error-detail"
           >
-            {error.notice.detail}
+            <Text {...error.notice.detail} />
           </div>
           {error.retryable && (
             <div className={`${shared.row} ${styles.actions}`}>
               <button
                 type="button"
                 data-testid="web-vocab-translation-retry"
-                aria-label={text.saveRetryName}
+                aria-label={t('website.vocabulary.translation.retryName')}
                 onClick={() => void save()}
               >
-                {text.itemRetry}
+                <Text code="common.retry" />
               </button>
             </div>
           )}

@@ -1,0 +1,135 @@
+/* 中日韓文字依標示的語言選用電腦內建的字型（DESIGN.md「字體」），前面的拉丁字型與最後的通用字型不變 */
+:lang(zh-Hant) {
+  --text-page-title-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
+  --text-section-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
+  --text-body-font-family:
+    'LinguaFlow Source Sans 3', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', sans-serif;
+  --text-label-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
+  --text-stat-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
+  --text-caption-original-font-family:
+    'LinguaFlow Source Sans 3', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', sans-serif;
+  --text-caption-translation-font-family:
+    'LinguaFlow Source Sans 3', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', sans-serif;
+  --text-panel-term-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
+  --text-panel-body-font-family:
+    'LinguaFlow Source Sans 3', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', sans-serif;
+  --text-panel-label-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft JhengHei', 'PingFang TC',
+    'Noto Sans TC', monospace;
+}
+:lang(zh-Hans) {
+  --text-page-title-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', monospace;
+  --text-section-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', monospace;
+  --text-body-font-family:
+    'LinguaFlow Source Sans 3', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+  --text-label-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', monospace;
+  --text-stat-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', monospace;
+  --text-caption-original-font-family:
+    'LinguaFlow Source Sans 3', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+  --text-caption-translation-font-family:
+    'LinguaFlow Source Sans 3', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+  --text-panel-term-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', monospace;
+  --text-panel-body-font-family:
+    'LinguaFlow Source Sans 3', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+  --text-panel-label-font-family:
+    'LinguaFlow Courier Prime', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', monospace;
+}
+:lang(ja) {
+  --text-page-title-font-family:
+    'LinguaFlow Courier Prime', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    monospace;
+  --text-section-font-family:
+    'LinguaFlow Courier Prime', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    monospace;
+  --text-body-font-family:
+    'LinguaFlow Source Sans 3', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    sans-serif;
+  --text-label-font-family:
+    'LinguaFlow Courier Prime', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    monospace;
+  --text-stat-font-family:
+    'LinguaFlow Courier Prime', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    monospace;
+  --text-caption-original-font-family:
+    'LinguaFlow Source Sans 3', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    sans-serif;
+  --text-caption-translation-font-family:
+    'LinguaFlow Source Sans 3', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    sans-serif;
+  --text-panel-term-font-family:
+    'LinguaFlow Courier Prime', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    monospace;
+  --text-panel-body-font-family:
+    'LinguaFlow Source Sans 3', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    sans-serif;
+  --text-panel-label-font-family:
+    'LinguaFlow Courier Prime', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP',
+    monospace;
+}
+:lang(ko) {
+  --text-page-title-font-family:
+    'LinguaFlow Courier Prime', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', monospace;
+  --text-section-font-family:
+    'LinguaFlow Courier Prime', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', monospace;
+  --text-body-font-family:
+    'LinguaFlow Source Sans 3', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
+  --text-label-font-family:
+    'LinguaFlow Courier Prime', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', monospace;
+  --text-stat-font-family:
+    'LinguaFlow Courier Prime', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', monospace;
+  --text-caption-original-font-family:
+    'LinguaFlow Source Sans 3', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
+  --text-caption-translation-font-family:
+    'LinguaFlow Source Sans 3', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
+  --text-panel-term-font-family:
+    'LinguaFlow Courier Prime', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', monospace;
+  --text-panel-body-font-family:
+    'LinguaFlow Source Sans 3', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
+  --text-panel-label-font-family:
+    'LinguaFlow Courier Prime', 'Malgun Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', monospace;
+}
+
+/* 標了自己語言的內容重新套用字型，才會換成該語言的字型；有自己角色的元素由它的樣式決定。
+   以英文補上的介面文字沿用外層角色的字型，標籤與按鈕的字型才不會改變 */
+:where([lang]:not([data-filled][lang='en'])) {
+  font-family: var(--text-panel-body-font-family);
+}

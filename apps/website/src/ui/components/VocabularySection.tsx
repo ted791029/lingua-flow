@@ -2,12 +2,14 @@ import type {
   VocabularyEntry,
   VocabularyPage,
 } from '../../adapter/api/vocabularyApi'
-import type { VocabularyType } from 'core'
-import { vocabularyStrings as text } from '../strings'
+import type { Phrase, VocabularyType } from 'core'
+import { Text, useText } from '../interfaceTexts'
 import type { ExplanationArea, Website } from '../Website'
 import { VocabularyRow } from './VocabularyRow'
 import shared from '../styles/shared.module.css'
 import styles from './VocabularySection.module.css'
+
+const COLUMNS = ['text', 'translation', 'status', 'examples'] as const
 
 /** 單字或片語的分頁面板（UI-06）：總筆數、欄名列、列表與頁次，各分頁各自分頁；沒有選取時只留隱藏的面板。 */
 export function VocabularySection({
@@ -55,9 +57,13 @@ export function VocabularySection({
   readonly onAskAi: (sentence: string) => void
   readonly onDelete: (entry: VocabularyEntry, button: HTMLButtonElement) => void
   readonly onChanged: (entry: VocabularyEntry) => void
-  readonly announce: (message: string) => void
+  readonly announce: (message: Phrase) => void
 }) {
-  const title = type === 'word' ? text.words : text.phrases
+  const t = useText()
+  const title =
+    type === 'word'
+      ? t('website.vocabulary.tabs.word')
+      : t('website.vocabulary.tabs.phrase')
   const panelId = `web-vocab-panel-${type}`
   const list = website.showEntries(
     page.items,
@@ -67,7 +73,9 @@ export function VocabularySection({
   )
   const empty = website.showEmptyTab(type, filtered)
   const failure =
-    error === null ? null : website.showFailure(text.loadErrorTitle, error)
+    error === null
+      ? null
+      : website.showFailure('website.vocabulary.load.failed', error)
   return (
     <section
       className={`${shared.box} ${shared.striped} ${styles.section}`}
@@ -86,29 +94,29 @@ export function VocabularySection({
                 className={shared.errorTitle}
                 data-testid="web-vocab-load-error"
               >
-                {failure.title}
+                <Text {...failure.title} />
               </div>
               <div
                 className={shared.errorDetail}
                 data-testid="web-vocab-load-error-detail"
               >
-                {failure.detail}
+                <Text {...failure.detail} />
               </div>
               <div className={shared.row}>
                 <button
                   type="button"
                   data-testid="web-vocab-load-retry"
-                  aria-label={text.loadRetryName}
+                  aria-label={t('website.vocabulary.load.retryName')}
                   onClick={onRetryPage}
                 >
-                  {text.loadRetry}
+                  <Text code="common.retry" />
                 </button>
               </div>
             </div>
           ) : !loaded ? (
             <div className={styles.empty}>
               <p role="status" data-testid="web-vocab-loading">
-                {text.loading}
+                <Text code="common.loading" />
               </p>
             </div>
           ) : list.entries.length === 0 ? (
@@ -118,14 +126,14 @@ export function VocabularySection({
                   className={styles.emptyTitle}
                   data-testid="web-vocab-no-match"
                 >
-                  {empty.title}
+                  <Text {...empty.title} />
                 </div>
                 <button
                   type="button"
                   data-testid="web-vocab-clear"
                   onClick={onClear}
                 >
-                  {text.clear}
+                  <Text code="website.vocabulary.clearFilters" />
                 </button>
               </div>
             ) : (
@@ -134,31 +142,33 @@ export function VocabularySection({
                   className={styles.emptyTitle}
                   data-testid="web-vocab-section-empty"
                 >
-                  {empty.title}
+                  <Text {...empty.title} />
                 </div>
                 <p data-testid="web-vocab-section-empty-detail">
-                  {empty.detail}
+                  {empty.detail !== null && <Text {...empty.detail} />}
                 </p>
               </div>
             )
           ) : (
             <>
               <p className={styles.total} data-testid="web-vocab-total">
-                {list.total}
+                <Text {...list.total} />
               </p>
               <div
                 className={styles.columns}
                 data-testid="web-vocab-columns"
                 aria-hidden="true"
               >
-                {text.columns.map((column) => (
-                  <span key={column}>{column}</span>
+                {COLUMNS.map((column) => (
+                  <span key={column}>
+                    <Text code={`website.vocabulary.column.${column}`} />
+                  </span>
                 ))}
               </div>
               <ul
                 className={styles.list}
                 data-testid="web-vocab-list"
-                aria-label={text.listName[type]}
+                aria-label={t(`website.vocabulary.list.${type}Name`)}
                 aria-busy={busy}
               >
                 {list.entries.map((entry) => (
@@ -184,35 +194,37 @@ export function VocabularySection({
               <nav
                 className={`${shared.row} ${styles.pagination}`}
                 data-testid="web-vocab-pagination"
-                aria-label={text.paginationName[type]}
+                aria-label={t(`website.vocabulary.paging.${type}Name`)}
               >
                 <button
                   type="button"
                   data-testid="web-vocab-page-prev"
-                  aria-label={text.prevName[type]}
+                  aria-label={t(
+                    `website.vocabulary.paging.${type}PreviousName`,
+                  )}
                   disabled={!list.hasPrevious}
                   onClick={() => onPage(page.page - 1)}
                 >
-                  {text.prev}
+                  <Text code="website.vocabulary.paging.previous" />
                 </button>
                 <span
                   className={styles.pageNumber}
                   data-testid="web-vocab-page-current"
                 >
-                  {list.position}
+                  <Text {...list.position} />
                 </span>
                 <button
                   type="button"
                   data-testid="web-vocab-page-next"
-                  aria-label={text.nextName[type]}
+                  aria-label={t(`website.vocabulary.paging.${type}NextName`)}
                   disabled={!list.hasNext}
                   onClick={() => onPage(page.page + 1)}
                 >
-                  {text.next}
+                  <Text code="website.vocabulary.paging.next" />
                 </button>
                 <select
                   data-testid="web-vocab-page-select"
-                  aria-label={text.pageSelectName[type]}
+                  aria-label={t(`website.vocabulary.paging.${type}SelectName`)}
                   value={page.page}
                   onChange={(event) => onPage(Number(event.target.value))}
                 >

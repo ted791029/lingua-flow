@@ -1,0 +1,20 @@
+Table interface_texts {
+  language varchar(255) [pk, note: '這段文字實際的語言，完整語言標籤']
+  code varchar(255) [pk, note: '識別一段介面文字的代號，區分大小寫']
+  content mediumtext [not null, note: '這段文字的 ICU MessageFormat 字串']
+
+  Note: '''
+    每種語言的介面翻譯，一種語言的一段文字一列；翻譯檔缺少的文字沒有列。
+    CHECK ck_interface_texts_content：content 不能是空字串，也不能只有空格。
+  '''
+}
+
+Table builtin_translation_release {
+  id tinyint [pk, note: '固定為唯一一列的識別']
+  imported_release varchar(255) [null, note: '上次匯入內建翻譯時的產品版本識別；從未匯入時為空']
+
+  Note: '''
+    內建翻譯上次匯入的版本，只有一列，建立資料表時即存在。
+    CHECK ck_builtin_translation_release_single_row：id 只能為 1。
+  '''
+}

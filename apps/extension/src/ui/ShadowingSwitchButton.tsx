@@ -1,8 +1,9 @@
 import { useId, useRef } from 'react'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 import type { ShadowingView } from './PluginUi'
-import { conditionText, shadowingStrings } from './shadowingStrings'
 import { focusPlayer } from './focusPlayer'
+import { Text, useInterfaceTexts, useText } from './interfaceTexts'
+import { conditionText } from './shadowingTexts'
 import { Tooltip, useTooltip } from './Tooltip'
 
 /**
@@ -10,15 +11,22 @@ import { Tooltip, useTooltip } from './Tooltip'
  */
 export function ShadowingSwitchButton({
   view,
+  textsReady,
   onToggle,
 }: {
   readonly view: ShadowingView
+  /** 介面文字已取得，可以顯示滑鼠移入的說明。 */
+  readonly textsReady: boolean
   readonly onToggle: () => void
 }) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const tipId = useId()
   const tooltip = useTooltip()
+  const t = useText()
+  const texts = useInterfaceTexts()
   const unavailable = view.on ? null : view.unavailable
+  const condition =
+    unavailable === null ? null : conditionText(texts, unavailable)
 
   const click = (event: ReactMouseEvent) => {
     onToggle()
@@ -38,7 +46,7 @@ export function ShadowingSwitchButton({
         data-testid="ext-shadowing-switch"
         role="switch"
         aria-checked={view.on}
-        aria-label={shadowingStrings.switchName}
+        aria-label={t('extension.shadowing.name')}
         aria-disabled={unavailable === null ? undefined : true}
         aria-describedby={tipId}
         onClick={click}
@@ -63,22 +71,28 @@ export function ShadowingSwitchButton({
         id={tipId}
         testId="ext-shadowing-tooltip"
         anchorRef={buttonRef}
-        shown={tooltip.shown}
+        shown={tooltip.shown && textsReady}
       >
-        {unavailable === null ? (
-          view.on ? (
-            shadowingStrings.turnOff
-          ) : (
-            shadowingStrings.turnOn
-          )
+        {condition === null ? (
+          <Text
+            code={
+              view.on
+                ? 'extension.shadowing.turnOff'
+                : 'extension.shadowing.turnOn'
+            }
+          />
         ) : (
-          <>
-            {shadowingStrings.unavailablePrefix}
-            <span data-testid="ext-shadowing-unavailable-reason">
-              {conditionText(unavailable)[0]}
-            </span>
-            。{conditionText(unavailable)[1]}
-          </>
+          <Text
+            code="extension.shadowing.unavailable"
+            values={{
+              reason: (
+                <span data-testid="ext-shadowing-unavailable-reason">
+                  <Text {...condition.reason} />
+                </span>
+              ),
+              howTo: <Text {...condition.howTo} />,
+            }}
+          />
         )}
       </Tooltip>
     </>

@@ -3,6 +3,7 @@ const LANGUAGE_TAGS: Readonly<Record<string, string>> = {
   英文: 'en',
   日文: 'ja',
   法文: 'fr',
+  阿拉伯文: 'ar',
   韓文: 'ko',
   繁體中文: 'zh-Hant',
   簡體中文: 'zh-Hans',

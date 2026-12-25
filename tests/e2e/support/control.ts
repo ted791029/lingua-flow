@@ -5,7 +5,11 @@ import {
 } from 'node:http'
 import type { ClaudeCall, ClaudeMode, FakeClaudeApi } from './fakeClaudeApi'
 import { CONTROL_URL } from './env'
-import type { RelayedRequest, ServiceRelay } from './serviceRelay'
+import type {
+  InterfaceTextsFault,
+  RelayedRequest,
+  ServiceRelay,
+} from './serviceRelay'
 import { HTTP_TIMEOUT_MS } from './timeouts'
 
 async function readJson(
@@ -58,6 +62,13 @@ export async function startControlServer(
         case '/relay/delay':
           await relay.setDelay(body.ms as number)
           return reply(response, {})
+        case '/relay/interface-texts/fault':
+          await relay.setInterfaceTextsFault(
+            body as unknown as InterfaceTextsFault,
+          )
+          return reply(response, {})
+        case '/relay/interface-texts/replies':
+          return reply(response, relay.interfaceTextsReplies)
         case '/relay/start':
           await relay.start()
           return reply(response, {})
@@ -105,6 +116,12 @@ export const control = {
   stopService: () => post('/relay/stop'),
   /** 服務收到插件的每個請求後延遲這麼久（毫秒，真實時間）才轉送；0 為不延遲。 */
   setServiceDelay: (ms: number) => post('/relay/delay', { ms }),
+  /** 只讓插件的 `GET /api/interface-texts` 失敗或延遲，其他路徑照常。 */
+  setInterfaceTextsFault: (fault: InterfaceTextsFault) =>
+    post('/relay/interface-texts/fault', fault),
+  /** 服務轉送器最近一次清除之後回覆 `GET /api/interface-texts` 的真實時間（毫秒）。 */
+  interfaceTextsReplies: async (): Promise<number[]> =>
+    (await post('/relay/interface-texts/replies')) as number[],
   /** 恢復服務連線。 */
   startService: () => post('/relay/start'),
 }

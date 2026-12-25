@@ -6,23 +6,44 @@ import { LanguagePrompt } from '../components/LanguagePrompt'
 import { ResourceState } from '../components/ResourceState'
 import { useApiResource } from '../hooks/useApiResource'
 import { VocabularyCounts } from '../components/VocabularyCounts'
-import { languageName } from '../languages'
-import { dateText, type PeriodUnit, type StatisticsPeriod } from 'core'
+import {
+  dateText,
+  type InterfaceTextCode,
+  type PeriodUnit,
+  type StatisticsPeriod,
+} from 'core'
 import {
   currentPeriod,
   periodShadowing,
   periodStudyTime,
   totalShadowing,
   totalStudyTime,
+  labelCodeOf,
 } from '../period'
-import { statsStrings as text } from '../strings'
+import {
+  Text,
+  useFilledAttributes,
+  useInterfaceTexts,
+  useText,
+} from '../interfaceTexts'
 import { useWebsite, type Website } from '../Website'
 import styles from './HomePage.module.css'
 
 const KINDS: readonly PeriodUnit[] = ['day', 'week', 'month']
+const PREVIOUS = {
+  day: 'website.home.period.previousDay',
+  week: 'website.home.period.previousWeek',
+  month: 'website.home.period.previousMonth',
+} as const
+const NEXT = {
+  day: 'website.home.period.nextDay',
+  week: 'website.home.period.nextWeek',
+  month: 'website.home.period.nextMonth',
+} as const
 
 export function HomePage() {
   const website = useWebsite()
+  const texts = useInterfaceTexts()
   const { state: settings, retry: retrySettings } = useApiResource(async () => {
     const reply = await settingsApi.get()
     return reply.status === 'ok'
@@ -41,10 +62,10 @@ export function HomePage() {
       <div className={styles.head}>
         <div>
           <h1 className={styles.title} data-testid="web-page-title">
-            {text.pageTitle}
+            <Text code="website.nav.home" />
           </h1>
           <p className={styles.subtitle} data-testid="web-page-subtitle">
-            {text.pageSubtitle}
+            <Text code="website.home.subtitle" />
           </p>
         </div>
         {settings.kind === 'ready' && (
@@ -52,9 +73,19 @@ export function HomePage() {
             className={`${styles.language} ${learning === null ? styles.languageNone : ''}`}
             data-testid="web-header-language"
           >
-            {learning === null
-              ? text.headerNoLanguage
-              : text.headerLanguage(languageName(learning))}
+            {learning === null ? (
+              <Text code="website.home.noLearningLanguage" />
+            ) : (
+              <Text
+                code="website.learningLanguage"
+                values={{
+                  language: texts.languageName(
+                    learning,
+                    'website.learningLanguage',
+                  ),
+                }}
+              />
+            )}
           </p>
         )}
       </div>
@@ -64,17 +95,23 @@ export function HomePage() {
             <SectionFrame
               key={area}
               kind={area}
-              title={area === 'time' ? text.timeTitle : text.countTitle}
+              title={
+                area === 'time'
+                  ? 'website.home.time.title'
+                  : 'website.home.count.title'
+              }
             >
               <ResourceState
                 state={settings}
-                loadingText={text.loading}
                 errorTitle={
-                  area === 'time' ? text.timeErrorTitle : text.countErrorTitle
+                  area === 'time'
+                    ? 'website.home.time.failed'
+                    : 'website.home.count.failed'
                 }
-                retryLabel={text.loadRetry}
                 retryName={
-                  area === 'time' ? text.timeRetryName : text.countRetryName
+                  area === 'time'
+                    ? 'website.home.time.retryName'
+                    : 'website.home.count.retryName'
                 }
                 onRetry={retrySettings}
                 testIds={{
@@ -90,7 +127,7 @@ export function HomePage() {
           ))}
         {settings.kind === 'ready' && learning === null && (
           <>
-            <SectionFrame kind="time" title={text.timeTitle}>
+            <SectionFrame kind="time" title={'website.home.time.title'}>
               <LanguagePrompt
                 prompt={website.showChooseLanguagePrompt('time')}
                 testIds={{
@@ -101,7 +138,7 @@ export function HomePage() {
                 layout="card"
               />
             </SectionFrame>
-            <SectionFrame kind="count" title={text.countTitle}>
+            <SectionFrame kind="count" title={'website.home.count.title'}>
               <LanguagePrompt
                 prompt={website.showChooseLanguagePrompt('count')}
                 testIds={{
@@ -117,7 +154,7 @@ export function HomePage() {
         {settings.kind === 'ready' && learning !== null && (
           <>
             <StudyTimeSection website={website} language={learning} />
-            <SectionFrame kind="count" title={text.countTitle}>
+            <SectionFrame kind="count" title={'website.home.count.title'}>
               <VocabularyCounts website={website} />
             </SectionFrame>
           </>
@@ -133,13 +170,13 @@ function SectionFrame({
   children,
 }: {
   readonly kind: 'time' | 'count'
-  readonly title: string
+  readonly title: InterfaceTextCode
   readonly children: React.ReactNode
 }) {
   return (
     <section className={styles.section} data-testid={`web-${kind}-card`}>
       <h2 className={styles.sectionTitle} data-testid={`web-${kind}-title`}>
-        {title}
+        <Text code={title} />
       </h2>
       {children}
     </section>
@@ -211,6 +248,8 @@ function StudyTimeSection({
     setTotals(null)
     retryLoad()
   }
+  const t = useText()
+  const filled = useFilledAttributes()
   const change = (next: StatisticsPeriod) => setPeriod(next)
   const ready = section.kind === 'ready' ? section.value : null
   const statistics = website.showStatistics(
@@ -226,7 +265,7 @@ function StudyTimeSection({
   )
 
   return (
-    <SectionFrame kind="time" title={text.timeTitle}>
+    <SectionFrame kind="time" title={'website.home.time.title'}>
       {totals !== null && (
         <Totals website={website} language={language} totals={totals} />
       )}
@@ -236,11 +275,13 @@ function StudyTimeSection({
       >
         <dl className={styles.fields}>
           <div className={styles.field}>
-            <dt data-testid="web-period-field-kind">{text.periodKindField}</dt>
+            <dt data-testid="web-period-field-kind">
+              <Text code="website.home.period.kind" />
+            </dt>
             <dd>
               <div
                 role="group"
-                aria-label={text.periodGroup}
+                aria-label={t('website.home.period.group')}
                 className={styles.kinds}
               >
                 {KINDS.map((kind, index) => (
@@ -251,7 +292,7 @@ function StudyTimeSection({
                         data-testid="web-period-separator"
                         aria-hidden="true"
                       >
-                        {text.periodSeparator}
+                        {'／'}
                       </span>
                     )}
                     <button
@@ -261,7 +302,7 @@ function StudyTimeSection({
                       aria-pressed={period.getUnit() === kind}
                       onClick={() => change(currentPeriod(kind))}
                     >
-                      {text.periods[kind]}
+                      <Text code={`website.home.period.${kind}`} />
                     </button>
                   </Fragment>
                 ))}
@@ -269,21 +310,24 @@ function StudyTimeSection({
             </dd>
           </div>
           <div className={styles.field}>
-            <dt data-testid="web-period-field-date">{text.periodDateField}</dt>
+            <dt data-testid="web-period-field-date">
+              <Text code="website.home.period.date" />
+            </dt>
             <dd className={styles.date}>
               <span
                 className={styles.periodLabel}
                 data-testid="web-period-label"
                 role="status"
+                {...filled(labelCodeOf(period))}
               >
-                <PeriodTitle title={statistics.label} />
+                <PeriodTitle pieces={statistics.label} />
               </span>
               <span className={styles.arrows}>
                 <button
                   type="button"
                   className={styles.step}
                   data-testid="web-period-prev"
-                  aria-label={text.prevNames[period.getUnit()]}
+                  aria-label={t(PREVIOUS[period.getUnit()])}
                   onClick={() => change(period.previous())}
                 >
                   <Chevron path="m15 18-6-6 6-6" />
@@ -292,7 +336,7 @@ function StudyTimeSection({
                   type="button"
                   className={styles.step}
                   data-testid="web-period-next"
-                  aria-label={text.nextNames[period.getUnit()]}
+                  aria-label={t(NEXT[period.getUnit()])}
                   disabled={period.contains(new Date())}
                   onClick={() => change(period.next())}
                 >
@@ -303,16 +347,14 @@ function StudyTimeSection({
           </div>
           <div className={styles.field}>
             <dt data-testid="web-period-field-summary">
-              {text.periodSummaryField}
+              <Text code="website.home.period.summary" />
             </dt>
             <dd>
               <ResourceState
                 state={section}
                 className={styles.periodState}
-                loadingText={text.loading}
-                errorTitle={text.timeErrorTitle}
-                retryLabel={text.loadRetry}
-                retryName={text.timeRetryName}
+                errorTitle={'website.home.time.failed'}
+                retryName={'website.home.time.retryName'}
                 onRetry={retry}
                 testIds={{
                   loading: 'web-time-loading',
@@ -328,13 +370,13 @@ function StudyTimeSection({
                         className={styles.itemLabel}
                         data-testid="web-time-item-label"
                       >
-                        {statistics.time.label}
+                        <Text {...statistics.time.label} />
                       </span>{' '}
                       <b
                         className={styles.itemValue}
                         data-testid="web-time-value"
                       >
-                        {statistics.time.value}
+                        <Text {...statistics.time.value} />
                       </b>
                     </span>
                     <span data-testid="web-shadowing-count">
@@ -342,18 +384,18 @@ function StudyTimeSection({
                         className={styles.itemLabel}
                         data-testid="web-shadowing-count-label"
                       >
-                        {shadowingCount.label}
+                        <Text {...shadowingCount.label} />
                       </span>{' '}
                       <b
                         className={styles.itemValue}
                         data-testid="web-shadowing-count-value"
                       >
-                        {shadowingCount.value}
+                        <Text {...shadowingCount.value} />
                       </b>
                     </span>
                     {statistics.empty !== null && (
                       <p className={styles.note} data-testid="web-time-empty">
-                        {statistics.empty}
+                        <Text {...statistics.empty} />
                       </p>
                     )}
                   </div>
@@ -388,7 +430,9 @@ function Totals({
   return (
     <dl className={styles.sides}>
       <div className={styles.side} data-testid="web-time-total-section">
-        <dt data-testid="web-time-total-label">{time.label}</dt>
+        <dt data-testid="web-time-total-label">
+          <Text {...time.label} />
+        </dt>
         <dd data-testid="web-time-total">
           {time.parts.map((part, index) => (
             <Fragment key={part.kind}>
@@ -403,14 +447,16 @@ function Totals({
                 className={styles.unit}
                 data-testid={`web-time-total-${part.kind}-unit`}
               >
-                {part.unit}
+                <Text {...part.unit} />
               </span>
             </Fragment>
           ))}
         </dd>
       </div>
       <div className={styles.side} data-testid="web-shadowing-total-section">
-        <dt data-testid="web-shadowing-total-label">{shadowing.label}</dt>
+        <dt data-testid="web-shadowing-total-label">
+          <Text {...shadowing.label} />
+        </dt>
         <dd data-testid="web-shadowing-total">
           <span
             className={styles.counter}
@@ -419,7 +465,7 @@ function Totals({
             {shadowing.count}
           </span>{' '}
           <span className={styles.unit} data-testid="web-shadowing-total-unit">
-            {shadowing.unit}
+            <Text {...shadowing.unit} />
           </span>
         </dd>
       </div>
@@ -427,11 +473,8 @@ function Totals({
   )
 }
 
-/** 期間的標題：每個日期不換行，只在「～」之後、「（星期」之前換行。 */
-function PeriodTitle({ title }: { readonly title: string }) {
-  const range = title.indexOf('～')
-  const at = range >= 0 ? range + 1 : title.indexOf('（')
-  const pieces = at > 0 ? [title.slice(0, at), title.slice(at)] : [title]
+/** 期間的標題：每一段不換行，只在兩段之間換行。 */
+function PeriodTitle({ pieces }: { readonly pieces: readonly string[] }) {
   return (
     <>
       {pieces.map((piece, index) => (

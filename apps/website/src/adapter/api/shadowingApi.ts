@@ -1,9 +1,5 @@
 import type { ApiReply } from './vocabularyApi'
-import {
-  failureReason,
-  serviceMessages,
-  type ServiceError,
-} from './serviceMessages'
+import { failureReason, UNREACHABLE, type ServiceError } from './failureReason'
 
 /** 當前學習語言在一段期間的跟讀句數（契約的 ShadowingSummary）。 */
 export interface ShadowingSummary {
@@ -42,7 +38,7 @@ export const shadowingApi = {
     } catch {
       return {
         status: 'failed',
-        reason: serviceMessages.unreachable,
+        reason: UNREACHABLE,
       }
     }
   },

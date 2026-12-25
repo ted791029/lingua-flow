@@ -8,6 +8,8 @@ spring:
       dict_schema: linguaflow_dict_test
 
 linguaflow:
+  # 固定的版本識別：每個 Example 還原介面翻譯時記下它，匯入指令才不會先覆蓋一次內建翻譯（20261225-153802/R-07）
+  release: test
   test:
     fake-claude-port: 18089
 

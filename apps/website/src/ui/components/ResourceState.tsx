@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react'
+import type { InterfaceTextCode } from 'core'
 import type { ResourceState as State } from '../hooks/useApiResource'
+import { failureDetail } from '../failures'
+import { Text, useText } from '../interfaceTexts'
 import shared from '../styles/shared.module.css'
 
 interface Props<T> {
   readonly state: State<T>
-  readonly loadingText: string
-  readonly errorTitle: string
-  readonly retryLabel: string
-  readonly retryName: string
+  readonly errorTitle: InterfaceTextCode
+  readonly retryName: InterfaceTextCode
   readonly onRetry: () => void
   /** 各元素的 data-testid：載入中、錯誤標題、錯誤說明、重試按鈕。 */
   readonly testIds: {
@@ -24,20 +25,19 @@ interface Props<T> {
 /** 一項資料的載入中、失敗（附重試）與成功的呈現（NFR-014）：成功時才呼叫 `children`。 */
 export function ResourceState<T>({
   state,
-  loadingText,
   errorTitle,
-  retryLabel,
   retryName,
   onRetry,
   testIds,
   className = '',
   children,
 }: Props<T>) {
+  const t = useText()
   if (state.kind === 'loading') {
     return (
       <div className={`${shared.state} ${className}`}>
         <p role="status" data-testid={testIds.loading}>
-          {loadingText}
+          <Text code="common.loading" />
         </p>
       </div>
     )
@@ -46,18 +46,18 @@ export function ResourceState<T>({
     return (
       <div className={`${shared.state} ${className}`} role="alert">
         <div className={shared.stateTitle} data-testid={testIds.error}>
-          {errorTitle}
+          <Text code={errorTitle} />
         </div>
         <div className={shared.stateDetail} data-testid={testIds.detail}>
-          {state.reason}
+          <Text code={failureDetail(state.reason)} />
         </div>
         <button
           type="button"
           data-testid={testIds.retry}
-          aria-label={retryName}
+          aria-label={t(retryName)}
           onClick={onRetry}
         >
-          {retryLabel}
+          <Text code="common.retry" />
         </button>
       </div>
     )

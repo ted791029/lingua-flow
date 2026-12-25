@@ -1,18 +1,21 @@
-import { useLayoutEffect, useRef } from 'react'
+import { Fragment, useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
+import type { InterfaceTextCode } from 'core'
 import type { DisplaySentence } from '../domain/DisplaySentence'
 import { ShadowingAction } from '../domain/ShadowingAction'
 import type { ShadowingResult } from '../domain/ShadowingResult'
 import { TranslationStatus } from '../domain/TranslationStatus'
 import { focusPlayer } from './focusPlayer'
+import {
+  Text,
+  useFilledAttributes,
+  useInterfaceTexts,
+  useText,
+} from './interfaceTexts'
 import type { ShadowingBoxView } from './PluginUi'
 import type { ShadowingButton } from './ShadowingButton'
-import {
-  selfCheckText,
-  shadowingStrings,
-  translationStatusText,
-} from './shadowingStrings'
-import { strings } from './strings'
+import { selfCheckText, translationStatusText } from './shadowingTexts'
+import { SETTINGS_URL } from './texts'
 
 /** 沒有分詞結果時整句當成一段文字。 */
 function Original({
@@ -22,6 +25,7 @@ function Original({
   readonly display: DisplaySentence
   readonly result: ShadowingResult
 }) {
+  const t = useText()
   const parts = display.getParts()
   return (
     <div
@@ -44,7 +48,7 @@ function Original({
                 className="lf-result-word"
                 data-testid="ext-shadowing-word"
                 data-missed={missed ? 'true' : undefined}
-                title={missed ? shadowingStrings.missed : undefined}
+                title={missed ? t('extension.shadowing.missed') : undefined}
               >
                 {text}
                 {missed && (
@@ -52,7 +56,7 @@ function Original({
                   <span
                     className="lf-visually-hidden"
                     role="img"
-                    aria-label={shadowingStrings.missedSuffix}
+                    aria-label={t('extension.shadowing.missedName')}
                   />
                 )}
               </span>
@@ -62,8 +66,32 @@ function Original({
   )
 }
 
+/** 聽到的內容：一段文字，內容放在翻譯決定的位置，其餘文字是標題。 */
+function Heard({ children }: { readonly children: ReactNode }) {
+  const text = useInterfaceTexts().textOf('extension.shadowing.heard')
+  const filled = useFilledAttributes()('extension.shadowing.heard')
+  return (
+    <p className="lf-shadow-note">
+      {text.displayParts<ReactNode>({ heard: children }).map((part, index) =>
+        typeof part === 'string' ? (
+          <strong
+            key={index}
+            data-testid="ext-shadowing-heard-label"
+            {...filled}
+          >
+            {part}
+          </strong>
+        ) : (
+          <Fragment key={index}>{part}</Fragment>
+        ),
+      )}
+    </p>
+  )
+}
+
 function Result({ box }: { readonly box: ShadowingBoxView }) {
   const { result, translationStatus } = box
+  const texts = useInterfaceTexts()
   if (result === null) {
     return null
   }
@@ -71,6 +99,7 @@ function Result({ box }: { readonly box: ShadowingBoxView }) {
     translationStatus === null
       ? null
       : translationStatusText(
+          texts,
           translationStatus.status,
           translationStatus.sourceLanguage,
           translationStatus.nativeLanguage,
@@ -88,7 +117,7 @@ function Result({ box }: { readonly box: ShadowingBoxView }) {
               key={index}
               className="lf-translation"
               data-testid="ext-shadowing-result-translation"
-              lang={translationStatus?.nativeLanguage ?? 'zh-Hant'}
+              lang={box.nativeLanguage ?? undefined}
             >
               {translation.text}
             </div>
@@ -96,35 +125,34 @@ function Result({ box }: { readonly box: ShadowingBoxView }) {
       )}
       {status !== null && (
         <div className="lf-status">
-          <div data-testid="ext-shadowing-result-status">{status[0]}</div>
+          <div data-testid="ext-shadowing-result-status">
+            <Text {...status.title} />
+          </div>
           <div
             className="lf-status-detail"
             data-testid="ext-shadowing-result-status-detail"
           >
-            {status[1]}
+            <Text {...status.detail} />
           </div>
           {translationStatus?.status ===
             TranslationStatus.NATIVE_LANGUAGE_UNSET && (
             <a
               className="lf-caption-button"
               data-testid="ext-shadowing-open-settings"
-              href={strings.settingsUrl}
+              href={SETTINGS_URL}
               target="_blank"
               rel="noreferrer"
             >
-              {strings.openSettings}
+              <Text code="extension.openSettings" />
             </a>
           )}
         </div>
       )}
       {(result.isComparing() || heard !== null) && (
-        <p className="lf-shadow-note">
-          <strong data-testid="ext-shadowing-heard-label">
-            {shadowingStrings.heardLabel}
-          </strong>
+        <Heard>
           {result.isComparing() ? (
             <span data-testid="ext-shadowing-heard-loading">
-              {shadowingStrings.heardLoading}
+              <Text code="extension.shadowing.heardLoading" />
             </span>
           ) : (
             <span
@@ -134,7 +162,7 @@ function Result({ box }: { readonly box: ShadowingBoxView }) {
               {heard}
             </span>
           )}
-        </p>
+        </Heard>
       )}
     </div>
   )
@@ -150,11 +178,12 @@ function ActionButton({
 }: {
   readonly testId: string
   readonly keyName: string
-  readonly label: string
+  readonly label: InterfaceTextCode
   readonly enabled: boolean
   readonly primary?: boolean
   readonly onPress: () => void
 }): ReactNode {
+  const t = useText()
   return (
     <button
       type="button"
@@ -164,7 +193,7 @@ function ActionButton({
           : 'lf-caption-button lf-shadow-button'
       }
       data-testid={testId}
-      aria-label={`${keyName} ${label}`}
+      aria-label={`${keyName} ${t(label)}`}
       aria-keyshortcuts={keyName}
       aria-disabled={enabled ? undefined : true}
       onClick={() => {
@@ -174,7 +203,7 @@ function ActionButton({
       }}
     >
       <kbd data-testid="ext-shadowing-key">{keyName}</kbd>
-      {label}
+      <Text code={label} />
     </button>
   )
 }
@@ -197,6 +226,8 @@ export function ShadowingBox({
   readonly onPress: (button: ShadowingButton) => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
+  const t = useText()
+  const texts = useInterfaceTexts()
 
   // 跟讀框因繼續播放而消失時，焦點在框內就移回播放器
   useLayoutEffect(() => {
@@ -216,14 +247,14 @@ export function ShadowingBox({
   const selfCheck =
     box.selfCheck === null
       ? null
-      : selfCheckText(box.selfCheck.reason, box.selfCheck.language)
+      : selfCheckText(texts, box.selfCheck.reason, box.selfCheck.language)
 
   return (
     <div
       className="lf-subtitle lf-shadowing"
       data-testid="ext-shadowing"
       role="group"
-      aria-label={shadowingStrings.boxName}
+      aria-label={t('extension.shadowing.name')}
       ref={ref}
       // 以 Enter 按跟讀的按鈕時，不讓 YouTube 收到
       onKeyDown={(event) => {
@@ -234,7 +265,7 @@ export function ShadowingBox({
     >
       {box.result === null ? (
         <p className="lf-shadow-prompt" data-testid="ext-shadowing-prompt">
-          {shadowingStrings.prompt}
+          <Text code="extension.shadowing.prompt" />
         </p>
       ) : (
         <Result box={box} />
@@ -242,27 +273,33 @@ export function ShadowingBox({
       {box.nothingHeard && (
         <p className="lf-shadow-note">
           <strong data-testid="ext-shadowing-no-sound">
-            {shadowingStrings.noSoundTitle}
+            <Text code="extension.shadowing.noSound" />
           </strong>
           <span data-testid="ext-shadowing-no-sound-detail">
-            {shadowingStrings.noSoundDetail}
+            <Text code="extension.shadowing.noSoundDetail" />
           </span>
         </p>
       )}
       {selfCheck !== null && (
         <p className="lf-shadow-note" data-testid="ext-shadowing-self-check">
-          {shadowingStrings.selfCheckPrefix}
-          <span data-testid="ext-shadowing-self-check-reason">
-            {selfCheck[0]}
-          </span>
-          。{selfCheck[1]}
+          <Text
+            code="extension.shadowing.selfCheck"
+            values={{
+              reason: (
+                <span data-testid="ext-shadowing-self-check-reason">
+                  <Text {...selfCheck.reason} />
+                </span>
+              ),
+              howTo: <Text {...selfCheck.howTo} />,
+            }}
+          />
         </p>
       )}
       <div
         className="lf-shadow-actions"
         data-testid="ext-shadowing-actions"
         role="group"
-        aria-label={shadowingStrings.actionsName}
+        aria-label={t('extension.shadowing.actionsName')}
       >
         {box.buttons.map((button) => (
           <ActionButton

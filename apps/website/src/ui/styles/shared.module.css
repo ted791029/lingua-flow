@@ -31,6 +31,7 @@
 .buttonLink {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   min-height: var(--control-height);
   margin-top: var(--space-2);
   padding: 0 var(--space-3);
@@ -41,6 +42,7 @@
   font-size: var(--text-label-font-size);
   font-weight: var(--text-label-font-weight);
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: background-color var(--duration-feedback) var(--ease-out);
 }
 
@@ -82,6 +84,7 @@
   border-left: 3px solid var(--color-danger);
   border-radius: var(--radius-control);
   background: var(--color-surface);
+  overflow-wrap: anywhere;
 }
 
 .errorTitle {

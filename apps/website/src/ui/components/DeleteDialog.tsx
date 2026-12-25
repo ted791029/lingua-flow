@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { vocabularyStrings as text } from '../strings'
+import { Text, useText } from '../interfaceTexts'
+import { failureDetail } from '../failures'
 import type { Confirmation } from '../Website'
 import shared from '../styles/shared.module.css'
 import styles from './DeleteDialog.module.css'
@@ -14,6 +15,7 @@ export function DeleteDialog({
   readonly onConfirm: () => void
   readonly onCancel: () => void
 }) {
+  const t = useText()
   const { entry, state } = confirmation
   const cancel = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -40,21 +42,24 @@ export function DeleteDialog({
           className={styles.title}
           data-testid="web-delete-title"
         >
-          {text.deleteTitle(entry.text)}
+          <Text
+            code="website.vocabulary.delete.title"
+            values={{ text: entry.text }}
+          />
         </h2>
         <p id="web-delete-detail" data-testid="web-delete-detail">
-          {text.deleteDetail}
+          <Text code="website.vocabulary.delete.detail" />
         </p>
         {state.kind === 'failed' && (
           <div className={shared.error} role="alert">
             <div className={shared.errorTitle} data-testid="web-delete-error">
-              {text.deleteFailed}
+              <Text code="website.vocabulary.delete.failed" />
             </div>
             <div
               className={shared.errorDetail}
               data-testid="web-delete-error-detail"
             >
-              {state.reason}
+              <Text code={failureDetail(state.reason)} />
             </div>
           </div>
         )}
@@ -66,17 +71,17 @@ export function DeleteDialog({
             disabled={busy}
             onClick={onCancel}
           >
-            {text.deleteCancel}
+            <Text code="website.vocabulary.delete.cancel" />
           </button>
           {state.kind === 'failed' ? (
             <button
               type="button"
               className={shared.danger}
               data-testid="web-delete-retry"
-              aria-label={text.deleteRetryName}
+              aria-label={t('website.vocabulary.delete.retryName')}
               onClick={onConfirm}
             >
-              {text.deleteRetry}
+              <Text code="common.retry" />
             </button>
           ) : (
             <button
@@ -86,7 +91,13 @@ export function DeleteDialog({
               disabled={busy}
               onClick={onConfirm}
             >
-              {busy ? text.deleting : text.deleteConfirm}
+              <Text
+                code={
+                  busy
+                    ? 'website.vocabulary.delete.deleting'
+                    : 'website.vocabulary.delete.confirm'
+                }
+              />
             </button>
           )}
         </div>

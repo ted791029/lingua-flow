@@ -1,20 +1,27 @@
-import { strings } from './strings'
+import { useText } from './interfaceTexts'
 
 interface SettingsButtonProps {
   readonly open: boolean
+  /** 介面文字已取得，可以顯示滑鼠移入的說明。 */
+  readonly textsReady: boolean
   readonly onToggle: () => void
 }
 
 /** 控制列上開關右邊的設定按鈕（20261218-234241/UI-01）。 */
-export function SettingsButton({ open, onToggle }: SettingsButtonProps) {
+export function SettingsButton({
+  open,
+  textsReady,
+  onToggle,
+}: SettingsButtonProps) {
+  const name = useText()('extension.settings.title')
   return (
     <button
       type="button"
       className="lf-settings-button"
       data-testid="ext-settings-button"
       data-lf-settings=""
-      aria-label={strings.settingsButtonName}
-      title={strings.settingsButtonName}
+      aria-label={name}
+      title={textsReady ? name : undefined}
       aria-expanded={open}
       aria-controls="linguaflow-settings-panel"
       onClick={onToggle}

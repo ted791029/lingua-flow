@@ -44,6 +44,7 @@ public class 系統狀態 {
     }
 
     private void resetData() {
+        database.restoreInterfaceTexts();
         database.resetUserData();
         database.seedDictionary();
         fakeClaude.reset();

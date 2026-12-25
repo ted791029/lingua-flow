@@ -32,13 +32,21 @@ const CHARS_PER_LINE: Readonly<Record<Script, number>> = {
   [Script.OTHER]: 42,
 }
 
+/** 瀏覽器產生的名稱中要修正的：「以哪種語言寫/哪種語言」對名稱。 */
+const NAME_CORRECTIONS: ReadonlyMap<string, string> = new Map([
+  ['zh-Hant/kn', '卡納達文'],
+  ['id/id', 'Bahasa Indonesia'],
+])
+
 /** 語言：以 BCP 47 語言標籤表示，比較與斷句規則都只看主語言子標籤（R-04）。 */
 export class Language {
+  private readonly tag: string
   private readonly code: string
   private readonly script: Script
   private readonly spaceSeparated: boolean
 
   constructor(tag: string) {
+    this.tag = tag
     const primary = (tag.split(/[-_]/)[0] ?? '').toLowerCase()
     this.code = SAME_LANGUAGE.get(primary) ?? primary
     this.spaceSeparated = !UNSPACED_LANGUAGES.has(this.code)
@@ -52,6 +60,11 @@ export class Language {
             : Script.OTHER
   }
 
+  /** 完整的語言標籤；繁體中文與簡體中文以它區分。 */
+  getTag(): string {
+    return this.tag
+  }
+
   /** 主語言子標籤（小寫）；`en-US`、`en-GB` 為 `en`，`zh-Hant` 為 `zh`，`iw` 為 `he`。 */
   getCode(): string {
     return this.code
@@ -63,6 +76,23 @@ export class Language {
 
   isSpaceSeparated(): boolean {
     return this.spaceSeparated
+  }
+
+  /** 以指定的語言寫出這種語言的名稱（20261225-153802/R-05）。 */
+  nameIn(displayLanguage: Language): string {
+    return (
+      NAME_CORRECTIONS.get(`${displayLanguage.tag}/${this.tag}`) ??
+      new Intl.DisplayNames([displayLanguage.tag], { type: 'language' }).of(
+        this.tag,
+      ) ??
+      this.tag
+    )
+  }
+
+  /** 這種語言自己寫出的名稱，第一個字母大寫；語言選單的選項使用。 */
+  ownName(): string {
+    const name = this.nameIn(this)
+    return name.charAt(0).toLocaleUpperCase(this.tag) + name.slice(1)
   }
 
   /** 每行字數上限。 */

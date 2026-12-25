@@ -8,6 +8,18 @@ import { FakeYoutube, type FakeVideo } from '../../support/fakeYoutube'
 import type { Settings } from './ApiClient'
 import type { KeyBaseline } from './SwitchRecord'
 
+/** 一次在網站更改母語：選取的語言標籤，與完成訊息出現當下的側邊選單。 */
+export interface NativeChange {
+  readonly tag: string
+  readonly navTextsBefore: readonly string[]
+  /** 儲存被拒絕或失敗時沒有。 */
+  readonly completed?: {
+    readonly navTexts: readonly string[]
+    /** 從儲存成功的回應到完成訊息出現（毫秒）。 */
+    readonly elapsedMs: number
+  }
+}
+
 /** 一個情境（Example）的測試狀態：瀏覽器情境、分頁、最近開啟的影片，以及之後的查證斷言要用的快照。 */
 export class World {
   private current: ExtensionBrowser | undefined
@@ -17,6 +29,8 @@ export class World {
   currentVideo: FakeVideo | undefined
   /** 最近一次送出前取得的設定，給「設定頁顯示」類的查證斷言。 */
   settingsBefore: Settings | undefined
+  /** 最近一次在網站更改母語的紀錄；之後切換頁面、重新整理或打開網站時清除。 */
+  nativeChange: NativeChange | undefined
   /** 網站單字庫頁按下「刪除」後等待確認的單字或片語。 */
   pendingDelete: string | undefined
   /** 網站單字庫頁修改翻譯前，該筆畫面上的翻譯（沒有翻譯時為空字串）。 */

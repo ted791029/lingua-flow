@@ -44,6 +44,6 @@ export interface ExplanationDisplay {
   showLoading(area: LoadingArea): void
   showAiExplanation(explanation: AiExplanation): void
   showAiFailure(): void
-  /** 查詢失敗；`message` 為服務說明的原因（例如內容已不存在）。 */
-  showLookUpFailure(reason: 'unreachable' | 'error', message?: string): void
+  /** 查詢失敗；`code` 為服務回覆的錯誤代碼（例如內容已不存在）。 */
+  showLookUpFailure(reason: 'unreachable' | 'error', code?: string): void
 }

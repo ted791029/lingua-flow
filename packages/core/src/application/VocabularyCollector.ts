@@ -118,7 +118,7 @@ export class VocabularyCollector {
         this.display.showSaveFailure(
           operation,
           outcome.status,
-          outcome.status === 'error' ? outcome.message : undefined,
+          outcome.status === 'error' ? outcome.code : undefined,
         )
       }
     }

@@ -22,8 +22,8 @@ export type ServiceOutcome<T> =
       readonly created?: boolean
     }
   | { readonly status: 'unreachable' }
-  /** `message`：服務說明的原因，沒有時省略。 */
-  | { readonly status: 'error'; readonly message?: string }
+  /** `code`：服務回覆的錯誤代碼，沒有時省略。 */
+  | { readonly status: 'error'; readonly code?: string }
 
 /** 辭典的解釋：第一個意思、讀音與詞條的原形（headword）。 */
 export class DictionaryExplanation {
