@@ -26,6 +26,8 @@ import {
 } from 'core'
 import type { BilingualSubtitle } from '../application/BilingualSubtitle'
 import type { BackgroundNoise } from '../application/BackgroundNoise'
+import type { VideoBlur } from '../application/VideoBlur'
+import type { BlurScreen } from '../application/port/BlurScreen'
 import type { HoverPause } from '../application/HoverPause'
 import type { QuickSwitch } from '../application/QuickSwitch'
 import type { CancelTimer, Clock } from '../application/port/Clock'
@@ -35,7 +37,7 @@ import type {
   QuickSwitchScreen,
   SwitchHint,
 } from '../application/port/QuickSwitchScreen'
-import type { NoiseSettings } from '../application/port/SettingsStore'
+import type { InterferenceSettings } from '../application/port/SettingsStore'
 import type { Shadowing } from '../application/Shadowing'
 import type {
   ShadowingAnnouncement,
@@ -56,7 +58,7 @@ import type {
 import type { VocabularyMarker } from '../application/VocabularyMarker'
 import type { DisplaySentence } from '../domain/DisplaySentence'
 import type { HighlightMark, HighlightRange } from '../domain/highlightMatcher'
-import type { NoiseType } from '../domain/NoiseType'
+import type { ListeningInterference } from '../domain/ListeningInterference'
 import type { PluginDisplaySettings } from '../domain/PluginDisplaySettings'
 import type { PluginSwitch } from '../domain/PluginSwitch'
 import { RecordingStatus } from '../domain/RecordingStatus'
@@ -177,10 +179,12 @@ export interface PluginView {
   readonly settingsPanel: {
     readonly showTranslation: boolean
     readonly quickSwitchEnabled: boolean
-    readonly noiseEnabled: boolean
-    readonly noiseType: NoiseType
+    readonly interference: ListeningInterference
+    readonly blurLevel: number
     readonly noiseVolume: number
     readonly noiseUnplayable: boolean
+    readonly blurUnavailable: boolean
+    readonly shadowingEnabled: boolean
   } | null
   /** 快速切換的提示；沒有時為 null。 */
   readonly switchHint: SwitchHint | null
@@ -240,10 +244,12 @@ export class PluginUi
     PointerPosition,
     ShadowingScreen,
     QuickSwitchScreen,
-    NoiseScreen
+    NoiseScreen,
+    BlurScreen
 {
   private controls: PluginControls | null = null
   private noise: BackgroundNoise | undefined
+  private blur: VideoBlur | undefined
   /** 按鍵由誰處理，跟讀開啟或關閉時更換。 */
   private keyMode: KeyMode | null = null
   /** 這次按下已由插件處理：按住期間影片開始播放或條件改變後，重複的按鍵仍要攔下。 */
@@ -383,6 +389,8 @@ export class PluginUi
       this.showSettingsPanel(
         this.controls.displaySettings,
         this.isNoiseUnplayable(),
+        this.blur?.isUnavailable() ?? false,
+        this.controls.shadowing.isEnabled(),
       )
     } else {
       this.closeSettingsPanel()
@@ -410,27 +418,37 @@ export class PluginUi
     await displaySettings.remember()
   }
 
-  /** 調整背景噪音：立即套用並存下，所有分頁同步。 */
-  async setNoiseEnabled(enabled: boolean): Promise<void> {
-    await this.changeNoiseSettings({ enabled })
+  /** 更換聽力干擾：立即套用並存下，所有分頁同步；選到目前的選項時什麼都不變。 */
+  async chooseInterference(interference: ListeningInterference): Promise<void> {
+    if (this.controls === null) {
+      return
+    }
+    const { displaySettings, subtitle } = this.controls
+    if (interference === displaySettings.getListeningInterference()) {
+      return
+    }
+    subtitle.applyInterferenceSettings({ interference })
+    await displaySettings.rememberInterference()
   }
 
-  async chooseNoiseType(type: NoiseType): Promise<void> {
-    await this.changeNoiseSettings({ type })
+  /** 調整模糊程度：立即套用並存下，所有分頁同步。 */
+  setBlurLevel(blurLevel: number): Promise<void> {
+    return this.adjustInterference({ blurLevel })
   }
 
-  async setNoiseVolume(volume: number): Promise<void> {
-    await this.changeNoiseSettings({ volume })
+  /** 調整噪音音量：立即套用並存下，所有分頁同步。 */
+  setNoiseVolume(volume: number): Promise<void> {
+    return this.adjustInterference({ volume })
   }
 
-  private async changeNoiseSettings(
-    changed: Partial<NoiseSettings>,
+  private async adjustInterference(
+    changed: Partial<InterferenceSettings>,
   ): Promise<void> {
     if (this.controls === null) {
       return
     }
     const { displaySettings, subtitle } = this.controls
-    subtitle.applyNoiseSettings(changed)
+    subtitle.applyInterferenceSettings(changed)
     await displaySettings.remember()
   }
 
@@ -475,14 +493,39 @@ export class PluginUi
     this.updateSettingsPanel({ noiseUnplayable: false })
   }
 
-  showNoiseSettings(changed: Partial<NoiseSettings>): void {
+  showInterferenceSettings(changed: Partial<InterferenceSettings>): void {
     this.updateSettingsPanel({
-      ...(changed.enabled === undefined
+      ...(changed.interference === undefined
         ? {}
-        : { noiseEnabled: changed.enabled }),
-      ...(changed.type === undefined ? {} : { noiseType: changed.type }),
+        : { interference: changed.interference }),
+      ...(changed.blurLevel === undefined
+        ? {}
+        : { blurLevel: changed.blurLevel }),
       ...(changed.volume === undefined ? {} : { noiseVolume: changed.volume }),
     })
+  }
+
+  // 高斯模糊
+
+  useVideoBlur(blur: VideoBlur): void {
+    this.blur = blur
+  }
+
+  /** 選項、插件開關、廣告、跟讀的開關或影片改變。 */
+  refreshBlur(): void {
+    void this.blur?.refresh()
+  }
+
+  retryBlur(): void {
+    void this.blur?.retry()
+  }
+
+  showBlurFailure(): void {
+    this.updateSettingsPanel({ blurUnavailable: true })
+  }
+
+  clearBlurFailure(): void {
+    this.updateSettingsPanel({ blurUnavailable: false })
   }
 
   // 快速切換
@@ -542,16 +585,20 @@ export class PluginUi
   showSettingsPanel(
     settings: PluginDisplaySettings,
     noiseUnplayable: boolean,
+    blurUnavailable: boolean,
+    shadowingEnabled: boolean,
   ): void {
-    this.noise?.preload(true)
+    this.noise?.preload()
     this.update({
       settingsPanel: {
         showTranslation: settings.isTranslationShown(),
         quickSwitchEnabled: settings.isQuickSwitchEnabled(),
-        noiseEnabled: settings.isNoiseEnabled(),
-        noiseType: settings.getNoiseType(),
+        interference: settings.getListeningInterference(),
+        blurLevel: settings.getBlurLevel(),
         noiseVolume: settings.getNoiseVolume(),
         noiseUnplayable,
+        blurUnavailable,
+        shadowingEnabled,
       },
     })
   }
@@ -973,6 +1020,9 @@ export class PluginUi
   showShadowingSwitch(enabled: boolean): void {
     this.keyMode = this.keyMode?.shadowingSwitched(enabled) ?? null
     this.updateShadowing({ on: enabled })
+    this.updateSettingsPanel({ shadowingEnabled: enabled })
+    this.refreshBlur()
+    this.refreshNoise()
   }
 
   showShadowingAvailable(): void {

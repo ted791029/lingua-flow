@@ -1,6 +1,6 @@
 // 背景噪音讀取音檔與輸出聲音的正式版；建置模式 `test` 時換成 adapter/platform-test/noiseAudio.ts（20261223-190509/R-05）
 
-export type NoiseKind = 'white' | 'cafe' | 'street' | 'rain'
+export type NoiseKind = 'cafe'
 
 /** 讀取插件內的音檔。 */
 export async function loadNoiseData(url: string): Promise<ArrayBuffer> {

@@ -1,7 +1,5 @@
-import {
-  openSettings,
-  setSetting,
-} from '../drivers/modules/字幕/PluginSettingsDriver'
+import { selectInterference } from '../drivers/modules/聽力干擾/InterferenceDriver'
+import { openSettings } from '../drivers/modules/字幕/PluginSettingsDriver'
 import { videoPageOf } from '../drivers/shared/VideoDriver'
 import {
   expect,
@@ -18,14 +16,12 @@ const LIMIT_MS = 200
 const REPORT_INTERVAL_MS = 50
 const ROUNDS = 15
 
-type Change =
-  'play' | 'pause' | 'switch' | 'type' | 'noiseVolume' | 'youtubeVolume'
+type Change = 'play' | 'pause' | 'switch' | 'noiseVolume' | 'youtubeVolume'
 
 const CHANGES: readonly Change[] = [
   'pause',
   'play',
   'switch',
-  'type',
   'noiseVolume',
   'youtubeVolume',
 ]
@@ -34,11 +30,11 @@ test('噪音跟著影片與設定改變的時間', async ({ world }) => {
   await startFrom(world, '觀看英文影片')
   const page = videoPageOf(world)
   await openSettings(world)
-  await setSetting(world, '背景噪音', true)
+  await selectInterference(world, '噪音')
   await installDeepQuery(page)
   await expect(page.getByTestId('ext-noise-output')).toHaveAttribute(
     'data-noise-type',
-    'white',
+    'cafe',
   )
 
   const results: Record<string, number | string> = {
@@ -48,8 +44,8 @@ test('噪音跟著影片與設定改變的時間', async ({ world }) => {
   const failures: string[] = []
   for (const change of CHANGES) {
     const times: number[] = []
-    // 開關每一輪各量打開與關閉，最後停在打開
-    const rounds = change === 'switch' ? ROUNDS + 1 : ROUNDS
+    // 開關每一輪在「噪音」與「關閉」之間換一次，打開與關閉各 15 次，最後停在「噪音」
+    const rounds = change === 'switch' ? ROUNDS * 2 : ROUNDS
     for (let round = 0; round < rounds; round += 1) {
       // 影片很長，留在前面的位置避免播到結束
       await page.evaluate(() => {
@@ -113,26 +109,18 @@ test('噪音跟著影片與設定改變的時間', async ({ world }) => {
                 act = () => media.pause()
                 done = () => output().dataset.noiseType === 'none'
               } else if (kind === 'switch') {
-                const toggle = deep('[data-testid="ext-settings-noise"]')!
-                const on = toggle.getAttribute('aria-checked') !== 'true'
-                act = () => toggle.click()
-                done = () => (output().dataset.noiseType !== 'none') === on
-              } else if (kind === 'type') {
-                const next = even ? 'rain' : 'white'
                 const select = deep(
-                  '[data-testid="ext-settings-noise-type"]',
+                  '[data-testid="ext-settings-interference"]',
                 ) as HTMLSelectElement
-                const option = [...select.options].find((o) =>
-                  even ? o.text === '雨聲' : o.text === '白噪音',
-                )!
+                const on = select.value !== 'noise'
                 act = () =>
                   setValue(
                     select,
                     HTMLSelectElement.prototype,
-                    option.value,
+                    on ? 'noise' : 'off',
                     'change',
                   )
-                done = () => output().dataset.noiseType === next
+                done = () => (output().dataset.noiseType !== 'none') === on
               } else if (kind === 'noiseVolume') {
                 const percent = even ? 80 : 40
                 const expected = (player.getVolume() / 100) * (percent / 100)

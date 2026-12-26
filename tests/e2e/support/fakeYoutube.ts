@@ -78,10 +78,31 @@ export function loadVideoByTitle(title: string): FakeVideo {
   return loadVideo(fileName)
 }
 
-/** 靜音的 WAV：讓假頁面的 `video` 元素能真的播放、跳轉，`currentTime` 由瀏覽器推進，不覆寫。 */
-function silentWav(durationMs: number): Buffer {
-  const sampleRate = 8000
-  const samples = Math.ceil((durationMs / 1000) * sampleRate)
+/** 假頁面聲音的兩個固定音（Hz）：模糊只濾掉高的那一個（20261225-154448/R-05）。 */
+const TONE_FREQUENCIES = [200, 3000] as const
+/** 每個固定音的振幅（8 位元 PCM 的刻度，中點 128），兩者相同，疊加後不破音。 */
+const TONE_AMPLITUDE = 32
+const SAMPLE_RATE = 8000
+/** 兩個固定音同時回到起點的取樣數（200 Hz 的一個週期），重複這一段就能填滿任意長度。 */
+const TONE_PERIOD = SAMPLE_RATE / TONE_FREQUENCIES[0]
+
+const TONES = Buffer.from(
+  Array.from({ length: TONE_PERIOD }, (_, index) =>
+    Math.round(
+      TONE_FREQUENCIES.reduce(
+        (value, frequency) =>
+          value +
+          TONE_AMPLITUDE *
+            Math.sin((2 * Math.PI * frequency * index) / SAMPLE_RATE),
+        128,
+      ),
+    ),
+  ),
+)
+
+/** 含兩個固定音的 WAV：讓假頁面的 `video` 元素能真的播放、跳轉，`currentTime` 由瀏覽器推進，不覆寫。 */
+function toneWav(durationMs: number): Buffer {
+  const samples = Math.ceil((durationMs / 1000) * SAMPLE_RATE)
   const header = Buffer.alloc(44)
   header.write('RIFF', 0)
   header.writeUInt32LE(36 + samples, 4)
@@ -89,13 +110,13 @@ function silentWav(durationMs: number): Buffer {
   header.writeUInt32LE(16, 16)
   header.writeUInt16LE(1, 20)
   header.writeUInt16LE(1, 22)
-  header.writeUInt32LE(sampleRate, 24)
-  header.writeUInt32LE(sampleRate, 28)
+  header.writeUInt32LE(SAMPLE_RATE, 24)
+  header.writeUInt32LE(SAMPLE_RATE, 28)
   header.writeUInt16LE(1, 32)
   header.writeUInt16LE(8, 34)
   header.write('data', 36)
   header.writeUInt32LE(samples, 40)
-  return Buffer.concat([header, Buffer.alloc(samples, 128)])
+  return Buffer.concat([header, Buffer.alloc(samples, TONES)])
 }
 
 /** 支援 HTTP Range，讓 `video` 元素能跳轉。 */
@@ -158,7 +179,7 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
 </style>
 <div id="masthead" style="height:40px"><input name="search_query" type="text" autocomplete="off" aria-label="Search"></div>
 <div id="movie_player" class="html5-video-player" tabindex="-1" style="position:relative;width:960px;height:540px;background:#000">
-  <video class="html5-main-video" src="/fake-media/${video.id}.wav" muted playsinline style="width:100%;height:100%"></video>
+  <video class="html5-main-video" src="/fake-media/${video.id}.wav" playsinline style="width:100%;height:100%"></video>
   <div class="ytp-caption-window-container" style="position:absolute;left:0;right:0;bottom:60px;min-height:28px;text-align:center;color:#fff;font-size:20px"><span class="ytp-caption-segment"></span></div>
   <div class="ytp-chrome-bottom" style="position:absolute;left:0;right:0;bottom:0;height:48px"><div class="ytp-right-controls"><button class="ytp-subtitles-button ytp-button" aria-label="Subtitles">CC</button><button class="ytp-settings-button ytp-button" aria-label="Settings">S</button><button class="ytp-size-button ytp-button" aria-label="Theater mode">T</button><button class="ytp-fullscreen-button ytp-button" aria-label="Full screen">F</button></div></div>
 </div>
@@ -212,11 +233,17 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   }
   setInterval(renderOriginalCaption, 100)
 
-  // 播放器的音量與靜音和 video 元素分開：video.volume 是響度標準化後的值，video.muted 維持 true 讓影片能自動播放
+  // video.volume 是響度標準化後的值，不等於播放器的音量；video.muted 跟著播放器的靜音，
+  // 但瀏覽器不准自動出聲、還在等使用者操作時一律靜音（20261225-154448/R-05）
   let volume = 100
   let muted = false
+  let awaitingGesture = false
+  function applyMuted() {
+    media.muted = muted || awaitingGesture
+  }
   function applyVolume() {
     media.volume = (volume / 100) * ${LOUDNESS_NORMALIZATION}
+    applyMuted()
     media.dispatchEvent(new Event('volumechange'))
   }
   player.getVolume = () => volume
@@ -233,6 +260,24 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
     muted = false
     applyVolume()
   }
+
+  // 有聲音的播放被瀏覽器拒絕時先靜音播放，使用者第一次點擊頁面或按鍵後才取消靜音
+  const nativePlay = media.play.bind(media)
+  media.play = () =>
+    nativePlay().catch((error) => {
+      if (error.name !== 'NotAllowedError' || navigator.userActivation.hasBeenActive) throw error
+      awaitingGesture = true
+      applyMuted()
+      return nativePlay()
+    })
+  function endAwaitingGesture() {
+    // Escape 之類的按鍵不算操作頁面，這時取消靜音會讓瀏覽器暫停影片
+    if (!awaitingGesture || !navigator.userActivation.hasBeenActive) return
+    awaitingGesture = false
+    applyMuted()
+  }
+  // 事件由 listenForGestures() 轉來：這裡直接在 window 監聽會晚於插件，插件攔下自己的按鍵後就收不到
+  window.__endAwaitingGesture = endAwaitingGesture
 
   // 緩衝：位置停住但不是暫停（以播放速度 0 停住，結束時恢復原本的速度）
   let rateBeforeBuffering = null
@@ -424,9 +469,22 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
 }
 
 /**
+ * 在任何插件之前於 `window` 註冊點擊與按鍵的監聽（`addInitScript` 早於內容腳本的 `document_start`），
+ * 轉給假頁面取消靜音：插件攔下自己的按鍵後，之後註冊的監聽收不到（20261225-154448/R-05）。
+ */
+function listenForGestures(): void {
+  const forward = () =>
+    (
+      window as unknown as { __endAwaitingGesture?: () => void }
+    ).__endAwaitingGesture?.()
+  window.addEventListener('pointerdown', forward, true)
+  window.addEventListener('keydown', forward, true)
+}
+
+/**
  * 假的 YouTube 頁面（R-09、R-17）：以 Playwright 路由攔截 `https://www.youtube.com/watch?v=*`，
  * 提供有 `video` 元素、字幕軌、音軌與字幕請求回應的固定頁面。不覆寫 `video.currentTime`：
- * 媒體是靜音的 WAV，位置由瀏覽器依實際播放與跳轉推進。
+ * 媒體是含兩個固定音的 WAV，位置由瀏覽器依實際播放與跳轉推進。
  */
 export class FakeYoutube {
   readonly options: FakeYoutubeOptions = defaultOptions()
@@ -446,6 +504,7 @@ export class FakeYoutube {
       return
     }
     this.installed = true
+    await context.addInitScript(listenForGestures)
     await context.route('https://www.youtube.com/**', (route) =>
       this.handle(route),
     )
@@ -550,7 +609,7 @@ export class FakeYoutube {
             .pop()
             ?.replace(/\.wav$/, '') ?? '',
         ) ?? this.currentVideo
-      return fulfillMedia(route, silentWav(video?.durationMs ?? 20000))
+      return fulfillMedia(route, toneWav(video?.durationMs ?? 20000))
     }
     if (url.pathname === '/api/timedtext') {
       const video =

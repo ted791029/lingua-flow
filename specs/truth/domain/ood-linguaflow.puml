@@ -95,8 +95,18 @@ skinparam classAttributeIconSize 0
 ' R92 承接需求：單字庫的規則在服務端，插件與網站以服務加入、切換與查詢；移除 VocabularyCollector 對 VocabularyBook、VocabularyEntry、LanguagePreference 的線（同 R66）
 ' R93 萃取：跟讀與快速切換的按鍵走同一條路，pressShadowingKey 與快速切換的按鍵判斷合成 PluginUi.pressKey；快速切換不再判斷輸入裝置，也不再認得跟讀（取代合併時加的 R91 與 ShadowingSwitch）
 ' R94 承接需求：開啟或關閉跟讀時傳達目前是開啟或關閉（S131）
+' R96 依賴反轉：高斯模糊依賴的 VideoSound、Browser 合成抽象 VideoSound，由 Browser 實作；BlurScreen 由 PluginUi 實作
+' R97 依賴反轉：高斯模糊與背景噪音只認得抽象 ShadowingSwitch，Shadowing 實作
+' R98 承接需求：VideoSound.blur 回傳有沒有模糊成功（S228、S246）
+' R99 承接需求：BackgroundNoise 以 playing 記住噪音是否正在播放，取代 R79、R89 的 playingType（噪音只剩一種，S229）
+' R100 封裝：剛好的查詢，補上目前的選項與是否無法模糊的查詢；R74、R75 的 noiseEnabled、noiseType 與它們的查詢已由聽力干擾的選項取代（S235）
+' R101 承接需求：設定面板拿到無法模糊與跟讀開啟的狀態（S228、S239）
+' R102 承接需求：選項、開關、廣告、跟讀或影片改變時，由 PluginUi 轉達給 VideoBlur.refresh 與 BackgroundNoise.refresh；R87 的「關閉背景噪音」改為改選其他選項（S231、S238、S239）
+' R103 封裝：只有自己呼叫的 PluginDisplaySettings.adoptNoiseSettings 改私有
+' R104 直接修：一次只有一種干擾，拿掉「高斯模糊＋噪音」的選項與兩種同時作用、各自顯示訊息的附註（S235、S236）
+' R105 直接修：模糊程度由使用者調整，新增 PluginDisplaySettings.blurLevel 與它的調整、查詢；VideoSound.blur 收模糊程度（20261225-154448/FR-002）
 ' [C#] 是 Ⓒ 後半套模式的改動，C# 的編號就是衝突編號；關係線上的 C2–C5 是同一個地方之前的編號，只供追溯，現在的模式依序是 C6–C9；C1 已移除（R71）
-' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181 起是 20261223-190509-playback-controls，S225 起是 20261225-153802-multilingual-ui（快速畫圖，S# 在 domain/需求.md）
+' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181–S224 是 20261223-190509-playback-controls；S225 起有兩個 plan 各自編號，介面語言的類別是 20261225-153802-multilingual-ui（快速畫圖，S# 在 domain/需求.md），聽力干擾的類別是 20261225-154448-listening-interference
 ' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：Context 黃、抽象角色（目標）藍、具體角色（Adapter）綠、第三方依賴（Adaptee）灰，Client 沒有顏色
 
 class Website {
@@ -120,7 +130,7 @@ class Website {
 class PluginUi <<C12 Context>> #FFFFCC {
   -handledKeyHeld: bool
   +showSettingsButton()
-  +showSettingsPanel(settings: PluginDisplaySettings, noiseUnplayable: bool)
+  +showSettingsPanel(settings: PluginDisplaySettings, noiseUnplayable: bool, blurUnavailable: bool, shadowingEnabled: bool)
   +closeSettingsPanel()
   +showDragSelection(displaySentence: DisplaySentence, from: Word, to: Word)
   +pressKey(key: string, typing: bool, modifierDown: bool, repeated: bool): bool
@@ -154,11 +164,13 @@ class ShadowingKeyMode <<C12 具體狀態>> #CCFFCC {
 }
 class YouTube {
 }
-class Browser <<C11 Adaptee>> #E6E6E6 {
+class Browser <<C11、C13 Adaptee>> #E6E6E6 {
   +isSoundAllowed(): bool
   +emitSound(soundFile: string, volume: number, loop: bool): bool
   +changeVolume(volume: number)
   +stopSound()
+  +connectVideoSound(): bool
+  +switchVideoSound(blurLevel: int)
 }
 interface QuickSwitchScreen {
   +showSwitchHint(message: string)
@@ -173,15 +185,32 @@ interface VideoVolume {
 }
 interface NoiseOutput <<interface>> <<C11 目標>> #CCFFFF {
   {abstract} +isSoundAllowed(): bool
-  {abstract} +play(noiseType: NoiseType, loudness: number): bool
+  {abstract} +play(loudness: number): bool
   {abstract} +changeLoudness(loudness: number)
   {abstract} +stop()
 }
 class BrowserNoiseOutput <<C11 Adapter>> #CCFFCC {
   +isSoundAllowed(): bool
-  +play(noiseType: NoiseType, loudness: number): bool
+  +play(loudness: number): bool
   +changeLoudness(loudness: number)
   +stop()
+}
+interface BlurScreen {
+  +showBlurFailure()
+  +clearBlurFailure()
+}
+interface VideoSound <<interface>> <<C13 目標>> #CCFFFF {
+  {abstract} +isSoundAllowed(): bool
+  {abstract} +blur(blurLevel: int): bool
+  {abstract} +restore()
+}
+class BrowserVideoSound <<C13 Adapter>> #CCFFCC {
+  +isSoundAllowed(): bool
+  +blur(blurLevel: int): bool
+  +restore()
+}
+interface ShadowingSwitch {
+  +isEnabled(): bool
 }
 interface ExplanationPanel {
   +isOpen(): bool
@@ -546,13 +575,21 @@ class QuickSwitch {
 }
 class BackgroundNoise <<C11 Client>> {
   -unplayable: bool
-  -playingType: NoiseType
+  -playing: bool
+  -source: string
+  -license: string
   +refresh()
   +retry()
   +isUnplayable(): bool
   -play()
   -stop()
   -loudness(): number
+}
+class VideoBlur <<C13 Client>> {
+  -unavailable: bool
+  +refresh()
+  +retry()
+  +isUnavailable(): bool
 }
 class VocabularyMarker {
   +highlight(sentence: SubtitleSentence)
@@ -571,19 +608,22 @@ class PluginSwitch {
 class PluginDisplaySettings {
   -showTranslation: bool
   -quickSwitchEnabled: bool
-  -noiseEnabled: bool
-  -noiseType: NoiseType
+  -listeningInterference: ListeningInterference
+  -blurLevel: int
   -noiseVolume: int
   +setShowTranslation(showTranslation: bool)
   -remember()
   +isTranslationShown(): bool
   +setQuickSwitchEnabled(enabled: bool)
-  +setNoiseEnabled(enabled: bool)
-  +chooseNoiseType(noiseType: NoiseType)
+  +chooseInterference(listeningInterference: ListeningInterference)
+  -adoptNoiseSettings(noiseEnabled: bool)
+  +hasBlur(): bool
+  +hasNoise(): bool
+  +getListeningInterference(): ListeningInterference
+  +setBlurLevel(blurLevel: int)
   +setNoiseVolume(noiseVolume: int)
   +isQuickSwitchEnabled(): bool
-  +isNoiseEnabled(): bool
-  +getNoiseType(): NoiseType
+  +getBlurLevel(): int
   +getNoiseVolume(): int
 }
 class SubtitleTrack {
@@ -654,6 +694,7 @@ class Shadowing <<C9、C10 Client>> {
   +turnOn()
   +turnOff()
   +isActive(): bool
+  +isEnabled(): bool
   +conditionsChanged()
   +videoChanged()
   +applyDisplaySettings()
@@ -854,11 +895,10 @@ enum PeriodUnit {
   WEEK
   MONTH
 }
-enum NoiseType {
-  WHITE_NOISE
-  CAFE_CHATTER
-  STREET
-  RAIN
+enum ListeningInterference {
+  OFF
+  BLUR
+  NOISE
 }
 
 InterfaceTextSource <|.. LinguaFlowService : [S238]
@@ -905,10 +945,14 @@ ExplanationDisplay <|.. Website : [S45-L1、R5]
 PointerPosition <|.. PluginUi : [R25]
 QuickSwitchScreen <|.. PluginUi : [R76]
 NoiseScreen <|.. PluginUi : [R76]
+BlurScreen <|.. PluginUi : [R96]
+VideoSound <|.. BrowserVideoSound : [R96、C13]
+BrowserVideoSound --> "1" Browser : 以瀏覽器處理影片的聲音 [C13]
 VideoVolume <|.. YouTube : [R76]
 NoiseOutput <|.. BrowserNoiseOutput : [R76、C11]
 ExplanationPanel <|.. ExplanationView : [R77]
 ShadowingStatus <|.. Shadowing : [R43]
+ShadowingSwitch <|.. Shadowing : [R97]
 ShadowingScreen <|.. PluginUi : [R41]
 SpeechRecognizer <|.. WebSpeechRecognizer : [S148-P2、R40、C5、C9]
 WebSpeechRecognizer --> "1" SpeechRecognition : [C9]
@@ -954,8 +998,7 @@ ExplanationContext "*" --> "1" DisplaySentence : [S103-L1]
 ExplanationContext "*" --> "0..2" SubtitleSentence : 前後 [S103-L3]
 Language "*" --> "1" Script : script [S93-P11、Q15、R20、R32]
 QuickSwitch "1" --> "0..1" DisplaySentence : 前一次切換到的句子 [S181-L2、S182-L2]
-PluginDisplaySettings "0..1" --> "1" NoiseType : noiseType [S192-P5]
-BackgroundNoise "*" --> "0..1" NoiseType : playingType [S196、R79]
+PluginDisplaySettings "0..1" --> "1" ListeningInterference : listeningInterference [S225-P1]
 
 BilingualSubtitle ..> SubtitleScreen : 顯示開關、字幕與提示 [S2-L1、S5-L3、R3、R5]
 BilingualSubtitle ..> CaptionFeed : 讀取字幕 [S5-L2、R5]
@@ -1013,7 +1056,15 @@ ExplanationQuery ..> ExplanationContext : 請 AI 解釋 [S103-L4]
 ClaudeAiService ..> ExplanationContext : 讀出上下文 [S103、R23]
 BilingualSubtitle ..> ExplanationContext : 建立上下文 [S103、R23]
 BilingualSubtitle ..> DisplaySentence : 以顯示句為單位顯示 [S93、S94、R21]
-PluginUi ..> PluginDisplaySettings : 調整顯示字幕翻譯、快速切換與背景噪音 [S104-L1、S189-P2、S192-P2]
+PluginUi ..> PluginDisplaySettings : 調整顯示字幕翻譯、快速切換與聽力干擾 [S104-L1、S189-P2、S235]
+PluginUi ..> VideoBlur : 轉達選項、開關、廣告、跟讀與影片的改變，重試，讀無法模糊的狀態 [S228-L2、R100、R102]
+VideoBlur ..> PluginDisplaySettings : 讀聽力干擾的選項與模糊程度 [S225-L1、R105]
+VideoBlur --> VideoSound : 准不准發出聲音、模糊影片的聲音與恢復原聲 [S225-L2、S227-L1、R96、C13]
+VideoBlur ..> BlurScreen : 顯示與移除無法使用的訊息 [S228-L1]
+VideoBlur ..> PluginSwitch : 開關開啟才模糊 [S228-L3]
+VideoBlur ..> Playback : 播放廣告時不模糊 [S238-L1]
+VideoBlur ..> ShadowingSwitch : 跟讀開啟時不模糊 [S239-L1、R97]
+BackgroundNoise ..> ShadowingSwitch : 跟讀開啟時不播放 [S239-L2、R97]
 PluginUi ..> DisplaySentence : 標示拖曳中涵蓋的詞 [S125-L1、R31]
 BilingualSubtitle ..> PluginDisplaySettings : 顯示字幕 [S105-L1]
 PluginUi "1" -- "- keyMode\n1" KeyMode : [S222-L1、R93、C12]
@@ -1034,14 +1085,14 @@ QuickSwitch ..> CaptionFeed : 字幕是否打開、讀取整份字幕 [S185-L4]
 QuickSwitch ..> ExplanationPanel : 切換前關閉解釋面板 [S187-L1、R77]
 QuickSwitch ..> HoverPause : 視同手動播放 [S188-L1]
 BilingualSubtitle ..> QuickSwitch : 提早播放的期間不顯示前一句 [S183-L1、R85]
-BackgroundNoise ..> PluginDisplaySettings : 讀開關、種類與音量 [S193-L1]
+BackgroundNoise ..> PluginDisplaySettings : 讀聽力干擾的選項與音量 [S193-L1、S231]
 BackgroundNoise ..> PluginSwitch : 開關開啟才播放 [S193-L2]
 BackgroundNoise ..> Playback : 影片播放中才播放 [S193-L3]
 BackgroundNoise ..> VideoVolume : 讀音量與靜音 [S195-L1、R76]
 BackgroundNoise ..> NoiseScreen : 顯示與移除無法播放的訊息 [S199-L1、R76]
 BackgroundNoise --> NoiseOutput : 准不准發出聲音、播放、停止與改變大小 [S214-L1、R76、R79、C11]
 BrowserNoiseOutput --> "1" Browser : 以瀏覽器發出聲音 [C11]
-PluginUi ..> BackgroundNoise : 轉達影片、音量、開關與設定改變，重試，讀無法播放的狀態 [S199-L2、R80、R86]
+PluginUi ..> BackgroundNoise : 轉達影片、音量、開關、設定與跟讀的改變，重試，讀無法播放的狀態 [S199-L2、R80、R86、R102]
 Shadowing ..> ShadowingScreen : 傳達跟讀能不能用、可以做的操作、結果與錄音時間 [S131-L1、R41、R63]
 PluginUi ..> Shadowing : 轉達跟讀的開關與操作，以及使用條件、播放、影片與設定的改變 [S131-L2、S132、S139、S162、S163、R53、R60、C12]
 Shadowing ..> PluginSwitch : 判斷能不能使用 [S132-L1]
@@ -1151,10 +1202,11 @@ note left of PluginUi::showSettingsButton
 end note
 note left of PluginUi::showSettingsPanel
   按下設定按鈕時開啟；插件開關關閉時仍可開啟（S104、S118）
-  提供「快速切換」的開關，與「背景噪音」的開關、種類與音量，並顯示 settings 目前的值（S189、S192、R86）
+  提供「快速切換」的開關與「聽力干擾」下拉選單，並顯示 settings 目前的值；選單依序為「關閉」「高斯模糊」「噪音」，不再有背景噪音的開關與種類（S189、S229、S235、R86）
+  IF settings.hasBlur() → 選單下方顯示「模糊程度」，IF settings.hasNoise() → 顯示「噪音音量」，否則不顯示；IF shadowingEnabled → 說明跟讀時聽力干擾沒有作用（S230、S239、R101、R105）
   列出 A「上一句」、S「重播本句」、D「下一句」，快速切換關閉時也列出（AC-01、R86）
   下方多一行「跟讀時，S 是跳過這句或下一句，A、D 沒有作用」，同時寫出兩種模式的功能（S222、S224）
-  IF noiseUnplayable → 顯示「無法播放背景噪音」與「重試」（S199、AC-06、R86）
+  IF noiseUnplayable → 顯示「無法播放背景噪音」與「重試」；IF blurUnavailable → 顯示「無法使用高斯模糊」與「重試」；一次只有一種干擾，兩個訊息不會同時出現（S199、S228、S235、R86、R101）
 end note
 note left of PluginUi::closeSettingsPanel
   按 Esc 或點設定面板以外的地方（S104）
@@ -1185,6 +1237,8 @@ end note
 note left of PluginUi::showShadowingSwitch
   在播放器控制列顯示可以按的「跟讀」，看得出目前是開啟或關閉（S131、R63）
   keyMode = keyMode.shadowingSwitched(enabled)（S222、C12）
+  執行 videoBlur.refresh() 與 backgroundNoise.refresh()（S239、R102）
+  IF 設定面板開著 → 依 enabled 顯示或移除「跟讀時聽力干擾沒有作用」的說明（S239、R101）
 end note
 note left of PluginUi::showShadowingUnavailable
   「跟讀」顯示為關閉且不能按，並說明不成立的條件（S132、AC-13、R61）
@@ -1222,7 +1276,7 @@ note left of PluginDisplaySettings::setShowTranslation
 end note
 note left of PluginDisplaySettings::remember
   換影片、開新分頁與重新開啟瀏覽器後維持不變（S106、R17）
-  也記住快速切換的開關，以及背景噪音的開關、種類與音量（S200）
+  也記住快速切換的開關，以及模糊程度與噪音音量；聽力干擾的選項只在使用者更換時才記住（S200、S237、R105、20261225-154448/R-03）
 end note
 note left of PluginDisplaySettings::isTranslationShown
   是否顯示字幕翻譯（S105、R16）
@@ -1415,7 +1469,7 @@ end note
 
 note left of PluginSwitch::turnOn
   開啟，播放中立即生效（S2、S3）
-  關閉期間調整的快速切換與背景噪音設定，開啟後才作用（S209）
+  關閉期間調整的快速切換、聽力干擾與噪音音量，開啟後才作用（S209、S241）
 end note
 note left of PluginSwitch::turnOff
   關閉，播放中立即生效（S2、S3）
@@ -2182,19 +2236,27 @@ note left of PluginDisplaySettings::setQuickSwitchEnabled
   立即生效；關閉時只有快速切換不作用，其他功能不受影響（S189、S190）
   插件開關關閉時仍可執行（S209）
 end note
-note left of PluginDisplaySettings::setNoiseEnabled
-  改變 noiseEnabled，噪音立即依新的設定播放或停止（S192、S196）
-  插件開關關閉時仍可執行（S209）
+note left of PluginDisplaySettings::chooseInterference
+  立即生效：原本的干擾停止，新選項的干擾開始，影片繼續播放；高斯模糊與噪音不同時作用（S235、S236）
+  選到目前已選的選項時聲音與設定都不變；連續更換時以最後選的為準（S243、S244）
+  影片暫停時維持暫停，恢復播放時以新的選項作用（S242）
+  改選其他選項時模糊程度與噪音音量不變（S230、R105）
+  插件開關關閉或跟讀開啟時仍可執行並記住，聲音不變（S239、S241、S250）
 end note
-note left of PluginDisplaySettings::chooseNoiseType
-  噪音立即換成新的種類（S192、S196）
-  插件開關或背景噪音關閉時仍可執行並記住（S209、S210）
+note left of PluginDisplaySettings::adoptNoiseSettings
+  讀取記住的設定時，還沒有聽力干擾的選項才執行，noiseEnabled 是更新前的背景噪音開關（S232、R103）
+  為真 → NOISE，不看種類；關閉或從未操作過 → OFF；噪音音量不變（S232）
+end note
+note left of PluginDisplaySettings::setBlurLevel
+  以拖曳調整，每次最少 1%，影片的聲音立即改變，影片繼續播放；0% 是原聲，越大越模糊（20261225-154448/FR-002、20261225-154448/FR-014、R105）
+  拖到底時停在 0% 或 100%（20261225-154448/FR-002、R105）
+  插件開關關閉或跟讀開啟時仍可執行並記住，聲音不變（S209、S239、S250、R105）
 end note
 note left of PluginDisplaySettings::setNoiseVolume
   以拖曳調整，每次最少 1%，噪音立即改變大小（S192、S196）
   拖到底時停在 0% 或 100%（S192、Q1、R90）
   調整 YouTube 的音量時不執行（S195）
-  插件開關或背景噪音關閉時仍可執行並記住（S209、S210）
+  插件開關關閉或跟讀開啟時仍可執行並記住（S209、S239、S250）
 end note
 note left of QuickSwitch::goToPrevious
   使用者按 A 時執行：switchTo(track.sentenceBefore(本句), 「上一句」)（S181、S191、R84）
@@ -2229,21 +2291,21 @@ note left of QuickSwitch::isTriggerable
   輸入文字、修飾鍵與按住不放由 PluginUi.pressKey 判斷；跟讀開啟時不會問到這裡，跟讀開啟與關閉都不改變「快速切換」的設定（S185、S186、S222、S223、R93）
 end note
 note left of BackgroundNoise::refresh
-  影片的播放狀態（含緩衝與廣告的開始和結束）、YouTube 的音量、插件開關或背景噪音的設定改變，或使用者第一次操作頁面時執行（S193、S195、S196、S200、S214、R80、R88）
-  IF 插件開關與背景噪音都開啟，且影片正在播放 → play()，否則 → stop()（S193、R80）
+  影片的播放狀態（含緩衝與廣告的開始和結束）、YouTube 的音量、插件開關、聽力干擾的選項、噪音音量或跟讀的開關改變，或使用者第一次操作頁面時執行（S193、S195、S196、S200、S214、S231、S239、R80、R88、R102）
+  IF 選項 hasNoise()、插件開關開啟、shadowingSwitch.isEnabled() 為否，且影片正在播放 → play()，否則 → stop()（S193、S231、S238、S239、R80、R97）
   不算正在播放：暫停（含滑鼠移到字幕上的暫停）與播放結束（isPlaying() 為否）、緩衝（isBuffering() 為是）、播放廣告（isAdPlaying() 為是）；恢復播放時再次 play()（S193、R88）
   不要求有字幕，也不看學習語言；每個分頁依自己的影片執行（S198、S213）
-  IF 插件開關或背景噪音關閉 → 清除 unplayable，clearNoiseFailure()（Q3、R87）
+  IF 選項不是「噪音」、插件開關關閉或跟讀開啟 → 清除 unplayable，clearNoiseFailure()；再次符合時重新嘗試（S231、S252、Q3、R87）
 end note
 note left of BackgroundNoise::play
   IF noiseOutput.isSoundAllowed() 為否 → 不播放，也不視為無法播放（S214、R79）
-  IF 選定的種類不是 playingType → 先 stop() 再 noiseOutput.play(種類, loudness())，同一時間只播放一種（S193、S196、R79）
-  IF 已在播放選定的種類 → noiseOutput.changeLoudness(loudness())（S195、S196、R79）
-  播放成功 → 記 playingType 為選定的種類，清除 unplayable，clearNoiseFailure()（S199、R79、R89）
-  播放失敗 → 不記 playingType，記 unplayable，影片照常，showNoiseFailure()；之後 retry() 或 refresh() 會再次 noiseOutput.play()（S199、R79、R89）
+  IF playing 為否 → noiseOutput.play(loudness())，播放咖啡廳人聲（S193、S229、R79、R99）
+  IF playing 為是 → noiseOutput.changeLoudness(loudness())（S195、S196、R79、R99）
+  播放成功 → 記 playing，清除 unplayable，clearNoiseFailure()（S199、R79、R89、R99）
+  播放失敗 → 不記 playing，記 unplayable，影片照常，showNoiseFailure()；之後 retry() 或 refresh() 會再次 noiseOutput.play()（S199、R79、R89、R99）
 end note
 note left of BackgroundNoise::stop
-  noiseOutput.stop()，清除 playingType（S193、S196、R79）
+  noiseOutput.stop()，清除 playing（S193、S196、R79、R99）
 end note
 note left of BackgroundNoise::loudness
   YouTube 目前的音量 × 噪音音量的百分比；靜音或 0% → 0（S195）
@@ -2266,7 +2328,7 @@ note left of NoiseOutput::isSoundAllowed
   讀取瀏覽器目前准不准頁面發出聲音（S214）
 end note
 note left of NoiseOutput::play
-  疊加在影片的聲音上循環播放 noiseType，不改變影片的聲音與音量，速度不隨影片變速（S194、S197、S211、R79）
+  疊加在影片的聲音上循環播放咖啡廳人聲，不改變影片的聲音與音量，速度不隨影片變速（S194、S197、S211、R79）
   回傳是否播放成功（S199、R79）
 end note
 note left of NoiseOutput::changeLoudness
@@ -2279,7 +2341,7 @@ note left of BrowserNoiseOutput::isSoundAllowed
   browser.isSoundAllowed()（S214、C11）
 end note
 note left of BrowserNoiseOutput::play
-  載入 noiseType 的音檔後 browser.emitSound(音檔, loudness, 循環)（S193、S197、C11）
+  載入咖啡廳人聲的音檔後 browser.emitSound(音檔, loudness, 循環)（S193、S197、C11）
   載入或發出聲音失敗 → 回傳 false（S199、C11）
 end note
 note left of BrowserNoiseOutput::changeLoudness
@@ -2309,11 +2371,68 @@ end note
 note left of PluginDisplaySettings::isQuickSwitchEnabled
   「快速切換」是否開啟（S185、R75）
 end note
-note left of PluginDisplaySettings::isNoiseEnabled
-  「背景噪音」是否開啟（S193、R75）
+note left of VideoBlur::refresh
+  選項、模糊程度、插件開關、廣告、跟讀的開關或影片改變，或使用者第一次操作頁面時執行（S225、S227、S237、S238、S239、R102、R105）
+  IF 選項 hasBlur()、模糊程度大於 0、插件開關開啟、沒有播放廣告且 shadowingSwitch.isEnabled() 為否 → videoSound.blur(模糊程度)，否則 → videoSound.restore()（S225、S238、S239、R97、R105）
+  IF videoSound.isSoundAllowed() 為否 → 不執行 blur()，維持原聲，也不視為無法模糊（S227、R96）
+  blur() 沒有成功（例如其他插件已在處理影片的聲音）→ 記 unavailable，影片以原聲照常播放，showBlurFailure()；成功 → 清除 unavailable，clearBlurFailure()（S228、S246、R98）
+  IF 選項不是「高斯模糊」、模糊程度是 0、插件開關關閉或跟讀開啟 → 清除 unavailable，clearBlurFailure()；再次符合時重新嘗試（S228、S252）
+  不要求字幕、不看語言，快速切換、劇院模式與全螢幕時繼續作用；每個分頁作用在自己的影片（S240、S247、S248、S249）
 end note
-note left of PluginDisplaySettings::getNoiseType
-  讀出選定的種類（S193、R75）
+note left of VideoBlur::retry
+  使用者按「重試」時執行 refresh()（S228）
+  IF 影片沒有在播放 → 影片維持暫停，仍嘗試模糊並更新訊息（S245）
+end note
+note left of VideoBlur::isUnavailable
+  高斯模糊是否無法使用（S228、R100）
+end note
+note left of VideoSound::isSoundAllowed
+  讀取瀏覽器目前准不准插件發出聲音（S227、R96）
+end note
+note left of VideoSound::blur
+  只留下低沉的部分，輔音與單字的邊界變得不清楚，語調與節奏仍聽得出來；blurLevel 越大越模糊，已經模糊時再執行就改成新的程度，聲音不中斷（S225、R105）
+  跟著 YouTube 的音量與靜音改變，每一種播放速度下都有效（S226）
+  回傳是否模糊成功；沒有成功時影片仍是原聲，不會沒有聲音（S228、R98）
+end note
+note left of VideoSound::restore
+  影片恢復原聲（S225）
+end note
+note left of BrowserVideoSound::isSoundAllowed
+  browser.isSoundAllowed()（S227、C13）
+end note
+note left of BrowserVideoSound::blur
+  IF 目前的影片還沒接上 → 先執行 browser.connectVideoSound()；失敗 → 回傳 false，影片維持原聲（S228、S246、C13）
+  browser.switchVideoSound(blurLevel)，回傳 true（S225、C13、R105）
+end note
+note left of BrowserVideoSound::restore
+  IF 目前的影片接上過 → browser.switchVideoSound(0)；從來沒有接上 → 影片本來就是原聲，不接上（S225、C13）
+end note
+note left of Browser::connectVideoSound
+  把影片的聲音接到瀏覽器的聲音處理，接上時先是原聲；其他插件已在處理時失敗（S228、S246、C13）
+end note
+note left of Browser::switchVideoSound
+  依程度改變影片的聲音，0 是原聲，影片不中斷；每一種程度和原聲差不多大聲（S225、S236、C13、R105）
+end note
+note left of BlurScreen::showBlurFailure
+  在設定面板顯示「無法使用高斯模糊」與「重試」（S228）
+end note
+note left of BlurScreen::clearBlurFailure
+  移除「無法使用高斯模糊」與「重試」（S228）
+end note
+note left of PluginDisplaySettings::hasBlur
+  選項是 BLUR 時為是（S225、S235）
+end note
+note left of PluginDisplaySettings::hasNoise
+  選項是 NOISE 時為是（S229、S235）
+end note
+note left of PluginDisplaySettings::getListeningInterference
+  讀出目前的選項，設定面板用來顯示（S235、R100）
+end note
+note left of ShadowingSwitch::isEnabled
+  跟讀的開關是否開啟；暫停作用期間仍為是（S239、S251、R97）
+end note
+note left of Shadowing::isEnabled
+  跟讀的開關是否開啟；暫停作用期間仍為是（S239、S251）
 end note
 note left of PluginDisplaySettings::getNoiseVolume
   讀出噪音音量的百分比（S195、R75）
@@ -2467,8 +2586,9 @@ note left of ShadowingKeyMode::shadowingSwitched
   IF 跟讀關閉 → 跟讀關閉時換成的模式；否則維持自己（S222、C12）
 end note
 note top of YouTube : 邊界：YouTube 播放器、字幕與音軌；原本的字幕在開關關閉時照常顯示（S3、C-DREQ-01-5、R3）
-note top of Browser : 邊界：第三方的瀏覽器，決定准不准頁面發出聲音（S214、C11）
-note top of BrowserNoiseOutput : 把瀏覽器發出聲音的能力轉成噪音的輸出；每一種噪音各有一個音檔（S192、S217、C11）
+note top of Browser : 邊界：第三方的瀏覽器，決定准不准頁面發出聲音，也能處理影片的聲音（S214、S225、C11、C13）
+note top of BrowserVideoSound : 把瀏覽器處理影片聲音的能力轉成模糊與恢復原聲（S225、C13）
+note top of BrowserNoiseOutput : 把瀏覽器發出聲音的能力轉成噪音的輸出（S192、C11）
 note top of ChromeTranslator : 把 Chrome 內建的翻譯轉接成 MachineTranslator（S1、R4、C7）
 note top of Translator : 邊界：第三方依賴，Chrome 內建的機器翻譯；每一組來源語言與目標語言各用一個（S1、C7）
 note top of KuromojiTokenizer : 把 kuromoji 的斷詞結果轉接成 JapaneseTokenizer（S19、S40、R4、C8）
@@ -2483,7 +2603,7 @@ note top of BilingualSubtitle : 主動物件：驅動插件字幕的讀取、翻
 note top of HoverPause : 主動物件：依滑鼠與面板事件控制暫停與繼續（S13、R3）
 note top of QuickSwitch : 主動物件：以按鍵驅動句子的切換；只有一個實例（S181、R84）
 note bottom of QuickSwitch : 三個按鍵共同：isTriggerable() 為否 → 不執行也不提示，按鍵照原本的用途（S185、S191、R78）；略過 isSpoken() 為否的顯示句，不限定字幕語言（S181）；只提示時影片與解釋面板都不變（S184、S187）；翻譯或服務無法使用、設定面板開著時照常執行，不改變設定（S206、S208）
-note top of BackgroundNoise : 主動物件：依影片的播放、開關與設定控制疊加在影片聲音上的循環聲音（S192、S193、S217、R80）
+note top of BackgroundNoise : 主動物件：依影片的播放、開關與設定控制疊加在影片聲音上循環播放的咖啡廳人聲（S192、S193、S229、S254、R80）
 note bottom of BackgroundNoise : 噪音的輸出由外部在建立時給定（C11）
 note top of StudyTimer : 主動物件：判定並計入觀看時間（S48、R2）
 note top of VocabularyEntry : 被動物件：更改母語時翻譯與其語言保持原樣；不記加入與更新時間（S64、S83）
@@ -2496,12 +2616,14 @@ note top of Dictionary : 必須提供英文與日文的辭典；查詢時只讀�
 note top of StudyTimeHistory : 只有一個實例；從第一筆到現在計入的全部學習時間紀錄（S130、R37）
 note top of StatisticsPeriod : 週從星期一開始；預設每天與今天；不提供每部影片的統計（S55、S56）
 note top of ExampleSentence : 單字庫項目的來源句（S84）
-note top of PluginDisplaySettings : 只有一個實例；從未操作過時顯示字幕翻譯為開啟、快速切換與背景噪音為關閉、種類為白噪音、音量 30%；所有分頁共用；只存在插件；解釋面板的機器翻譯與解釋不受影響（S104、S105、S106、S189、S192、S200）
+note top of PluginDisplaySettings : 只有一個實例；從未操作過時顯示字幕翻譯為開啟、快速切換與聽力干擾為關閉、模糊程度 50%、噪音音量 30%；所有分頁共用；只存在插件；解釋面板的機器翻譯與解釋不受影響（S104、S105、S106、S189、S192、S200、S235、S237）
 note top of DisplaySentence : 字幕的顯示單位，最多兩行、最多 7 秒；也是面板原句與例句的來源；同一份字幕中依出現的時間有前後順序（S93、S122、S216）
 note top of SubtitleSentence : 翻譯的單位，也是 AI 解釋的上下文（S121）
 note top of CaptionSegment : 只有自動產生的字幕才有每個字的時間；作為切成字幕句的來源，不直接顯示（S120）
 note top of ExplanationContext : 請 AI 解釋時附上的上下文：所屬字幕句與前後各一個字幕句（S103）
-note top of NoiseType : 白噪音、咖啡廳人聲、街道、雨聲；每一種各有來源與授權（S192、S217）
+note top of ListeningInterference : 使用者選擇的練習方式：關閉、高斯模糊、噪音，一次只有一個（S235、S253）
+note top of VideoBlur : 主動物件：依聽力干擾的選項、插件開關、廣告與跟讀決定影片的聲音是模糊或原聲（S225、S238、S239、R102）
+note bottom of VideoBlur : 影片的聲音由外部在建立時給定（C13）
 note top of Script : 每行字數：CHINESE 16、KOREAN 16、JAPANESE 13、OTHER（英文與其他所有語言）42；每個語言都有一種（S93、Q15、R32）
 note top of StudyTimeRecord : 記錄一段計入的觀看時間（S85）
 note left of EcdictDictionary::explain

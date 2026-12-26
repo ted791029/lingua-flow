@@ -14,6 +14,7 @@ import {
   UI_TIMEOUT_MS,
   videoPageOf,
   waitForSwitch,
+  whilePaused,
 } from '../../shared/VideoDriver'
 import type { World } from '../../shared/World'
 
@@ -67,13 +68,16 @@ export async function assertSubtitleContent(
   translation: string,
 ): Promise<void> {
   const page = videoPageOf(world)
-  await expect(page.getByTestId('ext-subtitle-original')).toHaveText(original, {
-    timeout: UI_TIMEOUT_MS,
+  await whilePaused(page, async () => {
+    await expect(page.getByTestId('ext-subtitle-original')).toHaveText(
+      original,
+      { timeout: UI_TIMEOUT_MS },
+    )
+    await expect(page.getByTestId('ext-subtitle-translation')).toHaveText(
+      translation,
+      { timeout: UI_TIMEOUT_MS },
+    )
   })
-  await expect(page.getByTestId('ext-subtitle-translation')).toHaveText(
-    translation,
-    { timeout: UI_TIMEOUT_MS },
-  )
   // 跨視角：另開一個分頁開啟同一部影片、選同一個字幕軌並播放到該原文，內容相同
   const video = world.currentVideo
   if (video === undefined) {
@@ -92,14 +96,16 @@ export async function assertSubtitleContent(
     } finally {
       world.videoPage = previous
     }
-    await expect(tab.getByTestId('ext-subtitle-original')).toHaveText(
-      original,
-      { timeout: UI_TIMEOUT_MS },
-    )
-    await expect(tab.getByTestId('ext-subtitle-translation')).toHaveText(
-      translation,
-      { timeout: UI_TIMEOUT_MS },
-    )
+    await whilePaused(tab, async () => {
+      await expect(tab.getByTestId('ext-subtitle-original')).toHaveText(
+        original,
+        { timeout: UI_TIMEOUT_MS },
+      )
+      await expect(tab.getByTestId('ext-subtitle-translation')).toHaveText(
+        translation,
+        { timeout: UI_TIMEOUT_MS },
+      )
+    })
   } finally {
     await tab.close()
   }

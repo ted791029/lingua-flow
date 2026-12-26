@@ -38,6 +38,7 @@ import type { LanguagePreference } from './port/LanguagePreference'
 import type { Microphone } from './port/Microphone'
 import type { Playback } from './port/Playback'
 import type { ShadowingScreen } from './port/ShadowingScreen'
+import type { ShadowingSwitch } from './port/ShadowingSwitch'
 import type {
   RecognitionFailure,
   RecognitionListener,
@@ -110,7 +111,7 @@ type RecordingState = 'none' | 'starting' | 'inProgress' | 'finished'
  * 跟讀的狀態（20261221-205519/R-05）：每播完一句停下、重播、合併、跳過、錄音、對答案，
  * 以及使用條件不成立時的暫停作用。由內容腳本以 `tick` 持續推進。
  */
-export class Shadowing implements ShadowingStatus {
+export class Shadowing implements ShadowingStatus, ShadowingSwitch {
   private enabled = false
   /** 開著但條件不成立時的原因；作用中為 null。 */
   private suspended: UnmetCondition | null = null
@@ -144,6 +145,7 @@ export class Shadowing implements ShadowingStatus {
 
   constructor(private readonly ports: ShadowingPorts) {}
 
+  /** 跟讀的開關；暫停作用期間仍為 true。 */
   isEnabled(): boolean {
     return this.enabled
   }

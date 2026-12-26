@@ -1,4 +1,4 @@
-import type { NoiseSettings } from './SettingsStore'
+import type { InterferenceSettings } from './SettingsStore'
 import type { Word } from 'core'
 import type { HighlightRange } from '../../domain/highlightMatcher'
 import type { TextSegment } from '../../domain/textSegment'
@@ -57,7 +57,7 @@ export interface SubtitleScreen {
   /** 「顯示字幕翻譯」改變：已打開的設定面板跟著更新。 */
   showTranslationSetting(showTranslation: boolean): void
   /** 「快速切換」改變：已打開的設定面板跟著更新。 */
-  showNoiseSettings(changed: Partial<NoiseSettings>): void
+  showInterferenceSettings(changed: Partial<InterferenceSettings>): void
   showQuickSwitchSetting(enabled: boolean): void
   /** 插件已有目前字幕軌的內容時，取代 YouTube 原本的字幕。 */
   replaceOriginalCaption(replaced: boolean): void

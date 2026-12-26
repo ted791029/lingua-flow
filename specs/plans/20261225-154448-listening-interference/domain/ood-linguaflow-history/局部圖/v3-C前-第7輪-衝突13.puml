@@ -1,0 +1,50 @@
+@startuml v3-C前-第7輪-衝突13
+!pragma layout smetana
+' 衝突圖：Ⓒ 前半第 7 輪的衝突 13，畫在主圖 v3 上。主圖：ood-linguaflow.puml；察覺紀錄：ood-linguaflow-forces.md 第 7 輪
+' 只畫這個衝突：衝突點所在的類別只列衝突的操作；衝突在結構上時畫出整個類別
+' Force 依模式關鍵句分組，同一組同色、放在衝突點的同一側；暖色＝尚未化解（同一輪內不同組不重複），綠色＝已化解
+allowmixing
+hide empty members
+hide circle
+hide <<force>> stereotype
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 70
+skinparam rectangle<<force>> {
+  BorderColor transparent
+  BackgroundColor transparent
+}
+skinparam class {
+  BackgroundColor #E8EAF6
+  BorderColor #1A237E
+  BorderThickness 2
+}
+title 衝突 13 由瀏覽器模糊影片的聲音（Ⓒ 前半第 7 輪）→ Adapter
+
+legend top left
+  <color:#D32F2F>■</color> Adapter：相容性＋重複利用性
+endlegend
+
+class Browser <<C11 Adaptee>> #FFE4E4 {
+  +isSoundAllowed(): bool
+  +emitSound(soundFile: string, volume: number, loop: bool): bool
+  +changeVolume(volume: number)
+  +stopSound()
+}
+interface VideoSound #FFE4E4 {
+  +isSoundAllowed(): bool
+  +blur(): bool
+  +restore()
+}
+
+
+rectangle "<color:#D32F2F><b>Adapter｜相容性</b>\n<color:#D32F2F>由於〈瀏覽器 Browser〉是第三方的依賴，\n<color:#D32F2F>不允許〈高斯模糊 VideoBlur〉修改其原始碼，\n<color:#D32F2F>使得〈瀏覽器 Browser〉不相容、無法實作〈影片的聲音\n<color:#D32F2F>VideoSound〉介面\n<color:gray><size:10>出處：S225、S227、S246；R-01、R-02（瀏覽器給接上影片聲音的來源節點、\n<color:gray><size:10>濾波與增益的節點，接上失敗時拋出錯誤，接上後不能還原；我們要「模糊，並知道有沒有成功」「恢復原聲」與「准不准發出聲音」）" <<force>> as F13a
+F13a -[#D32F2F,thickness=4]down-> Browser
+rectangle "<color:#D32F2F><b>Adapter｜重複利用性</b>\n<color:#D32F2F>希望重複利用〈瀏覽器 Browser〉（某另一介面）的〈處理影片聲音〉，\n<color:#D32F2F>來實現〈高斯模糊 VideoBlur〉的意圖\n<color:gray><size:10>出處：S225；R-01" <<force>> as F13b
+F13b -[#D32F2F,thickness=4]down-> VideoSound
+F13a -[hidden]right- F13b
+
+note "<b>Problem（衝突 13）</b>\nVideoBlur 要用瀏覽器處理影片聲音的能力，但瀏覽器給的是音訊圖的節點，\n不能改成實作 VideoSound；VideoSound\n<|.. Browser 這條實作線在瀏覽器上做不到，第一次模糊才接上、\n失敗時維持原聲、之後切換兩條路徑的接法也沒有類別承接" as P13 #FFF9C4
+P13 .. Browser
+@enduml

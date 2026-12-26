@@ -69,7 +69,7 @@
    "id": "L0P",
    "title": "Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）",
    "name": "插件的字幕與學習輔助",
-   "desc": "斷句與顯示句、滑鼠暫停、快速切換、背景噪音、計時判定、標色比對、插件設定\nYouTube、畫面、解釋面板與噪音輸出的抽象",
+   "desc": "斷句與顯示句、滑鼠暫停、快速切換、背景噪音、影片聲音的模糊、計時判定、標色比對、插件設定\nYouTube、畫面、解釋面板、噪音輸出、影片聲音與跟讀開關的抽象",
    "classes": [
     "BilingualSubtitle",
     "HoverPause",
@@ -95,10 +95,14 @@
     "QuickSwitchScreen",
     "ExplanationPanel",
     "BackgroundNoise",
-    "NoiseType",
+    "ListeningInterference",
     "NoiseScreen",
     "VideoVolume",
-    "NoiseOutput"
+    "NoiseOutput",
+    "VideoBlur",
+    "BlurScreen",
+    "VideoSound",
+    "ShadowingSwitch"
    ]
   },
   {
@@ -267,9 +271,10 @@
    "id": "A5",
    "title": "Level 3 瀏覽器的聲音輸出（C-DOM-01：邊界類別不留在 Level 0）",
    "name": "瀏覽器的聲音輸出",
-   "desc": "以瀏覽器發出背景噪音",
+   "desc": "以瀏覽器發出背景噪音、模糊影片的聲音",
    "classes": [
     "BrowserNoiseOutput",
+    "BrowserVideoSound",
     "Browser"
    ]
   }
@@ -353,7 +358,7 @@
    "L0P <.. L0E : 選取的顯示句，實作 ExplanationPanel",
    "L0P <.. L0Q : AI 解釋的上下文",
    "L0S <.. L0R : 語言、跟讀狀態的抽象、斷詞抽象",
-   "L0P <.. L0R : 顯示句、播放、使用條件",
+   "L0P <.. L0R : 顯示句、播放、使用條件，實作 ShadowingSwitch",
    "L0E <.. L0R : 開啟跟讀時關閉面板",
    "L0C <.. L0R : 計入跟讀句數",
    "L0S <.. L0C : 語言",
@@ -365,7 +370,7 @@
    "L0S <|.. P4 : 擴充實作（JapaneseTokenizer）",
    "L0P <|.. P5 : 擴充實作（Playback、CaptionFeed、VideoVolume）",
    "L0R <|.. P6 : 擴充實作（SpeechRecognizer）",
-   "L0P <|.. A1 : SubtitleScreen、MarkScreen、QuickSwitchScreen、NoiseScreen",
+   "L0P <|.. A1 : SubtitleScreen、MarkScreen、QuickSwitchScreen、NoiseScreen、BlurScreen",
    "L0V <|.. A1 : VocabularyActionDisplay",
    "L0E <|.. A1 : PanelDisplay、PointerPosition",
    "L0Q <|.. A1 : ExplanationDisplay",
@@ -379,7 +384,7 @@
    "L0I <.. A1 : 顯示與更新介面文字",
    "L0I <.. A2 : 顯示與更新介面文字",
    "L0R <|.. A4 : Microphone",
-   "L0P <|.. A5 : NoiseOutput",
+   "L0P <|.. A5 : NoiseOutput、VideoSound",
    "A4 <.[#gray]. P6 : 取得收音的音軌",
    "L0S <.[#green]. Client",
    "L0Q <.[#green]. Client",
@@ -404,6 +409,7 @@
    "note right of Client",
    "  Client 組裝（相當於 Main）：建立各插件與應用模組的類別，交給需要它們的類別（S86–S91、S180）",
    "  噪音的輸出由 Client 建立後交給 BackgroundNoise（C11）",
+   "  影片聲音的輸出由 Client 建立後交給 VideoBlur（C13）",
    "  兩種按鍵模式由 Client 建立，互相給定後把平常的模式交給 PluginUi（C12）",
    "  辭典匯入指令也是進入點，只呼叫 Dictionary.import（S109）",
    "  介面翻譯的匯入指令也是進入點，只呼叫 InterfaceTranslationBook.import；服務啟動時呼叫 updateBuiltIns（S240、S246）",

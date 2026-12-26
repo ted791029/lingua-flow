@@ -15,7 +15,6 @@ import type { World } from '../../shared/World'
 const SETTING_ITEMS: ReadonlyMap<string, string> = new Map([
   ['顯示字幕翻譯', 'ext-settings-show-translation'],
   ['快速切換', 'ext-settings-quick-switch'],
-  ['背景噪音', 'ext-settings-noise'],
 ])
 
 const TRANSLATION_HINTS = [

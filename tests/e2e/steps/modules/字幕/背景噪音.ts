@@ -1,4 +1,4 @@
-import { createBdd, type DataTable } from 'playwright-bdd'
+import { createBdd } from 'playwright-bdd'
 import {
   assertAudible,
   assertHalfLoudness,
@@ -7,8 +7,7 @@ import {
   assertNoNoiseError,
   assertNoiseError,
   assertOnlyAudible,
-  assertSameLoudness,
-  assertSettingsValues,
+  assertSettingsNoiseVolume,
   assertSilent,
   assertVideoVolumeUnchanged,
   breakNoiseLoading,
@@ -20,7 +19,6 @@ import {
   openVideoUntouched,
   restoreNoiseLoading,
   retryNoise,
-  selectNoiseType,
   setYoutubeMuted,
   setYoutubeVolume,
   startBuffering,
@@ -39,10 +37,6 @@ Step('背景噪音恢復可以播放', async ({ world }) => {
 
 Step('重試播放背景噪音', async ({ world }) => {
   await retryNoise(world)
-})
-
-Step('把背景噪音的種類改為 {string}', async ({ world }, 種類: string) => {
-  await selectNoiseType(world, 種類)
 })
 
 Step('把噪音音量調到 {int}%', async ({ world }, 百分比: number) => {
@@ -89,7 +83,7 @@ Step('開啟影片 {string}，不操作頁面', async ({ world }, 影片: string
   await openVideoUntouched(world, 影片)
 })
 
-Step('重新開啟瀏覽器，操作頁面之前不准發出聲音', async ({ world }) => {
+Step('重新開啟瀏覽器，還沒操作頁面', async ({ world }) => {
   await world.relaunch({ requireUserGesture: true })
 })
 
@@ -109,10 +103,6 @@ Then('背景噪音變大', async ({ world }) => {
   await assertLouder(world)
 })
 
-Then('背景噪音和更換種類前差不多大', async ({ world }) => {
-  await assertSameLoudness(world)
-})
-
 Then('背景噪音的大小變為原本的一半', async ({ world }) => {
   await assertHalfLoudness(world)
 })
@@ -125,20 +115,8 @@ Then('播放背景噪音的期間沒有連線到外部網站', async ({ world })
   await assertNoExternalRequests(world)
 })
 
-Then(
-  '插件設定顯示下列背景噪音設定：',
-  async ({ world }, dataTable: DataTable) => {
-    const [row] = dataTable.hashes()
-    await assertSettingsValues(world, {
-      on: row['背景噪音'],
-      type: row['種類'],
-      volume: row['噪音音量'],
-    })
-  },
-)
-
 Then('插件設定的噪音音量為 {int}%', async ({ world }, 百分比: number) => {
-  await assertSettingsValues(world, { volume: `${百分比}%` })
+  await assertSettingsNoiseVolume(world, 百分比)
 })
 
 Then('插件設定顯示 {string} 與重試的操作', async ({ world }, 提示: string) => {

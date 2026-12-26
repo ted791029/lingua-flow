@@ -583,16 +583,17 @@
   line-height: var(--text-panel-label-line-height, 1.4);
 }
 
-/* 按鍵說明下方：跟讀時的按鍵功能（20261221-205519/UI-04「快速切換的按鍵」） */
+/* 按鍵說明與聽力干擾下方的一行說明（20261221-205519/UI-04、20261225-154448/UI-01）：不是錯誤，不用 --color-danger */
 .lf-settings-note {
-  margin: 0;
+  margin-bottom: 0;
   color: var(--color-ink-muted, #555);
   font-family: var(--text-panel-label-font-family, monospace);
   font-size: var(--text-panel-label-font-size, 13px);
+  font-weight: var(--text-panel-label-font-weight, 700);
   line-height: var(--text-panel-label-line-height, 1.4);
 }
 
-/* 無法播放背景噪音：開關列下方的一列，左側錯誤標題、右側次要按鈕 */
+/* 聽力干擾無法使用：選單列下方的一列，左側錯誤標題、右側次要按鈕 */
 .lf-settings-error {
   display: flex;
   align-items: center;
@@ -633,9 +634,9 @@
   outline-offset: 2px;
 }
 
-/* 種類的選單與噪音音量目前的百分比（只供閱讀） */
+/* 聽力干擾的選單與噪音音量目前的百分比（只供閱讀） */
 .lf-settings-row select {
-  min-width: 0;
+  flex: none;
   max-width: 65%;
   height: 32px;
   padding: 0 var(--space-1, 4px);

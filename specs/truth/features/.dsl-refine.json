@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:19:58+00:00",
+  "generated_at": "2026-12-26T05:28:49+00:00",
   "examples": {
     "backend/加入單字庫.feature::加入前，查詢辭典必須回傳加入時將存的翻譯::在英文句子點選單字 apple": {
       "file": "backend/加入單字庫.feature",
@@ -2491,311 +2491,797 @@
       "title": "當前學習語言是英文時打開網站",
       "hash": "b619197ffcb2e86295af4fcee6ca8b4f7a136723d168564e11d157be0ea8b1d5"
     },
-    "frontend/背景噪音.feature::使用者從未操作過時，背景噪音必須為預設的設定::第一次開啟設定": {
-      "file": "frontend/背景噪音.feature",
-      "rule": "使用者從未操作過時，背景噪音必須為預設的設定",
+    "frontend/聽力干擾.feature::使用者從未操作過時，聽力干擾必須為預設的選項::第一次開啟設定": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "使用者從未操作過時，聽力干擾必須為預設的選項",
       "title": "第一次開啟設定",
-      "hash": "844fb3eb980d188816d0b4f78f6705533871dee9560f182b764e4fe009292a8a"
+      "hash": "4abf30adbc20464ed7b87773c9c079d0b9e35ebfdc7ac4e5410ea2b6e545d088"
     },
-    "frontend/背景噪音.feature::背景噪音關閉時，不能播放背景噪音::第一次開啟設定": {
+    "frontend/聽力干擾.feature::聽力干擾的選單必須依序提供所有的選項::第一次開啟設定": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "聽力干擾的選單必須依序提供所有的選項",
+      "title": "第一次開啟設定",
+      "hash": "a9d62203fac6ffa79c5f7dd363e2cd8347a5043efa77cfdcf06e6e62da13dc5b"
+    },
+    "frontend/聽力干擾.feature::沒有選高斯模糊時，影片的聲音必須是原聲::第一次開啟設定": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，影片的聲音必須是原聲",
+      "title": "第一次開啟設定",
+      "hash": "c8dc58740cdbb606d87a574e3d26f706b05af72846f982b2ad2c9ac83ac0d92c"
+    },
+    "frontend/聽力干擾.feature::沒有選高斯模糊時，影片的聲音必須是原聲::遇到廣告並重新開啟瀏覽器後，從高斯模糊改為關閉": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，影片的聲音必須是原聲",
+      "title": "遇到廣告並重新開啟瀏覽器後，從高斯模糊改為關閉",
+      "hash": "a4f60c19bdae72b519105ba447843cc2095d76f2f60ea5a01f29c507c0bb8632"
+    },
+    "frontend/聽力干擾.feature::沒有選高斯模糊時，影片的聲音必須是原聲::更新前開著雨聲 60%，更新插件後開啟影片與設定": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，影片的聲音必須是原聲",
+      "title": "更新前開著雨聲 60%，更新插件後開啟影片與設定",
+      "hash": "4717d3d3dfdef20353ba5d56cac4816b753745fe12de915f05e9cb202621ac3b"
+    },
+    "frontend/聽力干擾.feature::沒有選高斯模糊時，影片的聲音必須是原聲::更新插件後改為高斯模糊，打開再關閉跟讀後改回噪音": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，影片的聲音必須是原聲",
+      "title": "更新插件後改為高斯模糊，打開再關閉跟讀後改回噪音",
+      "hash": "cace4453420ed07a45f390b911753b436a704aa0541504614239530fb4a4d6e9"
+    },
+    "frontend/聽力干擾.feature::選高斯模糊後，影片的聲音必須變模糊::第一次選高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "選高斯模糊後，影片的聲音必須變模糊",
+      "title": "第一次選高斯模糊",
+      "hash": "664a40f99c1613f36fbf157bb191e6185e6a7b39f83f1b252ce2eeeaf1bd1ea6"
+    },
+    "frontend/聽力干擾.feature::選高斯模糊後，影片的聲音必須變模糊::更新插件後從噪音改為高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "選高斯模糊後，影片的聲音必須變模糊",
+      "title": "更新插件後從噪音改為高斯模糊",
+      "hash": "d98d471a333903ee6ecf30ca075d2d771f8f8532defb9b962fff1485485976aa"
+    },
+    "frontend/聽力干擾.feature::更換聽力干擾時，影片必須繼續播放::第一次選高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "更換聽力干擾時，影片必須繼續播放",
+      "title": "第一次選高斯模糊",
+      "hash": "08db5dd33f46e4022c4806b7f2aea119f1f686dabe0466688187147dc8a61c3c"
+    },
+    "frontend/聽力干擾.feature::更換聽力干擾時，影片必須繼續播放::遇到廣告並重新開啟瀏覽器後，從高斯模糊改為關閉": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "更換聽力干擾時，影片必須繼續播放",
+      "title": "遇到廣告並重新開啟瀏覽器後，從高斯模糊改為關閉",
+      "hash": "933cf85a70aa5ca40d76aed228bc3bc4a0b2de0fded17d611b495af64cc1da2a"
+    },
+    "frontend/聽力干擾.feature::連續更換聽力干擾時，必須以最後選的選項作用::從關閉依序更換為 <選項順序>": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "連續更換聽力干擾時，必須以最後選的選項作用",
+      "title": "從關閉依序更換為 <選項順序>",
+      "hash": "be80d15d5940fe82b4258ff1e6696c05139b8cb0b8b4c8a25e6a81cf38b1c0c5"
+    },
+    "frontend/聽力干擾.feature::連續更換聽力干擾時，必須以最後選的選項作用::從關閉依序更換為高斯模糊、關閉、噪音": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "連續更換聽力干擾時，必須以最後選的選項作用",
+      "title": "從關閉依序更換為高斯模糊、關閉、噪音",
+      "hash": "c66feb871620807ac3492bfcafd38a419da165310285812c3c2e02c9d3ae17f0"
+    },
+    "frontend/聽力干擾.feature::影片暫停時更換聽力干擾，影片必須維持暫停::影片暫停時從關閉改為高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片暫停時更換聽力干擾，影片必須維持暫停",
+      "title": "影片暫停時從關閉改為高斯模糊",
+      "hash": "8236c5494bbcb5ec24327d48fef41ad4af56a8aa9c5760db0c8c893910d65a1f"
+    },
+    "frontend/聽力干擾.feature::影片暫停時更換聽力干擾，恢復播放後必須以新的選項作用::影片暫停時從關閉改為高斯模糊，再播放影片": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片暫停時更換聽力干擾，恢復播放後必須以新的選項作用",
+      "title": "影片暫停時從關閉改為高斯模糊，再播放影片",
+      "hash": "d435d880c07f5bafcac290746ec6f21cf4ebd24a400edd116767bd36c2f6f8ed"
+    },
+    "frontend/聽力干擾.feature::影片暫停時更換聽力干擾，恢復播放後必須以新的選項作用::影片暫停時從高斯模糊改為關閉，再播放影片": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片暫停時更換聽力干擾，恢復播放後必須以新的選項作用",
+      "title": "影片暫停時從高斯模糊改為關閉，再播放影片",
+      "hash": "3c400443d98ed241a0c0e97e7f3648e256dd3202d48585a0c05d4225e69f5a7e"
+    },
+    "frontend/聽力干擾.feature::第一次選高斯模糊時，模糊程度必須為預設的程度::第一次選高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "第一次選高斯模糊時，模糊程度必須為預設的程度",
+      "title": "第一次選高斯模糊",
+      "hash": "9edb13d9f6c926268329566e70f1aff4b0b341b043e32cf2dffa100ba9fd4aa6"
+    },
+    "frontend/聽力干擾.feature::模糊程度調大後，影片的聲音必須立即變得更模糊::選高斯模糊後把模糊程度從 50% 調到 80%": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "模糊程度調大後，影片的聲音必須立即變得更模糊",
+      "title": "選高斯模糊後把模糊程度從 50% 調到 80%",
+      "hash": "13a80e6bda89f0709e4f57169d537a8a4f8a8fd60484841e5d1e1eed5f0fa596"
+    },
+    "frontend/聽力干擾.feature::模糊程度調小後，影片的聲音必須立即變得比較清楚::選高斯模糊後把模糊程度從 50% 調到 20%": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "模糊程度調小後，影片的聲音必須立即變得比較清楚",
+      "title": "選高斯模糊後把模糊程度從 50% 調到 20%",
+      "hash": "3d7c4804543f7ca5fbcc3232710028a3e82aacb796b1c0050ed08b9dc612a9fb"
+    },
+    "frontend/聽力干擾.feature::調整模糊程度時，影片必須繼續播放::選高斯模糊後把模糊程度從 50% 調到 80%": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "調整模糊程度時，影片必須繼續播放",
+      "title": "選高斯模糊後把模糊程度從 50% 調到 80%",
+      "hash": "7b03b6b8b58063ea2a40c8ecd1737f16d19a1ce7f79c7b05a398c42113ad0a22"
+    },
+    "frontend/聽力干擾.feature::模糊程度為最小時，影片的聲音必須是原聲::模糊程度 80% 時調到 0%": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "模糊程度為最小時，影片的聲音必須是原聲",
+      "title": "模糊程度 80% 時調到 0%",
+      "hash": "8d534b261abf5c6ddf7468b57aee312ad43ecf0ce4fcb5682f05bf22b3d764b0"
+    },
+    "frontend/聽力干擾.feature::模糊程度為最小時，聽力干擾必須維持在高斯模糊::選高斯模糊後把模糊程度調到 0%": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "模糊程度為最小時，聽力干擾必須維持在高斯模糊",
+      "title": "選高斯模糊後把模糊程度調到 0%",
+      "hash": "91678c8de19284602a46cb9b90e8896b600eec0f50e901a9d827ab02c5dddc7f"
+    },
+    "frontend/聽力干擾.feature::模糊程度從最小調大後，影片的聲音必須再次變模糊::模糊程度 0% 時調到 80%": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "模糊程度從最小調大後，影片的聲音必須再次變模糊",
+      "title": "模糊程度 0% 時調到 80%",
+      "hash": "4cb0534b07084d641ca09ee06afa89d0c941c29265f5e250049bcf37f656f011"
+    },
+    "frontend/聽力干擾.feature::模糊程度拖到底時，必須停在可調範圍的兩端::模糊程度 50% 時一直往右拖到底": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "模糊程度拖到底時，必須停在可調範圍的兩端",
+      "title": "模糊程度 50% 時一直往右拖到底",
+      "hash": "5d2552ca7be9d635f97f7cc5f78a77b2e570adfe6eaf708393c197236567893a"
+    },
+    "frontend/聽力干擾.feature::模糊程度拖到底時，必須停在可調範圍的兩端::模糊程度 50% 時一直往左拖到底": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "模糊程度拖到底時，必須停在可調範圍的兩端",
+      "title": "模糊程度 50% 時一直往左拖到底",
+      "hash": "8a6aa0a2dc65af0e789b75d24d0333e35037fa05e465d387d0ce6750add4cac7"
+    },
+    "frontend/聽力干擾.feature::沒有選高斯模糊時，必須保留原本的模糊程度::模糊程度 80% 時改為噪音，再改回高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，必須保留原本的模糊程度",
+      "title": "模糊程度 80% 時改為噪音，再改回高斯模糊",
+      "hash": "275260dd5ff831736ba6251789776306f8f5395724e06b7db316d2bd16d78554"
+    },
+    "frontend/聽力干擾.feature::影片暫停時調整模糊程度，影片必須維持暫停::影片暫停時把模糊程度從 50% 調到 80%": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片暫停時調整模糊程度，影片必須維持暫停",
+      "title": "影片暫停時把模糊程度從 50% 調到 80%",
+      "hash": "a9d6eb5982df774bfff6566c777061751f4cbc19f8bc596cf8d542c2cadcb3ae"
+    },
+    "frontend/聽力干擾.feature::影片暫停時調整模糊程度，恢復播放後必須以新的程度作用::影片暫停時把模糊程度從 0% 調到 80%，再播放影片": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片暫停時調整模糊程度，恢復播放後必須以新的程度作用",
+      "title": "影片暫停時把模糊程度從 0% 調到 80%，再播放影片",
+      "hash": "89165800c4bddad6e7c33b5ea09437b3ef072449ea94c36c8105ecef08d3430f"
+    },
+    "frontend/聽力干擾.feature::聽力干擾、模糊程度與噪音音量在重新開啟瀏覽器後必須保留::選高斯模糊、把模糊程度調到 80% 並遇到廣告後，重新開啟瀏覽器並開啟影片": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "聽力干擾、模糊程度與噪音音量在重新開啟瀏覽器後必須保留",
+      "title": "選高斯模糊、把模糊程度調到 80% 並遇到廣告後，重新開啟瀏覽器並開啟影片",
+      "hash": "1f4e35e9d801addc0cdf41cccf75da5f171d28abcd7aa4cac8efc5280dde1206"
+    },
+    "frontend/聽力干擾.feature::聽力干擾、模糊程度與噪音音量在重新開啟瀏覽器後必須保留::選噪音並調到 40% 後，重新開啟瀏覽器並開啟影片": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "聽力干擾、模糊程度與噪音音量在重新開啟瀏覽器後必須保留",
+      "title": "選噪音並調到 40% 後，重新開啟瀏覽器並開啟影片",
+      "hash": "f1da9b8add97025eb3f594096da8c4f19e72b38ed072ff513468142ddf170c5d"
+    },
+    "frontend/聽力干擾.feature::重新開啟瀏覽器後，選好的高斯模糊必須在播放影片時作用::選高斯模糊並遇到廣告後，重新開啟瀏覽器並開啟影片": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "重新開啟瀏覽器後，選好的高斯模糊必須在播放影片時作用",
+      "title": "選高斯模糊並遇到廣告後，重新開啟瀏覽器並開啟影片",
+      "hash": "5a6db2f5f3310f65bfc4d66eca0209aba388a38caf1e9ee3e9af72d15704b622"
+    },
+    "frontend/聽力干擾.feature::插件更新後，聽力干擾必須沿用原本的背景噪音設定::更新前開著雨聲 60%，更新插件後開啟影片與設定": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "插件更新後，聽力干擾必須沿用原本的背景噪音設定",
+      "title": "更新前開著雨聲 60%，更新插件後開啟影片與設定",
+      "hash": "b3eef81b60f3f0aef9473e54d2f3862a09f0e9cee99396f49203a7e4fc34de33"
+    },
+    "frontend/聽力干擾.feature::插件更新後，聽力干擾必須沿用原本的背景噪音設定::更新前背景噪音關閉、音量 60%，更新插件後開啟影片與設定": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "插件更新後，聽力干擾必須沿用原本的背景噪音設定",
+      "title": "更新前背景噪音關閉、音量 60%，更新插件後開啟影片與設定",
+      "hash": "dc7f6aeadc1ee7eb6234069ee391f7ef8bf065503c0ab89b449c1a5e1e65845e"
+    },
+    "frontend/聽力干擾.feature::插件更新後，聽力干擾必須沿用原本的背景噪音設定::更新前背景噪音關閉、音量 60%，更新插件後改為噪音": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "插件更新後，聽力干擾必須沿用原本的背景噪音設定",
+      "title": "更新前背景噪音關閉、音量 60%，更新插件後改為噪音",
+      "hash": "05fd19affd8f56f4e010811ae488a28744205404eba8f009872ecbe9fccf167b"
+    },
+    "frontend/聽力干擾.feature::換到另一部影片後，影片的聲音必須照樣模糊::選高斯模糊後從 Morning Talk 換到 Daily Habits": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "換到另一部影片後，影片的聲音必須照樣模糊",
+      "title": "選高斯模糊後從 Morning Talk 換到 Daily Habits",
+      "hash": "54277c87d3ab4f36bb64b58c94fffd49c21009e94a07b7034528deba586faec8"
+    },
+    "frontend/聽力干擾.feature::換到另一部影片後，影片的聲音必須照樣模糊::選高斯模糊並重新開啟瀏覽器後，從 Morning Talk 的影片頁點連結，在新分頁開啟 Daily Habits": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "換到另一部影片後，影片的聲音必須照樣模糊",
+      "title": "選高斯模糊並重新開啟瀏覽器後，從 Morning Talk 的影片頁點連結，在新分頁開啟 Daily Habits",
+      "hash": "edfe6dc249471459d268ab9271faef761345cc5cbe86deabf340467afccfaae3"
+    },
+    "frontend/聽力干擾.feature::以快速切換改變影片的位置後，影片的聲音必須照樣模糊::選高斯模糊並打開快速切換後，在 Apple pie is great. 按「重播本句」鍵": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "以快速切換改變影片的位置後，影片的聲音必須照樣模糊",
+      "title": "選高斯模糊並打開快速切換後，在 Apple pie is great. 按「重播本句」鍵",
+      "hash": "b8dba8ba180b8ac5cba9ac2851148882fbded1634a857c813984ce979ff56455"
+    },
+    "frontend/聽力干擾.feature::模糊後的聲音必須跟著 YouTube 的音量改變::選高斯模糊後把 YouTube 音量從 100% 調到 50%": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "模糊後的聲音必須跟著 YouTube 的音量改變",
+      "title": "選高斯模糊後把 YouTube 音量從 100% 調到 50%",
+      "hash": "79cd2f4e5792148a8180b7d653ff5cf8a84c5248604ebd7dc7113a894e259f85"
+    },
+    "frontend/聽力干擾.feature::YouTube 靜音時，不能聽到影片的聲音::選高斯模糊後把 YouTube 靜音": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "YouTube 靜音時，不能聽到影片的聲音",
+      "title": "選高斯模糊後把 YouTube 靜音",
+      "hash": "75bf109aea9bb944159b9e28366ee81df758f9e4e87f58f4e6935e95df33e00d"
+    },
+    "frontend/聽力干擾.feature::改變 YouTube 的播放速度後，影片的聲音必須照樣模糊::選高斯模糊後把播放速度改為 <播放速度> 倍": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "改變 YouTube 的播放速度後，影片的聲音必須照樣模糊",
+      "title": "選高斯模糊後把播放速度改為 <播放速度> 倍",
+      "hash": "2257a97fc099e40def1e57b6d30ec3e972c85e7865169db05bf54accafa56235"
+    },
+    "frontend/聽力干擾.feature::播放廣告時，影片的聲音必須是原聲::選高斯模糊後影片開始播放廣告": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "播放廣告時，影片的聲音必須是原聲",
+      "title": "選高斯模糊後影片開始播放廣告",
+      "hash": "b9b5226dc34da399860a60b741b152e863064d6637a67d4b6378e59d072784a2"
+    },
+    "frontend/聽力干擾.feature::廣告結束後，影片的聲音必須恢復模糊::選高斯模糊後廣告播放結束": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "廣告結束後，影片的聲音必須恢復模糊",
+      "title": "選高斯模糊後廣告播放結束",
+      "hash": "1b5417c6ec8129de9482aa08b7b2a90fa1db5ecb99402a24dfe27f600e11fc35"
+    },
+    "frontend/聽力干擾.feature::廣告結束後，影片的聲音必須恢復模糊::顯示無法使用時遇到廣告，恢復可以使用後廣告播放結束": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "廣告結束後，影片的聲音必須恢復模糊",
+      "title": "顯示無法使用時遇到廣告，恢復可以使用後廣告播放結束",
+      "hash": "832b46a0136b6102352b901353bddfa4daef8360a8966b9adfdf907f297413f9"
+    },
+    "frontend/聽力干擾.feature::插件開關關閉時，影片的聲音必須是原聲::選高斯模糊後關閉插件開關": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "插件開關關閉時，影片的聲音必須是原聲",
+      "title": "選高斯模糊後關閉插件開關",
+      "hash": "31a229b5356cfdc3085b045befb8398a5be9b21fc95b3ec9c1a48f1e4d677879"
+    },
+    "frontend/聽力干擾.feature::插件開關關閉時調整的聽力干擾，必須在打開插件開關後作用::插件開關關閉時改為高斯模糊，再打開插件開關": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "插件開關關閉時調整的聽力干擾，必須在打開插件開關後作用",
+      "title": "插件開關關閉時改為高斯模糊，再打開插件開關",
+      "hash": "2f463f799a68ede5f4344df424bf7edfd271e1479c13e1ac0da602c488a78e5f"
+    },
+    "frontend/聽力干擾.feature::插件開關關閉時調整的聽力干擾，必須在打開插件開關後作用::插件開關關閉時把模糊程度從 0% 調到 80%，再打開插件開關": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "插件開關關閉時調整的聽力干擾，必須在打開插件開關後作用",
+      "title": "插件開關關閉時把模糊程度從 0% 調到 80%，再打開插件開關",
+      "hash": "972e921aa5344395a489f8ad16f7b33482e9b48e21d7647c60639e7e04621871"
+    },
+    "frontend/聽力干擾.feature::重新開啟瀏覽器後，使用者還沒操作頁面時，影片的聲音必須是原聲::選高斯模糊後重新開啟瀏覽器，開啟影片而不操作頁面": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "重新開啟瀏覽器後，使用者還沒操作頁面時，影片的聲音必須是原聲",
+      "title": "選高斯模糊後重新開啟瀏覽器，開啟影片而不操作頁面",
+      "hash": "3adee00954a4d1513eec571337f89084f317348d8b18081ce2882543830f94c1"
+    },
+    "frontend/聽力干擾.feature::重新開啟瀏覽器後，第一次開啟插件設定時，不能顯示無法使用高斯模糊的訊息::選高斯模糊後重新開啟瀏覽器，開啟影片後開啟設定": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "重新開啟瀏覽器後，第一次開啟插件設定時，不能顯示無法使用高斯模糊的訊息",
+      "title": "選高斯模糊後重新開啟瀏覽器，開啟影片後開啟設定",
+      "hash": "d6780265fe1c046982236020d582c2490f6a758f931074f208e105ccd1a1e60f"
+    },
+    "frontend/聽力干擾.feature::重新開啟瀏覽器後，使用者第一次操作頁面時，影片的聲音必須變模糊::選高斯模糊後重新開啟瀏覽器，開啟影片後點頁面的空白處": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "重新開啟瀏覽器後，使用者第一次操作頁面時，影片的聲音必須變模糊",
+      "title": "選高斯模糊後重新開啟瀏覽器，開啟影片後點頁面的空白處",
+      "hash": "4216bbc706543331cd865a3dedaa67313499059c483458997f698b6ea2723854"
+    },
+    "frontend/聽力干擾.feature::重新開啟瀏覽器後，使用者第一次操作頁面時，影片的聲音必須變模糊::已選高斯模糊且快速切換已打開時重新開啟瀏覽器，開啟 Slow Start 後在第一句說出之前按「重播本句」鍵": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "重新開啟瀏覽器後，使用者第一次操作頁面時，影片的聲音必須變模糊",
+      "title": "已選高斯模糊且快速切換已打開時重新開啟瀏覽器，開啟 Slow Start 後在第一句說出之前按「重播本句」鍵",
+      "hash": "1ede0940e4fb60f9d82447083550aee6c5362a962a246d0f77941797b387fcd8"
+    },
+    "frontend/聽力干擾.feature::無法使用高斯模糊時，影片必須照常播放::無法使用高斯模糊時選高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "無法使用高斯模糊時，影片必須照常播放",
+      "title": "無法使用高斯模糊時選高斯模糊",
+      "hash": "fbfb059b657fea0f5da74e3cc5654e31d052b01c336384095ce2b329cbf6fd67"
+    },
+    "frontend/聽力干擾.feature::無法使用高斯模糊時，影片的聲音必須是原聲::無法使用高斯模糊時選高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "無法使用高斯模糊時，影片的聲音必須是原聲",
+      "title": "無法使用高斯模糊時選高斯模糊",
+      "hash": "c8e92e08040e74e8d9bafa223bf01d9c00341a9dba2a187341774a3bccafa6df"
+    },
+    "frontend/聽力干擾.feature::無法使用高斯模糊時，插件設定必須顯示無法使用的訊息與重試的操作::無法使用高斯模糊時選高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "無法使用高斯模糊時，插件設定必須顯示無法使用的訊息與重試的操作",
+      "title": "無法使用高斯模糊時選高斯模糊",
+      "hash": "eece2a8b88eab033a01a499dceea8f98f9a0b8cf2255b4a598c07f69ba2ead58"
+    },
+    "frontend/聽力干擾.feature::重試高斯模糊成功後，影片的聲音必須變模糊::選高斯模糊而無法使用，恢復可以使用後按重試": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "重試高斯模糊成功後，影片的聲音必須變模糊",
+      "title": "選高斯模糊而無法使用，恢復可以使用後按重試",
+      "hash": "af3a408315bcdc5394e663d08eb81ff73e4efbc33eb79087159498126a885aa8"
+    },
+    "frontend/聽力干擾.feature::重試高斯模糊後，影片必須繼續播放::選高斯模糊而無法使用，恢復可以使用後按重試": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "重試高斯模糊後，影片必須繼續播放",
+      "title": "選高斯模糊而無法使用，恢復可以使用後按重試",
+      "hash": "9de27f2bdc7f555e6d03b43b3c3d1cd4cfe377f37108387d47195b727c0ae117"
+    },
+    "frontend/聽力干擾.feature::高斯模糊成功後，無法使用的訊息必須消失::選高斯模糊而無法使用，恢復可以使用後按重試": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "高斯模糊成功後，無法使用的訊息必須消失",
+      "title": "選高斯模糊而無法使用，恢復可以使用後按重試",
+      "hash": "d7d7b69263a1c24774e0829336331e4895d14d94f0431d7c4134e234c5e50092"
+    },
+    "frontend/聽力干擾.feature::重試高斯模糊仍然失敗時，無法使用的訊息必須維持顯示::選高斯模糊而仍然無法使用時按重試": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "重試高斯模糊仍然失敗時，無法使用的訊息必須維持顯示",
+      "title": "選高斯模糊而仍然無法使用時按重試",
+      "hash": "c712a73082767ba6b3d7749fd771de1584fb6e02505a6ac2eb6ec05a16251332"
+    },
+    "frontend/聽力干擾.feature::影片沒有在播放時重試高斯模糊，必須照樣嘗試::顯示無法使用時暫停影片，恢復可以使用後按重試": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片沒有在播放時重試高斯模糊，必須照樣嘗試",
+      "title": "顯示無法使用時暫停影片，恢復可以使用後按重試",
+      "hash": "85861f676b6386318518387413ac45c83bbb1c6d8ca39eea3d7143ced2984c56"
+    },
+    "frontend/聽力干擾.feature::影片沒有在播放時重試高斯模糊，必須照樣嘗試::影片暫停時按過重試後，使用者播放影片": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片沒有在播放時重試高斯模糊，必須照樣嘗試",
+      "title": "影片暫停時按過重試後，使用者播放影片",
+      "hash": "a1c28b0ba1178fbe760e0c797f9c34318813ab01e4822b96c90d2b266fc43b4c"
+    },
+    "frontend/聽力干擾.feature::從高斯模糊改選其他選項後，無法使用的訊息必須消失::顯示無法使用時從高斯模糊改為 <選項>": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "從高斯模糊改選其他選項後，無法使用的訊息必須消失",
+      "title": "顯示無法使用時從高斯模糊改為 <選項>",
+      "hash": "f34000c5eae84943873e1d88750487f154c64a2ecc82e174201dced2c73aae59"
+    },
+    "frontend/聽力干擾.feature::無法使用後再次選高斯模糊時，必須重新嘗試::重試仍然無法使用後改為關閉，再改為高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "無法使用後再次選高斯模糊時，必須重新嘗試",
+      "title": "重試仍然無法使用後改為關閉，再改為高斯模糊",
+      "hash": "bda6ce25e7abb8fc3dc7b72be48df0db1852dabbd63eee71206da0774b892d31"
+    },
+    "frontend/聽力干擾.feature::無法使用後再次選高斯模糊時，必須重新嘗試::改為關閉後恢復可以使用，再改為高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "無法使用後再次選高斯模糊時，必須重新嘗試",
+      "title": "改為關閉後恢復可以使用，再改為高斯模糊",
+      "hash": "0f9f2bae40176502881ed1750cd9c23f7c92bd77b52a3057e986dc2e4a19aca9"
+    },
+    "frontend/聽力干擾.feature::關閉插件開關後，無法使用高斯模糊的訊息必須消失::顯示無法使用時關閉插件開關": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "關閉插件開關後，無法使用高斯模糊的訊息必須消失",
+      "title": "顯示無法使用時關閉插件開關",
+      "hash": "323031c482d0dad0dd71daec323aec59e695b748224d210620cf919b62202e35"
+    },
+    "frontend/聽力干擾.feature::無法使用後再次打開插件開關時，必須重新嘗試高斯模糊::關閉插件開關後恢復可以使用，再打開插件開關": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "無法使用後再次打開插件開關時，必須重新嘗試高斯模糊",
+      "title": "關閉插件開關後恢復可以使用，再打開插件開關",
+      "hash": "9b546f30f19540c37d58415111a7e69ec6bbb1622d79372d77ca5ebb1cc18937"
+    },
+    "frontend/聽力干擾.feature::跟讀開啟時，影片的聲音必須是原聲::更新插件後改為高斯模糊，再打開跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "跟讀開啟時，影片的聲音必須是原聲",
+      "title": "更新插件後改為高斯模糊，再打開跟讀",
+      "hash": "4db89d67b9bbcfa7531216257f833fe2825c98d00976d9e654a2e2ec09f73206"
+    },
+    "frontend/聽力干擾.feature::跟讀開啟時，影片的聲音必須是原聲::選高斯模糊後打開跟讀，停在 I ate an apple this morning. 時重播": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "跟讀開啟時，影片的聲音必須是原聲",
+      "title": "選高斯模糊後打開跟讀，停在 I ate an apple this morning. 時重播",
+      "hash": "8e273e3214af480a620b590e5f60a4a2a47dfbab82304b20edfee55960030031"
+    },
+    "frontend/聽力干擾.feature::跟讀開啟時，影片的聲音必須是原聲::選高斯模糊後打開跟讀，把字幕切換為日文讓跟讀暫停作用": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "跟讀開啟時，影片的聲音必須是原聲",
+      "title": "選高斯模糊後打開跟讀，把字幕切換為日文讓跟讀暫停作用",
+      "hash": "5f640534f15265b41ae22ca5fd82960707cc9d587fd46c0eec22125c3373ee95"
+    },
+    "frontend/聽力干擾.feature::打開再關閉跟讀後，聽力干擾的設定必須維持不變::選噪音並調到 40% 後，打開再關閉跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "打開再關閉跟讀後，聽力干擾的設定必須維持不變",
+      "title": "選噪音並調到 40% 後，打開再關閉跟讀",
+      "hash": "81b13e73ef4c866195a03f072a01821e7c2c540449287b66e6983b35739f85dc"
+    },
+    "frontend/聽力干擾.feature::打開再關閉跟讀後，聽力干擾的設定必須維持不變::選高斯模糊並把模糊程度調到 80% 後，打開再關閉跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "打開再關閉跟讀後，聽力干擾的設定必須維持不變",
+      "title": "選高斯模糊並把模糊程度調到 80% 後，打開再關閉跟讀",
+      "hash": "085b6f801f198846c97524d207bc2afc08c6cd8115a42ad994795adf20b0c108"
+    },
+    "frontend/聽力干擾.feature::關閉跟讀後，選好的高斯模糊必須恢復作用::更新插件後改為高斯模糊，打開再關閉跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "關閉跟讀後，選好的高斯模糊必須恢復作用",
+      "title": "更新插件後改為高斯模糊，打開再關閉跟讀",
+      "hash": "58099a4b94dfabe171735db8e0f6e6f38c2546a82fb287325f83f4793def5b9a"
+    },
+    "frontend/聽力干擾.feature::關閉跟讀後，選好的高斯模糊必須恢復作用::原本無法使用高斯模糊，恢復可以使用後打開再關閉跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "關閉跟讀後，選好的高斯模糊必須恢復作用",
+      "title": "原本無法使用高斯模糊，恢復可以使用後打開再關閉跟讀",
+      "hash": "cf7b71b59c3228114ddd6f6d1e95d5fd95adf00b165240133274459405bc4637"
+    },
+    "frontend/聽力干擾.feature::跟讀開啟時，插件設定必須說明聽力干擾沒有作用::選高斯模糊後打開跟讀並開啟設定": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "跟讀開啟時，插件設定必須說明聽力干擾沒有作用",
+      "title": "選高斯模糊後打開跟讀並開啟設定",
+      "hash": "1ea44d811e73506dfa732c60ba334fee245dcb347a023355a48e30dd362e3da5"
+    },
+    "frontend/聽力干擾.feature::跟讀開啟時，插件設定不能顯示聽力干擾無法使用的訊息::顯示無法使用高斯模糊時打開跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "跟讀開啟時，插件設定不能顯示聽力干擾無法使用的訊息",
+      "title": "顯示無法使用高斯模糊時打開跟讀",
+      "hash": "cea9639b87ec4ddfc5aaecae78f07d65a02dba307eeac9063ffa446c5edbfc94"
+    },
+    "frontend/聽力干擾.feature::跟讀開啟時，插件設定不能顯示聽力干擾無法使用的訊息::顯示無法播放背景噪音時打開跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "跟讀開啟時，插件設定不能顯示聽力干擾無法使用的訊息",
+      "title": "顯示無法播放背景噪音時打開跟讀",
+      "hash": "985ce22e2578689fd45072767198d909443377ab0b98eba1eed5ce01b98ba3ff"
+    },
+    "frontend/聽力干擾.feature::跟讀開啟時調整的聽力干擾，必須在關閉跟讀後作用::跟讀開啟時從關閉改為高斯模糊，再關閉跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "跟讀開啟時調整的聽力干擾，必須在關閉跟讀後作用",
+      "title": "跟讀開啟時從關閉改為高斯模糊，再關閉跟讀",
+      "hash": "eabb46a84a37fdd727ebe6dbe1ee0aa3f7953f5d3b1f5a50515424fc01c4c61b"
+    },
+    "frontend/聽力干擾.feature::跟讀開啟時調整的聽力干擾，必須在關閉跟讀後作用::跟讀開啟時把模糊程度從 0% 調到 80%，再關閉跟讀": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "跟讀開啟時調整的聽力干擾，必須在關閉跟讀後作用",
+      "title": "跟讀開啟時把模糊程度從 0% 調到 80%，再關閉跟讀",
+      "hash": "4b700678a2deedb6cbd1bfc418621a6ca280bd3570b928254519a0da79ad23f8"
+    },
+    "frontend/聽力干擾.feature::影片沒有字幕內容時，影片的聲音必須照樣模糊::選高斯模糊後開啟沒有字幕內容的 Silent Walk": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片沒有字幕內容時，影片的聲音必須照樣模糊",
+      "title": "選高斯模糊後開啟沒有字幕內容的 Silent Walk",
+      "hash": "8ca9cc09baf3f929c0ce4a1cd34193a0e4fa3cb3595f4bd128e598a9e4a8a1aa"
+    },
+    "frontend/聽力干擾.feature::影片的語言不是當前學習語言時，影片的聲音必須照樣模糊::學習語言是英文時選高斯模糊，再開啟日文影片 Tokyo Walk": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "影片的語言不是當前學習語言時，影片的聲音必須照樣模糊",
+      "title": "學習語言是英文時選高斯模糊，再開啟日文影片 Tokyo Walk",
+      "hash": "963ed09b221cb725a917ee103dc3d4ffa443c85facd31939604e0d133785fa6c"
+    },
+    "frontend/聽力干擾.feature::服務無法連線時，影片的聲音必須照常模糊::服務無法連線時選高斯模糊": {
+      "file": "frontend/聽力干擾.feature",
+      "rule": "服務無法連線時，影片的聲音必須照常模糊",
+      "title": "服務無法連線時選高斯模糊",
+      "hash": "508728f41f24669aa1999104ad59a0070821da8da41526be33cc0870f10e6af9"
+    },
+    "frontend/背景噪音.feature::沒有選噪音時，不能播放背景噪音::第一次開啟設定": {
       "file": "frontend/背景噪音.feature",
-      "rule": "背景噪音關閉時，不能播放背景噪音",
+      "rule": "沒有選噪音時，不能播放背景噪音",
       "title": "第一次開啟設定",
       "hash": "ef4f8304cbdcb57ff01a934a4eb139fab2a0bed7ecb5793af9fcef82f9ecd5c0"
     },
-    "frontend/背景噪音.feature::背景噪音關閉時，不能播放背景噪音::打開背景噪音後再關閉": {
+    "frontend/背景噪音.feature::沒有選噪音時，不能播放背景噪音::第一次選高斯模糊": {
       "file": "frontend/背景噪音.feature",
-      "rule": "背景噪音關閉時，不能播放背景噪音",
-      "title": "打開背景噪音後再關閉",
-      "hash": "2f7cfebb06c47e87e2e7b509cb746aead21c353144d4660859f17a177025d3a8"
+      "rule": "沒有選噪音時，不能播放背景噪音",
+      "title": "第一次選高斯模糊",
+      "hash": "31692c2d1367acb9887f12df2100f1f91f793fb57de3b0f5210b900681690c24"
     },
-    "frontend/背景噪音.feature::打開背景噪音後，播放中的影片必須聽得到選定的種類::第一次打開背景噪音": {
+    "frontend/背景噪音.feature::沒有選噪音時，不能播放背景噪音::選噪音後再改為關閉": {
       "file": "frontend/背景噪音.feature",
-      "rule": "打開背景噪音後，播放中的影片必須聽得到選定的種類",
-      "title": "第一次打開背景噪音",
-      "hash": "b322a506dce5696b8ad098dce9799ccd2a881273c228678350f5ce96978b4211"
+      "rule": "沒有選噪音時，不能播放背景噪音",
+      "title": "選噪音後再改為關閉",
+      "hash": "cfb9eab6469e219aebe37acbb626f1071d9cb2cb4cee0ba981b6283ad37da8e2"
     },
-    "frontend/背景噪音.feature::打開背景噪音後，播放中的影片必須聽得到選定的種類::打開背景噪音後把噪音音量調到 40%": {
+    "frontend/背景噪音.feature::沒有選噪音時，不能播放背景噪音::更新插件後從噪音改為高斯模糊": {
       "file": "frontend/背景噪音.feature",
-      "rule": "打開背景噪音後，播放中的影片必須聽得到選定的種類",
-      "title": "打開背景噪音後把噪音音量調到 40%",
-      "hash": "e44fe27ca291cb20e69b7cdeb52142ae15a11ada9c922ab9606e1f4ee4091216"
+      "rule": "沒有選噪音時，不能播放背景噪音",
+      "title": "更新插件後從噪音改為高斯模糊",
+      "hash": "ce35d905997353c5e319a3cdb47a2519f203fa67d1c2d22ed69a3adab02d3b69"
+    },
+    "frontend/背景噪音.feature::選噪音後，播放中的影片必須只聽得到咖啡廳人聲::第一次選噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "選噪音後，播放中的影片必須只聽得到咖啡廳人聲",
+      "title": "第一次選噪音",
+      "hash": "0a971c270ad7324b6e0845edfae8b094dd5ddd486fff4d91349889e03165c04c"
+    },
+    "frontend/背景噪音.feature::選噪音後，播放中的影片必須只聽得到咖啡廳人聲::選噪音後把噪音音量調到 40%": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "選噪音後，播放中的影片必須只聽得到咖啡廳人聲",
+      "title": "選噪音後把噪音音量調到 40%",
+      "hash": "b9246247635dde67b15186aec9827b9f70b1979596e9292b67a9a884658c79de"
+    },
+    "frontend/背景噪音.feature::選噪音後，播放中的影片必須只聽得到咖啡廳人聲::更新前開著雨聲 60%，更新插件後開啟影片與設定": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "選噪音後，播放中的影片必須只聽得到咖啡廳人聲",
+      "title": "更新前開著雨聲 60%，更新插件後開啟影片與設定",
+      "hash": "75cb522089424d833ce433c6fa1b55c1ab7939cfaec714eb0b892c9a1ebb1f77"
+    },
+    "frontend/背景噪音.feature::選噪音後，播放中的影片必須只聽得到咖啡廳人聲::更新插件後改為高斯模糊，打開再關閉跟讀後改回噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "選噪音後，播放中的影片必須只聽得到咖啡廳人聲",
+      "title": "更新插件後改為高斯模糊，打開再關閉跟讀後改回噪音",
+      "hash": "5ae2e64d9c5a91ac23dd7c9806de120565997e3a6ed8e8c01e0b46c0fa8efb04"
+    },
+    "frontend/背景噪音.feature::跟讀開啟時，不能播放背景噪音::選噪音後打開跟讀": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "跟讀開啟時，不能播放背景噪音",
+      "title": "選噪音後打開跟讀",
+      "hash": "3d612f230f12060d98fd2f54d118fe4c4cec1b9ea700993965163665314115cb"
+    },
+    "frontend/背景噪音.feature::跟讀開啟時，不能播放背景噪音::選噪音後打開跟讀，停在 I ate an apple this morning. 時重播": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "跟讀開啟時，不能播放背景噪音",
+      "title": "選噪音後打開跟讀，停在 I ate an apple this morning. 時重播",
+      "hash": "1132a6ca0585d47859136806858a4f8a80bfb036dda49d7d92895c3810d04e50"
+    },
+    "frontend/背景噪音.feature::關閉跟讀後，選好的噪音必須再次播放::選噪音後打開再關閉跟讀": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "關閉跟讀後，選好的噪音必須再次播放",
+      "title": "選噪音後打開再關閉跟讀",
+      "hash": "67a9eacd8236ef1332f156d88842c6350a99f91f1af1ad31487dfadf0fc12ea4"
     },
     "frontend/背景噪音.feature::插件開關關閉時，不能播放背景噪音::背景噪音播放時關閉插件開關": {
       "file": "frontend/背景噪音.feature",
       "rule": "插件開關關閉時，不能播放背景噪音",
       "title": "背景噪音播放時關閉插件開關",
-      "hash": "a72b47497d39ed02cd068589f555b25a871c257dad9092c704fa3063cd9ecc10"
+      "hash": "5d42fd622e0022c5d3d6071e54be13bc19dd6f3fa6719b7ec6f72129618db599"
     },
-    "frontend/背景噪音.feature::插件開關關閉時調整的背景噪音設定，必須在打開插件開關後作用::插件開關關閉時打開背景噪音並改為雨聲與 60%，再打開插件開關": {
+    "frontend/背景噪音.feature::插件開關關閉時調整的背景噪音設定，必須在打開插件開關後作用::插件開關關閉時選噪音並把噪音音量調到 60%，再打開插件開關": {
       "file": "frontend/背景噪音.feature",
       "rule": "插件開關關閉時調整的背景噪音設定，必須在打開插件開關後作用",
-      "title": "插件開關關閉時打開背景噪音並改為雨聲與 60%，再打開插件開關",
-      "hash": "17fa434604a696c3d882ce177bbce59093e2f9ac96377069020ae1c436b563ae"
-    },
-    "frontend/背景噪音.feature::背景噪音關閉時調整的種類與音量，必須在打開後作用::背景噪音關閉時改為雨聲與 60%，再打開背景噪音": {
-      "file": "frontend/背景噪音.feature",
-      "rule": "背景噪音關閉時調整的種類與音量，必須在打開後作用",
-      "title": "背景噪音關閉時改為雨聲與 60%，再打開背景噪音",
-      "hash": "5a02472c4a6b945aeee62719858a6d16a775a56b7b72dbfe295a89235463d1d5"
+      "title": "插件開關關閉時選噪音並把噪音音量調到 60%，再打開插件開關",
+      "hash": "af157bbac2d6f211849ac27cf70b48e9d7344449c625581eb7d8345215a87f50"
     },
     "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::使用者暫停影片": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片沒有在播放時，背景噪音必須停止",
       "title": "使用者暫停影片",
-      "hash": "eaa75ad4f356bfaa2e1e6f99f51c1ff51a82825c20bfdcdfc9252d708efe774c"
+      "hash": "33d45dacd787a5746f84b6097aa54acc1d202a0bb9ad6e072ef853bc758dc519"
     },
     "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::滑鼠移到字幕上讓影片暫停": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片沒有在播放時，背景噪音必須停止",
       "title": "滑鼠移到字幕上讓影片暫停",
-      "hash": "c963f1630a62cc1956d1492ad2e98315313279895bf4392631fe9d89bf00e690"
+      "hash": "462f03e6e59579bccad451698ec9b15eac4bb3607c1164b99db55226a148bdb7"
     },
     "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::影片開始緩衝": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片沒有在播放時，背景噪音必須停止",
       "title": "影片開始緩衝",
-      "hash": "9964ee2c9616f247585fcc261f9b39ac5a11dfc81d51e229564eebdc12f6224e"
+      "hash": "56f8d1f93646ad71665ab660f8a0484654f2f833bbc108e6480f3d27cefe0a4c"
     },
     "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::影片開始播放廣告": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片沒有在播放時，背景噪音必須停止",
       "title": "影片開始播放廣告",
-      "hash": "833f7a3826f3c31db46f78e799a8dd1919d42a6c6e830ee14f0ef2cf24664db3"
+      "hash": "47e5aa014ff65ce3980f9c41a604bb062dd15ba666d495230ea5c3aef592747c"
     },
     "frontend/背景噪音.feature::影片沒有在播放時，背景噪音必須停止::影片播放到結束": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片沒有在播放時，背景噪音必須停止",
       "title": "影片播放到結束",
-      "hash": "d3ee65f8f40b6a3637dc18b7acb69a28a1f3241a10212fcc93611d0f09e06d7a"
+      "hash": "a9c41ef58fc170deda0a2ed56b8891e1277f49f157208386c16cefa4167ae3ab"
     },
     "frontend/背景噪音.feature::影片恢復播放時，背景噪音必須再次播放::使用者暫停影片後再播放": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片恢復播放時，背景噪音必須再次播放",
       "title": "使用者暫停影片後再播放",
-      "hash": "806d7cd8755bd8aeb8a7e545512e3cd9634241e456427c9014ce2c787598cca7"
+      "hash": "bfc6fff3a783cda37296f046ccbdc464e5083e58ec3834fa6ec78d7da8f79ba0"
     },
     "frontend/背景噪音.feature::影片恢復播放時，背景噪音必須再次播放::滑鼠移到字幕上讓影片暫停後移開": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片恢復播放時，背景噪音必須再次播放",
       "title": "滑鼠移到字幕上讓影片暫停後移開",
-      "hash": "bef7809c3e188378b0671626a7d2dc3a1a028fe28975104415296a3583643498"
+      "hash": "ae2210e86c5f405d55e99d90d3b3d8dfe04a76c5d1de0e4392f3022809e2d7e1"
     },
     "frontend/背景噪音.feature::影片恢復播放時，背景噪音必須再次播放::影片緩衝後恢復播放": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片恢復播放時，背景噪音必須再次播放",
       "title": "影片緩衝後恢復播放",
-      "hash": "9bfdf8eb64bb8ad856556595a29aa9cf89a07411aca112b722d94d440493277d"
+      "hash": "f9d242ebc1acc94272120f78450ea85fad9ea41cf158a1a9ad2ddc62a4e847b6"
     },
     "frontend/背景噪音.feature::影片恢復播放時，背景噪音必須再次播放::廣告播放結束後回到影片": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片恢復播放時，背景噪音必須再次播放",
       "title": "廣告播放結束後回到影片",
-      "hash": "a5a92d5c79f176b14caccf7483a5f189c39704df7d865c29f68998e9c96dba71"
+      "hash": "4c910cc18a2a518a171a9bec2022119f72f7eb09616700a57b95d2306a7fd5cd"
     },
-    "frontend/背景噪音.feature::更換背景噪音的種類後，只能播放新的種類::暫停再播放後，從白噪音改為雨聲並把噪音音量調到 60%": {
-      "file": "frontend/背景噪音.feature",
-      "rule": "更換背景噪音的種類後，只能播放新的種類",
-      "title": "暫停再播放後，從白噪音改為雨聲並把噪音音量調到 60%",
-      "hash": "7af1b89a9cd640770c7591bbb19536da6d51bd4b56ea312fd9ba1bdd94779b4d"
-    },
-    "frontend/背景噪音.feature::更換背景噪音的種類後，只能播放新的種類::噪音音量 40% 時從白噪音改為街道": {
-      "file": "frontend/背景噪音.feature",
-      "rule": "更換背景噪音的種類後，只能播放新的種類",
-      "title": "噪音音量 40% 時從白噪音改為街道",
-      "hash": "68a27924779ec88f1b309d829097c7220c31a156eb4b8aa3d3fd55a5a0bee2aa"
-    },
-    "frontend/背景噪音.feature::更換背景噪音的種類後，只能播放新的種類::從白噪音改為咖啡廳人聲": {
-      "file": "frontend/背景噪音.feature",
-      "rule": "更換背景噪音的種類後，只能播放新的種類",
-      "title": "從白噪音改為咖啡廳人聲",
-      "hash": "f0d486b58a88ba48c09474febb0944c991b6a78992532424dd52b3f867c69b49"
-    },
-    "frontend/背景噪音.feature::更換背景噪音的種類後，大小必須維持不變::噪音音量 40% 時從白噪音改為街道": {
-      "file": "frontend/背景噪音.feature",
-      "rule": "更換背景噪音的種類後，大小必須維持不變",
-      "title": "噪音音量 40% 時從白噪音改為街道",
-      "hash": "bb5780c307fc60c1f255cb5f25ed1032801ec7d60976e24ecc784a2d945aa201"
-    },
-    "frontend/背景噪音.feature::調整噪音音量後，背景噪音的大小必須立即改變::改為雨聲後把噪音音量從 30% 調到 60%": {
+    "frontend/背景噪音.feature::調整噪音音量後，背景噪音的大小必須立即改變::影片暫停再播放後，把噪音音量從 30% 調到 60%": {
       "file": "frontend/背景噪音.feature",
       "rule": "調整噪音音量後，背景噪音的大小必須立即改變",
-      "title": "改為雨聲後把噪音音量從 30% 調到 60%",
-      "hash": "411f7adbebbb60b29e694d6b4cdf07052ae665c5363f1fe74f312d99c5f24142"
+      "title": "影片暫停再播放後，把噪音音量從 30% 調到 60%",
+      "hash": "358be98e3ec8c5ef569e71de5af04e05ed2b54bba1732444bcf29c75536630d4"
     },
     "frontend/背景噪音.feature::噪音音量為最小時，不能聽到背景噪音::背景噪音播放時把噪音音量往左拖到底": {
       "file": "frontend/背景噪音.feature",
       "rule": "噪音音量為最小時，不能聽到背景噪音",
       "title": "背景噪音播放時把噪音音量往左拖到底",
-      "hash": "f5ca60752fdd3ecae532c4f4067772b5d6cc466393aacc017bf01e4094963241"
+      "hash": "b6746465148c5bc6d332bb00ff057cad462c26b8480523790ec452a8690ed7c3"
     },
     "frontend/背景噪音.feature::噪音音量拖到底時，必須停在可調範圍的兩端::噪音音量 40% 時一直往右拖到底": {
       "file": "frontend/背景噪音.feature",
       "rule": "噪音音量拖到底時，必須停在可調範圍的兩端",
       "title": "噪音音量 40% 時一直往右拖到底",
-      "hash": "c4e65c9ee314875a4fcea1fcb910cee6bbaf7bd9381ffad98bcdd6b492b83381"
+      "hash": "47567df4d29853543ae94d80d9121cece41fe53d97c32cfd8b3d932a602dad69"
     },
     "frontend/背景噪音.feature::噪音音量拖到底時，必須停在可調範圍的兩端::噪音音量 40% 時一直往左拖到底": {
       "file": "frontend/背景噪音.feature",
       "rule": "噪音音量拖到底時，必須停在可調範圍的兩端",
       "title": "噪音音量 40% 時一直往左拖到底",
-      "hash": "00ec4bc2f19a54eaa8479808bf8e539fea458acae4538c5dec72317a5756fce2"
+      "hash": "5eaf718a62d40715a667a16c7307ead75b00c276a6bb5c6a63bf939aababfb9e"
     },
-    "frontend/背景噪音.feature::背景噪音的設定在重新開啟瀏覽器後必須保留::改為雨聲與 60% 後重新開啟瀏覽器並開啟影片": {
+    "frontend/背景噪音.feature::第一次選噪音時，噪音音量必須為預設的大小::第一次選噪音": {
       "file": "frontend/背景噪音.feature",
-      "rule": "背景噪音的設定在重新開啟瀏覽器後必須保留",
-      "title": "改為雨聲與 60% 後重新開啟瀏覽器並開啟影片",
-      "hash": "a1d71d246dcdc24522461e32c13176ed1d55b89572fa323c0ddbcea39505d0de"
+      "rule": "第一次選噪音時，噪音音量必須為預設的大小",
+      "title": "第一次選噪音",
+      "hash": "33ffbb4a70374a5056502956beb2a504dbd7e965fdd2416faad4492867f18463"
     },
-    "frontend/背景噪音.feature::重新開啟瀏覽器後，已打開的背景噪音必須在播放影片時播放::改為雨聲與 60% 後重新開啟瀏覽器並開啟影片": {
+    "frontend/背景噪音.feature::沒有選噪音時，必須保留原本的噪音音量::噪音音量 60% 時改為關閉，再改回噪音": {
       "file": "frontend/背景噪音.feature",
-      "rule": "重新開啟瀏覽器後，已打開的背景噪音必須在播放影片時播放",
-      "title": "改為雨聲與 60% 後重新開啟瀏覽器並開啟影片",
-      "hash": "e1cd1fee63e90e3730bca06dc2ae7436ec29d7c9dfe8fac56e82c3f8fc68ec8c"
+      "rule": "沒有選噪音時，必須保留原本的噪音音量",
+      "title": "噪音音量 60% 時改為關閉，再改回噪音",
+      "hash": "bdcffd6b37d983a7a6a7f6c4db83a1d75781d0f81e9c8685a1141f2750a5cd67"
     },
-    "frontend/背景噪音.feature::播放背景噪音時，影片本身的音量不能改變::打開背景噪音後把噪音音量調到 40%": {
+    "frontend/背景噪音.feature::沒有選噪音時，必須保留原本的噪音音量::更新插件後改為高斯模糊，打開再關閉跟讀後改回噪音": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "沒有選噪音時，必須保留原本的噪音音量",
+      "title": "更新插件後改為高斯模糊，打開再關閉跟讀後改回噪音",
+      "hash": "b6020a5a7f00485a122d8acfc0dbb4f5308ade619df3498924c729c304b63819"
+    },
+    "frontend/背景噪音.feature::重新開啟瀏覽器後，選好的噪音必須在播放影片時播放::選噪音並調到 60% 後重新開啟瀏覽器並開啟影片": {
+      "file": "frontend/背景噪音.feature",
+      "rule": "重新開啟瀏覽器後，選好的噪音必須在播放影片時播放",
+      "title": "選噪音並調到 60% 後重新開啟瀏覽器並開啟影片",
+      "hash": "fe71186a2b00916ae05ca6622f7f2d636758c822deb052e81dc2914ada658716"
+    },
+    "frontend/背景噪音.feature::播放背景噪音時，影片本身的音量不能改變::選噪音後把噪音音量調到 40%": {
       "file": "frontend/背景噪音.feature",
       "rule": "播放背景噪音時，影片本身的音量不能改變",
-      "title": "打開背景噪音後把噪音音量調到 40%",
-      "hash": "7c00a062c3edf6d683b05a96dab5a7ff1f2e266d7a2d2c628d0bd7bd9ede3428"
+      "title": "選噪音後把噪音音量調到 40%",
+      "hash": "d3be18db0bdca0abfeafc0ef371bb8ea90ea8e3e8996bf91b92086b44921cff0"
     },
-    "frontend/背景噪音.feature::背景噪音的大小必須跟著 YouTube 的音量等比例改變::播放街道、噪音音量 40% 時把 YouTube 音量從 100% 調到 50%": {
+    "frontend/背景噪音.feature::背景噪音的大小必須跟著 YouTube 的音量等比例改變::噪音音量 40% 時把 YouTube 音量從 100% 調到 50%": {
       "file": "frontend/背景噪音.feature",
       "rule": "背景噪音的大小必須跟著 YouTube 的音量等比例改變",
-      "title": "播放街道、噪音音量 40% 時把 YouTube 音量從 100% 調到 50%",
-      "hash": "5bfe3fb22de0704006f258c6317e5bafaabab0a48d4e653754040260be2e5dda"
+      "title": "噪音音量 40% 時把 YouTube 音量從 100% 調到 50%",
+      "hash": "5256a6bcadd138d90834c62668f6b275933b8f7a4e352a327a3c1ffc310d8388"
     },
-    "frontend/背景噪音.feature::調整 YouTube 的音量時，插件設定的噪音音量不能改變::播放街道、噪音音量 40% 時把 YouTube 音量從 100% 調到 50%": {
+    "frontend/背景噪音.feature::調整 YouTube 的音量時，插件設定的噪音音量不能改變::噪音音量 40% 時把 YouTube 音量從 100% 調到 50%": {
       "file": "frontend/背景噪音.feature",
       "rule": "調整 YouTube 的音量時，插件設定的噪音音量不能改變",
-      "title": "播放街道、噪音音量 40% 時把 YouTube 音量從 100% 調到 50%",
-      "hash": "3007e7b93f162af4263005075e4245d6d427e878ae6e902bdf00a23ce883bfda"
+      "title": "噪音音量 40% 時把 YouTube 音量從 100% 調到 50%",
+      "hash": "ac067c2d46d07a604f64b2e9a1e3c6505d1ad67aaf5887ed5510861fbf57366d"
     },
     "frontend/背景噪音.feature::YouTube 靜音時，不能聽到背景噪音::YouTube 音量 50% 時靜音": {
       "file": "frontend/背景噪音.feature",
       "rule": "YouTube 靜音時，不能聽到背景噪音",
       "title": "YouTube 音量 50% 時靜音",
-      "hash": "02c5c83435099440115657b7eff66f1a3386dadb604dd75167431a4328205b0f"
+      "hash": "7e12ec86c47ee7ce99402ac8a49d6a50dcd6cee8ea2cd6d2c6669a399633fbfd"
     },
     "frontend/背景噪音.feature::取消 YouTube 靜音後，必須再次聽到背景噪音::YouTube 音量 50% 時靜音再取消靜音": {
       "file": "frontend/背景噪音.feature",
       "rule": "取消 YouTube 靜音後，必須再次聽到背景噪音",
       "title": "YouTube 音量 50% 時靜音再取消靜音",
-      "hash": "441dd2a6bee1fd00916905e1ccfce8a167046f41cd9333369c1a10c05c3bc1b4"
+      "hash": "ebc7d96ef7ec600a1df43f219f3d61e967bd12bfc483d6d5f96a911c5bb8072a"
     },
-    "frontend/背景噪音.feature::影片沒有字幕內容時，背景噪音必須照樣播放::背景噪音已打開時開啟沒有字幕內容的 Silent Walk": {
+    "frontend/背景噪音.feature::影片沒有字幕內容時，背景噪音必須照樣播放::已選噪音時開啟沒有字幕內容的 Silent Walk": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片沒有字幕內容時，背景噪音必須照樣播放",
-      "title": "背景噪音已打開時開啟沒有字幕內容的 Silent Walk",
-      "hash": "8a17f809d552afcb3eca30f6505d319a2e75bcf557d7f19f5f8c40582d87966e"
+      "title": "已選噪音時開啟沒有字幕內容的 Silent Walk",
+      "hash": "0dd0fb4bd87f26c4974e2e274f6dbfdae1684de178757d1381dac48885879e74"
     },
-    "frontend/背景噪音.feature::服務無法連線時，背景噪音必須照常播放::服務無法連線時打開背景噪音": {
+    "frontend/背景噪音.feature::服務無法連線時，背景噪音必須照常播放::服務無法連線時選噪音": {
       "file": "frontend/背景噪音.feature",
       "rule": "服務無法連線時，背景噪音必須照常播放",
-      "title": "服務無法連線時打開背景噪音",
-      "hash": "f5abb9a52d14fca29c6606338486c0ef8f70f30db232685ef60a8e5db4328a94"
+      "title": "服務無法連線時選噪音",
+      "hash": "80a284e0dd112e333aab7d144d97ab20eba12192a92c6c8db790931fdab9dc20"
     },
-    "frontend/背景噪音.feature::播放背景噪音時，不能連線到外部網站::第一次打開背景噪音": {
+    "frontend/背景噪音.feature::播放背景噪音時，不能連線到外部網站::第一次選噪音": {
       "file": "frontend/背景噪音.feature",
       "rule": "播放背景噪音時，不能連線到外部網站",
-      "title": "第一次打開背景噪音",
-      "hash": "bd1d2819e362381a623f4f5501303f29634df751b11a6934c67ce3aea2c8c56c"
+      "title": "第一次選噪音",
+      "hash": "264bfb3359cf4c70da56c0e4d12195faa4293a5b8a6584b0455eef023a4591dc"
     },
-    "frontend/背景噪音.feature::瀏覽器還不准發出聲音時，插件設定不能顯示無法播放的訊息::背景噪音已打開時重新開啟瀏覽器，開啟影片後開啟設定": {
+    "frontend/背景噪音.feature::重新開啟瀏覽器後，第一次開啟插件設定時，不能顯示無法播放的訊息::已選噪音時重新開啟瀏覽器，開啟影片後開啟設定": {
       "file": "frontend/背景噪音.feature",
-      "rule": "瀏覽器還不准發出聲音時，插件設定不能顯示無法播放的訊息",
-      "title": "背景噪音已打開時重新開啟瀏覽器，開啟影片後開啟設定",
-      "hash": "9bf2f06f993305b09c1a2a505b7b072efbada857d6122fa74ac90f8cfac6bac2"
+      "rule": "重新開啟瀏覽器後，第一次開啟插件設定時，不能顯示無法播放的訊息",
+      "title": "已選噪音時重新開啟瀏覽器，開啟影片後開啟設定",
+      "hash": "0c3bd01b538faf24234473135a3e109059782c63f12eedcc98c89fc41b60a1a6"
     },
-    "frontend/背景噪音.feature::瀏覽器還不准發出聲音時，使用者第一次操作頁面後必須開始播放背景噪音::背景噪音已打開時重新開啟瀏覽器，開啟 Morning Talk 後點頁面的空白處": {
+    "frontend/背景噪音.feature::重新開啟瀏覽器後，使用者第一次操作頁面時，必須開始播放背景噪音::已選噪音時重新開啟瀏覽器，開啟 Morning Talk 後點頁面的空白處": {
       "file": "frontend/背景噪音.feature",
-      "rule": "瀏覽器還不准發出聲音時，使用者第一次操作頁面後必須開始播放背景噪音",
-      "title": "背景噪音已打開時重新開啟瀏覽器，開啟 Morning Talk 後點頁面的空白處",
-      "hash": "0ed8c2841b8c12ef4bd9a8fe200895e47a7111397f70249d60a9020f1e7aca15"
+      "rule": "重新開啟瀏覽器後，使用者第一次操作頁面時，必須開始播放背景噪音",
+      "title": "已選噪音時重新開啟瀏覽器，開啟 Morning Talk 後點頁面的空白處",
+      "hash": "c6aad55851b45a903fe524d152c8203a5cebd962b575d171cbb0a1246609e216"
     },
-    "frontend/背景噪音.feature::瀏覽器還不准發出聲音時，使用者第一次操作頁面後必須開始播放背景噪音::背景噪音與快速切換都已打開時重新開啟瀏覽器，開啟 Slow Start 後在第一句說出之前按「重播本句」鍵": {
+    "frontend/背景噪音.feature::重新開啟瀏覽器後，使用者第一次操作頁面時，必須開始播放背景噪音::已選噪音且快速切換已打開時重新開啟瀏覽器，開啟 Slow Start 後在第一句說出之前按「重播本句」鍵": {
       "file": "frontend/背景噪音.feature",
-      "rule": "瀏覽器還不准發出聲音時，使用者第一次操作頁面後必須開始播放背景噪音",
-      "title": "背景噪音與快速切換都已打開時重新開啟瀏覽器，開啟 Slow Start 後在第一句說出之前按「重播本句」鍵",
-      "hash": "e4d51bec73feeae4efed7a818c7f2bb4f61c19d233ef5fa14c00047435051e04"
+      "rule": "重新開啟瀏覽器後，使用者第一次操作頁面時，必須開始播放背景噪音",
+      "title": "已選噪音且快速切換已打開時重新開啟瀏覽器，開啟 Slow Start 後在第一句說出之前按「重播本句」鍵",
+      "hash": "a0f3d454864b7fba5799b49c514dba4ff89eedb67c7ca358e27a78af5edd4adb"
     },
     "frontend/背景噪音.feature::背景噪音無法播放時，影片必須照常播放::背景噪音無法播放時開啟沒有字幕內容的 Silent Walk": {
       "file": "frontend/背景噪音.feature",
       "rule": "背景噪音無法播放時，影片必須照常播放",
       "title": "背景噪音無法播放時開啟沒有字幕內容的 Silent Walk",
-      "hash": "c8a224ae0b96d5677bf78fc3be6a3adfc0679eb724fc8d3f56da059748bc90dd"
+      "hash": "6ef9d823517ce626cfb81ae061b0f791e81ac019ff4b2e931c813cffb5b73bff"
     },
     "frontend/背景噪音.feature::背景噪音無法播放時，插件設定必須顯示無法播放的訊息與重試的操作::背景噪音無法播放時開啟沒有字幕內容的 Silent Walk": {
       "file": "frontend/背景噪音.feature",
       "rule": "背景噪音無法播放時，插件設定必須顯示無法播放的訊息與重試的操作",
       "title": "背景噪音無法播放時開啟沒有字幕內容的 Silent Walk",
-      "hash": "aef1e03133befe0b385b309be79e39b255428ded2d71011405107b399ca6b68b"
+      "hash": "d9a586d1f88196b04dbf7c031b453367b38091187d8d153a8ef56d682a2e7779"
     },
     "frontend/背景噪音.feature::重試成功後，必須聽得到背景噪音::在 Silent Walk 顯示無法播放，恢復可以播放後按重試": {
       "file": "frontend/背景噪音.feature",
       "rule": "重試成功後，必須聽得到背景噪音",
       "title": "在 Silent Walk 顯示無法播放，恢復可以播放後按重試",
-      "hash": "e810a3769a5205f110bc757d31787396842ca7632e7c8b2064caf0a53a6a4489"
+      "hash": "9a4eed7a5e63aed27efd299e3bd796c447ef39c01949f528facb3849435bf729"
     },
     "frontend/背景噪音.feature::背景噪音播放成功後，無法播放的訊息必須消失::在 Silent Walk 顯示無法播放，恢復可以播放後按重試": {
       "file": "frontend/背景噪音.feature",
       "rule": "背景噪音播放成功後，無法播放的訊息必須消失",
       "title": "在 Silent Walk 顯示無法播放，恢復可以播放後按重試",
-      "hash": "8e878952a9026d05fdc602e16e716cd634675841cdcf17321afaa0884e4605ec"
+      "hash": "359c73036c1d81aa82a5ab6b6c28612980a337b66d285c189169503738fdb647"
     },
     "frontend/背景噪音.feature::背景噪音播放成功後，無法播放的訊息必須消失::影片暫停時按過重試後，使用者播放影片": {
       "file": "frontend/背景噪音.feature",
       "rule": "背景噪音播放成功後，無法播放的訊息必須消失",
       "title": "影片暫停時按過重試後，使用者播放影片",
-      "hash": "cd81cb1df43a5e1d199324291c5477cdac60995a9fd322326d7b5895393f816d"
+      "hash": "60017826f6cf82bcadebb5eba3ab44d00f16b7640aed0f00c48db466bd5caa88"
     },
     "frontend/背景噪音.feature::影片沒有在播放時重試，不能播放背景噪音::顯示無法播放時暫停影片，恢復可以播放後按重試": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片沒有在播放時重試，不能播放背景噪音",
       "title": "顯示無法播放時暫停影片，恢復可以播放後按重試",
-      "hash": "d07102e5b03093a5ff18be86fa80cc19e4a3dd592609e4464df0990dadf6e379"
+      "hash": "c8ba772ff4514dad77a8e38d11f41d149c6e853ac26817ce46c0e39623b58fef"
     },
     "frontend/背景噪音.feature::影片沒有在播放時重試，無法播放的訊息必須維持顯示::顯示無法播放時暫停影片，恢復可以播放後按重試": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片沒有在播放時重試，無法播放的訊息必須維持顯示",
       "title": "顯示無法播放時暫停影片，恢復可以播放後按重試",
-      "hash": "289b29898deab372e9731e89121c462204d74920a20ee79a9532cca95b830dc8"
+      "hash": "1dee7f6602ab51baf8a0b32d38f0af44988eac812963b596dc90a3c0e38bca6a"
     },
     "frontend/背景噪音.feature::影片恢復播放時，必須重新嘗試播放先前無法播放的背景噪音::影片暫停時按過重試後，使用者播放影片": {
       "file": "frontend/背景噪音.feature",
       "rule": "影片恢復播放時，必須重新嘗試播放先前無法播放的背景噪音",
       "title": "影片暫停時按過重試後，使用者播放影片",
-      "hash": "59e998e866bdf0e459f908d617fa73436ec964447f853dc1929b39e546ad7ea1"
+      "hash": "bcadbe4269c9920eabb2f4c280e347403aa2f314b6d7c07e8590c5b11e1c9f73"
     },
-    "frontend/背景噪音.feature::關閉背景噪音後，無法播放的訊息必須消失::顯示無法播放時關閉背景噪音": {
+    "frontend/背景噪音.feature::從噪音改選其他選項後，無法播放的訊息必須消失::顯示無法播放時從噪音改為 <選項>": {
       "file": "frontend/背景噪音.feature",
-      "rule": "關閉背景噪音後，無法播放的訊息必須消失",
-      "title": "顯示無法播放時關閉背景噪音",
-      "hash": "a9a51b108562a235592287a5fd44ea8b0f76b7608d5cc6f8f28d6651fe47d775"
+      "rule": "從噪音改選其他選項後，無法播放的訊息必須消失",
+      "title": "顯示無法播放時從噪音改為 <選項>",
+      "hash": "d80cd4677a21ab6c471c914bf4263d55e07182fe478a86f14164923f00616822"
     },
-    "frontend/背景噪音.feature::無法播放後再次打開背景噪音時，必須重新嘗試播放::仍然無法播放時關閉再打開背景噪音": {
+    "frontend/背景噪音.feature::無法播放後再次選噪音時，必須重新嘗試播放::重試仍然無法播放後改為關閉，再改為噪音": {
       "file": "frontend/背景噪音.feature",
-      "rule": "無法播放後再次打開背景噪音時，必須重新嘗試播放",
-      "title": "仍然無法播放時關閉再打開背景噪音",
-      "hash": "b83bc273667fd194efea0c078253bd70cd8b5f8bf6a69bc67e19e1954884ad44"
+      "rule": "無法播放後再次選噪音時，必須重新嘗試播放",
+      "title": "重試仍然無法播放後改為關閉，再改為噪音",
+      "hash": "00807b2e42f1ee9bd25f0d9ddf32c11ec4d8078dca3565489517f2f9f62222c3"
     },
-    "frontend/背景噪音.feature::無法播放後再次打開背景噪音時，必須重新嘗試播放::關閉背景噪音後恢復可以播放，再打開背景噪音": {
+    "frontend/背景噪音.feature::無法播放後再次選噪音時，必須重新嘗試播放::改為關閉後恢復可以播放，再改為噪音": {
       "file": "frontend/背景噪音.feature",
-      "rule": "無法播放後再次打開背景噪音時，必須重新嘗試播放",
-      "title": "關閉背景噪音後恢復可以播放，再打開背景噪音",
-      "hash": "0d963d2e5277057f3668502bb0ce7793c78702c681d06d10fd89e5549b075211"
+      "rule": "無法播放後再次選噪音時，必須重新嘗試播放",
+      "title": "改為關閉後恢復可以播放，再改為噪音",
+      "hash": "7e770b2d2ee9905525f5335d760c56c6d4f86a27f0051650f5bc4057d4ec2307"
     },
-    "frontend/背景噪音.feature::關閉插件開關後，無法播放的訊息必須消失::關閉再打開背景噪音而仍然顯示無法播放時，關閉插件開關": {
+    "frontend/背景噪音.feature::關閉插件開關後，無法播放的訊息必須消失::顯示無法播放時關閉插件開關": {
       "file": "frontend/背景噪音.feature",
       "rule": "關閉插件開關後，無法播放的訊息必須消失",
-      "title": "關閉再打開背景噪音而仍然顯示無法播放時，關閉插件開關",
-      "hash": "10799d987f639ec3662f75a2d3451a6d62cf7159d32a98d723c17106967001fd"
+      "title": "顯示無法播放時關閉插件開關",
+      "hash": "0dc62900f4679d690eb721dcf5e257bf81b36e729c7846930a79592b651291d8"
     },
     "frontend/背景噪音.feature::無法播放後再次打開插件開關時，必須重新嘗試播放::關閉插件開關後恢復可以播放，再打開插件開關": {
       "file": "frontend/背景噪音.feature",
       "rule": "無法播放後再次打開插件開關時，必須重新嘗試播放",
       "title": "關閉插件開關後恢復可以播放，再打開插件開關",
-      "hash": "864c807b5e465b6c11c9605c457dd16d062eb497b5c9f263b430a8351b10956e"
+      "hash": "b8bef6890d4f37f27a0025504b46d7eb00a7e8981417e15eb34c1a83f77485ee"
     },
     "frontend/設定.feature::尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋::尚未選擇學習語言時點選 apple": {
       "file": "frontend/設定.feature",
@@ -3281,43 +3767,43 @@
       "file": "frontend/跟讀.feature",
       "rule": "跟讀開啟時，快速切換的按鍵不能觸發快速切換",
       "title": "快速切換已打開，跟讀播放 So long story short, we stayed home. 時按「<切換功能>」鍵",
-      "hash": "91741da514dab4fec45e0c14217ac7054a56b0f166c63c814a66d82b1640af17"
+      "hash": "a9ea50424ca66acc2274d0ad8db5c23e2dc9f3c700dfd38135b36d8ff6321de3"
     },
     "frontend/跟讀.feature::跟讀開啟時，快速切換的按鍵不能觸發快速切換::快速切換已打開，跟讀停在 I ate an apple this morning. 時按「<切換功能>」鍵": {
       "file": "frontend/跟讀.feature",
       "rule": "跟讀開啟時，快速切換的按鍵不能觸發快速切換",
       "title": "快速切換已打開，跟讀停在 I ate an apple this morning. 時按「<切換功能>」鍵",
-      "hash": "66ddfdfe164b048cbd07a0d798b44d40553843d6dd6b21f214e48ffa28ded4ff"
+      "hash": "66e3438ee1e5dbb99e2143056d96451e3f995c17dc5a5847fa270d54d9378fa4"
     },
     "frontend/跟讀.feature::跟讀開啟時，快速切換的按鍵不能觸發快速切換::快速切換已打開，跟讀因字幕切換為日文而暫停作用時按「<切換功能>」鍵": {
       "file": "frontend/跟讀.feature",
       "rule": "跟讀開啟時，快速切換的按鍵不能觸發快速切換",
       "title": "快速切換已打開，跟讀因字幕切換為日文而暫停作用時按「<切換功能>」鍵",
-      "hash": "bfd968dac3525005b7eb5bdcc9bdce42aad44c85e28e363fa5dc68dffcbd96b1"
+      "hash": "8acc4e9b43b59ad0d6688a11e6a3241a6357808e402fcb17331b59f0ccdc40e6"
     },
     "frontend/跟讀.feature::快速切換打開時，跟讀停下後以按鍵跳過這句必須播放下一句::快速切換已打開，跟讀停在 I ate an apple this morning. 時按「跳過這句」鍵": {
       "file": "frontend/跟讀.feature",
       "rule": "快速切換打開時，跟讀停下後以按鍵跳過這句必須播放下一句",
       "title": "快速切換已打開，跟讀停在 I ate an apple this morning. 時按「跳過這句」鍵",
-      "hash": "9671473302f52005d168ef0a9d2581f2abc9adea08bf5d1e6105ea92862b9607"
+      "hash": "7c5cfe54db3672e46802529401ea9b802f68b8d0bf7bf6de8c32d2011f81b39a"
     },
     "frontend/跟讀.feature::關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態::快速切換原本已打開，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵": {
       "file": "frontend/跟讀.feature",
       "rule": "關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態",
       "title": "快速切換原本已打開，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵",
-      "hash": "29e25d4298050ea48e41e0b433331fb5ae82115e2316ef0b3781af61944b79a4"
+      "hash": "52644379a7698be1c5be201f6f2ad6facac7c613234616403e03da2eaf90a21a"
     },
     "frontend/跟讀.feature::關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態::快速切換從未操作過，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵": {
       "file": "frontend/跟讀.feature",
       "rule": "關閉跟讀後，快速切換必須恢復成打開跟讀前的狀態",
       "title": "快速切換從未操作過，So long story short, we stayed home. 播放中關閉跟讀後按「重播本句」鍵",
-      "hash": "322b363c82af639d5fd9ec7b6c8cf18ef601c99da47ed3cb90ee5ab7b2dbaaa0"
+      "hash": "1516d317fa645934e5bf4e128d504b041e26ab7ae28705e8223d1e2ce723a804"
     },
     "frontend/跟讀.feature::插件設定必須說明跟讀時的按鍵功能::觀看影片時開啟插件的設定": {
       "file": "frontend/跟讀.feature",
       "rule": "插件設定必須說明跟讀時的按鍵功能",
       "title": "觀看影片時開啟插件的設定",
-      "hash": "18ce3a1c421a1b47bf01aaefb78bbf334be4ea71b2a294563425ce05e0776f02"
+      "hash": "0438d149ec3f44294068fceee22909b928b7f97810e909b54f9d2cbd0db3f440"
     },
     "frontend/跟讀.feature::正在輸入文字時，跟讀的按鍵不能有作用::停在 I ate an apple this morning. 時在搜尋框輸入含有每個跟讀按鍵的文字": {
       "file": "frontend/跟讀.feature",
@@ -3731,7 +4217,7 @@
       "file": "frontend/雙語字幕.feature",
       "rule": "開關關閉時，畫面必須只顯示 YouTube 原本的字幕",
       "title": "滑鼠第二次移到字幕上時關閉開關",
-      "hash": "9fbb436ccf91a00e5b59adb09382956f2decdd6ee238d9fbf92a09f8a0330007"
+      "hash": "163ce680b5560f356aa673f8d35b3b20b78bfe990752f3507051093b3c800daf"
     },
     "frontend/雙語字幕.feature::開關開啟時，插件字幕必須同時顯示原文與母語翻譯::打開開關後播放到 I ate an apple this morning.": {
       "file": "frontend/雙語字幕.feature",

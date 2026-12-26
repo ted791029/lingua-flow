@@ -45,7 +45,8 @@ import type { ServiceStatus } from './port/ServiceStatus'
 import type { VocabularyService } from './port/VocabularyService'
 import type {
   DisplaySettingsStore,
-  NoiseSettings,
+  InterferenceSettings,
+  StoredInterferenceSettings,
   SettingsResult,
   SettingsSync,
   SwitchStore,
@@ -182,8 +183,10 @@ export class BilingualSubtitle implements ShadowingSubtitles {
   readonly addArea: VocabularyActions
 
   private quickSwitch: QuickSwitch | undefined
-  /** 插件開關或背景噪音的設定改變時通知。 */
+  /** 插件開關或聽力干擾的設定改變時通知。 */
   private noiseListener: (() => void) | undefined
+  /** 設定載入完成、聽力干擾的選項或插件開關改變時通知。 */
+  private blurListener: (() => void) | undefined
 
   constructor(private readonly ports: BilingualSubtitlePorts) {
     this.translation = new SubtitleTranslation(ports.translator)
@@ -265,8 +268,8 @@ export class BilingualSubtitle implements ShadowingSubtitles {
     ports.displaySettingsStore.onQuickSwitchChange((on) =>
       this.applyQuickSwitchSetting(on),
     )
-    ports.displaySettingsStore.onNoiseSettingsChange((changed) =>
-      this.applyNoiseSettings(changed),
+    ports.displaySettingsStore.onInterferenceSettingsChange((changed) =>
+      this.applyInterferenceSettings(changed),
     )
   }
 
@@ -419,13 +422,28 @@ export class BilingualSubtitle implements ShadowingSubtitles {
         .readQuickSwitchEnabled()
         .catch(() => false),
     )
-    this.applyNoiseSettings(
-      await this.ports.displaySettingsStore
-        .readNoiseSettings()
-        .catch(() => ({})),
-    )
+    await this.loadInterferenceSettings()
+    const wasEnabled = this.ports.pluginSwitch.isEnabled()
     this.applySwitch(await this.ports.switchStore.read().catch(() => false))
+    // 開關有改變時 switchChanged 已經通知過
+    if (wasEnabled === this.ports.pluginSwitch.isEnabled()) {
+      this.blurListener?.()
+    }
     await this.syncSettings()
+  }
+
+  /** 讀出聽力干擾的設定並套用，不寫入儲存空間。 */
+  private async loadInterferenceSettings(): Promise<void> {
+    const { displaySettings, displaySettingsStore } = this.ports
+    const { noiseEnabled, ...saved } = await displaySettingsStore
+      .readInterferenceSettings()
+      .catch((): StoredInterferenceSettings => ({}))
+    displaySettings.restoreInterference(saved.interference, noiseEnabled)
+    // 選項已經套用，這裡只更新模糊程度、音量、設定面板與噪音
+    this.applyInterferenceSettings({
+      ...saved,
+      interference: displaySettings.getListeningInterference(),
+    })
   }
 
   /** 關閉開關：立即套用，不寫入儲存空間（其他分頁與下次載入的開關狀態不變）。 */
@@ -471,20 +489,34 @@ export class BilingualSubtitle implements ShadowingSubtitles {
     this.noiseListener = listener
   }
 
-  /** 背景噪音的設定改變（使用者調整或其他分頁同步）：套用並更新設定面板。 */
-  applyNoiseSettings(changed: Partial<NoiseSettings>): void {
+  onBlurConditionsChange(listener: () => void): void {
+    this.blurListener = listener
+  }
+
+  /** 聽力干擾的設定改變（使用者調整或其他分頁同步）：套用並更新設定面板。 */
+  applyInterferenceSettings(changed: Partial<InterferenceSettings>): void {
     const { displaySettings, screen } = this.ports
-    if (changed.enabled !== undefined) {
-      displaySettings.setNoiseEnabled(changed.enabled)
+    const { interference, blurLevel, volume } = changed
+    const chosen =
+      interference !== undefined &&
+      interference !== displaySettings.getListeningInterference()
+    const leveled =
+      blurLevel !== undefined && blurLevel !== displaySettings.getBlurLevel()
+    if (interference !== undefined) {
+      displaySettings.chooseInterference(interference)
     }
-    if (changed.type !== undefined) {
-      displaySettings.chooseNoiseType(changed.type)
+    if (blurLevel !== undefined) {
+      displaySettings.setBlurLevel(blurLevel)
     }
-    if (changed.volume !== undefined) {
-      displaySettings.setNoiseVolume(changed.volume)
+    if (volume !== undefined) {
+      displaySettings.setNoiseVolume(volume)
     }
-    screen.showNoiseSettings(changed)
+    screen.showInterferenceSettings(changed)
     this.noiseListener?.()
+    // 音量改變與自己寫入的回音不能讓高斯模糊重新嘗試
+    if (chosen || leveled) {
+      this.blurListener?.()
+    }
   }
 
   /** 已取得設定；從未取得過時，查詢前要先重新取得。 */
@@ -649,6 +681,7 @@ export class BilingualSubtitle implements ShadowingSubtitles {
     }
     this.refresh()
     this.noiseListener?.()
+    this.blurListener?.()
   }
 
   /** 取得設定與單字庫；連不上時提示服務未啟動，並使用上次的內容。 */

@@ -1,0 +1,270 @@
+{
+  "generated_at": "2026-12-26T05:28:49+00:00",
+  "acceptance": {
+    "AC-01": {
+      "hash": "04fe3e70c55ea6028504e82b919e408ee332f22e0136a3cb40bf3b3482e133c8",
+      "text": "    Example: AC-01 第一次選高斯模糊並把模糊程度調到 80% 後遇到廣告，重新開啟瀏覽器後調到 0%，再選關閉\n      When 開啟插件的設定\n      Then 插件設定顯示下列聽力干擾設定：\n        | 聽力干擾 | 模糊程度 | 噪音音量 |\n        | 關閉     | 不顯示   | 不顯示   |\n      And 影片的聲音為 \"原聲\"\n      When 把聽力干擾改為 \"高斯模糊\"\n      Then 影片的聲音為 \"模糊\"\n      And 聽不到背景噪音\n      And 影片為 \"播放中\"\n      And 插件設定顯示下列聽力干擾設定：\n        | 聽力干擾 | 模糊程度 | 噪音音量 |\n        | 高斯模糊 | 50%      | 不顯示   |\n      When 把模糊程度調到 80%\n      Then 影片的聲音比調整前更模糊\n      And 影片為 \"播放中\"\n      When 影片開始播放廣告\n      Then 影片的聲音為 \"原聲\"\n      When 影片結束播放廣告\n      Then 影片的聲音為 \"模糊\"\n      When 重新開啟瀏覽器\n      And 開啟影片 \"Morning Talk\"\n      And 開啟插件的設定\n      Then 插件設定顯示下列聽力干擾設定：\n        | 聽力干擾 | 模糊程度 | 噪音音量 |\n        | 高斯模糊 | 80%      | 不顯示   |\n      And 影片的聲音為 \"模糊\"\n      When 把模糊程度調到 0%\n      Then 影片的聲音為 \"原聲\"\n      When 把聽力干擾改為 \"關閉\"\n      Then 影片的聲音為 \"原聲\"\n      And 影片為 \"播放中\"\n",
+      "groups": 8
+    },
+    "AC-02": {
+      "hash": "cf53acc163916164e77e4d2f6d8f29fcf97b48230e06a9d59ecb36bd78d9f1f8",
+      "text": "    Example: AC-02 更新前開著雨聲 60%，更新後改選高斯模糊，打開與關閉跟讀後再改回噪音\n      Given 插件更新前的背景噪音設定如下：\n        | 背景噪音 | 種類 | 噪音音量 |\n        | 開啟     | 雨聲 | 60%      |\n      When 更新插件\n      And 開啟影片 \"Morning Talk\"\n      And 開啟插件的設定\n      Then 插件設定顯示下列聽力干擾設定：\n        | 聽力干擾 | 模糊程度 | 噪音音量 |\n        | 噪音     | 不顯示   | 60%      |\n      And 只聽得到背景噪音 \"咖啡廳人聲\"\n      And 影片的聲音為 \"原聲\"\n      When 把聽力干擾改為 \"高斯模糊\"\n      Then 影片的聲音為 \"模糊\"\n      And 聽不到背景噪音\n      When 打開跟讀\n      Then 影片的聲音為 \"原聲\"\n      When 關閉跟讀\n      And 使用者播放影片\n      Then 影片的聲音為 \"模糊\"\n      When 開啟插件的設定\n      And 把聽力干擾改為 \"噪音\"\n      Then 插件設定顯示下列聽力干擾設定：\n        | 聽力干擾 | 模糊程度 | 噪音音量 |\n        | 噪音     | 不顯示   | 60%      |\n      And 影片的聲音為 \"原聲\"\n      And 只聽得到背景噪音 \"咖啡廳人聲\"\n",
+      "groups": 5
+    },
+    "AC-03": {
+      "hash": "d64481d7edb8095237e788285cbba683782518a8cc8800f83848edc00f9da3b7",
+      "text": "    Example: AC-03 無法使用高斯模糊時選高斯模糊，恢復後按重試\n      Given 無法使用高斯模糊\n      And 開啟插件的設定\n      When 把聽力干擾改為 \"高斯模糊\"\n      Then 影片為 \"播放中\"\n      And 影片的聲音為 \"原聲\"\n      And 插件設定顯示 \"無法使用高斯模糊\" 與重試的操作\n      When 高斯模糊恢復可以使用\n      And 重試高斯模糊\n      Then 影片的聲音為 \"模糊\"\n      And 影片為 \"播放中\"\n      And 插件設定沒有顯示 \"無法使用高斯模糊\"",
+      "groups": 2
+    }
+  },
+  "coverage": [
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "使用者從未操作過時，聽力干擾必須為預設的選項",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，影片的聲音必須是原聲",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "選高斯模糊後，影片的聲音必須變模糊",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "沒有選噪音時，不能播放背景噪音",
+      "change": "MOD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "更換聽力干擾時，影片必須繼續播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "第一次選高斯模糊時，模糊程度必須為預設的程度",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "模糊程度調大後，影片的聲音必須立即變得更模糊",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "調整模糊程度時，影片必須繼續播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "播放廣告時，影片的聲音必須是原聲",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "廣告結束後，影片的聲音必須恢復模糊",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "聽力干擾、模糊程度與噪音音量在重新開啟瀏覽器後必須保留",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "重新開啟瀏覽器後，選好的高斯模糊必須在播放影片時作用",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "模糊程度為最小時，影片的聲音必須是原聲",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "8",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，影片的聲音必須是原聲",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "8",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "更換聽力干擾時，影片必須繼續播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "插件更新後，聽力干擾必須沿用原本的背景噪音設定",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "選噪音後，播放中的影片必須只聽得到咖啡廳人聲",
+      "change": "MOD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，影片的聲音必須是原聲",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "選高斯模糊後，影片的聲音必須變模糊",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "沒有選噪音時，不能播放背景噪音",
+      "change": "MOD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "跟讀開啟時，影片的聲音必須是原聲",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "關閉跟讀後，選好的高斯模糊必須恢復作用",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "沒有選噪音時，必須保留原本的噪音音量",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "沒有選高斯模糊時，影片的聲音必須是原聲",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "背景噪音.feature",
+      "rule": "選噪音後，播放中的影片必須只聽得到咖啡廳人聲",
+      "change": "MOD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "無法使用高斯模糊時，影片必須照常播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "無法使用高斯模糊時，影片的聲音必須是原聲",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "無法使用高斯模糊時，插件設定必須顯示無法使用的訊息與重試的操作",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "重試高斯模糊成功後，影片的聲音必須變模糊",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "重試高斯模糊後，影片必須繼續播放",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "聽力干擾.feature",
+      "rule": "高斯模糊成功後，無法使用的訊息必須消失",
+      "change": "ADD"
+    }
+  ]
+}
