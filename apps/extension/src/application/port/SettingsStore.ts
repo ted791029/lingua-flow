@@ -1,5 +1,5 @@
 import type { LanguageSettings, VocabularyItem } from 'core'
-import type { NoiseType } from '../../domain/NoiseType'
+import type { ListeningInterference } from '../../domain/ListeningInterference'
 
 /** 設定（契約的 Settings）：母語與當前學習語言，尚未設定或選擇時為 null。 */
 export type SettingsData = LanguageSettings
@@ -56,19 +56,28 @@ export interface DisplaySettingsStore {
   readQuickSwitchEnabled(): Promise<boolean>
   writeQuickSwitchEnabled(on: boolean): Promise<void>
   onQuickSwitchChange(listener: (on: boolean) => void): void
-  /** 背景噪音的設定；只回傳使用者操作過的項目。 */
-  readNoiseSettings(): Promise<Partial<NoiseSettings>>
-  writeNoiseEnabled(on: boolean): Promise<void>
-  writeNoiseType(noiseType: NoiseType): Promise<void>
+  /** 聽力干擾的設定；只回傳儲存空間中有的項目。 */
+  readInterferenceSettings(): Promise<StoredInterferenceSettings>
+  /** 寫入選項，並刪除更新前的背景噪音開關與種類。 */
+  writeListeningInterference(
+    listeningInterference: ListeningInterference,
+  ): Promise<void>
+  writeBlurLevel(blurLevel: number): Promise<void>
   writeNoiseVolume(noiseVolume: number): Promise<void>
-  onNoiseSettingsChange(
-    listener: (changed: Partial<NoiseSettings>) => void,
+  onInterferenceSettingsChange(
+    listener: (changed: Partial<InterferenceSettings>) => void,
   ): void
 }
 
-export interface NoiseSettings {
-  readonly enabled: boolean
-  readonly type: NoiseType
-  /** 0～100。 */
+export interface InterferenceSettings {
+  readonly interference: ListeningInterference
+  /** 模糊程度 0～100。 */
+  readonly blurLevel: number
+  /** 噪音音量 0～100。 */
   readonly volume: number
+}
+
+export interface StoredInterferenceSettings extends Partial<InterferenceSettings> {
+  /** 更新前的背景噪音開關。 */
+  readonly noiseEnabled?: boolean
 }

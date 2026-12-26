@@ -16,6 +16,13 @@ export {
   prepareNoiseOutput,
   type NoiseKind,
 } from './noiseAudio'
+export {
+  connectVideoSoundOutput,
+  connectVideoSource,
+  prepareVideoSoundOutput,
+  reportVideoSound,
+  type VideoSoundKind,
+} from './videoSound'
 
 export function createClock(): Clock {
   return new SystemClock()

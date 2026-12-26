@@ -61,6 +61,10 @@ export class World {
   youtubeVolume = { volume: 100, muted: false }
   /** 調整噪音前的讀值，給「變大」「差不多大」「原本的一半」。 */
   noiseBaseline: { level: number; gain: number } | undefined
+  /** 調整 YouTube 音量前的影片聲音大小（分貝），給「影片的聲音變小」。 */
+  videoSoundBaseline: number | undefined
+  /** 調整模糊程度前 200 Hz 與 3000 Hz 的差距（分貝），給「比調整前更模糊／清楚」。 */
+  videoSoundGapBaseline: number | undefined
   /** 背景噪音的音檔目前讀取失敗。 */
   noiseBroken = false
   /** 這個情境中瀏覽器發出的所有請求網址。 */

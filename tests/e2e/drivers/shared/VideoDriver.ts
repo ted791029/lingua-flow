@@ -543,6 +543,28 @@ export async function isPaused(page: Page): Promise<boolean> {
   )
 }
 
+/** 影片暫停在目前位置時執行 `check`，之後恢復原本的播放狀態：字幕剩下的時間很短時，檢查期間不會播完。 */
+export async function whilePaused(
+  page: Page,
+  check: () => Promise<void>,
+): Promise<void> {
+  const wasPlaying = !(await isPaused(page))
+  if (wasPlaying) {
+    await page.evaluate((selector) => {
+      document.querySelector<HTMLVideoElement>(selector)?.pause()
+    }, MAIN_VIDEO)
+  }
+  try {
+    await check()
+  } finally {
+    if (wasPlaying) {
+      await page.evaluate((selector) => {
+        void document.querySelector<HTMLVideoElement>(selector)?.play()
+      }, MAIN_VIDEO)
+    }
+  }
+}
+
 /** 插件每 250 毫秒讀一次播放器的狀態：使用者的下一個操作前，先讓插件讀到這次的切換。 */
 async function letPluginReadPlayer(page: Page): Promise<void> {
   await page.waitForTimeout(500)

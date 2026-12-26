@@ -2,13 +2,25 @@ import { expect, type Page } from '@playwright/test'
 import { loadVideoByTitle } from '../../../support/fakeYoutube'
 import { sendTestCommand } from '../../shared/PluginControl'
 import {
+  dragSliderTo,
+  dragSliderToEnd,
+  expectSliderPercent,
+  sliderPercent,
+} from '../../shared/SliderDriver'
+import { playUntouched, withUntouchedPage } from '../../shared/UntouchedPage'
+import {
   isPaused,
   currentPosition,
+  settleFrames,
   UI_TIMEOUT_MS,
   videoPageOf,
   waitForSwitch,
 } from '../../shared/VideoDriver'
 import type { World } from '../../shared/World'
+import {
+  saveVideoSoundBaseline,
+  waitForVideoSoundBeforeMute,
+} from '../聽力干擾/VideoSoundDriver'
 import { openSettings } from './PluginSettingsDriver'
 
 /** 聽得到與聽不到的分界（dsl.md 擬定的容許誤差）。 */
@@ -18,16 +30,15 @@ const OBSERVE_MS = 1_000
 /** 背景噪音無法播放時，讀取前先等插件完成這次嘗試。 */
 const ATTEMPT_SETTLE_MS = 1_000
 
+const NOISE_VOLUME = 'ext-settings-noise-volume'
 const OUTPUT = '[data-testid="ext-noise-output"]'
 const MAIN_VIDEO = 'video.html5-main-video'
 /** 假頁面播放器右側的空白（播放器佔 x 8～968，搜尋框在上緣）。 */
 const BLANK_POINT = { x: 1100, y: 300 }
 
+/** 噪音的名稱與 `data-noise-type` 的值（20261225-154448/UI-02）。 */
 const NOISE_TYPES: ReadonlyMap<string, string> = new Map([
-  ['白噪音', 'white'],
   ['咖啡廳人聲', 'cafe'],
-  ['街道', 'street'],
-  ['雨聲', 'rain'],
 ])
 
 function noiseValue(name: string): string {
@@ -105,15 +116,6 @@ function baselineOf(world: World) {
   return world.noiseBaseline
 }
 
-async function settleFrames(page: Page): Promise<void> {
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-      }),
-  )
-}
-
 async function ensurePanel(world: World): Promise<Page> {
   await openSettings(world)
   return videoPageOf(world)
@@ -138,89 +140,19 @@ export async function retryNoise(world: World): Promise<void> {
   await settleFrames(page)
 }
 
-export async function selectNoiseType(
-  world: World,
-  name: string,
-): Promise<void> {
-  await saveNoiseBaseline(world)
-  const select = videoPageOf(world).getByTestId('ext-settings-noise-type')
-  await select.selectOption({ label: name })
-  await expect(select.locator('option:checked')).toHaveText(name, {
-    timeout: UI_TIMEOUT_MS,
-  })
-}
-
-async function sliderBox(page: Page) {
-  const slider = page.getByTestId('ext-settings-noise-volume-slider')
-  await slider.scrollIntoViewIfNeeded()
-  const box = await slider.boundingBox()
-  if (box === null) {
-    throw new Error('找不到噪音音量的滑桿')
-  }
-  return { slider, box }
-}
-
-async function volumeOf(page: Page): Promise<number> {
-  const text = await page.getByTestId('ext-settings-noise-volume').textContent()
-  return Number((text ?? '').replace('%', ''))
-}
-
-/** 在目前的圓鈕上按下，回傳滑桿的範圍與按下的高度。 */
-async function grabThumb(page: Page) {
-  const { slider, box } = await sliderBox(page)
-  const value = Number(await slider.inputValue())
-  const y = box.y + box.height / 2
-  // 圓鈕中心在兩端各內縮約半個圓鈕寬
-  const x = box.x + 6 + ((box.width - 12) * value) / 100
-  await page.mouse.move(x, y)
-  await page.mouse.down()
-  return { box, y }
-}
-
 export async function dragNoiseVolume(
   world: World,
   percent: number,
 ): Promise<void> {
   await saveNoiseBaseline(world)
-  const page = videoPageOf(world)
-  const { box, y } = await grabThumb(page)
-  let x = box.x + 6 + ((box.width - 12) * percent) / 100
-  await page.mouse.move(x, y, { steps: 5 })
-  for (let step = 0; step < 40; step += 1) {
-    const current = await volumeOf(page)
-    if (current === percent) {
-      break
-    }
-    x += current < percent ? 1 : -1
-    await page.mouse.move(x, y)
-  }
-  await page.mouse.up()
-  // 軌道太短、對不到時以方向鍵補
-  for (let step = 0; step < 100; step += 1) {
-    const current = await volumeOf(page)
-    if (current === percent) {
-      break
-    }
-    await page
-      .getByTestId('ext-settings-noise-volume-slider')
-      .press(current < percent ? 'ArrowRight' : 'ArrowLeft')
-  }
-  await expect(page.getByTestId('ext-settings-noise-volume')).toHaveText(
-    `${percent}%`,
-    { timeout: UI_TIMEOUT_MS },
-  )
+  await dragSliderTo(videoPageOf(world), NOISE_VOLUME, percent)
 }
 
 export async function dragNoiseVolumeToEnd(
   world: World,
   direction: 'left' | 'right',
 ): Promise<void> {
-  const page = videoPageOf(world)
-  const { box, y } = await grabThumb(page)
-  const x = direction === 'right' ? box.x + box.width + 20 : box.x - 20
-  await page.mouse.move(x, y, { steps: 5 })
-  await page.mouse.up()
-  await settleFrames(page)
+  await dragSliderToEnd(videoPageOf(world), NOISE_VOLUME, direction)
 }
 
 export async function setYoutubeVolume(
@@ -228,6 +160,7 @@ export async function setYoutubeVolume(
   percent: number,
 ): Promise<void> {
   await saveNoiseBaseline(world)
+  await saveVideoSoundBaseline(world)
   const page = videoPageOf(world)
   const volume = await page.evaluate((value) => {
     const player = document.getElementById('movie_player') as unknown as {
@@ -246,6 +179,9 @@ export async function setYoutubeMuted(
   muted: boolean,
 ): Promise<void> {
   const page = videoPageOf(world)
+  if (muted) {
+    await waitForVideoSoundBeforeMute(page)
+  }
   const result = await page.evaluate((value) => {
     const player = document.getElementById('movie_player') as unknown as {
       mute(): void
@@ -317,42 +253,8 @@ export async function openVideoUntouched(
   world.videoPage = page
   world.currentVideo = video
   await world.youtube.open(page, video)
-  const session = await world.browser.context.newCDPSession(page)
-  const evaluate = async <T>(expression: string): Promise<T> => {
-    const { result, exceptionDetails } = await session.send(
-      'Runtime.evaluate',
-      {
-        expression,
-        returnByValue: true,
-        awaitPromise: true,
-        userGesture: false,
-      },
-    )
-    if (exceptionDetails !== undefined) {
-      throw new Error(exceptionDetails.text)
-    }
-    return result.value as T
-  }
-  try {
-    const hasSwitch = `(function find(root) {
-      if (root.querySelector('[data-testid="ext-switch"]')) return true
-      return [...root.querySelectorAll('*')].some((el) => el.shadowRoot && find(el.shadowRoot))
-    })(document)`
-    await expect
-      .poll(() => evaluate<boolean>(hasSwitch), { timeout: UI_TIMEOUT_MS })
-      .toBe(true)
-    const video$ = `document.querySelector('${MAIN_VIDEO}')`
-    await expect
-      .poll(() => evaluate<number>(`${video$}.readyState`), {
-        timeout: UI_TIMEOUT_MS,
-      })
-      .toBeGreaterThanOrEqual(3)
-    await evaluate(`${video$}.play()`)
-    await expect
-      .poll(() => evaluate<boolean>(`${video$}.paused`), {
-        timeout: UI_TIMEOUT_MS,
-      })
-      .toBe(false)
+  await withUntouchedPage(page, async (evaluate) => {
+    await playUntouched(evaluate)
     const loudest = await evaluate<number>(`new Promise((resolve) => {
       let loudest = 0
       const read = () => {
@@ -367,9 +269,7 @@ export async function openVideoUntouched(
       '使用者還沒有操作過頁面',
     ).toBe(false)
     expect(loudest, '操作頁面之前沒有聲音').toBeLessThanOrEqual(AUDIBLE_LEVEL)
-  } finally {
-    await session.detach()
-  }
+  })
 }
 
 /** 在另一個分頁開啟同一部影片、開始播放並點一次空白處，執行查證後關閉。 */
@@ -452,29 +352,11 @@ export async function assertLouder(world: World): Promise<void> {
   await expect
     .poll(() => medianLevel(page), { timeout: UI_TIMEOUT_MS })
     .toBeGreaterThan(before.level)
-  const percent = await volumeOf(page)
+  const percent = await sliderPercent(page, NOISE_VOLUME)
   const { gain } = await requireNoise(page)
   expect(gain).toBeGreaterThan(before.gain)
   expect(
     Math.abs(gain - (world.youtubeVolume.volume / 100) * (percent / 100)),
-  ).toBeLessThanOrEqual(0.01)
-}
-
-export async function assertSameLoudness(world: World): Promise<void> {
-  const page = videoPageOf(world)
-  const before = baselineOf(world)
-  expect(before.level, '更換種類前聽得到').toBeGreaterThan(AUDIBLE_LEVEL)
-  await expect
-    .poll(
-      async () => {
-        const ratio = (await medianLevel(page)) / before.level
-        return ratio >= 0.5 && ratio <= 2
-      },
-      { timeout: UI_TIMEOUT_MS },
-    )
-    .toBe(true)
-  expect(
-    Math.abs((await requireNoise(page)).gain - before.gain),
   ).toBeLessThanOrEqual(0.01)
 }
 
@@ -515,9 +397,9 @@ export async function assertVideoVolumeUnchanged(world: World): Promise<void> {
   expect(actual).toEqual({
     volume,
     muted,
-    // 假頁面的響度標準化比例為 0.5，video 元素一直維持靜音
+    // 假頁面的響度標準化比例為 0.5；使用者操作過頁面後，video 元素的靜音跟著 YouTube
     mediaVolume: (volume / 100) * 0.5,
-    mediaMuted: true,
+    mediaMuted: muted,
   })
 }
 
@@ -554,37 +436,11 @@ export async function assertNoExternalRequests(world: World): Promise<void> {
   })
 }
 
-async function assertNoiseSettings(
-  page: Page,
-  expected: { on?: string; type?: string; volume: string },
-): Promise<void> {
-  const options = { timeout: UI_TIMEOUT_MS }
-  if (expected.on !== undefined) {
-    await expect(page.getByTestId('ext-settings-noise')).toHaveAttribute(
-      'aria-checked',
-      String(expected.on === '開啟'),
-      options,
-    )
-  }
-  if (expected.type !== undefined) {
-    await expect(
-      page.getByTestId('ext-settings-noise-type').locator('option:checked'),
-    ).toHaveText(expected.type, options)
-  }
-  await expect(page.getByTestId('ext-settings-noise-volume')).toHaveText(
-    expected.volume,
-    options,
-  )
-  await expect(
-    page.getByTestId('ext-settings-noise-volume-slider'),
-  ).toHaveValue(expected.volume.replace('%', ''), options)
-}
-
-export async function assertSettingsValues(
+export async function assertSettingsNoiseVolume(
   world: World,
-  expected: { on?: string; type?: string; volume: string },
+  percent: number,
 ): Promise<void> {
-  await assertNoiseSettings(await ensurePanel(world), expected)
+  await expectSliderPercent(await ensurePanel(world), NOISE_VOLUME, percent)
   // 跨視角：另一個分頁讀到相同的值
   const video = world.currentVideo
   if (video === undefined) {
@@ -595,22 +451,59 @@ export async function assertSettingsValues(
     await world.youtube.open(tab, video)
     await waitForSwitch(tab)
     await tab.getByTestId('ext-settings-button').click()
-    await assertNoiseSettings(tab, expected)
+    await expectSliderPercent(tab, NOISE_VOLUME, percent)
   } finally {
     await tab.close()
   }
+}
+
+/** 依提示區分高斯模糊與背景噪音的訊息與重試鈕（dsl.md「插件設定顯示 {提示} 與重試的操作」）。 */
+const SOUND_ERRORS = {
+  無法使用高斯模糊: {
+    error: 'ext-settings-blur-error',
+    retry: 'ext-settings-blur-retry',
+  },
+  無法播放背景噪音: {
+    error: 'ext-settings-noise-error',
+    retry: 'ext-settings-noise-retry',
+  },
+} as const
+
+type SoundError = keyof typeof SOUND_ERRORS
+
+function soundError(message: string): SoundError {
+  if (!Object.hasOwn(SOUND_ERRORS, message)) {
+    throw new Error(`不認識的提示：${message}`)
+  }
+  return message as SoundError
 }
 
 export async function assertNoiseError(
   world: World,
   message: string,
 ): Promise<void> {
+  const name = soundError(message)
   const page = await ensurePanel(world)
-  const error = page.getByTestId('ext-settings-noise-error')
-  await expect(error).toBeVisible({ timeout: UI_TIMEOUT_MS })
-  await expect(error).toHaveText(message)
-  await expect(page.getByTestId('ext-settings-noise-retry')).toBeVisible()
-  await expect(page.getByTestId('ext-settings-noise-retry')).toBeEnabled()
+  const { error, retry } = SOUND_ERRORS[name]
+  await expect(page.getByTestId(error)).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  await expect(page.getByTestId(error)).toHaveText(message)
+  await expect(page.getByTestId(retry)).toBeVisible()
+  await expect(page.getByTestId(retry)).toBeEnabled()
+  for (const [other, testIds] of Object.entries(SOUND_ERRORS)) {
+    if (other !== name) {
+      await expect(page.getByTestId(testIds.error)).toHaveCount(0)
+      await expect(page.getByTestId(testIds.retry)).toHaveCount(0)
+    }
+  }
+  // 由處理聲音的部分回報，和設定面板的訊息是兩個來源
+  if (name === '無法使用高斯模糊') {
+    await expect(page.getByTestId('ext-video-sound-output')).toHaveAttribute(
+      'data-video-sound',
+      'original',
+      { timeout: UI_TIMEOUT_MS },
+    )
+    return
+  }
   await expect
     .poll(async () => (await readNoise(page))?.type, {
       timeout: UI_TIMEOUT_MS,
@@ -622,15 +515,16 @@ export async function assertNoNoiseError(
   world: World,
   message: string,
 ): Promise<void> {
+  const { error, retry } = SOUND_ERRORS[soundError(message)]
   const check = async (): Promise<void> => {
     const page = await ensurePanel(world)
-    await expect(page.getByTestId('ext-settings-noise')).toBeVisible({
+    // 先等插件完成這次嘗試，訊息還沒出現時不能算通過
+    await page.waitForTimeout(ATTEMPT_SETTLE_MS)
+    await expect(page.getByTestId('ext-settings-panel')).toBeVisible()
+    await expect(page.getByTestId(error)).toHaveCount(0, {
       timeout: UI_TIMEOUT_MS,
     })
-    await expect(page.getByTestId('ext-settings-noise-error')).toHaveCount(0, {
-      timeout: UI_TIMEOUT_MS,
-    })
-    await expect(page.getByTestId('ext-settings-noise-retry')).toHaveCount(0)
+    await expect(page.getByTestId(retry)).toHaveCount(0)
     await expect(page.getByTestId('ext-settings-panel')).not.toContainText(
       message,
     )

@@ -119,12 +119,21 @@ export async function moveAwayFromSubtitle(world: World): Promise<void> {
   if (box === null) {
     throw new Error('假頁面沒有播放器')
   }
-  const covered = await Promise.all(
+  const [subtitle, panel] = await Promise.all(
     ['ext-subtitle', 'ext-panel'].map(async (testId) => {
       const target = page.getByTestId(testId)
       return (await target.count()) === 0 ? null : target.boundingBox()
     }),
   )
+  // 面板的底邊固定在字幕框上方，查詢結果回來時往上長：量到的上緣之上到播放器頂端都當作面板
+  const covered = [
+    subtitle,
+    panel && {
+      ...panel,
+      y: box.y,
+      height: panel.y + panel.height - box.y,
+    },
+  ]
   const candidates = AWAY_CANDIDATES.map(([rx, ry]) => ({
     x: box.x + box.width * rx,
     y: box.y + box.height * ry,

@@ -49,3 +49,6 @@ Thumbs.db
 
 # 背景噪音的原始錄音（只在本機製作音檔時使用，來源與 SHA-256 記在 sources.json）
 /apps/extension/tools/noise/source/
+
+# 量測用的合成語音（由 tests/e2e/perf/speech/make.ps1 產生）
+/tests/e2e/perf/speech/*.wav

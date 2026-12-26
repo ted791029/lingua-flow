@@ -1,4 +1,4 @@
-// 製作背景噪音的音檔（20261223-190509/R-04）：`node apps/extension/tools/noise/build.mjs [white|cafe|street|rain]`
+// 製作背景噪音的音檔（20261223-190509/R-04）：`node apps/extension/tools/noise/build.mjs`
 // 以容器執行 FFmpeg，原始錄音放在本目錄的 source/（不進版控），成品寫到 src/adapter/noise/audio/。
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -83,11 +83,6 @@ function makeLoop(workDir, source) {
     'pcm_f32le',
     'loop.wav',
   ]
-  if (source.file === null) {
-    const noise = `anoisesrc=r=${SAMPLE_RATE}:d=${LOOP_SECONDS}:c=white:a=0.5:seed=1`
-    ffmpeg(workDir, ['-f', 'lavfi', '-i', noise, ...output])
-    return
-  }
   const path = join(SOURCE_DIR, source.file)
   const sha256 = createHash('sha256').update(readFileSync(path)).digest('hex')
   if (sha256 !== source.sha256) {

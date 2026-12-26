@@ -1,4 +1,6 @@
 classDiagram
+%% domain-design 標色：{"plan": "20261225-154448-listening-interference", "classes": ["ListeningInterference", "VideoBlur", "BlurScreen", "VideoSound", "ShadowingSwitch"], "members": [["PluginDisplaySettings", "members", "listeningInterference"], ["PluginDisplaySettings", "members", "blurLevel"], ["PluginDisplaySettings", "methods", "chooseInterference"], ["PluginDisplaySettings", "methods", "adoptNoiseSettings"], ["PluginDisplaySettings", "methods", "hasBlur"], ["PluginDisplaySettings", "methods", "hasNoise"], ["PluginDisplaySettings", "methods", "setBlurLevel"], ["PluginDisplaySettings", "methods", "getBlurLevel"], ["BackgroundNoise", "members", "playing"], ["BackgroundNoise", "members", "source"], ["BackgroundNoise", "members", "license"]]}
+  note "<b>20261225-154448-listening-interference 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_0_核心概念模組_插件的字幕與學習輔助 {
@@ -105,18 +107,21 @@ classDiagram
     class PluginDisplaySettings {
       -showTranslation: bool
       -quickSwitchEnabled: bool
-      -noiseEnabled: bool
-      -noiseType: NoiseType
+      -🔵listeningInterference: ListeningInterference
+      -🔵blurLevel: int
       -noiseVolume: int
       +setShowTranslation(showTranslation: bool)
       -remember()
       +isTranslationShown() bool
       +setQuickSwitchEnabled(enabled: bool)
-      +setNoiseEnabled(enabled: bool)
-      +chooseNoiseType(noiseType: NoiseType)
+      +🔵chooseInterference(listeningInterference: ListeningInterference)
+      -🔵adoptNoiseSettings(noiseEnabled: bool)
+      +🔵hasBlur() bool
+      +🔵hasNoise() bool
+      +🔵setBlurLevel(blurLevel: int)
       +setNoiseVolume(noiseVolume: int)
       +isQuickSwitchEnabled() bool
-      +isNoiseEnabled() bool
+      +🔵getBlurLevel() int
     }
     class DisplaySentence {
       -original: string
@@ -159,7 +164,9 @@ classDiagram
     }
     class BackgroundNoise {
       -unplayable: bool
-      -playingType: NoiseType
+      -🔵playing: bool
+      -🔵source: string
+      -🔵license: string
       +refresh()
       +retry()
       +isUnplayable() bool
@@ -167,11 +174,10 @@ classDiagram
       -stop()
       -loudness() number
     }
-    class NoiseType["«enumeration»<br>NoiseType"] {
-      WHITE_NOISE
-      CAFE_CHATTER
-      STREET
-      RAIN
+    class ListeningInterference["«enumeration»<br>ListeningInterference"] {
+      OFF
+      BLUR
+      NOISE
     }
     class NoiseScreen["«interface»<br>NoiseScreen"] {
       +showNoiseFailure()
@@ -183,9 +189,27 @@ classDiagram
     }
     class NoiseOutput["«interface»<br>NoiseOutput"] {
       +isSoundAllowed()* bool
-      +play(noiseType: NoiseType, loudness: number)* bool
+      +play(loudness: number)* bool
       +changeLoudness(loudness: number)*
       +stop()*
+    }
+    class VideoBlur {
+      -unavailable: bool
+      +refresh()
+      +retry()
+      +isUnavailable() bool
+    }
+    class BlurScreen["«interface»<br>BlurScreen"] {
+      +showBlurFailure()
+      +clearBlurFailure()
+    }
+    class VideoSound["«interface»<br>VideoSound"] {
+      +isSoundAllowed()* bool
+      +blur(blurLevel: int)* bool
+      +restore()*
+    }
+    class ShadowingSwitch["«interface»<br>ShadowingSwitch"] {
+      +isEnabled() bool
     }
   }
   class Language
@@ -213,8 +237,7 @@ classDiagram
   ExplanationContext "*" --> "1" DisplaySentence
   ExplanationContext "*" --> "0..2" SubtitleSentence : 前後
   QuickSwitch "1" --> "0..1" DisplaySentence : 前一次切換到的句子
-  PluginDisplaySettings "0..1" --> "1" NoiseType : noiseType
-  BackgroundNoise "*" --> "0..1" NoiseType : playingType
+  PluginDisplaySettings "0..1" --> "1" ListeningInterference : listeningInterference
   BilingualSubtitle ..> SubtitleScreen : 顯示開關、字幕與提示
   BilingualSubtitle ..> CaptionFeed : 讀取字幕
   BilingualSubtitle ..> Playback : 播廣告時不顯示
@@ -239,6 +262,13 @@ classDiagram
   SubtitleSentence --> JapaneseTokenizer : 切詞
   BilingualSubtitle ..> ExplanationContext : 建立上下文
   BilingualSubtitle ..> DisplaySentence : 以顯示句為單位顯示
+  VideoBlur ..> PluginDisplaySettings : 讀聽力干擾的選項與模糊程度
+  VideoBlur --> VideoSound : 准不准發出聲音、模糊影片的聲音與恢復原聲
+  VideoBlur ..> BlurScreen : 顯示與移除無法使用的訊息
+  VideoBlur ..> PluginSwitch : 開關開啟才模糊
+  VideoBlur ..> Playback : 播放廣告時不模糊
+  VideoBlur ..> ShadowingSwitch : 跟讀開啟時不模糊
+  BackgroundNoise ..> ShadowingSwitch : 跟讀開啟時不播放
   BilingualSubtitle ..> PluginDisplaySettings : 顯示字幕
   QuickSwitch ..> SubtitleTrack : 找本句、上一句與下一句
   QuickSwitch ..> Playback : 讀播放位置、從句子開頭播放
@@ -249,7 +279,7 @@ classDiagram
   QuickSwitch ..> ExplanationPanel : 切換前關閉解釋面板
   QuickSwitch ..> HoverPause : 視同手動播放
   BilingualSubtitle ..> QuickSwitch : 提早播放的期間不顯示前一句
-  BackgroundNoise ..> PluginDisplaySettings : 讀開關、種類與音量
+  BackgroundNoise ..> PluginDisplaySettings : 讀聽力干擾的選項與音量
   BackgroundNoise ..> PluginSwitch : 開關開啟才播放
   BackgroundNoise ..> Playback : 影片播放中才播放
   BackgroundNoise ..> VideoVolume : 讀音量與靜音
@@ -283,10 +313,14 @@ classDiagram
   style QuickSwitchScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ExplanationPanel fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style BackgroundNoise fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
-  style NoiseType fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ListeningInterference fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style NoiseScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style VideoVolume fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style NoiseOutput fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VideoBlur fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style BlurScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VideoSound fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ShadowingSwitch fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style Word fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style StudyTimeRecord fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
@@ -296,3 +330,8 @@ classDiagram
   style StudyTimeSink fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ListeningInterference stroke:#2563eb,stroke-width:4px
+  style VideoBlur stroke:#2563eb,stroke-width:4px
+  style BlurScreen stroke:#2563eb,stroke-width:4px
+  style VideoSound stroke:#2563eb,stroke-width:4px
+  style ShadowingSwitch stroke:#2563eb,stroke-width:4px

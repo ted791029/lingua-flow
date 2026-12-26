@@ -1,15 +1,5 @@
 [
   {
-    "type": "white",
-    "name": "白噪音",
-    "author": "LinguaFlow（以 FFmpeg 的 anoisesrc 產生）",
-    "url": null,
-    "license": "自行產生",
-    "file": null,
-    "sha256": null,
-    "startSeconds": null
-  },
-  {
     "type": "cafe",
     "name": "咖啡廳人聲",
     "author": "moxobna",
@@ -18,25 +8,5 @@
     "file": "cafe.wav",
     "sha256": "e705ccf9019d95ef043c08d1513664aed63b7e47b56c8e86c0d2fb04555807fa",
     "startSeconds": 65
-  },
-  {
-    "type": "street",
-    "name": "街道",
-    "author": "Colonnades",
-    "url": "https://freesound.org/people/Colonnades/sounds/805343/",
-    "license": "CC0 1.0",
-    "file": "street.wav",
-    "sha256": "f4cea4c318d95eb86debfb6c4f3ddd4a307d6146811c0d916ed912ea3d0e3e9a",
-    "startSeconds": 44.5
-  },
-  {
-    "type": "rain",
-    "name": "雨聲",
-    "author": "chromakei",
-    "url": "https://freesound.org/people/chromakei/sounds/547892/",
-    "license": "CC0 1.0",
-    "file": "rain.flac",
-    "sha256": "be38e5bc91deda3e575a500b253c01fdaaa116143ecbdaa43756ec21af41ebd6",
-    "startSeconds": 62
   }
 ]

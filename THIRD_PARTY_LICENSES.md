@@ -30,11 +30,8 @@ LinguaFlow 的辭典資料在本機以匯入命令寫入資料庫（`--import-di
 
 ## 背景噪音
 
-插件隨產品提供四種背景噪音的音檔（`apps/extension/src/adapter/noise/audio/`），執行時不向外部網站下載。製作步驟在 `apps/extension/tools/noise/build.mjs`，原始檔的 SHA-256 與選用片段在 `apps/extension/tools/noise/sources.json`。CC0 1.0 的授權內容見 https://creativecommons.org/publicdomain/zero/1.0/ 。
+插件隨產品提供背景噪音（咖啡廳人聲）的音檔（`apps/extension/src/adapter/noise/audio/`），執行時不向外部網站下載。製作步驟在 `apps/extension/tools/noise/build.mjs`，原始檔的 SHA-256 與選用片段在 `apps/extension/tools/noise/sources.json`。CC0 1.0 的授權內容見 https://creativecommons.org/publicdomain/zero/1.0/ 。
 
-| 噪音       | 原始作品                            | 作者       | 來源                                                   | 授權     | 改作內容                                                                  |
-| ---------- | ----------------------------------- | ---------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------- |
-| 白噪音     | 無（以 FFmpeg 的 `anoisesrc` 產生） | LinguaFlow | —                                                      | 自行產生 | 產生 60 秒，調整響度，編成 Opus                                           |
-| 咖啡廳人聲 | 0105coffeehouse.wav                 | moxobna    | https://freesound.org/people/moxobna/sounds/46310/     | CC0 1.0  | 取 62 秒、轉成單聲道、頭尾交叉淡化成 60 秒、調整響度並限制峰值、編成 Opus |
-| 街道       | High Street Evening Traffic         | Colonnades | https://freesound.org/people/Colonnades/sounds/805343/ | CC0 1.0  | 取 62 秒、轉成單聲道、頭尾交叉淡化成 60 秒、調整響度並限制峰值、編成 Opus |
-| 雨聲       | steady night rain                   | chromakei  | https://freesound.org/people/chromakei/sounds/547892/  | CC0 1.0  | 取 62 秒、轉成單聲道、頭尾交叉淡化成 60 秒、調整響度並限制峰值、編成 Opus |
+| 噪音       | 原始作品            | 作者    | 來源                                               | 授權    | 改作內容                                                                  |
+| ---------- | ------------------- | ------- | -------------------------------------------------- | ------- | ------------------------------------------------------------------------- |
+| 咖啡廳人聲 | 0105coffeehouse.wav | moxobna | https://freesound.org/people/moxobna/sounds/46310/ | CC0 1.0 | 取 62 秒、轉成單聲道、頭尾交叉淡化成 60 秒、調整響度並限制峰值、編成 Opus |

@@ -10,7 +10,11 @@ import {
   openShadowing,
 } from '../drivers/modules/跟讀/ShadowingSwitchDriver'
 import { api } from '../drivers/shared/ApiClient'
-import { controlMicrophone, saySpeech } from '../drivers/shared/PluginControl'
+import {
+  controlMicrophone,
+  saySpeech,
+  sendTestCommand,
+} from '../drivers/shared/PluginControl'
 import { builtInTranslation } from '../drivers/shared/interfaceTranslations'
 import {
   dragToSentence,
@@ -109,6 +113,28 @@ function layoutProblems(page: Page, selector: string): Promise<string[]> {
         box.right > area.right + tolerance
       ) {
         problems.push(`${describe(element)} 左右超出 ${target}`)
+      }
+    }
+    // 原生下拉選單的 scrollWidth 不反映被切掉的文字，改和只放一個選項、不受擠壓的同樣式選單比寬度
+    for (const element of all) {
+      if (!(element instanceof HTMLSelectElement)) {
+        continue
+      }
+      const width = element.getBoundingClientRect().width
+      for (const option of element.options) {
+        const probe = element.cloneNode(false) as HTMLSelectElement
+        probe.removeAttribute('data-testid')
+        probe.append(option.cloneNode(true))
+        probe.style.cssText =
+          'position: absolute; width: auto; min-width: 0; max-width: none; visibility: hidden'
+        element.after(probe)
+        const needed = probe.getBoundingClientRect().width
+        probe.remove()
+        if (needed > width + tolerance) {
+          problems.push(
+            `${element.getAttribute('data-testid') ?? element.tagName} 的選項「${option.text}」放不下：需要 ${Math.round(needed)}，只有 ${Math.round(width)}`,
+          )
+        }
       }
     }
     const controls = all.filter((element) =>
@@ -257,6 +283,33 @@ for (const { tag, native, fonts } of LANGUAGES) {
       )
       await check(page, `${mode}模式的設定面板`, id('ext-settings-panel'))
       await expectFont(page, id('ext-settings-title'))
+      // 聽力干擾：選「噪音」（多出噪音音量），與無法使用高斯模糊的訊息
+      const interference = page.getByTestId('ext-settings-interference')
+      await interference.selectOption('noise')
+      await expect(page.getByTestId('ext-settings-noise-volume')).toBeVisible()
+      await check(page, `${mode}模式選噪音的設定面板`, id('ext-settings-panel'))
+      await sendTestCommand(page, { target: 'videoSound', action: 'fail' })
+      await interference.selectOption('blur')
+      await expect(page.getByTestId('ext-settings-blur-error')).toContainText(
+        title('extension.settings.blurFailed'),
+      )
+      await check(
+        page,
+        `${mode}模式無法使用高斯模糊的設定面板`,
+        id('ext-settings-panel'),
+      )
+      await sendTestCommand(page, { target: 'videoSound', action: 'restore' })
+      // 選「高斯模糊」（顯示模糊程度）；重新選一次，恢復後才會再嘗試模糊
+      await interference.selectOption('off')
+      await interference.selectOption('blur')
+      await expect(page.getByTestId('ext-settings-blur-level')).toBeVisible()
+      await expect(page.getByTestId('ext-settings-blur-error')).toHaveCount(0)
+      await check(
+        page,
+        `${mode}模式選高斯模糊的設定面板`,
+        id('ext-settings-panel'),
+      )
+      await interference.selectOption('off')
       await closeSettings(world)
       await playToSentence(world, SENTENCE)
       await clickWord(world, 'apple')
@@ -269,6 +322,19 @@ for (const { tag, native, fonts } of LANGUAGES) {
       await switchMode(page, mode)
       await controlMicrophone(page, 'allow')
       await openShadowing(world)
+      // 跟讀開啟時選單下方的說明；同時選「噪音」，讓面板的內容最多
+      await openSettings(world)
+      await interference.selectOption('noise')
+      await expect(
+        page.getByTestId('ext-settings-interference-note'),
+      ).toHaveText(title('extension.settings.interferenceShadowing'))
+      await check(
+        page,
+        `${mode}模式跟讀開啟時的設定面板`,
+        id('ext-settings-panel'),
+      )
+      await interference.selectOption('off')
+      await closeSettings(world)
       // 切換播放器模式時影片繼續播放，回到這一句的開頭才會在句尾停下
       await dragToSentence(world, SHADOWING_SENTENCE)
       await playThroughSentence(world, SHADOWING_SENTENCE)

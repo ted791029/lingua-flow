@@ -331,10 +331,13 @@ export function App({ ui }: { readonly ui: PluginUi }) {
             onShowTranslation={(on) => void ui.setShowTranslation(on)}
             quickSwitchEnabled={view.settingsPanel.quickSwitchEnabled}
             onQuickSwitch={(on) => void ui.setQuickSwitchEnabled(on)}
-            noiseEnabled={view.settingsPanel.noiseEnabled}
-            onNoiseEnabled={(on) => void ui.setNoiseEnabled(on)}
-            noiseType={view.settingsPanel.noiseType}
-            onNoiseType={(type) => void ui.chooseNoiseType(type)}
+            interference={view.settingsPanel.interference}
+            onInterference={(option) => void ui.chooseInterference(option)}
+            shadowingEnabled={view.settingsPanel.shadowingEnabled}
+            blurUnavailable={view.settingsPanel.blurUnavailable}
+            onBlurRetry={() => ui.retryBlur()}
+            blurLevel={view.settingsPanel.blurLevel}
+            onBlurLevel={(level) => void ui.setBlurLevel(level)}
             noiseVolume={view.settingsPanel.noiseVolume}
             onNoiseVolume={(volume) => void ui.setNoiseVolume(volume)}
             noiseUnplayable={view.settingsPanel.noiseUnplayable}

@@ -1,6 +1,14 @@
-import { forwardRef, useEffect, useId, useRef, type Ref } from 'react'
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  type FocusEvent,
+  type Ref,
+  type RefObject,
+} from 'react'
 import type { InterfaceTextCode } from 'core'
-import { NoiseType } from '../domain/NoiseType'
+import { ListeningInterference } from '../domain/ListeningInterference'
 import { Text, useFilledAttributes, useText } from './interfaceTexts'
 
 /** 快速切換的按鍵與功能。 */
@@ -13,128 +21,232 @@ const SWITCH_KEYS: ReadonlyArray<{
   { key: 'D', name: 'extension.quickSwitch.next' },
 ]
 
-const NOISE_NAMES: Readonly<Record<NoiseType, InterfaceTextCode>> = {
-  [NoiseType.WHITE_NOISE]: 'extension.settings.noiseWhite',
-  [NoiseType.CAFE_CHATTER]: 'extension.settings.noiseCafe',
-  [NoiseType.STREET]: 'extension.settings.noiseStreet',
-  [NoiseType.RAIN]: 'extension.settings.noiseRain',
+const INTERFERENCE_NAMES: Readonly<
+  Record<ListeningInterference, InterfaceTextCode>
+> = {
+  [ListeningInterference.OFF]: 'extension.settings.interferenceOff',
+  [ListeningInterference.BLUR]: 'extension.settings.interferenceBlur',
+  [ListeningInterference.NOISE]: 'extension.settings.interferenceNoise',
 }
 
-interface NoiseSettingsProps {
-  readonly noiseEnabled: boolean
-  readonly onNoiseEnabled: (on: boolean) => void
-  readonly noiseType: NoiseType
-  readonly onNoiseType: (type: NoiseType) => void
+interface InterferenceSettingsProps {
+  readonly interference: ListeningInterference
+  readonly onInterference: (option: ListeningInterference) => void
+  readonly shadowingEnabled: boolean
+  readonly blurUnavailable: boolean
+  readonly onBlurRetry: () => void
+  readonly blurLevel: number
+  readonly onBlurLevel: (level: number) => void
   readonly noiseVolume: number
   readonly onNoiseVolume: (volume: number) => void
   readonly noiseUnplayable: boolean
   readonly onNoiseRetry: () => void
 }
 
-interface SettingsPanelProps extends NoiseSettingsProps {
+interface SettingsPanelProps extends InterferenceSettingsProps {
   readonly showTranslation: boolean
   readonly onShowTranslation: (on: boolean) => void
   readonly quickSwitchEnabled: boolean
   readonly onQuickSwitch: (on: boolean) => void
 }
 
-/** 「背景噪音」的開關、無法播放的訊息、種類與噪音音量。 */
-function NoiseSettingsGroup({
-  noiseEnabled,
-  onNoiseEnabled,
-  noiseType,
-  onNoiseType,
-  noiseVolume,
-  onNoiseVolume,
-  noiseUnplayable,
-  onNoiseRetry,
-}: NoiseSettingsProps) {
-  const t = useText()
-  const filled = useFilledAttributes()
-  const typeId = useId()
-  const volumeId = useId()
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const retryRef = useRef<HTMLButtonElement>(null)
-  const retryFocused = useRef(false)
-  // 焦點在「重試」上而訊息消失時，焦點移到「背景噪音」的開關
+/** 焦點在可能消失的元素上而它消失時，焦點移到 `fallback`。 */
+function useFocusFallback(fallback: RefObject<HTMLElement | null>) {
+  const focused = useRef<HTMLElement | null>(null)
   useEffect(() => {
-    if (!noiseUnplayable && retryFocused.current) {
-      retryFocused.current = false
-      toggleRef.current?.focus()
+    if (focused.current !== null && !focused.current.isConnected) {
+      focused.current = null
+      fallback.current?.focus()
     }
-  }, [noiseUnplayable])
-  const percent = `${noiseVolume}%`
+  })
+  return {
+    onFocus: (event: FocusEvent<HTMLElement>) => {
+      focused.current = event.currentTarget
+    },
+    onBlur: (event: FocusEvent<HTMLElement>) => {
+      // 元素被移除時沒有下一個焦點，要留著記錄
+      if (event.relatedTarget !== null) {
+        focused.current = null
+      }
+    },
+  }
+}
+
+/** 「聽力干擾」無法使用的一列：左側錯誤標題，右側「重試」。 */
+function InterferenceError({
+  title,
+  testId,
+  retryName,
+  announced = false,
+  focusHandlers,
+  onRetry,
+}: {
+  readonly title: InterfaceTextCode
+  /** 標題與重試鈕的 testid 是它加上 `-error` 與 `-retry`。 */
+  readonly testId: string
+  readonly retryName?: string
+  /** 出現時由輔助科技讀出。 */
+  readonly announced?: boolean
+  readonly focusHandlers: ReturnType<typeof useFocusFallback>
+  readonly onRetry: () => void
+}) {
   return (
-    <div className="lf-settings-group">
-      <SettingToggle
-        label="extension.settings.noise"
-        testId="ext-settings-noise"
-        checked={noiseEnabled}
-        onChange={onNoiseEnabled}
-        ref={toggleRef}
-      />
-      {noiseUnplayable && (
-        <div className="lf-settings-error">
-          <strong role="alert" data-testid="ext-settings-noise-error">
-            <Text code="extension.settings.noiseFailed" />
-          </strong>
-          <button
-            type="button"
-            ref={retryRef}
-            data-testid="ext-settings-noise-retry"
-            aria-label={t('extension.settings.noiseRetryName')}
-            onFocus={() => (retryFocused.current = true)}
-            onBlur={(event) => {
-              if (event.relatedTarget !== null) {
-                retryFocused.current = false
-              }
-            }}
-            onClick={onNoiseRetry}
-          >
-            <Text code="common.retry" />
-          </button>
-        </div>
-      )}
+    <div className="lf-settings-error">
+      <strong
+        role={announced ? 'alert' : undefined}
+        data-testid={`${testId}-error`}
+      >
+        <Text code={title} />
+      </strong>
+      <button
+        type="button"
+        data-testid={`${testId}-retry`}
+        aria-label={retryName}
+        {...focusHandlers}
+        onClick={onRetry}
+      >
+        <Text code="common.retry" />
+      </button>
+    </div>
+  )
+}
+
+/** 一組百分比滑桿：名稱與百分比一列，下方是 0～100%、每格 1% 的滑桿。 */
+function SettingSlider({
+  label,
+  testId,
+  value,
+  focusHandlers,
+  onChange,
+}: {
+  readonly label: InterfaceTextCode
+  /** 百分比的 testid；名稱與滑桿的 testid 是它加上 `-label` 與 `-slider`。 */
+  readonly testId: string
+  readonly value: number
+  readonly focusHandlers: ReturnType<typeof useFocusFallback>
+  readonly onChange: (value: number) => void
+}) {
+  const sliderId = useId()
+  const percent = `${value}%`
+  return (
+    <>
       <div className="lf-settings-row">
-        <label htmlFor={typeId} data-testid="ext-settings-noise-type-label">
-          <Text code="extension.settings.noiseType" />
+        <label htmlFor={sliderId} data-testid={`${testId}-label`}>
+          <Text code={label} />
         </label>
-        <select
-          id={typeId}
-          data-testid="ext-settings-noise-type"
-          value={noiseType}
-          onChange={(event) => onNoiseType(event.target.value as NoiseType)}
-        >
-          {Object.values(NoiseType).map((type) => (
-            <option key={type} value={type} {...filled(NOISE_NAMES[type])}>
-              {t(NOISE_NAMES[type])}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="lf-settings-row">
-        <label htmlFor={volumeId} data-testid="ext-settings-noise-volume-label">
-          <Text code="extension.settings.noiseVolume" />
-        </label>
-        <span
-          className="lf-settings-value"
-          data-testid="ext-settings-noise-volume"
-        >
+        <span className="lf-settings-value" data-testid={testId}>
           {percent}
         </span>
       </div>
       <input
-        id={volumeId}
+        id={sliderId}
         className="lf-settings-slider"
-        data-testid="ext-settings-noise-volume-slider"
+        data-testid={`${testId}-slider`}
         type="range"
         min={0}
         max={100}
         step={1}
-        value={noiseVolume}
+        value={value}
         aria-valuetext={percent}
-        onChange={(event) => onNoiseVolume(Number(event.target.value))}
+        {...focusHandlers}
+        onChange={(event) => onChange(Number(event.target.value))}
       />
+    </>
+  )
+}
+
+/** 「聽力干擾」的選單、跟讀時的說明或無法使用的訊息，以及模糊程度或噪音音量。 */
+function InterferenceSettingsGroup({
+  interference,
+  onInterference,
+  shadowingEnabled,
+  blurUnavailable,
+  onBlurRetry,
+  blurLevel,
+  onBlurLevel,
+  noiseVolume,
+  onNoiseVolume,
+  noiseUnplayable,
+  onNoiseRetry,
+}: InterferenceSettingsProps) {
+  const t = useText()
+  const filled = useFilledAttributes()
+  const selectId = useId()
+  const selectRef = useRef<HTMLSelectElement>(null)
+  const focusHandlers = useFocusFallback(selectRef)
+  return (
+    <div className="lf-settings-group">
+      <div className="lf-settings-row">
+        <label htmlFor={selectId} data-testid="ext-settings-interference-label">
+          <Text code="extension.settings.interference" />
+        </label>
+        <select
+          id={selectId}
+          ref={selectRef}
+          data-testid="ext-settings-interference"
+          value={interference}
+          onChange={(event) =>
+            onInterference(event.target.value as ListeningInterference)
+          }
+        >
+          {Object.values(ListeningInterference).map((option) => (
+            <option
+              key={option}
+              value={option}
+              {...filled(INTERFERENCE_NAMES[option])}
+            >
+              {t(INTERFERENCE_NAMES[option])}
+            </option>
+          ))}
+        </select>
+      </div>
+      {shadowingEnabled ? (
+        <p
+          className="lf-settings-note"
+          data-testid="ext-settings-interference-note"
+        >
+          <Text code="extension.settings.interferenceShadowing" />
+        </p>
+      ) : (
+        <>
+          {blurUnavailable && (
+            <InterferenceError
+              title="extension.settings.blurFailed"
+              testId="ext-settings-blur"
+              focusHandlers={focusHandlers}
+              onRetry={onBlurRetry}
+            />
+          )}
+          {noiseUnplayable && (
+            <InterferenceError
+              title="extension.settings.noiseFailed"
+              testId="ext-settings-noise"
+              retryName={t('extension.settings.noiseRetryName')}
+              announced
+              focusHandlers={focusHandlers}
+              onRetry={onNoiseRetry}
+            />
+          )}
+        </>
+      )}
+      {interference === ListeningInterference.BLUR && (
+        <SettingSlider
+          label="extension.settings.blurLevel"
+          testId="ext-settings-blur-level"
+          value={blurLevel}
+          focusHandlers={focusHandlers}
+          onChange={onBlurLevel}
+        />
+      )}
+      {interference === ListeningInterference.NOISE && (
+        <SettingSlider
+          label="extension.settings.noiseVolume"
+          testId="ext-settings-noise-volume"
+          value={noiseVolume}
+          focusHandlers={focusHandlers}
+          onChange={onNoiseVolume}
+        />
+      )}
     </div>
   )
 }
@@ -173,7 +285,7 @@ function SettingToggle({
   )
 }
 
-/** 插件設定面板：「顯示字幕翻譯」「快速切換」與「背景噪音」（20261218-234241/UI-01、20261223-190509/UI-01）。 */
+/** 插件設定面板：「顯示字幕翻譯」「快速切換」與「聽力干擾」（20261218-234241/UI-01、20261223-190509/UI-01、20261225-154448/UI-01）。 */
 export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(
   function SettingsPanel(
     {
@@ -181,7 +293,7 @@ export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(
       onShowTranslation,
       quickSwitchEnabled,
       onQuickSwitch,
-      ...noise
+      ...interference
     },
     ref,
   ) {
@@ -246,7 +358,7 @@ export const SettingsPanel = forwardRef<HTMLDivElement, SettingsPanelProps>(
               <Text code="extension.settings.shadowingKeys" />
             </p>
           </div>
-          <NoiseSettingsGroup {...noise} />
+          <InterferenceSettingsGroup {...interference} />
         </div>
       </div>
     )

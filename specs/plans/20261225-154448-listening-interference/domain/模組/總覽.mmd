@@ -1,0 +1,119 @@
+flowchart BT
+  subgraph level3_box["<b>Level 3 應用模組</b>"]
+    A1["<b>Level 3 插件畫面</b>（C-DREQ-01-6：呈現方式會變）<br>滑鼠與按鍵操作、面板與提示、跟讀的按鈕與說明文字
+跟讀與快速切換的按鍵模式"]
+    A2["<b>Level 3 網站畫面</b>（C-DREQ-01-6：呈現方式會變）<br>頁面與操作"]
+    A3["<b>Level 3 本機服務</b>（C-DOM-01：邊界類別不留在 Level 0）<br>保存與連線"]
+    A4["<b>Level 3 麥克風</b>（C-DOM-01：邊界類別不留在 Level 0）<br>瀏覽器的麥克風權限與裝置：轉接成 Microphone 的類別與第三方"]
+    A5["<b>Level 3 瀏覽器的聲音輸出</b>（C-DOM-01：邊界類別不留在 Level 0）<br>以瀏覽器發出背景噪音、模糊影片的聲音"]
+  end
+  subgraph level2_box["<b>Level 2 門面／使用案例模組</b>"]
+    level2_box_none["（無）沒有「希望能夠簡化」的句子，組裝由 Client 做"]
+  end
+  subgraph level1_box["<b>Level 1 插件模組</b>"]
+    P1["<b>Level 1 辭典插件</b>（C-DREQ-01-1：可抽換）<br>英文與日文辭典"]
+    P2["<b>Level 1 AI 解釋插件</b>（C-DREQ-01-2：可抽換）<br>Claude：轉接成 AiService 的類別與官方 SDK"]
+    P3["<b>Level 1 機器翻譯插件</b>（C-DREQ-01-3：可抽換）<br>Chrome 內建翻譯：轉接成 MachineTranslator 的類別與第三方"]
+    P4["<b>Level 1 日文斷詞插件</b>（C-DREQ-01-4：可抽換）<br>kuromoji：轉接成 JapaneseTokenizer 的類別與第三方"]
+    P5["<b>Level 1 YouTube 讀取插件</b>（C-DREQ-01-5：讀取方式會改變）<br>播放器（播放、音量）、字幕與音軌"]
+    P6["<b>Level 1 語音辨識插件</b>（C-DREQ-01-8：可抽換）<br>瀏覽器的語音辨識：轉接成 SpeechRecognizer 的類別與第三方"]
+  end
+  subgraph level0_box["<b>Level 0 核心概念模組</b>"]
+    L0S["<b>Level 0 核心概念模組：設定與語言</b>（C-DREQ-01-7）<br>母語與學習語言、語言比對
+翻譯與斷詞的抽象、跟讀是否作用中的抽象"]
+    L0Q["<b>Level 0 核心概念模組：查詢解釋</b>（C-DREQ-01-7）<br>查詢與請 AI 的規則
+辭典與 AI 的抽象"]
+    L0V["<b>Level 0 核心概念模組：單字庫</b>（C-DREQ-01-7）<br>單字庫項目、加入與狀態的規則"]
+    L0T["<b>Level 0 核心概念模組：學習時間</b>（C-DREQ-01-7）<br>時間紀錄、補送、期間統計與總學習時數"]
+    L0P["<b>Level 0 核心概念模組：插件的字幕與學習輔助</b>（C-DREQ-01-7）<br>斷句與顯示句、滑鼠暫停、快速切換、背景噪音、影片聲音的模糊、計時判定、標色比對、插件設定
+YouTube、畫面、解釋面板、噪音輸出、影片聲音與跟讀開關的抽象"]
+    L0E["<b>Level 0 核心概念模組：插件與網站共用的解釋檢視</b>（C-DREQ-01-7）<br>點選、停留與拖曳開啟，查詢與關閉解釋的規則
+面板與滑鼠位置的抽象"]
+    L0R["<b>Level 0 核心概念模組：跟讀</b>（C-DREQ-01-8）<br>逐句停下、可以做的操作、錄音、對答案與比對的規則
+語音辨識、麥克風與跟讀畫面的抽象"]
+    L0C["<b>Level 0 核心概念模組：跟讀句數</b>（C-DREQ-01-8）<br>跟讀句數的紀錄、補送、期間內與總句數"]
+    L0I["<b>Level 0 核心概念模組：介面文字</b>（S225、S240）<br>介面語言的決定、補字與保留的規則
+翻譯檔的檢查與匯入、取得介面文字的抽象"]
+  end
+  Client(["Client"])
+  legend["<b>圖例</b><br>大框＝層，由上到下是 Level 0～3<br>（無）＝這一層沒有模組，後面是理由<br>方框＝模組，箭頭指向被依賴的一方<br>虛線＝擴充實作或使用<br>灰色線＝插件之間依賴穩定的具體類別<br>綠色線＝Client 組裝這一層的模組<br>黃色便條＝說明"]
+  Client_note1["Client 組裝（相當於 Main）：建立各插件與應用模組的類別，交給需要它們的類別（S86–S91、S180）<br>噪音的輸出由 Client 建立後交給 BackgroundNoise（C11）<br>影片聲音的輸出由 Client 建立後交給 VideoBlur（C13）<br>兩種按鍵模式由 Client 建立，互相給定後把平常的模式交給 PluginUi（C12）<br>辭典匯入指令也是進入點，只呼叫 Dictionary.import（S109）<br>介面翻譯的匯入指令也是進入點，只呼叫 InterfaceTranslationBook.import；服務啟動時呼叫 updateBuiltIns（S240、S246）"]
+  L0Q -. "語言、翻譯抽象" .-> L0S
+  L0V -. "語言、斷詞抽象" .-> L0S
+  L0T -. "語言" .-> L0S
+  L0P -. "語言、翻譯與斷詞抽象" .-> L0S
+  L0E -. "語言" .-> L0S
+  L0P -. "標色用的單字庫抽象" .-> L0V
+  L0P -. "計入時間" .-> L0T
+  L0E -. "查詢與請 AI" .-> L0Q
+  L0E -. "選取的顯示句，實作 ExplanationPanel" .-> L0P
+  L0Q -. "AI 解釋的上下文" .-> L0P
+  L0R -. "語言、跟讀狀態的抽象、斷詞抽象" .-> L0S
+  L0R -. "顯示句、播放、使用條件，實作 ShadowingSwitch" .-> L0P
+  L0R -. "開啟跟讀時關閉面板" .-> L0E
+  L0R -. "計入跟讀句數" .-> L0C
+  L0C -. "語言" .-> L0S
+  L0C -. "查看的期間" .-> L0T
+  L0I -. "語言、母語" .-> L0S
+  P1 -. "擴充實作（Dictionary）" .-> L0Q
+  P2 -. "擴充實作（AiService）" .-> L0Q
+  P3 -. "擴充實作（MachineTranslator）" .-> L0S
+  P4 -. "擴充實作（JapaneseTokenizer）" .-> L0S
+  P5 -. "擴充實作（Playback、CaptionFeed、VideoVolume）" .-> L0P
+  P6 -. "擴充實作（SpeechRecognizer）" .-> L0R
+  A1 -. "SubtitleScreen、MarkScreen、QuickSwitchScreen、NoiseScreen、BlurScreen" .-> L0P
+  A1 -. "VocabularyActionDisplay" .-> L0V
+  A1 -. "PanelDisplay、PointerPosition" .-> L0E
+  A1 -. "ExplanationDisplay" .-> L0Q
+  A1 -. "ShadowingScreen" .-> L0R
+  A2 -. "PanelDisplay" .-> L0E
+  A2 -. "ExplanationDisplay" .-> L0Q
+  A3 -. "StudyTimeStore" .-> L0T
+  A3 -. "ServiceStatus" .-> L0P
+  A3 -. "ShadowingStore" .-> L0C
+  A3 -. "InterfaceTextSource" .-> L0I
+  A1 -. "顯示與更新介面文字" .-> L0I
+  A2 -. "顯示與更新介面文字" .-> L0I
+  A4 -. "Microphone" .-> L0R
+  A5 -. "NoiseOutput、VideoSound" .-> L0P
+  P6 -. "取得收音的音軌" .-> A4
+  Client -.-> level0_box
+  Client -.-> level1_box
+  Client -.-> level3_box
+  Client --- Client_note1
+  level3_box ~~~ level2_box
+  level2_box ~~~ level1_box
+  level1_box ~~~ level0_box
+  Client ~~~ level3_box
+  linkStyle 38 stroke:#9ca3af,stroke-width:2px
+  linkStyle 39 stroke:#16a34a,stroke-width:2px
+  linkStyle 40 stroke:#16a34a,stroke-width:2px
+  linkStyle 41 stroke:#16a34a,stroke-width:2px
+  linkStyle 42 stroke:#b59f3b,stroke-dasharray:3 3
+  style Client_note1 fill:#fff8c4,stroke:#b59f3b,color:#111827,text-align:left
+  style level0_box fill:transparent,stroke:#9ca3af,stroke-width:1px
+  style level1_box fill:transparent,stroke:#9ca3af,stroke-width:1px
+  style level2_box fill:transparent,stroke:#9ca3af,stroke-width:1px
+  style level3_box fill:transparent,stroke:#9ca3af,stroke-width:1px
+  style level2_box_none fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 4,color:#4b5563
+  style L0S fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0Q fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0V fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0T fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0P fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0E fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0R fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0C fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0I fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style P1 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style P2 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style P3 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style P4 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style P5 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style P6 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style A1 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style A2 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style A3 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style A4 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style A5 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style legend fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 4,color:#111827,text-align:left

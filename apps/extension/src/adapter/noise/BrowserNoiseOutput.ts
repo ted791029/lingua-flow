@@ -4,9 +4,10 @@ import {
   prepareNoiseOutput,
 } from '#platform'
 import type { NoiseOutput } from '../../application/port/NoiseOutput'
-import type { NoiseType } from '../../domain/NoiseType'
 import { TYPE_BOOST } from './typeBoost'
 
+/** 唯一的噪音：咖啡廳人聲（20261225-154448/R-04）。 */
+const NOISE_KIND = 'cafe'
 /** 開始、停止與改變大小時的升降時間（秒），避免爆音。 */
 const RAMP_SECONDS = 0.02
 /** 停止時等升降走完才拆除音源（毫秒）。 */
@@ -19,13 +20,13 @@ interface Playing {
 }
 
 /**
- * 以 Web Audio API 讀取、解碼並循環播放插件內的噪音音檔（音源 → 增益 → 輸出），不接觸影片的聲音
+ * 以 Web Audio API 讀取、解碼並循環播放插件內的噪音音檔（音源 → 加大倍率 → 增益 → 輸出），不接觸影片的聲音
  * （20261223-190509/R-03）。瀏覽器准許發出聲音時呼叫 `onAllowed`。
  */
 export class BrowserNoiseOutput implements NoiseOutput {
   private context: AudioContext | undefined
   private allowed = false
-  private readonly buffers = new Map<NoiseType, Promise<AudioBuffer>>()
+  private buffer: Promise<AudioBuffer> | undefined
   private playing: Playing | undefined
   private stopping: Promise<void> = Promise.resolve()
   /** 每次播放或停止加一，讓讀取中的播放知道自己已經過期。 */
@@ -44,17 +45,17 @@ export class BrowserNoiseOutput implements NoiseOutput {
     )
   }
 
-  async play(noiseType: NoiseType, loudness: number): Promise<boolean> {
+  async play(loudness: number): Promise<boolean> {
     const generation = ++this.generation
     try {
       const context = this.ensureContext()
       await this.stopping
-      const buffer = await this.load(noiseType)
+      const buffer = await this.load()
       await context.resume()
       if (generation !== this.generation) {
         return true
       }
-      this.playing = this.startLoop(context, buffer, noiseType, loudness)
+      this.playing = this.startLoop(context, buffer, loudness)
       return true
     } catch {
       return false
@@ -89,17 +90,14 @@ export class BrowserNoiseOutput implements NoiseOutput {
     })
   }
 
-  preload(noiseTypes: readonly NoiseType[]): void {
-    for (const type of noiseTypes) {
-      this.load(type).catch(() => {})
-    }
+  preload(): void {
+    this.load().catch(() => {})
   }
 
-  /** 建立「循環音源 → 增益 → 輸出」，從無聲升到指定的大小。 */
+  /** 建立「循環音源 → 加大倍率 → 增益 → 輸出」，從無聲升到指定的大小。 */
   private startLoop(
     context: AudioContext,
     buffer: AudioBuffer,
-    noiseType: NoiseType,
     loudness: number,
   ): Playing {
     const source = context.createBufferSource()
@@ -108,12 +106,12 @@ export class BrowserNoiseOutput implements NoiseOutput {
     const gain = context.createGain()
     gain.gain.value = 0
     this.ramp(gain, loudness)
-    // 各種類的加大倍率接在使用者音量之前，`gain` 仍是 YouTube 音量 × 噪音音量
+    // 音檔的加大倍率接在使用者音量之前，`gain` 仍是 YouTube 音量 × 噪音音量
     const boost = context.createGain()
-    boost.gain.value = TYPE_BOOST[noiseType]
+    boost.gain.value = TYPE_BOOST[NOISE_KIND]
     source.connect(boost)
     boost.connect(gain)
-    const detach = connectNoiseOutput(gain, noiseType)
+    const detach = connectNoiseOutput(gain, NOISE_KIND)
     source.start()
     return { source, gain, detach }
   }
@@ -147,17 +145,21 @@ export class BrowserNoiseOutput implements NoiseOutput {
     return context
   }
 
-  /** 解碼後依種類保留；失敗的結果不保留，下次重新讀取。 */
-  private load(noiseType: NoiseType): Promise<AudioBuffer> {
-    const cached = this.buffers.get(noiseType)
-    if (cached !== undefined) {
-      return cached
+  /** 解碼後保留；失敗的結果不保留，下次重新讀取。 */
+  private load(): Promise<AudioBuffer> {
+    if (this.buffer !== undefined) {
+      return this.buffer
     }
-    const loading = loadNoiseData(
-      chrome.runtime.getURL(`noise/${noiseType}.ogg`),
-    ).then((data) => this.ensureContext().decodeAudioData(data))
-    this.buffers.set(noiseType, loading)
-    loading.catch(() => this.buffers.delete(noiseType))
+    // 插件更新後舊頁面的 `getURL` 會同步丟出錯誤，放進 Promise 鏈裡才接得到
+    const loading = Promise.resolve()
+      .then(() =>
+        loadNoiseData(chrome.runtime.getURL(`noise/${NOISE_KIND}.ogg`)),
+      )
+      .then((data) => this.ensureContext().decodeAudioData(data))
+    this.buffer = loading
+    loading.catch(() => {
+      this.buffer = undefined
+    })
     return loading
   }
 }

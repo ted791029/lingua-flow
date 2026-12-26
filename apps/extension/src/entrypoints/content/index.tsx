@@ -3,6 +3,7 @@ import {
   createMediaSampler,
   createMicrophone,
   createSpeechRecognizer,
+  prepareVideoSoundOutput,
   reportFlushing,
   scheduleResend,
 } from '#platform'
@@ -23,6 +24,7 @@ import {
 } from '../../adapter/messaging/backgroundStudyTime'
 import { FlushTracker } from '../../adapter/messaging/flushTracker'
 import { BrowserNoiseOutput } from '../../adapter/noise/BrowserNoiseOutput'
+import { BrowserVideoSound } from '../../adapter/video-sound/BrowserVideoSound'
 import { PageCaptionFeed } from '../../adapter/messaging/PageCaptionFeed'
 import { BackgroundInterfaceTextSource } from '../../adapter/messaging/backgroundInterfaceTexts'
 import { BackgroundSettingsSync } from '../../adapter/messaging/backgroundSync'
@@ -42,6 +44,7 @@ import { QuickSwitch } from '../../application/QuickSwitch'
 import { Shadowing } from '../../application/Shadowing'
 import { StudyTimer } from '../../application/StudyTimer'
 import { SyncedVocabulary } from '../../application/SyncedVocabulary'
+import { VideoBlur } from '../../application/VideoBlur'
 import { VocabularyMarker } from '../../application/VocabularyMarker'
 import { PluginDisplaySettings } from '../../domain/PluginDisplaySettings'
 import { PluginSwitch } from '../../domain/PluginSwitch'
@@ -78,6 +81,8 @@ export default defineContentScript({
   async main(ctx) {
     // 字型註冊在頁面的 document.fonts，不阻擋字幕與計時（20261218-234241/R-07）
     void registerFonts()
+    // 影片聲音的讀值（只有測試版有）在接入影片的聲音之前就要存在
+    prepareVideoSoundOutput()
     // 先接好頁面環境腳本的訊息，再注入腳本
     const clock = createClock()
     const source = new PageBridge()
@@ -198,8 +203,6 @@ export default defineContentScript({
       },
       quickSwitchKeys,
     )
-    // 早於 YouTube 自己的監聽註冊，才攔得到按鍵（20261221-205519/R-06、20261223-190509/R-01）
-    registerPluginKeys(pluginUi, () => pluginUi.userActed())
     youtube.onPlay(() => practice.userPlayed())
     youtube.onSeek((position) => practice.userSeeked(position))
     youtube.onEnded(() => practice.videoEnded())
@@ -217,6 +220,7 @@ export default defineContentScript({
       pluginSwitch,
       settings: displaySettings,
       playback: youtube,
+      shadowing: practice,
       videoVolume: youtube,
       screen: pluginUi,
       output: new BrowserNoiseOutput(() => pluginUi.refreshNoise()),
@@ -228,8 +232,68 @@ export default defineContentScript({
       youtube.receiveVolume(state)
       pluginUi.refreshNoise()
     })
-    for (const type of ['pointerdown', 'keydown']) {
-      document.addEventListener(type, () => pluginUi.allowNoise(), true)
+    // 高斯模糊：只在選項、插件開關、廣告、跟讀或影片改變時重新判斷（20261225-154448/R-02）
+    // 只取播放器內的主影片：Shorts 與首頁預覽沒有插件的介面可以關掉模糊
+    const findVideo = () =>
+      document.querySelector<HTMLVideoElement>(
+        `${PLAYER_SELECTOR} ${VIDEO_SELECTOR}`,
+      )
+    // 瀏覽器第一次准許出聲時開始模糊；之後不再因此重新判斷，無法使用時才不會每次都重試
+    let soundAllowed = false
+    const blurOnceAllowed = () => {
+      if (!soundAllowed) {
+        soundAllowed = true
+        pluginUi.refreshBlur()
+      }
+    }
+    const videoSound = new BrowserVideoSound(findVideo, blurOnceAllowed)
+    pluginUi.useVideoBlur(
+      new VideoBlur({
+        settings: displaySettings,
+        pluginSwitch,
+        playback: youtube,
+        shadowing: practice,
+        screen: pluginUi,
+        sound: videoSound,
+      }),
+    )
+    session.onBlurConditionsChange(() => pluginUi.refreshBlur())
+    // 播放器的事件很頻繁，廣告開始、結束或主影片換了才重新判斷
+    let adPlaying = youtube.isAdPlaying()
+    let mainVideo = findVideo()
+    const watchBlurConditions = () => {
+      const ad = youtube.isAdPlaying()
+      const video = findVideo()
+      if (ad !== adPlaying || video !== mainVideo) {
+        adPlaying = ad
+        mainVideo = video
+        pluginUi.refreshBlur()
+      }
+    }
+    youtube.watchPlayback(watchBlurConditions)
+    source.onPlayerState(watchBlurConditions)
+    source.onNavigate(() => pluginUi.refreshBlur())
+    // 使用者第一次操作頁面後瀏覽器准許出聲；這裡不問 `videoSound`，沒選高斯模糊時才不會建立 `AudioContext`
+    const blurOnFirstAction = () => {
+      if (navigator.userActivation.hasBeenActive) {
+        blurOnceAllowed()
+      }
+    }
+    // 早於 YouTube 自己的監聽註冊，才攔得到按鍵（20261221-205519/R-06、20261223-190509/R-01）
+    registerPluginKeys(pluginUi, () => {
+      pluginUi.userActed()
+      blurOnFirstAction()
+    })
+    // 觸控時 pointerdown 還不算使用者操作，放開時才算
+    for (const type of ['pointerdown', 'pointerup', 'keydown']) {
+      document.addEventListener(
+        type,
+        () => {
+          pluginUi.allowNoise()
+          blurOnFirstAction()
+        },
+        true,
+      )
     }
 
     void session.start()

@@ -1,0 +1,1085 @@
+{
+  "conclusion": "可以合併",
+  "blockers": [],
+  "mine": "66a2a32088fe00cc656951be3c4a98565e149050",
+  "main": "60f27128a4798c0ee9901425cb81825a740ba047",
+  "checked_at": "2026-12-26 21:10",
+  "tests": {
+    "total": 734,
+    "failed": 0
+  },
+  "questions": [
+    {
+      "id": 1,
+      "title": "選了高斯模糊之後，要不要讓使用者自己調模糊程度？",
+      "example": "把模糊程度拖到 80%，影片的聲音比 50% 更模糊；拖到 0% 是原聲",
+      "options": {
+        "A": {
+          "text": "要（0%～100%，預設 50%）",
+          "origin": "你原本要的",
+          "effect": "可以依自己的程度調整，影片聲音立即改變"
+        },
+        "B": {
+          "text": "不要（固定的模糊程度）",
+          "origin": "兩邊都沒有寫明",
+          "effect": "設定比較簡單，但不能調整"
+        }
+      },
+      "recommend": "A",
+      "why": "使用者在 2026-12-26 提出這個需求，並看過 feature 後確認",
+      "about": [
+        "8944fdef376d",
+        "9e453c5ac963",
+        "800e49d547a7",
+        "6e4e9a2ce70e",
+        "05048df68520",
+        "fad323ac6d80",
+        "8ef9c404cf69",
+        "94e7332ece91",
+        "7b11a2806b37",
+        "adcb4be69b02",
+        "ad9dcf4a30cc",
+        "54f71f78dfdb",
+        "24d0334e6551",
+        "00059d50f6a6",
+        "deb0439acb62",
+        "5d1790537a17",
+        "b512857a01a7",
+        "a3d7893c263d",
+        "b2b71c5b8bb0",
+        "05d7c54d887e",
+        "761a502385b9",
+        "3cd9ad5fe629",
+        "8109abc1fda7",
+        "08985f34f126",
+        "7c0c937685f5",
+        "91fda2686363",
+        "16a58d48636e",
+        "c368fd1f421e",
+        "52786d8cda99",
+        "b8c69d8015c9",
+        "45fbb5faf442",
+        "96f25948ee4a",
+        "24796d21e639"
+      ],
+      "overturns": [],
+      "answer": "A",
+      "decision": "要（0%～100%，預設 50%）"
+    }
+  ],
+  "waivers": [
+    {
+      "fingerprint": "7beec3a97da9",
+      "path": "THIRD_PARTY_LICENSES.md",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c4c09269485d",
+      "path": "apps/extension/src/adapter/noise/BrowserNoiseOutput.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1db8ea401918",
+      "path": "apps/extension/src/adapter/noise/audio/rain.ogg",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "beb36590d82f",
+      "path": "apps/extension/src/adapter/noise/audio/street.ogg",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "df1a1d525dba",
+      "path": "apps/extension/src/adapter/noise/audio/white.ogg",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "99c8188cb9cf",
+      "path": "apps/extension/src/adapter/noise/typeBoost.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "bb7dfed1969f",
+      "path": "apps/extension/src/adapter/platform-test/noiseAudio.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8055f0037e7d",
+      "path": "apps/extension/src/adapter/platform/noiseAudio.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "820bd9011583",
+      "path": "apps/extension/src/adapter/storage/displaySettingsStore.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "424764c4e701",
+      "path": "apps/extension/src/adapter/video-sound/BrowserVideoSound.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9454024a19ab",
+      "path": "apps/extension/src/adapter/video-sound/blurGraph.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "73b944587210",
+      "path": "apps/extension/src/application/BackgroundNoise.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9633106c03b8",
+      "path": "apps/extension/src/application/BilingualSubtitle.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0b9a44837ce0",
+      "path": "apps/extension/src/application/VideoBlur.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4f6f5a92a932",
+      "path": "apps/extension/src/application/port/NoiseOutput.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a2cd39e19fbe",
+      "path": "apps/extension/src/application/port/SettingsStore.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "68a6968c20cc",
+      "path": "apps/extension/src/application/port/SubtitleScreen.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b0ce57899481",
+      "path": "apps/extension/src/application/port/VideoSound.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f5257c291ee3",
+      "path": "apps/extension/src/domain/NoiseType.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "152ce0e9a2bc",
+      "path": "apps/extension/src/domain/PluginDisplaySettings.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9f660ab5ed94",
+      "path": "apps/extension/src/ui/App.tsx",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8298cfa58db6",
+      "path": "apps/extension/src/ui/PluginUi.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e383bee01c60",
+      "path": "apps/extension/src/ui/SettingsPanel.tsx",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "03fb2647fa6b",
+      "path": "apps/extension/src/ui/styles/overlay.css",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的開關與種類改成聽力干擾的單一選項，並加上模糊程度（20261225-154448/FR-002、FR-006、FR-013）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "786c99872618",
+      "path": "apps/extension/tools/noise/build.mjs",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "584f6fea9d21",
+      "path": "apps/extension/tools/noise/sources.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "噪音只留咖啡廳人聲（20261225-154448/FR-006），拿掉其他種類的音檔、授權與程式；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "6bc64f521795",
+      "path": "packages/core/shared/translations/en.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "67e9d780b897",
+      "path": "packages/core/shared/translations/ja.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "13cb154ed1fb",
+      "path": "packages/core/shared/translations/ko.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "55332b2a7a45",
+      "path": "packages/core/shared/translations/zh-Hans.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "264a9a2049a6",
+      "path": "packages/core/shared/translations/zh-Hant.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7321d4b53956",
+      "path": "specs/truth/domain/模組/L0-核心概念/介面文字.mmd",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "重新產生模組圖時，移除多語系 plan 的標色與新增記號，類別、方法與關係沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0594753fb35c",
+      "path": "specs/truth/domain/模組/L0-核心概念/設定與語言.mmd",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "重新產生模組圖時，移除多語系 plan 的標色與新增記號，類別、方法與關係沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "6479feff80b5",
+      "path": "specs/truth/domain/模組/L3-應用/本機服務.mmd",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "重新產生模組圖時，移除多語系 plan 的標色與新增記號，類別、方法與關係沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "75cd111dbc3c",
+      "path": "specs/truth/domain/模組/L3-應用/網站畫面.mmd",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "重新產生模組圖時，移除多語系 plan 的標色與新增記號，類別、方法與關係沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8944fdef376d",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`把 YouTube 靜音`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9e453c5ac963",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`插件設定顯示下列聽力干擾設定：`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "800e49d547a7",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：聽力干擾／高斯模糊／`modules/聽力干擾/高斯模糊.ts`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "6e4e9a2ce70e",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`把模糊程度調到 {百分比}%`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "05048df68520",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`把模糊程度往右拖到底`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fad323ac6d80",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`把模糊程度往左拖到底`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8ef9c404cf69",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`點連結，在新分頁開啟影片 {影片}`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "94e7332ece91",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`影片的聲音比調整前更模糊`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7b11a2806b37",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`影片的聲音比調整前清楚`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "adcb4be69b02",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Step 檔對照：shared／影片／`shared/新分頁.ts`",
+      "question": 1,
+      "reason": "句型隨聽力干擾與模糊程度新增或改寫，使用者已確認 feature；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ad9dcf4a30cc",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "使用者從未操作過時，聽力干擾必須為預設的選項",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "54f71f78dfdb",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "聽力干擾與噪音音量在重新開啟瀏覽器後必須保留",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "24d0334e6551",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "插件更新後，聽力干擾必須沿用原本的背景噪音設定",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "00059d50f6a6",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "換到另一部影片後，影片的聲音必須照樣模糊",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "deb0439acb62",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "插件開關關閉時調整的聽力干擾，必須在打開插件開關後作用",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "5d1790537a17",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "重新開啟瀏覽器後，使用者第一次操作頁面時，影片的聲音必須變模糊",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b512857a01a7",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "打開再關閉跟讀後，聽力干擾的設定必須維持不變",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a3d7893c263d",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "跟讀開啟時調整的聽力干擾，必須在關閉跟讀後作用",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b2b71c5b8bb0",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "第一次選高斯模糊時，模糊程度必須為預設的程度",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "05d7c54d887e",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "模糊程度調大後，影片的聲音必須立即變得更模糊",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "761a502385b9",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "模糊程度調小後，影片的聲音必須立即變得比較清楚",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3cd9ad5fe629",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "調整模糊程度時，影片必須繼續播放",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8109abc1fda7",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "模糊程度為最小時，影片的聲音必須是原聲",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "08985f34f126",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "模糊程度為最小時，聽力干擾必須維持在高斯模糊",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7c0c937685f5",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "模糊程度從最小調大後，影片的聲音必須再次變模糊",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "91fda2686363",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "模糊程度拖到底時，必須停在可調範圍的兩端",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "16a58d48636e",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "沒有選高斯模糊時，必須保留原本的模糊程度",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c368fd1f421e",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "影片暫停時調整模糊程度，影片必須維持暫停",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "52786d8cda99",
+      "path": "specs/truth/features/frontend/聽力干擾.feature",
+      "unit": "影片暫停時調整模糊程度，恢復播放後必須以新的程度作用",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b8c69d8015c9",
+      "path": "specs/truth/features/frontend/背景噪音.feature",
+      "unit": "插件開關關閉時調整的背景噪音設定，必須在打開插件開關後作用",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "45fbb5faf442",
+      "path": "specs/truth/features/frontend/背景噪音.feature",
+      "unit": "沒有選噪音時，必須保留原本的噪音音量",
+      "question": 1,
+      "reason": "使用者新增「模糊程度」的需求並確認 feature（核對版本 20261226-132853）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "96f25948ee4a",
+      "path": "specs/truth/features/用語表.md",
+      "unit": "模組：聽力干擾",
+      "question": 1,
+      "reason": "用語表加入模糊程度的用語；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "24796d21e639",
+      "path": "specs/truth/features/用語表.md",
+      "unit": "技術說法對照：`data-video-sound-low`、`data-video-sound-high`",
+      "question": 1,
+      "reason": "用語表加入模糊程度的用語；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c4266b5cfe87",
+      "path": "tests/e2e/drivers/modules/字幕/MouseDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試點選空白處時避開會往上長的解釋面板；檢查的內容沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "47abeb2255b0",
+      "path": "tests/e2e/drivers/modules/字幕/NoiseDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9e0c387bff8b",
+      "path": "tests/e2e/drivers/modules/字幕/PluginSettingsDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fd9041adeea2",
+      "path": "tests/e2e/drivers/modules/字幕/SubtitleDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "檢查字幕內容時先暫停影片，避免字幕在檢查前播完；檢查的內容沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "12f292a097eb",
+      "path": "tests/e2e/drivers/modules/聽力干擾/InterferenceDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9bcfe53befc3",
+      "path": "tests/e2e/drivers/modules/聽力干擾/VideoSoundDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1ca50df26b65",
+      "path": "tests/e2e/drivers/shared/NewTabDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "02bede281b7f",
+      "path": "tests/e2e/drivers/shared/SliderDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "95528ac5091d",
+      "path": "tests/e2e/drivers/shared/UntouchedPage.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c8cdf0673a50",
+      "path": "tests/e2e/drivers/shared/VideoDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "檢查字幕內容時先暫停影片，避免字幕在檢查前播完；檢查的內容沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8314824d51bc",
+      "path": "tests/e2e/perf/interfaceLayout.spec.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "畫面量測加入聽力干擾與模糊程度，多語系原本的量測仍在；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "47753c72110d",
+      "path": "tests/e2e/perf/interferenceTiming.spec.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4fd0520f69e2",
+      "path": "tests/e2e/perf/noiseAudio.spec.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "694278f38151",
+      "path": "tests/e2e/perf/noiseTiming.spec.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "277b114d00a6",
+      "path": "tests/e2e/perf/videoBlurAudio.spec.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "af9887023cdf",
+      "path": "tests/e2e/steps/modules/字幕/背景噪音.ts",
+      "unit": "把背景噪音的種類改為 {string}",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "64f6d7f74b56",
+      "path": "tests/e2e/steps/modules/字幕/背景噪音.ts",
+      "unit": "背景噪音和更換種類前差不多大",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d2f87ffa7b53",
+      "path": "tests/e2e/steps/modules/字幕/背景噪音.ts",
+      "unit": "插件設定顯示下列背景噪音設定：",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "147033769de7",
+      "path": "tests/e2e/steps/modules/字幕/背景噪音.ts",
+      "unit": "插件設定的噪音音量為 {int}%",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "5aefd3a8d7ed",
+      "path": "tests/e2e/steps/modules/字幕/背景噪音.ts",
+      "unit": "playwright-bdd",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9ad08c6e49dd",
+      "path": "tests/e2e/steps/modules/字幕/背景噪音.ts",
+      "unit": "../../../drivers/modules/字幕/NoiseDriver",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "6b32f7398c82",
+      "path": "tests/e2e/steps/modules/聽力干擾/選項.ts",
+      "unit": "插件設定顯示下列聽力干擾設定：",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2dade659e7b8",
+      "path": "tests/e2e/steps/modules/聽力干擾/高斯模糊.ts",
+      "unit": "../../../drivers/modules/聽力干擾/VideoSoundDriver",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f02b807650cf",
+      "path": "tests/e2e/steps/modules/聽力干擾/高斯模糊.ts",
+      "unit": "把模糊程度調到 {int}%",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7ffd0c161b83",
+      "path": "tests/e2e/steps/modules/聽力干擾/高斯模糊.ts",
+      "unit": "把模糊程度往右拖到底",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e5bea4e58728",
+      "path": "tests/e2e/steps/modules/聽力干擾/高斯模糊.ts",
+      "unit": "把模糊程度往左拖到底",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "547f150837ee",
+      "path": "tests/e2e/steps/modules/聽力干擾/高斯模糊.ts",
+      "unit": "影片的聲音比調整前更模糊",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "24ec78c487d0",
+      "path": "tests/e2e/steps/modules/聽力干擾/高斯模糊.ts",
+      "unit": "影片的聲音比調整前清楚",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "06d6314724a7",
+      "path": "tests/e2e/steps/shared/新分頁.ts",
+      "unit": "點連結，在新分頁開啟影片 {string}",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4f98b0ace494",
+      "path": "tests/e2e/steps/shared/新分頁.ts",
+      "unit": "playwright-bdd",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c88b3a734139",
+      "path": "tests/e2e/steps/shared/新分頁.ts",
+      "unit": "../../drivers/shared/NewTabDriver",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "5d3a78d6dab2",
+      "path": "tests/e2e/steps/shared/新分頁.ts",
+      "unit": "../fixtures",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a5ebe79ad3ce",
+      "path": "tests/e2e/steps/shared/新分頁.ts",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a25bb32b98e7",
+      "path": "tests/e2e/support/fakeYoutube.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "聽力干擾與模糊程度的測試程式，原本背景噪音的句型改用新的設定；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7f1e2eb1d319",
+      "path": "tests/test-data/interface-translations/en-missing-vocabulary.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1906cda1c63a",
+      "path": "tests/test-data/interface-translations/fr-missing-vocabulary.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "37839e0cc7b7",
+      "path": "tests/test-data/interface-translations/fr-unused-text.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4cb8e7f0bcfd",
+      "path": "tests/test-data/interface-translations/fr.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8e47fbc1e975",
+      "path": "tests/test-data/interface-translations/ja-edited.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a4ec31acc9f4",
+      "path": "tests/test-data/interface-translations/ja-malformed.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "89e90f5d6a83",
+      "path": "tests/test-data/interface-translations/ja-missing-language-name.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "背景噪音的文字換成聽力干擾、選項與模糊程度的文字，各語言與測試用的翻譯檔要有同一組代碼；多語系其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    }
+  ],
+  "line_reasons": [
+    {
+      "path": "specs/truth/domain/ood-linguaflow.puml",
+      "unit": "（整個檔案）",
+      "fingerprint": "958772df4c5e",
+      "result_fingerprint": "18d94f5d1fe5",
+      "reason": "S# 的說明那一行寫出兩個 plan 各自的編號；switchVideoSound、blur 與相關說明改成帶模糊程度的寫法，包含原本固定模糊的行為"
+    },
+    {
+      "path": "specs/truth/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "f1d48d5d4711",
+      "result_fingerprint": "14e9e6886aa7",
+      "reason": "噪音的開關與種類依 FR-013 改為聽力干擾的選項；blur 與標色行改成包含模糊程度的新行"
+    },
+    {
+      "path": "specs/truth/domain/模組/L3-應用/插件畫面.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "f335aae1d314",
+      "result_fingerprint": "9e6c2a5b5ed8",
+      "reason": "只移除多語系 plan 的標色與新增記號，InterfaceTextKeeper 類別仍在"
+    },
+    {
+      "path": "specs/truth/domain/模組/L3-應用/瀏覽器的聲音輸出.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "f8c04c49192e",
+      "result_fingerprint": "d7a0fc56bd46",
+      "reason": "blur 與 switchVideoSound 改成帶 blurLevel 的新行，包含原本的操作"
+    },
+    {
+      "path": "specs/truth/domain/模組/總覽.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "8afba3945b01",
+      "result_fingerprint": "e87dd69a5954",
+      "reason": "Client 組裝的說明合成一行，同時包含影片聲音的輸出（C13）與介面翻譯的匯入指令（S240、S246）"
+    },
+    {
+      "path": "specs/truth/techstack.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "50e96bbeb108",
+      "result_fingerprint": "a7e8fd757000",
+      "reason": "新行保留兩條路徑與限幅，並加上模糊程度決定截止頻率與補償"
+    },
+    {
+      "path": "specs/truth/ui/DESIGN.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "199230a4e7a6",
+      "result_fingerprint": "ec3773b5e62b",
+      "reason": "新行保留原本的外觀與狀態，並加上模糊程度的滑桿"
+    },
+    {
+      "path": "specs/truth/ui/PRODUCT.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "1cb2c6210bb4",
+      "result_fingerprint": "3ed4a57f35f5",
+      "reason": "使用者本人那一行同時包含聽力干擾與母語介面（20261225-153802/US1～US3）；其餘兩行加上模糊程度可調整"
+    },
+    {
+      "path": "tests/e2e/perf/README.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "9c0a267468cf",
+      "result_fingerprint": "238024db1765",
+      "reason": "固定模糊的量測結果換成各模糊程度的量測結果，範圍包含原本的程度"
+    }
+  ],
+  "files": {
+    ".gitignore": "100644 a98adf48f02c5d84b7e02f65c44fceca1c7c4c44",
+    "THIRD_PARTY_LICENSES.md": "100644 1409d7dba58c86ee939e8aed9e09025b0bb7dfcd",
+    "apps/extension/src/adapter/noise/BrowserNoiseOutput.ts": "100644 0a99bba2c836d8654b363f3c59ba0e6960b193eb",
+    "apps/extension/src/adapter/noise/audio/rain.ogg": "刪除",
+    "apps/extension/src/adapter/noise/audio/street.ogg": "刪除",
+    "apps/extension/src/adapter/noise/audio/white.ogg": "刪除",
+    "apps/extension/src/adapter/noise/typeBoost.ts": "100644 02620cba543c763c175fca9158835652e9aec11d",
+    "apps/extension/src/adapter/platform-test/index.ts": "100644 089b68bf435cec2621ab98e96bafb7bf103517d8",
+    "apps/extension/src/adapter/platform-test/noiseAudio.ts": "100644 4584985ef7603eec8d662f37adf4c8de3849452e",
+    "apps/extension/src/adapter/platform-test/videoSound.ts": "100644 97e79bac30462bf9d4ec9baeb768638380ffe6e5",
+    "apps/extension/src/adapter/platform/index.ts": "100644 0556159380dc7500c28027713dbefc19689c7ce9",
+    "apps/extension/src/adapter/platform/noiseAudio.ts": "100644 12b0a0a7d8679112d281282b2a5169ea612509f9",
+    "apps/extension/src/adapter/platform/videoSound.ts": "100644 db05f2d5c6be9dfad7a09c130316aae65d25f08b",
+    "apps/extension/src/adapter/storage/displaySettingsStore.ts": "100644 69453dcb849ef6fa6ad0bf8beed2f35946277d9e",
+    "apps/extension/src/adapter/video-sound/BrowserVideoSound.ts": "100644 e6a8f0ceb4df723aa61a1d055bcde6243a12d1e6",
+    "apps/extension/src/adapter/video-sound/blurGraph.ts": "100644 aef22b85f56d8c8d2dc536a72895987701439006",
+    "apps/extension/src/application/BackgroundNoise.ts": "100644 2869e674cbbc198d740ffc31033b81683e0c390a",
+    "apps/extension/src/application/BilingualSubtitle.ts": "100644 a4c61292c99180ee593c5f106b3218cc230ce90b",
+    "apps/extension/src/application/Shadowing.ts": "100644 adb3b7f343dae44742dd29bbfe4f249283524a42",
+    "apps/extension/src/application/VideoBlur.ts": "100644 cb297615feca13a6cae28bcccddc7eaa5378a6f6",
+    "apps/extension/src/application/port/BlurScreen.ts": "100644 ea76024e1f8261f760d6fe3cba7c24c123906be3",
+    "apps/extension/src/application/port/NoiseOutput.ts": "100644 e020e7e6fecbcf67a7196f5fa6e4ddb7c131b103",
+    "apps/extension/src/application/port/SettingsStore.ts": "100644 94180dd59f68c66855bb101ac66467fc81c86aad",
+    "apps/extension/src/application/port/ShadowingSwitch.ts": "100644 d2ad53a67343e2b7edd6eedc5146c86227a01cc4",
+    "apps/extension/src/application/port/SubtitleScreen.ts": "100644 f1439bb61969ecb292f35633ba4b54354e520b18",
+    "apps/extension/src/application/port/VideoSound.ts": "100644 03b0c07bea54147ed4430497e2e77feb212b46e2",
+    "apps/extension/src/domain/ListeningInterference.ts": "100644 1cf51e545d586b1a9cdd4e26e3fc9d80151bf435",
+    "apps/extension/src/domain/NoiseType.ts": "刪除",
+    "apps/extension/src/domain/PluginDisplaySettings.ts": "100644 c407493f0474063c0a95c01ea16f4c5d47e55c0d",
+    "apps/extension/src/entrypoints/content/index.tsx": "100644 35e99c46e07c81146e52ea37b0ee0d3d0f2c2646",
+    "apps/extension/src/ui/App.tsx": "100644 6a3dd6c0a46899356ac112740a0e2d50261e15f9",
+    "apps/extension/src/ui/PluginUi.ts": "100644 72622b7d36ca7f59bc1071c61aea3eaffd2f1b8c",
+    "apps/extension/src/ui/SettingsPanel.tsx": "100644 93ada8fe93672054e4a799f7f6ca19b04e254d98",
+    "apps/extension/src/ui/styles/overlay.css": "100644 db26829f4b2c2906be528ff8bbdd5dd08d6c4e16",
+    "apps/extension/tools/noise/build.mjs": "100644 133ddcc4e66368cdb7960284113b222978095d9c",
+    "apps/extension/tools/noise/sources.json": "100644 62e2fe0f7f154f9ab9ebac4cdff8bbee821dc9ee",
+    "packages/core/shared/translations/en.json": "100644 984db491b7460835dcfbc6ba7f19652f7a0799b3",
+    "packages/core/shared/translations/ja.json": "100644 3139e0961a0758ed9a6c1f3cbd1da60418c9a2e6",
+    "packages/core/shared/translations/ko.json": "100644 e71f98cae9abb1b7f6fa95884898dec5fa21808b",
+    "packages/core/shared/translations/zh-Hans.json": "100644 fe20bad0713d0c71eb4e276a10c4bd0b2735877b",
+    "packages/core/shared/translations/zh-Hant.json": "100644 caa6ffd9f97786a79fa443eae1790544aa1e7307",
+    "specs/drafts/listening-interference.md": "100644 8731c771a4f3a42206a392bdfce8a62c6e182102",
+    "specs/plans/20261225-154448-listening-interference/domain/ooa-linguaflow.md": "100644 0ed64a4e8101af528e8450e9e85dc6cb8ce9ccee",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-architecture.json": "100644 81767cb5bb8662ea4a2606b6473f31f03297431a",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/主圖/v1-起點-第0輪.puml": "100644 4e991c542f01d7a6b110130727498192afde3de8",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/主圖/v2-OOA-第1輪.puml": "100644 c324871c5270932e15a492b0ae59c00c8ccf7655",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/主圖/v3-B-第1輪.puml": "100644 0f03c73b341d440ff12465b3079dbe9f4816e821",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/主圖/v4-C後-第6輪.puml": "100644 53176a855798e2e1540e2776eaa69fa29cdcc135",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/主圖/v5-修-第1輪.puml": "100644 37ec8401a0ae3acea441a43df7704990c22e6d72",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v1-起點-第0輪-architecture.json": "100644 9b08017afac672efd0ca8c6d2003d981a99e7608",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v3-C前-第7輪-衝突13.puml": "100644 1736c366ee2b9a44781dece8e686d630f560f4f9",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/architecture.json": "100644 2f4deb6cace447bf7d39e427ed122f044c01938a",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/單字庫.mmd": "100644 a0094913715a94ac0aeb6ba1bcf398b3d8cb541e",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/學習時間.mmd": "100644 194244302bfe83a8f7a8dc48ac0ca547ef239d3f",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 6b85c027e850ee2be0e4c51663bdd0fa351e54f5",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/查詢解釋.mmd": "100644 1a4ad4da5b2107bcb1c52f0aaa51785b81b8556f",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/解釋檢視.mmd": "100644 661dc88276a2530437fd8650f3cc0c41fdc63e68",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/設定與語言.mmd": "100644 8c9ab1cfe958ee2d96b509f8da8445a78f118b05",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/跟讀.mmd": "100644 5c555ece24cf9d5f8151729d669ec841574b77ab",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L0-核心概念/跟讀句數.mmd": "100644 32843339583c65056128f68c6895cef3360003b5",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/AI 解釋插件.mmd": "100644 e5b3a705d04c22cdbe9ae47b8e196486f5db4295",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/YouTube 讀取插件.mmd": "100644 69d1966738fb3f0e123e4cf88cae392936ea37d7",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/日文斷詞插件.mmd": "100644 66f691055da5e03370f104201e6d6404b134365a",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/機器翻譯插件.mmd": "100644 b8ffd61e0a53f48d6b96508f1d3872d26ebd36ac",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/語音辨識插件.mmd": "100644 cc173c46ed621bdfc531777efe45d193c2bbf608",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L1-插件/辭典插件.mmd": "100644 bec878075862b77939a393603775cfddbb94eb82",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/插件畫面.mmd": "100644 3f558326c5542ebfc1b45a3b745c7332ca6a6477",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/本機服務.mmd": "100644 53f4cbed1370c62dbd0ecacb5a3d3a69741985aa",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 6a29c7530c2915377e183e240b672125f2e52f42",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/網站畫面.mmd": "100644 9f4b6ff5aa9b239ba61cd05af4ce44b911de276d",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/L3-應用/麥克風.mmd": "100644 7ee57cb0b8b7db5a955fb833b0656c656c5838a1",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-history/局部圖/v4-D-第1輪/模組/總覽.mmd": "100644 adf567a9132b051836710be12b76c1884558af62",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-reference/ood-linguaflow-architecture.md": "100644 58d7266a3e03dec2fbf2ef07842940bc1be9f2d7",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-reference/ood-linguaflow-forces.md": "100644 11edb9490d0261a941318b4171d0b884a5594aef",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-reference/ood-linguaflow-form.md": "100644 36970d5b3b3bb3713639ba35d8be6291a3ff3806",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-reference/ood-linguaflow-loop.md": "100644 a45311ea732f7b5539440fcd7ef1f96436e10642",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-reference/ood-linguaflow-refine.md": "100644 390fc822450e5a61838fb35d0f409dc03980dd77",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow-reference/ood-linguaflow-review.md": "100644 fb023176b063c8d80285bc24173fa69949b4dd69",
+    "specs/plans/20261225-154448-listening-interference/domain/ood-linguaflow.puml": "100644 d30dd7c20396e4a6fd6dcaba9e27dca9c5e9889a",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/介面文字.mmd": "100644 f331bc41c91b036a8f5f4aa40e14b939a9e96593",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/單字庫.mmd": "100644 a0094913715a94ac0aeb6ba1bcf398b3d8cb541e",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/學習時間.mmd": "100644 194244302bfe83a8f7a8dc48ac0ca547ef239d3f",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 076a8a2b3550be1d77a1679de3cebd0a79fa3395",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/查詢解釋.mmd": "100644 1a4ad4da5b2107bcb1c52f0aaa51785b81b8556f",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/解釋檢視.mmd": "100644 661dc88276a2530437fd8650f3cc0c41fdc63e68",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/設定與語言.mmd": "100644 1e35cce35de8624d152a4b8c564727d8b35cffdc",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/跟讀.mmd": "100644 5c555ece24cf9d5f8151729d669ec841574b77ab",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L0-核心概念/跟讀句數.mmd": "100644 32843339583c65056128f68c6895cef3360003b5",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L1-插件/AI 解釋插件.mmd": "100644 e5b3a705d04c22cdbe9ae47b8e196486f5db4295",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L1-插件/YouTube 讀取插件.mmd": "100644 69d1966738fb3f0e123e4cf88cae392936ea37d7",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L1-插件/日文斷詞插件.mmd": "100644 66f691055da5e03370f104201e6d6404b134365a",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L1-插件/機器翻譯插件.mmd": "100644 b8ffd61e0a53f48d6b96508f1d3872d26ebd36ac",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L1-插件/語音辨識插件.mmd": "100644 cc173c46ed621bdfc531777efe45d193c2bbf608",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L1-插件/辭典插件.mmd": "100644 bec878075862b77939a393603775cfddbb94eb82",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L3-應用/插件畫面.mmd": "100644 8e5e426795467e776e7ba1fa7c3262c35662b171",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L3-應用/本機服務.mmd": "100644 fc18d5e5353a7ff3f1a66f53d8a014a10c6824e8",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 31f78b79fe109c9053be4adee0d81e9d6ab076ce",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L3-應用/網站畫面.mmd": "100644 2f4c074c54d70727018b3bd3d4d1136504355e43",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/L3-應用/麥克風.mmd": "100644 7ee57cb0b8b7db5a955fb833b0656c656c5838a1",
+    "specs/plans/20261225-154448-listening-interference/domain/模組/總覽.mmd": "100644 325630150a4c9d9be020ee68d21f3133e7de3b44",
+    "specs/plans/20261225-154448-listening-interference/domain/需求.md": "100644 26a223031b4350588affd44c670f5011e4b789b5",
+    "specs/plans/20261225-154448-listening-interference/features/acceptance/聽力干擾.feature": "100644 0d66f1723bcd6b18cd2ae8b719f69e49ca42502a",
+    "specs/plans/20261225-154448-listening-interference/features/涵蓋表.md": "100644 47068a6e4127687c0416558c1b6014de273a79b1",
+    "specs/plans/20261225-154448-listening-interference/plan.md": "100644 36732dc68f732d99069c4bf60c8e73250cc9b98a",
+    "specs/plans/20261225-154448-listening-interference/research.md": "100644 eee0507f7751e90a6879e10c09cd64e46887c857",
+    "specs/plans/20261225-154448-listening-interference/spec.md": "100644 efa0ae0bb58cee5b5a1a25a5ae57eff1fde470ad",
+    "specs/plans/20261225-154448-listening-interference/tasks.md": "100644 79ffc3d0f80b6c5830490f34ef29f19f2593774d",
+    "specs/plans/20261225-154448-listening-interference/truth-changes.md": "100644 66bf1fd4437d19fb309bf96cd55c84b0da177498",
+    "specs/plans/20261225-154448-listening-interference/ui/prototype/extension-video.html": "100644 cd16c54952c5be7d241ae05e47d93518d6fbb1b7",
+    "specs/plans/20261225-154448-listening-interference/ui/prototype/states.html": "100644 490517eaf84dff8e0fc502cf7a6c00d2b67eb5ce",
+    "specs/plans/20261225-154448-listening-interference/ui/prototype/素材清單.md": "100644 c579e2dba91af79657b1220152672f027b72c56d",
+    "specs/plans/20261225-154448-listening-interference/ui/ui-contract.md": "100644 4748fe15f336d692d5de998bc12875b8290cd2a9",
+    "specs/plans/20261225-154448-listening-interference/ui/檢查報告.md": "100644 b0e7e13d761394f984c60c4b693b321bdd88dc23",
+    "specs/plans/20261225-154448-listening-interference/wave-report.md": "100644 d66f9f19ff272dea50962d3601f967b889059d34",
+    "specs/plans/20261225-154448-listening-interference/技術項.md": "100644 3df7cabf2b7d070f52740c9f0683843fa5465ad7",
+    "specs/truth/domain/ood-linguaflow-architecture.json": "100644 81767cb5bb8662ea4a2606b6473f31f03297431a",
+    "specs/truth/domain/ood-linguaflow.puml": "100644 d30dd7c20396e4a6fd6dcaba9e27dca9c5e9889a",
+    "specs/truth/domain/模組/L0-核心概念/介面文字.mmd": "100644 f331bc41c91b036a8f5f4aa40e14b939a9e96593",
+    "specs/truth/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 130ee9cf6b2683a99ebade0e27a80a4a89c7510c",
+    "specs/truth/domain/模組/L0-核心概念/設定與語言.mmd": "100644 1e35cce35de8624d152a4b8c564727d8b35cffdc",
+    "specs/truth/domain/模組/L0-核心概念/跟讀.mmd": "100644 494969dc2637233f8e836941898b8b1d64d4440b",
+    "specs/truth/domain/模組/L3-應用/插件畫面.mmd": "100644 3cfbfd38cf15f1a8883ae77c09b62cec4c00ab57",
+    "specs/truth/domain/模組/L3-應用/本機服務.mmd": "100644 fc18d5e5353a7ff3f1a66f53d8a014a10c6824e8",
+    "specs/truth/domain/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 bb11f71ca55552ff8e2a124d01f8112c97d30882",
+    "specs/truth/domain/模組/L3-應用/網站畫面.mmd": "100644 2f4c074c54d70727018b3bd3d4d1136504355e43",
+    "specs/truth/domain/模組/總覽.mmd": "100644 325630150a4c9d9be020ee68d21f3133e7de3b44",
+    "specs/truth/features/frontend/dsl.md": "100644 16be5e6d9845a70ff125b912ed7a2cc8085350a6",
+    "specs/truth/features/frontend/加入單字庫.feature": "100644 c765f1287e688ae4c4f6c1b30fa8c90b09820d71",
+    "specs/truth/features/frontend/快速切換.feature": "100644 f44abb0d543e999c79059af8b6a046484ac4d56f",
+    "specs/truth/features/frontend/查詢解釋.feature": "100644 b1444fb1a78b3bd29f307e082f81fe603bcd37b4",
+    "specs/truth/features/frontend/滑鼠暫停.feature": "100644 a7741603c91c02d35735e87f70e66b727eff9630",
+    "specs/truth/features/frontend/聽力干擾.feature": "100644 717b8a7d81a8b95e47bdc43eecaf44972f0c02e3",
+    "specs/truth/features/frontend/背景噪音.feature": "100644 4ed8c36872f91bdcbd9ee4b0ac0e38730fab96af",
+    "specs/truth/features/frontend/跟讀.feature": "100644 b493346a9bf2f7c502763500c14833b220d5940a",
+    "specs/truth/features/frontend/雙語字幕.feature": "100644 a9ab2b82a39f9e1da2f4d03679b59ebd8e0b6f2e",
+    "specs/truth/features/用語表.md": "100644 229149b2c8bfafead72dfe6994133acca40a4e47",
+    "specs/truth/techstack.md": "100644 3cf698b9f34275ab962dc5f1cfd1d49f4a1f5e54",
+    "specs/truth/ui/DESIGN.md": "100644 320f95396fd2edf0d5d5f337fb91df0ac2ea3946",
+    "specs/truth/ui/PRODUCT.md": "100644 770c72414351b89307137256a5bbae5ec7ac625e",
+    "tests/e2e/drivers/modules/字幕/MouseDriver.ts": "100644 c2d55c6fc1f81324a224421ffee0d35cf25d8299",
+    "tests/e2e/drivers/modules/字幕/NoiseDriver.ts": "100644 4c34626b6b4012ea808efccdf92070ed62c7db09",
+    "tests/e2e/drivers/modules/字幕/PluginSettingsDriver.ts": "100644 95227c9838c01e414b6aa58705d99441ea1a0d34",
+    "tests/e2e/drivers/modules/字幕/SubtitleDriver.ts": "100644 d14907d77248854fa88f62d8a28dfd0ce58cdcb9",
+    "tests/e2e/drivers/modules/聽力干擾/InterferenceDriver.ts": "100644 cb671bddd416f8d7f13336b095ee20bc22256b44",
+    "tests/e2e/drivers/modules/聽力干擾/VideoSoundDriver.ts": "100644 26d469834ceeb8e3a9b1da222d07230825b05a45",
+    "tests/e2e/drivers/shared/ExtensionWorker.ts": "100644 35295d2667d9812d5192a28d981a430dad22960a",
+    "tests/e2e/drivers/shared/NewTabDriver.ts": "100644 9ffea6249496377bff4b7271b255b9e130eaea82",
+    "tests/e2e/drivers/shared/PlaybackRateDriver.ts": "100644 6f34673f0d371992d758891aa2ebb036fdcb317a",
+    "tests/e2e/drivers/shared/PluginUpdateDriver.ts": "100644 5ad8d15e0bbde01b42cd6b9d77b6ba2d9adf243e",
+    "tests/e2e/drivers/shared/SliderDriver.ts": "100644 50dbfb8dc95c18871b5a0fe590d95fe8c0b3799b",
+    "tests/e2e/drivers/shared/UntouchedPage.ts": "100644 b35cc136c4e60575380c5c28b16d22d3f6a0f69b",
+    "tests/e2e/drivers/shared/VideoDriver.ts": "100644 157d486e56475b88bb866dd6759d55dae36d5e94",
+    "tests/e2e/drivers/shared/World.ts": "100644 1a371a44d345e3735108273e6564ee8ff9e2c118",
+    "tests/e2e/perf/README.md": "100644 9b2e34248558a43841e202b14f978b740fa8bc7f",
+    "tests/e2e/perf/interfaceLayout.spec.ts": "100644 0cb4fdc77c3e117df83b6fbc52d42f158d6778a2",
+    "tests/e2e/perf/interferenceTiming.spec.ts": "100644 a6d5fac854d59e4212a3ca15e047779a272f7c30",
+    "tests/e2e/perf/loudness.ts": "100644 bebc0abee45a4df1b33d9681794e00670eba62ae",
+    "tests/e2e/perf/noiseAudio.spec.ts": "100644 eaa6c6b6c40a6f574cc43ce39184275a22e171e4",
+    "tests/e2e/perf/noiseTiming.spec.ts": "100644 ddff53be12b09edae3dda77006047aacc2da7cb2",
+    "tests/e2e/perf/speech/make.ps1": "100644 d792a6273979d41cce830fe4c296183ae709cbc9",
+    "tests/e2e/perf/videoBlurAudio.spec.ts": "100644 f1c0f6d97452e5986fec655a5de33063756c9e2d",
+    "tests/e2e/steps/modules/字幕/背景噪音.ts": "100644 8e4281edce57e6d62cb8d6eb786d842c5ae21234",
+    "tests/e2e/steps/modules/聽力干擾/選項.ts": "100644 5e4b28a838c32da6c4f3b65e8a0b792a273ae61f",
+    "tests/e2e/steps/modules/聽力干擾/高斯模糊.ts": "100644 4b5667b667e33368f2241b5e7e8d64c4d00ee135",
+    "tests/e2e/steps/shared/插件更新.ts": "100644 fb61dfbeb1652edbc6c490c4e5c8bc482b5212cd",
+    "tests/e2e/steps/shared/播放速度.ts": "100644 816cb9865cf5b52d77f671edcf7aa5ce11f12ee5",
+    "tests/e2e/steps/shared/新分頁.ts": "100644 25007e2bccd0065000910f40182212040db874a5",
+    "tests/e2e/support/fakeYoutube.ts": "100644 6ba8b8fce657b232407f6e26c589f9048be6ea13",
+    "tests/test-data/interface-translations/en-missing-vocabulary.json": "100644 d96841d986797545ec10a4d1d9125db67d64772a",
+    "tests/test-data/interface-translations/fr-missing-vocabulary.json": "100644 55abf1e47cd8f5d1732b6d6c5d1ba0a84c0ad7f3",
+    "tests/test-data/interface-translations/fr-unused-text.json": "100644 f12be7d41c079203e0afd697e104320ae55e6808",
+    "tests/test-data/interface-translations/fr.json": "100644 63a6aa416a5b7e7cf332c673ca8f8cc99bdc5f77",
+    "tests/test-data/interface-translations/ja-edited.json": "100644 e1f4a2eebcea3cddf18d13136341a9de6fb9485f",
+    "tests/test-data/interface-translations/ja-malformed.json": "100644 8f0acb67aab6992641fc85adcbb7ed8e018282ec",
+    "tests/test-data/interface-translations/ja-missing-language-name.json": "100644 9a73b5b7aaadbce938bc73a0f6d4faab49cf2e50"
+  },
+  "merge_method": {
+    "main": "60f27128a4798c0ee9901425cb81825a740ba047",
+    "how": "rebase"
+  },
+  "spec_check": {
+    "main": "60f27128a4798c0ee9901425cb81825a740ba047",
+    "questions": []
+  }
+}

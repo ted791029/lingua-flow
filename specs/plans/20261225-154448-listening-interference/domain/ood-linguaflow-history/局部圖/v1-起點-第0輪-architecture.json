@@ -1,0 +1,387 @@
+{
+ "base": "../..",
+ "main": "ood-linguaflow.puml",
+ "modules": [
+  {
+   "id": "L0S",
+   "title": "Level 0 核心概念模組：設定與語言（C-DREQ-01-7）",
+   "name": "設定與語言",
+   "desc": "母語與學習語言、語言比對\n翻譯與斷詞的抽象、跟讀是否作用中的抽象",
+   "classes": [
+    "LanguagePreference",
+    "Settings",
+    "Language",
+    "Word",
+    "MachineTranslator",
+    "JapaneseTokenizer",
+    "Script",
+    "ShadowingStatus"
+   ]
+  },
+  {
+   "id": "L0Q",
+   "title": "Level 0 核心概念模組：查詢解釋（C-DREQ-01-7）",
+   "name": "查詢解釋",
+   "desc": "查詢與請 AI 的規則\n辭典與 AI 的抽象",
+   "classes": [
+    "ExplanationQuery",
+    "Dictionary",
+    "AiService",
+    "DictionaryExplanation",
+    "AiExplanation",
+    "ExplanationDisplay"
+   ]
+  },
+  {
+   "id": "L0V",
+   "title": "Level 0 核心概念模組：單字庫（C-DREQ-01-7）",
+   "name": "單字庫",
+   "desc": "單字庫項目、加入與狀態的規則",
+   "classes": [
+    "VocabularyBook",
+    "VocabularyCollector",
+    "VocabularyCandidate",
+    "VocabularyEntry",
+    "ExampleSentence",
+    "VocabularySize",
+    "MarkedWords",
+    "VocabularyActionDisplay",
+    "EntryType",
+    "MasteryStatus"
+   ]
+  },
+  {
+   "id": "L0T",
+   "title": "Level 0 核心概念模組：學習時間（C-DREQ-01-7）",
+   "name": "學習時間",
+   "desc": "時間紀錄、補送、期間統計與總學習時數",
+   "classes": [
+    "StudyTimeSink",
+    "StudyTimeStore",
+    "UnsentStudyTime",
+    "StudyTimeRecord",
+    "StudyTimeHistory",
+    "StatisticsPeriod",
+    "PeriodUnit"
+   ]
+  },
+  {
+   "id": "L0P",
+   "title": "Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）",
+   "name": "插件的字幕與學習輔助",
+   "desc": "斷句與顯示句、滑鼠暫停、快速切換、背景噪音、計時判定、標色比對、插件設定\nYouTube、畫面、解釋面板與噪音輸出的抽象",
+   "classes": [
+    "BilingualSubtitle",
+    "HoverPause",
+    "VocabularyMarker",
+    "StudyTimer",
+    "PluginSwitch",
+    "SubtitleTrack",
+    "SubtitleSentence",
+    "CaptionSegment",
+    "AudioTrack",
+    "CaptionSourceType",
+    "Playback",
+    "CaptionFeed",
+    "SubtitleScreen",
+    "MarkScreen",
+    "ServiceStatus",
+    "PluginDisplaySettings",
+    "DisplaySentence",
+    "WordTiming",
+    "ExplanationContext",
+    "TranslationStatus",
+    "QuickSwitch",
+    "QuickSwitchScreen",
+    "ExplanationPanel",
+    "BackgroundNoise",
+    "NoiseType",
+    "NoiseScreen",
+    "VideoVolume",
+    "NoiseOutput"
+   ]
+  },
+  {
+   "id": "L0E",
+   "title": "Level 0 核心概念模組：插件與網站共用的解釋檢視（C-DREQ-01-7）",
+   "name": "解釋檢視",
+   "desc": "點選、停留與拖曳開啟，查詢與關閉解釋的規則\n面板與滑鼠位置的抽象",
+   "classes": [
+    "ExplanationView",
+    "Selection",
+    "PanelDisplay",
+    "PointerPosition"
+   ]
+  },
+  {
+   "id": "L0R",
+   "title": "Level 0 核心概念模組：跟讀（C-DREQ-01-8）",
+   "name": "跟讀",
+   "desc": "逐句停下、可以做的操作、錄音、對答案與比對的規則\n語音辨識、麥克風與跟讀畫面的抽象",
+   "classes": [
+    "Shadowing",
+    "ShadowingSentence",
+    "ShadowingResult",
+    "ShadowingCounter",
+    "AnswerComparison",
+    "Recording",
+    "SelfCheckReason",
+    "SpeechRecognizer",
+    "Microphone",
+    "ShadowingScreen",
+    "ShadowingAction",
+    "RecordingStatus",
+    "ShadowingCondition"
+   ]
+  },
+  {
+   "id": "L0C",
+   "title": "Level 0 核心概念模組：跟讀句數（C-DREQ-01-8）",
+   "name": "跟讀句數",
+   "desc": "跟讀句數的紀錄、補送、期間內與總句數",
+   "classes": [
+    "ShadowingRecord",
+    "ShadowingSink",
+    "ShadowingStore",
+    "UnsentShadowing",
+    "ShadowingHistory"
+   ]
+  },
+  {
+   "id": "P1",
+   "title": "Level 1 辭典插件（C-DREQ-01-1：可抽換）",
+   "name": "辭典插件",
+   "desc": "英文與日文辭典",
+   "classes": [
+    "EcdictDictionary",
+    "WiktionaryDictionary"
+   ]
+  },
+  {
+   "id": "P2",
+   "title": "Level 1 AI 解釋插件（C-DREQ-01-2：可抽換）",
+   "name": "AI 解釋插件",
+   "desc": "Claude：轉接成 AiService 的類別與官方 SDK",
+   "classes": [
+    "ClaudeAiService",
+    "AnthropicClient"
+   ]
+  },
+  {
+   "id": "P3",
+   "title": "Level 1 機器翻譯插件（C-DREQ-01-3：可抽換）",
+   "name": "機器翻譯插件",
+   "desc": "Chrome 內建翻譯：轉接成 MachineTranslator 的類別與第三方",
+   "classes": [
+    "ChromeTranslator",
+    "Translator"
+   ]
+  },
+  {
+   "id": "P4",
+   "title": "Level 1 日文斷詞插件（C-DREQ-01-4：可抽換）",
+   "name": "日文斷詞插件",
+   "desc": "kuromoji：轉接成 JapaneseTokenizer 的類別與第三方",
+   "classes": [
+    "KuromojiTokenizer",
+    "Kuromoji"
+   ]
+  },
+  {
+   "id": "P5",
+   "title": "Level 1 YouTube 讀取插件（C-DREQ-01-5：讀取方式會改變）",
+   "name": "YouTube 讀取插件",
+   "desc": "播放器（播放、音量）、字幕與音軌",
+   "classes": [
+    "YouTube"
+   ]
+  },
+  {
+   "id": "P6",
+   "title": "Level 1 語音辨識插件（C-DREQ-01-8：可抽換）",
+   "name": "語音辨識插件",
+   "desc": "瀏覽器的語音辨識：轉接成 SpeechRecognizer 的類別與第三方",
+   "classes": [
+    "WebSpeechRecognizer",
+    "SpeechRecognition"
+   ]
+  },
+  {
+   "id": "A1",
+   "title": "Level 3 插件畫面（C-DREQ-01-6：呈現方式會變）",
+   "name": "插件畫面",
+   "desc": "滑鼠與按鍵操作、面板與提示、跟讀的按鈕與說明文字\n跟讀與快速切換的按鍵模式",
+   "classes": [
+    "PluginUi",
+    "ShadowingButton",
+    "KeyMode",
+    "QuickSwitchKeyMode",
+    "ShadowingKeyMode"
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "Level 3 網站畫面（C-DREQ-01-6：呈現方式會變）",
+   "name": "網站畫面",
+   "desc": "頁面與操作",
+   "classes": [
+    "Website"
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "Level 3 本機服務（C-DOM-01：邊界類別不留在 Level 0）",
+   "name": "本機服務",
+   "desc": "保存與連線",
+   "classes": [
+    "LinguaFlowService"
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "Level 3 麥克風（C-DOM-01：邊界類別不留在 Level 0）",
+   "name": "麥克風",
+   "desc": "瀏覽器的麥克風權限與裝置：轉接成 Microphone 的類別與第三方",
+   "classes": [
+    "BrowserMicrophone",
+    "MediaDevices"
+   ]
+  },
+  {
+   "id": "A5",
+   "title": "Level 3 瀏覽器的聲音輸出（C-DOM-01：邊界類別不留在 Level 0）",
+   "name": "瀏覽器的聲音輸出",
+   "desc": "以瀏覽器發出背景噪音",
+   "classes": [
+    "BrowserNoiseOutput",
+    "Browser"
+   ]
+  }
+ ],
+ "pair_owner": {
+  "L0S_L0S": "L0S",
+  "L0S_L0Q": "L0Q",
+  "L0S_L0V": "L0V",
+  "L0S_L0T": "L0T",
+  "L0S_L0P": "L0P",
+  "L0S_L0E": "L0E",
+  "L0S_L0R": "L0R",
+  "L0S_L0C": "L0C",
+  "L0S_P3": "P3",
+  "L0S_P4": "P4",
+  "L0S_A2": "A2",
+  "L0Q_L0Q": "L0Q",
+  "L0Q_L0P": "L0Q",
+  "L0Q_L0E": "L0E",
+  "L0Q_P1": "P1",
+  "L0Q_P2": "P2",
+  "L0Q_A1": "A1",
+  "L0Q_A2": "A2",
+  "L0V_L0V": "L0V",
+  "L0V_L0P": "L0P",
+  "L0V_A1": "A1",
+  "L0V_A2": "A2",
+  "L0T_L0T": "L0T",
+  "L0T_L0P": "L0P",
+  "L0T_L0C": "L0C",
+  "L0T_A2": "A2",
+  "L0T_A3": "A3",
+  "L0P_L0P": "L0P",
+  "L0P_L0E": "L0E",
+  "L0P_L0R": "L0R",
+  "L0P_P2": "P2",
+  "L0P_P5": "P5",
+  "L0P_A1": "A1",
+  "L0P_A3": "A3",
+  "L0P_A5": "A5",
+  "L0E_L0E": "L0E",
+  "L0E_L0R": "L0R",
+  "L0E_A1": "A1",
+  "L0E_A2": "A2",
+  "L0R_L0R": "L0R",
+  "L0R_L0C": "L0R",
+  "L0R_P6": "P6",
+  "L0R_A1": "A1",
+  "L0R_A4": "A4",
+  "L0C_L0C": "L0C",
+  "L0C_A2": "A2",
+  "L0C_A3": "A3",
+  "P2_P2": "P2",
+  "P3_P3": "P3",
+  "P4_P4": "P4",
+  "P6_P6": "P6",
+  "P6_A4": "P6",
+  "A1_A1": "A1",
+  "A4_A4": "A4",
+  "A5_A5": "A5"
+ },
+ "extra_relations": [
+  "MediaDevices <.[#gray]. WebSpeechRecognizer : 取得收音的音軌 [Ⓓ]"
+ ],
+ "overview": {
+  "lines": [
+   "actor Client",
+   "L0S <.. L0Q : 語言、翻譯抽象",
+   "L0S <.. L0V : 語言、斷詞抽象",
+   "L0S <.. L0T : 語言",
+   "L0S <.. L0P : 語言、翻譯與斷詞抽象",
+   "L0S <.. L0E : 語言",
+   "L0V <.. L0P : 標色用的單字庫抽象",
+   "L0T <.. L0P : 計入時間",
+   "L0Q <.. L0E : 查詢與請 AI",
+   "L0P <.. L0E : 選取的顯示句，實作 ExplanationPanel",
+   "L0P <.. L0Q : AI 解釋的上下文",
+   "L0S <.. L0R : 語言、跟讀狀態的抽象、斷詞抽象",
+   "L0P <.. L0R : 顯示句、播放、使用條件",
+   "L0E <.. L0R : 開啟跟讀時關閉面板",
+   "L0C <.. L0R : 計入跟讀句數",
+   "L0S <.. L0C : 語言",
+   "L0T <.. L0C : 查看的期間",
+   "L0Q <|.. P1 : 擴充實作（Dictionary）",
+   "L0Q <|.. P2 : 擴充實作（AiService）",
+   "L0S <|.. P3 : 擴充實作（MachineTranslator）",
+   "L0S <|.. P4 : 擴充實作（JapaneseTokenizer）",
+   "L0P <|.. P5 : 擴充實作（Playback、CaptionFeed、VideoVolume）",
+   "L0R <|.. P6 : 擴充實作（SpeechRecognizer）",
+   "L0P <|.. A1 : SubtitleScreen、MarkScreen、QuickSwitchScreen、NoiseScreen",
+   "L0V <|.. A1 : VocabularyActionDisplay",
+   "L0E <|.. A1 : PanelDisplay、PointerPosition",
+   "L0Q <|.. A1 : ExplanationDisplay",
+   "L0R <|.. A1 : ShadowingScreen",
+   "L0E <|.. A2 : PanelDisplay",
+   "L0Q <|.. A2 : ExplanationDisplay",
+   "L0T <|.. A3 : StudyTimeStore",
+   "L0P <|.. A3 : ServiceStatus",
+   "L0C <|.. A3 : ShadowingStore",
+   "L0R <|.. A4 : Microphone",
+   "L0P <|.. A5 : NoiseOutput",
+   "A4 <.[#gray]. P6 : 取得收音的音軌",
+   "L0S <.[#green]. Client",
+   "L0Q <.[#green]. Client",
+   "L0V <.[#green]. Client",
+   "L0T <.[#green]. Client",
+   "L0P <.[#green]. Client",
+   "L0E <.[#green]. Client",
+   "L0R <.[#green]. Client",
+   "L0C <.[#green]. Client",
+   "P1 <.[#green]. Client",
+   "P2 <.[#green]. Client",
+   "P3 <.[#green]. Client",
+   "P4 <.[#green]. Client",
+   "P5 <.[#green]. Client",
+   "P6 <.[#green]. Client",
+   "A1 <.[#green]. Client",
+   "A2 <.[#green]. Client",
+   "A3 <.[#green]. Client",
+   "A4 <.[#green]. Client",
+   "A5 <.[#green]. Client",
+   "note right of Client",
+   "  Client 組裝（相當於 Main）：建立各插件與應用模組的類別，交給需要它們的類別（S86–S91、S180）",
+   "  噪音的輸出由 Client 建立後交給 BackgroundNoise（C11）",
+   "  兩種按鍵模式由 Client 建立，互相給定後把平常的模式交給 PluginUi（C12）",
+   "  辭典匯入指令也是進入點，只呼叫 Dictionary.import（S109）",
+   "  沒有 Level 2 門面：沒有「希望能夠簡化」的句子，組裝由 Client 做",
+   "end note"
+  ]
+ }
+}

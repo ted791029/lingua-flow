@@ -52,7 +52,7 @@ function report(): void {
   }
   // 暫停中的 AudioContext 不再更新 analyser 的內容，視為沒有在播放
   const current = playing?.node.context.state === 'running' ? playing : null
-  readout.dataset.noiseType = current?.kind ?? 'none'
+  readout.setAttribute('data-noise-type', current?.kind ?? 'none')
   readout.dataset.noiseGain = current ? round(current.node.gain.value) : '0'
   readout.dataset.noiseLevel = current ? round(rms(current.analyser)) : '0'
 }

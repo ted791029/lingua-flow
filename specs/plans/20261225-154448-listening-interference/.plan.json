@@ -1,0 +1,10 @@
+{
+  "id": "20261225-154448-listening-interference",
+  "status": "進行中",
+  "kind": "需求",
+  "base": "79ec8d47ca2c90fc9bf1308cbe2684b129b4d232",
+  "opened": "2026-12-25",
+  "head": "18b3b1eea3100466809d270218fd56e90fe3c265",
+  "deliveries": 1,
+  "delivered": "2026-12-26"
+}
