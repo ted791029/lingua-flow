@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
+import { refreshDueCount, useDueCount } from './dueCount'
 import { Text, useInterfaceTexts, useText } from './interfaceTexts'
 import styles from './Layout.module.css'
 
@@ -14,6 +15,12 @@ const LINKS = [
     to: '/vocabulary',
     testId: 'web-nav-vocabulary',
     label: 'website.nav.vocabulary',
+    end: false,
+  },
+  {
+    to: '/review',
+    testId: 'web-nav-review',
+    label: 'website.nav.review',
     end: false,
   },
   {
@@ -43,6 +50,24 @@ export function Layout() {
     document.title = title
   }, [language, title])
 
+  // 打開網站、切換頁面與分頁重新顯示時更新到期張數；複習中改用取得卡片與保存選擇一併取得的張數
+  const dueCount = useDueCount()
+  useEffect(() => {
+    if (pathname !== '/review') {
+      void refreshDueCount()
+    }
+  }, [pathname])
+  useEffect(() => {
+    const refreshWhenShown = () => {
+      if (document.visibilityState === 'visible') {
+        void refreshDueCount()
+      }
+    }
+    document.addEventListener('visibilitychange', refreshWhenShown)
+    return () =>
+      document.removeEventListener('visibilitychange', refreshWhenShown)
+  }, [])
+
   return (
     <div className={styles.shell}>
       <header className={styles.sidebar}>
@@ -54,16 +79,38 @@ export function Layout() {
           aria-label={t('website.nav.name')}
           data-testid="web-nav"
         >
-          {LINKS.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.end}
-              data-testid={link.testId}
-            >
-              <Text code={link.label} />
-            </NavLink>
-          ))}
+          {LINKS.map((link) => {
+            const due = link.to === '/review' ? dueCount : null
+            return (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.end}
+                data-testid={link.testId}
+                aria-label={
+                  due === null
+                    ? undefined
+                    : t('website.nav.reviewWithDue', { count: due })
+                }
+              >
+                {link.to === '/review' ? (
+                  <span data-testid="web-nav-review-label">
+                    <Text code={link.label} />
+                  </span>
+                ) : (
+                  <Text code={link.label} />
+                )}
+                {due !== null && (
+                  <span
+                    className={styles.count}
+                    data-testid="web-nav-review-count"
+                  >
+                    {due}
+                  </span>
+                )}
+              </NavLink>
+            )
+          })}
         </nav>
       </header>
       <div className={styles.content}>

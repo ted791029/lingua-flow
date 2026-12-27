@@ -17,6 +17,7 @@ flowchart BT
     P4["<b>Level 1 日文斷詞插件</b>（C-DREQ-01-4：可抽換）<br>kuromoji：轉接成 JapaneseTokenizer 的類別與第三方"]
     P5["<b>Level 1 YouTube 讀取插件</b>（C-DREQ-01-5：讀取方式會改變）<br>播放器（播放、音量）、字幕與音軌"]
     P6["<b>Level 1 語音辨識插件</b>（C-DREQ-01-8：可抽換）<br>瀏覽器的語音辨識：轉接成 SpeechRecognizer 的類別與第三方"]
+    P7["<b>Level 1 發音插件</b>（C-DREQ-01-9：可抽換）<br>瀏覽器的語音：轉接成 SpeechSynthesizer 的類別與第三方"]
   end
   subgraph level0_box["<b>Level 0 核心概念模組</b>"]
     L0S["<b>Level 0 核心概念模組：設定與語言</b>（C-DREQ-01-7）<br>母語與學習語言、語言比對
@@ -34,6 +35,9 @@ YouTube、畫面、解釋面板、噪音輸出、影片聲音與跟讀開關的�
     L0C["<b>Level 0 核心概念模組：跟讀句數</b>（C-DREQ-01-8）<br>跟讀句數的紀錄、補送、期間內與總句數"]
     L0I["<b>Level 0 核心概念模組：介面文字</b>（S225、S240）<br>介面語言的決定、補字與保留的規則
 翻譯檔的檢查與匯入、取得介面文字的抽象"]
+    L0W["<b>Level 0 核心概念模組：複習</b>（C-DREQ-01-7）<br>卡片的出現順序、複習進度與間隔、這次的結果"]
+    L0N["<b>Level 0 核心概念模組：發音</b>（C-DREQ-01-9）<br>先本機、沒有才線上的選擇規則
+語音服務的抽象"]
   end
   Client(["Client"])
   legend["<b>圖例</b><br>大框＝層，由上到下是 Level 0～3<br>（無）＝這一層沒有模組，後面是理由<br>方框＝模組，箭頭指向被依賴的一方<br>虛線＝擴充實作或使用<br>灰色線＝插件之間依賴穩定的具體類別<br>綠色線＝Client 組裝這一層的模組<br>黃色便條＝說明"]
@@ -55,6 +59,9 @@ YouTube、畫面、解釋面板、噪音輸出、影片聲音與跟讀開關的�
   L0C -. "語言" .-> L0S
   L0C -. "查看的期間" .-> L0T
   L0I -. "語言、母語" .-> L0S
+  L0W -. "語言" .-> L0S
+  L0W -. "「記憶中」的項目，實作 MemorizingProgress" .-> L0V
+  L0N -. "語言" .-> L0S
   P1 -. "擴充實作（Dictionary）" .-> L0Q
   P2 -. "擴充實作（AiService）" .-> L0Q
   P3 -. "擴充實作（MachineTranslator）" .-> L0S
@@ -62,6 +69,7 @@ YouTube、畫面、解釋面板、噪音輸出、影片聲音與跟讀開關的�
   P5 -. "擴充實作（Playback、CaptionFeed、VideoVolume）" .-> L0P
   P6 -. "擴充實作（SpeechRecognizer）" .-> L0R
   A1 -. "SubtitleScreen、MarkScreen、QuickSwitchScreen、NoiseScreen、BlurScreen" .-> L0P
+  P7 -. "擴充實作（SpeechSynthesizer）" .-> L0N
   A1 -. "VocabularyActionDisplay" .-> L0V
   A1 -. "PanelDisplay、PointerPosition" .-> L0E
   A1 -. "ExplanationDisplay" .-> L0Q
@@ -85,11 +93,11 @@ YouTube、畫面、解釋面板、噪音輸出、影片聲音與跟讀開關的�
   level2_box ~~~ level1_box
   level1_box ~~~ level0_box
   Client ~~~ level3_box
-  linkStyle 38 stroke:#9ca3af,stroke-width:2px
-  linkStyle 39 stroke:#16a34a,stroke-width:2px
-  linkStyle 40 stroke:#16a34a,stroke-width:2px
-  linkStyle 41 stroke:#16a34a,stroke-width:2px
-  linkStyle 42 stroke:#b59f3b,stroke-dasharray:3 3
+  linkStyle 42 stroke:#9ca3af,stroke-width:2px
+  linkStyle 43 stroke:#16a34a,stroke-width:2px
+  linkStyle 44 stroke:#16a34a,stroke-width:2px
+  linkStyle 45 stroke:#16a34a,stroke-width:2px
+  linkStyle 46 stroke:#b59f3b,stroke-dasharray:3 3
   style Client_note1 fill:#fff8c4,stroke:#b59f3b,color:#111827,text-align:left
   style level0_box fill:transparent,stroke:#9ca3af,stroke-width:1px
   style level1_box fill:transparent,stroke:#9ca3af,stroke-width:1px
@@ -105,12 +113,15 @@ YouTube、畫面、解釋面板、噪音輸出、影片聲音與跟讀開關的�
   style L0R fill:#f3f4f6,stroke:#6b7280,color:#111827
   style L0C fill:#f3f4f6,stroke:#6b7280,color:#111827
   style L0I fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0W fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style L0N fill:#f3f4f6,stroke:#6b7280,color:#111827
   style P1 fill:#f3f4f6,stroke:#6b7280,color:#111827
   style P2 fill:#f3f4f6,stroke:#6b7280,color:#111827
   style P3 fill:#f3f4f6,stroke:#6b7280,color:#111827
   style P4 fill:#f3f4f6,stroke:#6b7280,color:#111827
   style P5 fill:#f3f4f6,stroke:#6b7280,color:#111827
   style P6 fill:#f3f4f6,stroke:#6b7280,color:#111827
+  style P7 fill:#f3f4f6,stroke:#6b7280,color:#111827
   style A1 fill:#f3f4f6,stroke:#6b7280,color:#111827
   style A2 fill:#f3f4f6,stroke:#6b7280,color:#111827
   style A3 fill:#f3f4f6,stroke:#6b7280,color:#111827

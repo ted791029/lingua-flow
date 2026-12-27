@@ -47,7 +47,8 @@
     "MarkedWords",
     "VocabularyActionDisplay",
     "EntryType",
-    "MasteryStatus"
+    "MasteryStatus",
+    "MemorizingProgress"
    ]
   },
   {
@@ -168,6 +169,33 @@
    ]
   },
   {
+   "id": "L0W",
+   "title": "Level 0 核心概念模組：複習（C-DREQ-01-7）",
+   "name": "複習",
+   "desc": "卡片的出現順序、複習進度與間隔、這次的結果",
+   "classes": [
+    "ReviewDeck",
+    "ReviewCard",
+    "ReviewAnswer",
+    "ReviewProgress",
+    "ReviewOutcome",
+    "ReviewStatus",
+    "ReviewSession"
+   ]
+  },
+  {
+   "id": "L0N",
+   "title": "Level 0 核心概念模組：發音（C-DREQ-01-9）",
+   "name": "發音",
+   "desc": "先本機、沒有才線上的選擇規則\n語音服務的抽象",
+   "classes": [
+    "Pronunciation",
+    "Voice",
+    "SpeechSynthesizer",
+    "PronunciationResult"
+   ]
+  },
+  {
    "id": "P1",
    "title": "Level 1 辭典插件（C-DREQ-01-1：可抽換）",
    "name": "辭典插件",
@@ -224,6 +252,16 @@
    "classes": [
     "WebSpeechRecognizer",
     "SpeechRecognition"
+   ]
+  },
+  {
+   "id": "P7",
+   "title": "Level 1 發音插件（C-DREQ-01-9：可抽換）",
+   "name": "發音插件",
+   "desc": "瀏覽器的語音：轉接成 SpeechSynthesizer 的類別與第三方",
+   "classes": [
+    "BrowserSpeechSynthesizer",
+    "SpeechSynthesis"
    ]
   },
   {
@@ -339,7 +377,17 @@
   "P6_A4": "P6",
   "A1_A1": "A1",
   "A4_A4": "A4",
-  "A5_A5": "A5"
+  "A5_A5": "A5",
+  "L0S_L0W": "L0W",
+  "L0V_L0W": "L0W",
+  "L0W_L0W": "L0W",
+  "L0W_A2": "A2",
+  "L0W_A3": "A3",
+  "L0S_L0N": "L0N",
+  "L0N_L0N": "L0N",
+  "L0N_A2": "A2",
+  "L0N_P7": "P7",
+  "P7_P7": "P7"
  },
  "extra_relations": [
   "MediaDevices <.[#gray]. WebSpeechRecognizer : 取得收音的音軌 [Ⓓ]"
@@ -364,6 +412,9 @@
    "L0S <.. L0C : 語言",
    "L0T <.. L0C : 查看的期間",
    "L0S <.. L0I : 語言、母語",
+   "L0S <.. L0W : 語言",
+   "L0V <.. L0W : 「記憶中」的項目，實作 MemorizingProgress",
+   "L0S <.. L0N : 語言",
    "L0Q <|.. P1 : 擴充實作（Dictionary）",
    "L0Q <|.. P2 : 擴充實作（AiService）",
    "L0S <|.. P3 : 擴充實作（MachineTranslator）",
@@ -371,6 +422,7 @@
    "L0P <|.. P5 : 擴充實作（Playback、CaptionFeed、VideoVolume）",
    "L0R <|.. P6 : 擴充實作（SpeechRecognizer）",
    "L0P <|.. A1 : SubtitleScreen、MarkScreen、QuickSwitchScreen、NoiseScreen、BlurScreen",
+   "L0N <|.. P7 : 擴充實作（SpeechSynthesizer）",
    "L0V <|.. A1 : VocabularyActionDisplay",
    "L0E <|.. A1 : PanelDisplay、PointerPosition",
    "L0Q <|.. A1 : ExplanationDisplay",
@@ -395,12 +447,15 @@
    "L0R <.[#green]. Client",
    "L0C <.[#green]. Client",
    "L0I <.[#green]. Client",
+   "L0W <.[#green]. Client",
+   "L0N <.[#green]. Client",
    "P1 <.[#green]. Client",
    "P2 <.[#green]. Client",
    "P3 <.[#green]. Client",
    "P4 <.[#green]. Client",
    "P5 <.[#green]. Client",
    "P6 <.[#green]. Client",
+   "P7 <.[#green]. Client",
    "A1 <.[#green]. Client",
    "A2 <.[#green]. Client",
    "A3 <.[#green]. Client",

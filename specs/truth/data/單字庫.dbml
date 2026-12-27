@@ -20,11 +20,12 @@ Table vocabulary_entries {
   match_key_hash binary(32) [not null, note: '比對鍵的 SHA-256']
   lemma varchar(512) [null, note: '加入時記下的原形；沒有記原形時為空']
   sort_key mediumtext [null, note: '列表的排列鍵：日文為平假名讀音，取不到讀音時為空；其他語言同比對鍵']
+  added_on date [null, note: '加入單字庫的當地日期；沒有加入日期的項目為空']
 
   indexes {
     (language, match_key_hash) [unique, name: 'uk_vocabulary_entries_language_key', note: '同一語言的比對鍵只有一筆，也供加入時找出既有的一筆']
     (language, type, `sort_key(191)`) [name: 'ix_vocabulary_entries_language_type_sort', note: '供一種語言的單字或片語列表與分頁；排列鍵只建前綴索引，排序在查詢時完成']
-    (language, status) [name: 'ix_vocabulary_entries_language_status', note: '供詞彙量依語言與狀態計數']
+    (language, status) [name: 'ix_vocabulary_entries_language_status', note: '供詞彙量依語言與狀態計數，也供複習依加入順序取出一種語言「記憶中」的項目，以及加入時計算一種語言當天加入的個數']
   }
 
   Note: '''

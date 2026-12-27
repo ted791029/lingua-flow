@@ -15,7 +15,13 @@ async function waitForSaved(page: Page): Promise<string[] | null> {
         return {
           navTexts: [
             ...document.querySelectorAll('[data-testid="web-nav"] a'),
-          ].map((link) => link.textContent ?? ''),
+          ].map(
+            (link) =>
+              (
+                link.querySelector('[data-testid="web-nav-review-label"]') ??
+                link
+              ).textContent ?? '',
+          ),
         }
       }
       return shown('web-native-error') ? { navTexts: null } : null

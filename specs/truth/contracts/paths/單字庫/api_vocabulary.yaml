@@ -98,13 +98,13 @@ post:
           schema:
             $ref: ../../components/schemas/VocabularyEntry.yaml
     '201':
-      description: 已新增，回傳新的項目
+      description: 已新增，回傳新的項目與當天加入的個數
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/VocabularyEntry.yaml
+            $ref: ../../components/schemas/VocabularyAdded.yaml
     '400':
-      description: 送出的內容不合格（code 為 invalid_request）
+      description: 送出的內容不合格，包括時刻不是帶時區位移的 ISO 8601，單字庫未更改（code 為 invalid_request）
       content:
         application/json:
           schema:

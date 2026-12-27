@@ -106,7 +106,8 @@ skinparam classAttributeIconSize 0
 ' R104 直接修：一次只有一種干擾，拿掉「高斯模糊＋噪音」的選項與兩種同時作用、各自顯示訊息的附註（S235、S236）
 ' R105 直接修：模糊程度由使用者調整，新增 PluginDisplaySettings.blurLevel 與它的調整、查詢；VideoSound.blur 收模糊程度（20261225-154448/FR-002）
 ' [C#] 是 Ⓒ 後半套模式的改動，C# 的編號就是衝突編號；關係線上的 C2–C5 是同一個地方之前的編號，只供追溯，現在的模式依序是 C6–C9；C1 已移除（R71）
-' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181–S224 是 20261223-190509-playback-controls；S225 起有兩個 plan 各自編號，介面語言的類別是 20261225-153802-multilingual-ui（快速畫圖，S# 在 domain/需求.md），聽力干擾的類別是 20261225-154448-listening-interference
+' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181–S224 是 20261223-190509-playback-controls；S225 起有三個 plan 各自編號，介面語言的類別是 20261225-153802-multilingual-ui（快速畫圖，S# 在 domain/需求.md），聽力干擾的類別是 20261225-154448-listening-interference
+' S225–S273 是 20261225-153844-vocabulary-review，以快速畫圖加入；只有把瀏覽器語音轉接成 SpeechSynthesizer 用 Adapter（C14，S273）
 ' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：Context 黃、抽象角色（目標）藍、具體角色（Adapter）綠、第三方依賴（Adaptee）灰，Client 沒有顏色
 
 class Website {
@@ -126,6 +127,13 @@ class Website {
   +showTotalShadowingCount(count: int)
   +showNativeLanguageSaved(language: Language, interfaceAvailable: bool)
   +showInterfaceNotUpdated()
+  +showDueCount(count: int)
+  +showReviewFront(card: ReviewCard, dueCount: int, newCount: int)
+  +showReviewBack(card: ReviewCard)
+  +showNothingToReview(status: ReviewStatus)
+  +askToMaster(card: ReviewCard): bool
+  +showReviewSummary(session: ReviewSession, status: ReviewStatus)
+  +showPronunciation(result: PronunciationResult)
 }
 class PluginUi <<C12 Context>> #FFFFCC {
   -handledKeyHeld: bool
@@ -248,6 +256,7 @@ interface VocabularyActionDisplay {
   +showAddUnavailable(reason: string)
   +showTranslationToSave(translation: string)
   +showEntryStatus(masteryStatus: MasteryStatus)
+  +suggestDailyPace(addedToday: int)
   +showSaveFailure(message: string)
 }
 interface PanelDisplay {
@@ -393,13 +402,16 @@ class AiExplanation {
 }
 
 class VocabularyBook <<C8 Client>> {
-  +add(candidate: VocabularyCandidate, masteryStatus: MasteryStatus, nativeLanguage: Language): bool
+  +add(candidate: VocabularyCandidate, masteryStatus: MasteryStatus, nativeLanguage: Language, now: datetime): bool
+  +countAddedToday(language: Language, now: datetime): int
   +addUnavailableReason(candidate: VocabularyCandidate, learningLanguage: Language): string
   +find(text: string, language: Language): VocabularyEntry
   +listEntries(language: Language, entryType: EntryType, masteryStatus: MasteryStatus, keyword: string, page: int): VocabularyEntry[*]
   +countEntries(language: Language, entryType: EntryType, masteryStatus: MasteryStatus, keyword: string): int
   +markedEntries(language: Language): VocabularyEntry[*]
   +remove(entry: VocabularyEntry): bool
+  +switchStatus(entry: VocabularyEntry, masteryStatus: MasteryStatus): bool
+  +memorizingEntries(language: Language): VocabularyEntry[*]
   +size(language: Language): VocabularySize
   +apply()
 }
@@ -433,6 +445,7 @@ class VocabularyEntry {
   -reading: string
   -entryType: EntryType
   -baseForm: string
+  -addedOn: date
   +switchStatus(masteryStatus: MasteryStatus): bool
   +editTranslation(translation: string, nativeLanguage: Language): bool
   +addExample(text: string)
@@ -831,6 +844,112 @@ class UnsentShadowing {
   +add(record: ShadowingRecord)
   +resend()
 }
+interface MemorizingProgress {
+  +clear(entry: VocabularyEntry)
+}
+class ReviewDeck {
+  +nextCard(language: Language, now: datetime): ReviewCard
+  +answer(answer: ReviewAnswer, language: Language, now: datetime): ReviewOutcome
+  +status(language: Language, now: datetime): ReviewStatus
+  +clear(entry: VocabularyEntry)
+}
+class ReviewCard {
+  -answerCount: int
+  +getEntry(): VocabularyEntry
+  +getAnswerCount(): int
+  +isNew(): bool
+}
+class ReviewAnswer {
+  -id: string
+  -entryId: int
+  -remembered: bool
+  -answerCount: int
+  -answeredAt: datetime
+  +getId(): string
+  +isRemembered(): bool
+  +getAnswerCount(): int
+  +getAnsweredAt(): datetime
+}
+class ReviewProgress {
+  -entryId: int
+  -streak: int
+  -dueDate: date
+  -forgottenAt: datetime
+  -firstReviewedOn: date
+  -answerCount: int
+  -lastAnswerId: string
+  +record(answer: ReviewAnswer)
+  +isRepeat(answer: ReviewAnswer): bool
+  +isOutdated(answer: ReviewAnswer): bool
+  +isDue(today: date): bool
+  +isForgotten(): bool
+  +isWaiting(now: datetime): bool
+  +isWorthMastering(): bool
+  +getDueDate(): date
+  +getForgottenAt(): datetime
+  -intervalDays(): int
+}
+class ReviewOutcome {
+  -counted: bool
+  -worthMastering: bool
+  +isCounted(): bool
+  +isWorthMastering(): bool
+}
+class ReviewStatus {
+  -dueCount: int
+  -newCount: int
+  -hasMemorizingEntries: bool
+  +getDueCount(): int
+  +getNewCount(): int
+  +remainingCount(): int
+  +hasMemorizingEntries(): bool
+}
+class ReviewSession {
+  +add(card: ReviewCard, remembered: bool)
+  +reviewedCount(): int
+  +forgottenCount(): int
+}
+class Pronunciation {
+  +isAvailable(language: Language): bool
+  +pronounce(text: string, language: Language): PronunciationResult
+  +stop()
+  -chooseVoice(language: Language): Voice
+}
+class Voice {
+  -languageTag: string
+  -local: bool
+  -preferred: bool
+  +canSpeak(language: Language): bool
+  +hasTagOf(language: Language): bool
+  +isLocal(): bool
+  +isPreferred(): bool
+}
+interface SpeechSynthesizer <<interface>> <<C14 目標>> #CCFFFF {
+  {abstract} +voices(): Voice[*]
+  {abstract} +voicesKnown(): bool
+  {abstract} +onVoicesChanged(listener: Callback)
+  {abstract} +speak(text: string, voice: Voice): PronunciationResult
+  {abstract} +stop()
+}
+class BrowserSpeechSynthesizer <<C14 Adapter>> #CCFFCC {
+  +voices(): Voice[*]
+  +voicesKnown(): bool
+  +onVoicesChanged(listener: Callback)
+  +speak(text: string, voice: Voice): PronunciationResult
+  +stop()
+}
+class SpeechSynthesis <<C14 Adaptee>> #E6E6E6 {
+  +getVoices(): SpeechSynthesisVoice[*]
+  +speak(utterance: SpeechSynthesisUtterance)
+  +cancel()
+}
+enum PronunciationResult {
+  SPOKEN
+  STOPPED
+  NO_VOICE
+  OFFLINE
+  FAILED
+}
 class ShadowingHistory {
   +totalCount(language: Language): int
   +countIn(period: StatisticsPeriod, language: Language): int
@@ -1149,13 +1268,36 @@ ShadowingHistory ..> StatisticsPeriod : 算期間的跟讀句數 [S160-L1、R45]
 Website ..> ShadowingHistory : 顯示總跟讀句數 [S161-L2]
 Shadowing "*" --> "0..1" SelfCheckReason : selfCheckReason [S151-P1、R54]
 
+MemorizingProgress <|.. ReviewDeck : [S241、S272]
+SpeechSynthesizer <|.. BrowserSpeechSynthesizer : [S273]
+BrowserSpeechSynthesizer --> "1" SpeechSynthesis : [S273]
+VocabularyBook --> "1" MemorizingProgress : 改為已熟練或刪除時清除 [S240、S241、S272]
+ReviewCard "*" --> "1" VocabularyEntry : [S257]
+ReviewCard "*" --> "0..1" ReviewProgress : 沒有時是新卡 [S232、S258]
+ReviewDeck "1" --> "*" ReviewProgress : [S259]
+ReviewDeck --> VocabularyBook : 取得「記憶中」的項目 [S227]
+ReviewDeck ..> ReviewCard : 取下一張 [S233]
+ReviewDeck ..> ReviewOutcome : 保存一次選擇的結果 [S235]
+ReviewDeck ..> ReviewStatus : 張數 [S225、S226、S238]
+ReviewOutcome "1" --> "0..1" ReviewCard : 下一張 [S230、S233]
+ReviewSession "1" --> "*" ReviewCard : 這次複習過的，同一張只算一次 [S238]
+Pronunciation --> SpeechSynthesizer : 發音 [S242、S273]
+Pronunciation ..> Voice : 先本機、沒有才線上 [S245]
+Voice ..> Language : 能不能念 [S245]
+SpeechSynthesizer ..> PronunciationResult : [S246]
+Website ..> ReviewCard : 顯示正面與背面、詢問改成已熟練 [S225、S235]
+Website ..> ReviewStatus : 顯示張數與沒有卡片的原因 [S225、S226]
+Website ..> ReviewSession : 這次的結果 [S238]
+Website ..> PronunciationResult : 說明沒有念成的原因 [S242、S246]
+LinguaFlowService "1" --> "*" ReviewProgress : [S235]
+
 note left of Website::showEntries
   每筆顯示單字或片語、翻譯、狀態與例句原文，每句例句分行（S40）
   一次只顯示「單字」或「片語」一個分頁的列表，顯示總筆數與目前頁次（S46、S107）
   切換後不再符合篩選條件的項目留在列表，直到重新篩選或換頁（S42）
 end note
 note left of Website::askToConfirm
-  確認（S43）
+  確認，並說明會一併刪除複習進度（S43、S240）
 end note
 note left of Website::showSameLanguageError
   顯示「學習語言不能與母語相同」（S28）
@@ -1339,6 +1481,9 @@ note left of VocabularyActionDisplay::showTranslationToSave
 end note
 note left of VocabularyActionDisplay::showEntryStatus
   顯示狀態：目前狀態的按鈕標示為目前的狀態且不能按（S35、S100、R5）
+end note
+note left of VocabularyActionDisplay::suggestDailyPace
+  「今天已加入 {個數} 個，一天學 10 個新詞左右比較好」；只是文字，不阻止加入、不要求確認（S250、S252）
 end note
 note left of VocabularyActionDisplay::showSaveFailure
   顯示訊息與「重試」（S38、R5）
@@ -1636,6 +1781,7 @@ note left of VocabularyCollector::add
   新加入時不論加入的狀態，都把這次的顯示句存為例句（S100）
   完成後 showEntryStatus(服務回覆的狀態)，標色也依它更新（S100、R35、R92）
   IF 內容其實已在單字庫 → 不重複加入，不更改狀態與例句，顯示的就是它實際的狀態（S100、R35）
+  IF 這次新增而且是「記憶中」，服務回覆的 countAddedToday 超過 10 → suggestDailyPace(個數)；以「已熟練」加入不提醒（S250、S251）
   面板自動關閉時照常完成並更新單字庫與標色；關閉後才失敗不顯示訊息，維持原狀（S98、S116）
   IF shadowingStatus.isActive() → 不執行（S141、R43）
   面板因快速切換而關閉時，已送出的照常完成並更新單字庫與標色（S187）
@@ -1659,6 +1805,10 @@ note right of VocabularyBook::add
   辭典詞條即畫面詞本身 → 文字用詞條大小寫，否則畫面寫法（AC-31、R10）
   辭典詞條即畫面詞本身 → 讀音用詞條讀音，否則 tokenizer.readingOf(文字)（S40、AC-37、AC-40、R10、C8）
   原形記在項目上之後不變（AC-38、R10）
+  addedOn 記為 now 的當地日期（S234、S262）
+end note
+note right of VocabularyBook::countAddedToday
+  一種語言中 addedOn 是 now 的當地日期、目前仍是「記憶中」的單字與片語個數；沒有加入日期的不計（S251、S262）
 end note
 note left of VocabularyBook::find
   選取的內容已在單字庫（S35）
@@ -1676,7 +1826,7 @@ note left of VocabularyBook::markedEntries
   服務無法連線時用最近一次取得的內容（S61、R6）
 end note
 note left of VocabularyBook::remove
-  使用者確認後刪除項目與例句，不可復原；失敗時維持原狀（S43、S47）
+  使用者確認後刪除項目、例句與複習進度，不可復原；失敗時維持原狀（S43、S47、S240）
 end note
 note left of VocabularyBook::size
   單字與片語各算一筆，沒有時為 0（S57、S58）
@@ -2825,4 +2975,134 @@ note top of InterfaceTranslation : 一種語言的介面翻譯，每段文字最
 note top of InterfaceTranslationBook : 主動物件：只有一個實例，在本機服務中保存所有語言的介面翻譯；繁體中文是產品使用的全部代號與變動內容的基準（S226、S253）
 note top of InterfaceTextKeeper : 主動物件：插件與網站各自保留目前使用的介面文字，只在 refresh 時改變（S237、S238、S259）
 note top of ShadowingCounter : 判定要不要計入跟讀句數（S156、S157、R46）
+note left of Website::showDueCount
+  側邊選單「複習」旁的今天到期張數；0 張或尚未選擇學習語言時不顯示數字（S225、S271）
+end note
+note left of Website::showReviewFront
+  只有單字或片語與發音，沒有背面的內容；另外顯示到期與新卡的張數（S226、S257）
+  過程中隨時可選「今天先到這裡」（S237）
+end note
+note left of Website::showReviewBack
+  翻譯、全部例句與日文讀音；沒有翻譯時顯示「還沒有翻譯」，可以直接填寫，儲存後停在同一張（S248、S257）
+  可以查看解釋，不改變複習進度，關閉後回到這張的背面（S249）
+end note
+note left of Website::showNothingToReview
+  IF 尚未選擇學習語言 → showChooseLanguagePrompt（S239）
+  IF status.hasMemorizingEntries() 為否 → 說明可以從影片字幕加入單字（S239）
+  ELSE →「今天沒有要複習的內容」（S239）
+end note
+note left of Website::askToMaster
+  「要改成已熟練嗎？」；選「改成已熟練」時請服務執行 VocabularyBook.switchStatus，失敗可重試，已保存的「記得」不受影響（S253、S255）
+  沒有選擇就離開視同「繼續複習」（S254）
+end note
+note left of Website::showReviewSummary
+  複習了幾張、忘記過幾張；今天還有卡片時另外顯示還有幾張（S238）
+end note
+note left of Website::showPronunciation
+  IF NO_VOICE → 發音不能按並說明原因；OFFLINE、FAILED → 說明原因，可以再按一次（S246）
+  複習的其他操作照常（S247）
+end note
+note left of VocabularyBook::switchStatus
+  entry.switchStatus(masteryStatus)；IF 改成已熟練 → memorizingProgress.clear(entry)，兩者一起成功或一起失敗（S241、S255）
+  插件與網站的切換都由這裡執行（S241）
+end note
+note left of VocabularyBook::memorizingEntries
+  一種語言的「記憶中」項目，單字與片語一起，依加入順序（S227、S233）
+end note
+note left of MemorizingProgress::clear
+  項目改成「已熟練」或刪除後不保留複習的狀況（S240、S241、S261）
+end note
+note right of ReviewDeck::nextCard
+  候選只有 book.memorizingEntries(language)（S227、S241）
+  1. 按「忘記」滿 10 分鐘的，最早按的在前（S229、S230）
+  2. 到期的，到期日最早的在前，同一天依加入順序；按過「忘記」而未記得的不在這一組（S233、S265）
+  3. 沒有進度的新卡，依加入順序，不限張數（S232、S233）
+  4. 按「忘記」未滿 10 分鐘的，最早按的在前（S230、S268）
+  只在需要下一張時呼叫，正在看的卡片不會被換掉（S231）
+end note
+note right of ReviewDeck::answer
+  IF 項目不存在或不是「記憶中」→ 不記錄，回傳沒有計入與下一張（S267）
+  IF progress.isRepeat(answer) → 不再記錄，回傳和第一次相同的結果（S236）
+  IF progress.isOutdated(answer) → 已在別處選過，不記錄，回傳沒有計入與下一張（S266）
+  ELSE progress.record(answer)（S235）
+  今天取 answer.answeredAt 的當地日期（S234、S264）
+end note
+note right of ReviewDeck::status
+  到期張數包含按過「忘記」而還沒記得的；新卡另計（S225、S226、S265）
+end note
+note right of ReviewDeck::clear
+  刪除進度，切回「記憶中」時就是新卡（S241、S261、S270）
+end note
+note left of ReviewCard::isNew
+  沒有進度就是新卡，包含這個功能推出前加入的項目（S232、S258、S261）
+end note
+note left of ReviewCard::getAnswerCount
+  取得這張卡片時已經選擇過的次數，新卡為 0（S266）
+end note
+note left of ReviewAnswer::getId
+  使用者每按一次產生一個，重試時沿用（S236）
+end note
+note left of ReviewAnswer::getAnsweredAt
+  使用者電腦按下當時的時刻，含當地日期（S234、S264）
+end note
+note right of ReviewProgress::record
+  記得 → streak 加 1，dueDate 是按下那天加 intervalDays()，清除 forgottenAt（S228）
+  忘記 → streak 歸零，dueDate 是當天，forgottenAt 記為按下的時刻（S229）
+  兩者都把 answerCount 加 1 並記下 lastAnswerId；第一次時記下 firstReviewedOn（S235、S260）
+end note
+note right of ReviewProgress::intervalDays
+  連續記得第 1 到 6 次為 1、3、7、14、30、60 天，第 6 次以後都是 60 天（S228）
+end note
+note right of ReviewProgress::isRepeat
+  answer.id 和 lastAnswerId 相同（S236）
+end note
+note right of ReviewProgress::isOutdated
+  answer.answerCount 和目前的 answerCount 不同（S266）
+end note
+note right of ReviewProgress::isDue
+  dueDate 在今天以前或就是今天（S233、S234）
+end note
+note right of ReviewProgress::isForgotten
+  按過「忘記」而還沒再按「記得」（S229、S265）
+end note
+note right of ReviewProgress::isWaiting
+  按「忘記」未滿 10 分鐘（S229、S230）
+end note
+note right of ReviewProgress::isWorthMastering
+  連續記得 6 次以上（S253）
+end note
+note left of ReviewOutcome::isWorthMastering
+  這次按「記得」並保存後，連續記得 6 次以上（S253）
+end note
+note left of ReviewStatus::remainingCount
+  今天還有幾張：到期與新卡合計（S238）
+end note
+note left of ReviewSession::add
+  只算有計入的選擇；同一張不論出現幾次都只算一張（S238）
+end note
+note right of Pronunciation::pronounce
+  先 stop() 再念，不會同時念兩次；只念單字或片語，不改變卡片（S242、S243）
+  chooseVoice 找不到 → NO_VOICE（S246）
+end note
+note right of Pronunciation::chooseVoice
+  能念這個語言的本機語音優先，沒有才用線上語音；同一類中優先用電腦預設的（S245）
+end note
+note right of Pronunciation::stop
+  換下一張或離開複習時呼叫（S244）
+end note
+note left of Voice::canSpeak
+  主語言相同（S245）
+end note
+note left of SpeechSynthesizer::speak
+  只收到要念的文字與語音，拿不到翻譯、例句與複習進度（S245、S273）
+end note
+note left of BrowserSpeechSynthesizer::speak
+  線上語音沒有連上網路 → OFFLINE；超過時限沒有開始或瀏覽器回報錯誤 → FAILED；被 stop() 中斷 → STOPPED（S246）
+end note
+note top of ReviewDeck : 只有一個實例；複習的規則在服務端，網站以 API 取得卡片與保存選擇；複習的時間不計入學習時間（S234、S256）
+note top of ReviewProgress : 每個單字庫項目最多一份；沒有就是新卡（S259、S261）
+note top of ReviewSession : 只計這次進入複習後的，重新進入時重新計算；在網站，不保存（S238）
+note top of Pronunciation : 選擇語音的規則；語音服務由外部在建立時給定（S245、S273）
+note top of BrowserSpeechSynthesizer : 把瀏覽器的語音轉接成 SpeechSynthesizer（S273）
+note bottom of ReviewDeck : 預設假設：間隔與順序照規格固定，不預留擴充（C-DREQ-01-9 以外沒有其他擴充需求）
 @enduml

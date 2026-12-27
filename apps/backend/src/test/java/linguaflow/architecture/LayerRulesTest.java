@@ -85,6 +85,21 @@ class LayerRulesTest {
         }
     }
 
+    /** 單字庫的類別不認得複習，清除進度經由 MemorizingProgress（20261225-153844）。 */
+    @Test
+    void vocabularyMustNotDependOnReview() {
+        noClasses()
+                .that()
+                .resideInAnyPackage("linguaflow.vocabulary.domain..", "linguaflow.vocabulary.application..")
+                .and()
+                .resideOutsideOfPackages("linguaflow.vocabulary.domain.review..",
+                        "linguaflow.vocabulary.application.review..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage("linguaflow.vocabulary.domain.review..", "linguaflow.vocabulary.application.review..")
+                .check(classes);
+    }
+
     @Test
     void contextsMustNotHaveCycles() {
         slices()

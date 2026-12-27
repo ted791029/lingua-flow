@@ -36,7 +36,7 @@ export type ApiReply<T> =
   | { readonly status: 'ok'; readonly value: T }
   | { readonly status: 'failed'; readonly reason: string }
 
-async function call<T>(
+export async function call<T>(
   method: string,
   path: string,
   body?: unknown,

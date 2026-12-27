@@ -315,3 +315,91 @@ Feature: 加入單字庫
       Then 單字庫列出下列項目：
         | 原文  | 翻譯 | 狀態   | 例句                |
         | apple | 蘋果 | 記憶中 | Apple pie is great. |
+
+  Rule: 以記憶中加入後，必須回覆這種語言當天加入的個數
+
+    Example: 今天已加入 9 個記憶中的單字，再加入單字 apple
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 以 "記憶中" 另外加入 9 個 "英文" 單字
+      When 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      Then 當天加入的個數為 10
+
+    Example: 今天已加入 9 個記憶中的單字與 apple，再加入片語 call it a day
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 以 "記憶中" 另外加入 9 個 "英文" 單字
+      And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      When 以 "記憶中" 加入 "英文" 片語 "call it a day"，例句 "Let's call it a day."
+      Then 當天加入的個數為 11
+
+  Rule: 新的一天，加入的個數必須重新計算
+
+    Example: 加入 10 個記憶中的單字，過了 1 天再加入 pie
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 以 "記憶中" 另外加入 10 個 "英文" 單字
+      And 過了 1 天
+      When 以 "記憶中" 加入 "英文" 單字 "pie"，例句 "Apple pie is great."
+      Then 當天加入的個數為 1
+
+  Rule: 以已熟練加入的內容不能算進當天加入的個數
+
+    Example: 今天已加入 10 個記憶中的單字，以已熟練加入 apple 後，再以記憶中加入 pie
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 以 "記憶中" 另外加入 10 個 "英文" 單字
+      And 以 "已熟練" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      When 以 "記憶中" 加入 "英文" 單字 "pie"，例句 "Apple pie is great."
+      # 預設值：10 個記憶中的單字加上 pie，不含 apple
+      Then 當天加入的個數為 11
+
+  Rule: 當天加入的個數必須依學習語言分開計算
+
+    Example: 今天已加入 10 個英文單字，切換為日文後加入映画
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 以 "記憶中" 另外加入 10 個 "英文" 單字
+      And 在網站選擇當前學習語言 "日文"
+      When 以 "記憶中" 加入 "日文" 單字 "映画"，例句 "映画を見に行きました。"
+      Then 當天加入的個數為 1
+
+  Rule: 當天加入後又刪除或改成已熟練的內容，不能算進當天加入的個數
+
+    Example: 今天加入 apple 後刪除，再加入 pie
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      And 確認刪除單字庫項目 "apple"
+      When 以 "記憶中" 加入 "英文" 單字 "pie"，例句 "Apple pie is great."
+      Then 當天加入的個數為 1
+
+    Example: 今天加入 apple 後改成已熟練，再加入 pie
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      And 在單字庫把 "apple" 切換為 "已熟練"
+      When 以 "記憶中" 加入 "英文" 單字 "pie"，例句 "Apple pie is great."
+      Then 當天加入的個數為 1
+
+  Rule: 加入的時刻不合格時，不能加入單字庫
+
+    Scenario Outline: 送出的時刻<問題>時加入 apple
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      And 之後送出的時刻 "<問題>"
+      When 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      Then 系統拒絕這次操作，因為 "時刻不正確"
+
+      Examples:
+        | 問題     |
+        | 沒有時區 |
+        | 沒有附上 |

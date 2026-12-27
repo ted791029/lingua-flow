@@ -12,7 +12,7 @@ Feature: 匯入介面翻譯
       Given 在網站把母語改為 "法文"
       And 匯入 "法文" 的介面翻譯檔
       When 重新整理網站
-      Then 側邊選單依序顯示 "Accueil、Vocabulaire、Paramètres"
+      Then 側邊選單依序顯示 "Accueil、Vocabulaire、Révision、Paramètres"
 
   Rule: 匯入介面翻譯後，重新整理的影片頁必須以那個語言顯示插件
 
@@ -34,7 +34,7 @@ Feature: 匯入介面翻譯
       Given 在網站把母語改為 "法文"
       And 匯入缺少選單文字 "單字庫" 的 "法文" 介面翻譯檔
       When 重新整理網站
-      Then 側邊選單依序顯示 "Accueil、Vocabulary、Paramètres"
+      Then 側邊選單依序顯示 "Accueil、Vocabulary、Révision、Paramètres"
 
   Rule: 再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯
 
@@ -44,7 +44,7 @@ Feature: 匯入介面翻譯
       And 重新整理網站
       And 匯入 "法文" 的介面翻譯檔
       When 重新整理網站
-      Then 側邊選單依序顯示 "Accueil、Vocabulaire、Paramètres"
+      Then 側邊選單依序顯示 "Accueil、Vocabulaire、Révision、Paramètres"
 
   Rule: 匯入失敗後，原本的介面文字不能改變
 
@@ -52,7 +52,7 @@ Feature: 匯入介面翻譯
       Given 在網站把母語改為 "日文"
       And 匯入格式錯誤的 "日文" 介面翻譯檔
       When 重新整理網站
-      Then 側邊選單依序顯示 "ホーム、単語帳、設定"
+      Then 側邊選單依序顯示 "ホーム、単語帳、復習、設定"
 
     Example: 母語是日文時匯入少了語言名稱位置的日文翻譯檔，再重新整理網站
       Given 在網站把母語改為 "日文"
@@ -61,4 +61,4 @@ Feature: 匯入介面翻譯
       # 預設值：「母語已改為○○」這一段的○○是會變動的語言名稱，翻譯檔中的這一段沒有寫出它的位置
       And 匯入 "母語已改為○○" 少了語言名稱位置的 "日文" 介面翻譯檔
       When 重新整理網站
-      Then 側邊選單依序顯示 "ホーム、単語帳、設定"
+      Then 側邊選單依序顯示 "ホーム、単語帳、復習、設定"

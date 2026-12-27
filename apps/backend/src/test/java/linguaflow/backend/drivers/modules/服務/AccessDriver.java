@@ -7,6 +7,7 @@ import java.net.InetAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -15,6 +16,7 @@ import org.springframework.boot.test.context.TestComponent;
 import io.cucumber.spring.ScenarioScope;
 import linguaflow.backend.drivers.shared.ApiDriver;
 import linguaflow.backend.drivers.shared.ApiResponse;
+import linguaflow.backend.drivers.shared.TestClock;
 
 /**
  * 以另一台裝置的主機與來源讀取資料。{@code HttpClient} 不允許改 {@code Host}，因此直接以 socket 送出 HTTP 請求。
@@ -44,6 +46,8 @@ public class AccessDriver {
             case "詞彙量" -> "/api/vocabulary-counts";
             case "跟讀句數" -> ApiDriver.withQuery("/api/shadowing", Map.of("from", today.toString(), "to", today.toString()));
             case "介面文字" -> "/api/interface-texts";
+            case "複習進度" -> ApiDriver.withQuery("/api/review",
+                    Map.of("now", TestClock.format(OffsetDateTime.now())));
             default -> throw new IllegalArgumentException("尚未支援的資料：" + data);
         };
     }

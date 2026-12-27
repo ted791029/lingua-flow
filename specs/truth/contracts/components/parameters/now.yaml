@@ -1,0 +1,10 @@
+name: now
+in: query
+required: true
+description: 使用者電腦的現在時刻，帶時區位移的 ISO 8601，其中的當地日期就是今天；位移的「+」要編碼為 %2B
+schema:
+  type: string
+  format: date-time
+examples:
+  local:
+    value: '2026-12-21T10:00:00+08:00'

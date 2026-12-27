@@ -11,14 +11,14 @@ Feature: 網站介面語言
 
     Example: 母語是繁體中文時打開網站
       When 打開網站
-      Then 側邊選單依序顯示 "首頁、單字庫、設定"
+      Then 側邊選單依序顯示 "首頁、單字庫、複習、設定"
 
   Rule: 儲存母語後，網站必須立即換成新的介面語言
 
     Example: 打開網站後把母語從繁體中文改為日文
       Given 打開網站
       When 在網站把母語改為 "日文"
-      Then 側邊選單依序顯示 "ホーム、単語帳、設定"
+      Then 側邊選單依序顯示 "ホーム、単語帳、復習、設定"
 
   Rule: 母語已更改的說明必須以新的介面語言顯示
 
@@ -62,7 +62,7 @@ Feature: 網站介面語言
       And 點選側邊選單的 "単語帳"
       When 在網站把母語改為 "英文"
       Then 設定頁顯示 "学習言語と母語を同じにすることはできません"
-      And 側邊選單依序顯示 "ホーム、単語帳、設定"
+      And 側邊選單依序顯示 "ホーム、単語帳、復習、設定"
 
   Rule: 母語的選單必須以各語言自己的文字顯示語言名稱
 
@@ -83,7 +83,7 @@ Feature: 網站介面語言
 
     Example: 把母語改為還沒有介面翻譯的法文
       When 在網站把母語改為 "法文"
-      Then 側邊選單依序顯示 "Home、Vocabulary、Settings"
+      Then 側邊選單依序顯示 "Home、Vocabulary、Review、Settings"
       And 設定頁說明 "The interface is not available in French yet, so it is shown in English. Subtitles are still translated into French."
 
   Rule: 儲存母語後無法取得介面文字時，網站必須維持原本的介面語言並說明
@@ -93,7 +93,7 @@ Feature: 網站介面語言
       And 只有介面文字無法取得
       When 在網站把母語改為 "日文"
       Then 設定頁說明 "母語已改為日文，但無法更新介面文字。請重新整理頁面再試一次。"
-      And 側邊選單依序顯示 "首頁、單字庫、設定"
+      And 側邊選單依序顯示 "首頁、單字庫、複習、設定"
 
   Rule: 數量必須依介面語言的單複數顯示
 
@@ -124,4 +124,4 @@ Feature: 網站介面語言
       Given 打開網站
       And 在網站把母語改為 "日文"
       When 重新整理網站
-      Then 側邊選單從第一次出現文字起就依序顯示 "ホーム、単語帳、設定"
+      Then 側邊選單從第一次出現文字起就依序顯示 "ホーム、単語帳、復習、設定"

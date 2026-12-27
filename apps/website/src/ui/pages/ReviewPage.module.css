@@ -1,0 +1,410 @@
+/* 複習頁（20261225-153844/UI-02）：取自設計原型 specs/plans/20261225-153844-vocabulary-review/ui/prototype/review.html */
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-8);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--text-page-title-font-family);
+  font-size: var(--text-page-title-font-size);
+  font-weight: var(--text-page-title-font-weight);
+  line-height: var(--text-page-title-line-height);
+}
+
+.subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.language {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  overflow-wrap: anywhere;
+}
+
+.languageNone {
+  color: var(--color-ink-muted);
+}
+
+/* 進度列、卡片、操作列與取代卡片的區塊，最寬 640px、置中 */
+.review {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-height: var(--control-height);
+  margin-bottom: var(--space-4);
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 卡片與取代卡片的詢問、結果：標籤紙底、頂端標籤條紋 */
+.card,
+.panel {
+  padding: calc(var(--space-6) + var(--stripe-red) + var(--stripe-yellow))
+    var(--space-6) var(--space-6);
+  border-radius: var(--radius-surface);
+  background-color: var(--color-surface);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-stripe-red) 0 var(--stripe-red),
+    var(--color-stripe-yellow) var(--stripe-red)
+      calc(var(--stripe-red) + var(--stripe-yellow)),
+    transparent calc(var(--stripe-red) + var(--stripe-yellow))
+  );
+  background-repeat: no-repeat;
+  overflow-wrap: anywhere;
+}
+
+.card:focus,
+.panel:focus {
+  outline: none;
+}
+
+.card:focus-visible,
+.panel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.front {
+  cursor: pointer;
+}
+
+.face {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) 0;
+  text-align: center;
+}
+
+.back .face {
+  padding: var(--space-2) 0 var(--space-6);
+}
+
+.word {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+}
+
+.word h2 {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--text-page-title-font-family);
+  font-size: var(--text-page-title-font-size);
+  font-weight: var(--text-page-title-font-weight);
+  line-height: var(--text-page-title-line-height);
+  text-wrap: balance;
+}
+
+.reading {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.speak {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.speak svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: 0;
+}
+
+.speak[aria-disabled='true'] {
+  border-style: dashed;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.speak[aria-disabled='true']:hover:not(:disabled) {
+  background: transparent;
+}
+
+.speakNote {
+  max-width: 45ch;
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  text-wrap: pretty;
+}
+
+.speakFailed {
+  color: var(--color-danger);
+}
+
+/* 按鍵標示 */
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  font-family: var(--text-panel-label-font-family);
+  font-size: var(--text-panel-label-font-size);
+  font-weight: var(--text-panel-label-font-weight);
+  line-height: 1;
+}
+
+.actions button[aria-keyshortcuts='Space'] .key {
+  border-color: currentColor;
+}
+
+/* 背面：虛線下方是翻譯、例句與查看解釋 */
+.backside {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-line);
+}
+
+.backside p {
+  margin: 0;
+}
+
+/* 解釋區的段落之間 */
+.backside p + p {
+  margin-top: var(--space-2);
+}
+
+.translationArea {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* 填寫翻譯：編輯區與錯誤區塊沒有自己的外距，輸入框、按鈕列與錯誤之間等距 */
+.translationArea div {
+  margin: 0;
+}
+
+.translationArea input {
+  display: block;
+}
+
+.translationArea input ~ div {
+  margin-top: var(--space-2);
+}
+
+.noTranslation {
+  color: var(--color-ink-muted);
+}
+
+.examples {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples button {
+  margin-top: var(--space-2);
+}
+
+/* 解釋區接在卡片背面，以虛線分隔，不沿用單字庫的紙色底框 */
+.backside [data-testid='web-explain'] {
+  max-width: none;
+  padding: var(--space-4) 0 0;
+  border-top: 1px dashed var(--color-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.backside [data-testid='web-explain'] h3 {
+  margin: var(--space-4) 0 var(--space-1);
+  color: var(--color-ink);
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+}
+
+.backside [data-testid='web-explain'] > :first-child h3:first-child {
+  margin-top: 0;
+}
+
+/* 操作列：卡片下方置中一排；「忘記」「記得」同寬，不以顏色暗示 */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 144px;
+}
+
+/* 保存失敗：操作列上方 */
+.saveError {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  text-align: center;
+}
+
+.saveError > div,
+.askError {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.saveError strong,
+.askError strong {
+  color: var(--color-danger);
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+  line-height: var(--text-section-line-height);
+}
+
+.saveError span,
+.askError span {
+  max-width: 60ch;
+  color: var(--color-ink-muted);
+}
+
+.saveError button {
+  margin-top: var(--space-1);
+}
+
+.askError {
+  margin-top: var(--space-4);
+}
+
+/* 詢問與結果 */
+.panel h2 {
+  margin: 0 0 var(--space-2);
+}
+
+.panel > p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-8);
+  margin: var(--space-4) 0;
+}
+
+.tally p {
+  margin: 0;
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+  line-height: var(--text-section-line-height);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.muted {
+  color: var(--color-ink-muted);
+}
+
+/* 載入中與取得失敗：紙色底外框 */
+.stateBlock {
+  margin-top: var(--space-6);
+}
+
+/* 沒有卡片時的說明 */
+.center {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: 48px var(--space-4);
+  text-align: center;
+}
+
+.center strong {
+  font-family: var(--text-section-font-family);
+  font-size: var(--text-section-font-size);
+  font-weight: var(--text-section-font-weight);
+  line-height: var(--text-section-line-height);
+}
+
+.center p {
+  max-width: 50ch;
+  margin: 0;
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .head {
+    flex-direction: column;
+  }
+
+  .card,
+  .panel {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .actions button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,865 @@
+{
+  "generated_at": "2026-12-26T17:14:24+00:00",
+  "acceptance": {
+    "AC-20": {
+      "hash": "193d895b24d1952ab189e1473aac66c4f10917b777e45457f7ab58b11d0d7003",
+      "text": "    Example: AC-20 今天已加入 9 個記憶中的單字，再加入單字 apple 與片語 call it a day，過了 1 天再加入 pie\n      # 預設值：這 9 個都是今天加入的\n      Given 以 \"記憶中\" 另外加入 9 個 \"英文\" 單字\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 以 \"記憶中\" 加入單字庫\n      # 預設值：apple 是今天第 10 個，還在建議的範圍內\n      Then 解釋面板沒有顯示加入個數的提醒\n      And 插件字幕標示下列內容：\n        | 文字  | 狀態   |\n        | apple | 記憶中 |\n      When 關閉解釋面板\n      And 影片播放到句子 \"Let's call it a day.\"\n      And 滑鼠移到插件字幕上\n      And 選取片語 \"call it a day\"\n      And 以 \"記憶中\" 加入單字庫\n      # 預設值：call it a day 是今天第 11 個，只是建議，照樣加入成功\n      Then 解釋面板提醒 \"今天已加入 11 個，一天學 10 個新詞左右比較好\"\n      And 插件字幕標示下列內容：\n        | 文字          | 狀態   |\n        | call it a day | 記憶中 |\n      When 關閉解釋面板\n      And 過了 1 天\n      And 影片播放到句子 \"Apple pie is great.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"pie\"\n      And 以 \"記憶中\" 加入單字庫\n      # 預設值：新的一天重新計算，pie 是第 1 個\n      Then 解釋面板沒有顯示加入個數的提醒\n",
+      "groups": 3
+    },
+    "AC-21": {
+      "hash": "6f9e050ad3136b31abf47f9358c0de8bfaba2745ba19c79628a172c5ab3a4bfc",
+      "text": "    Example: AC-21 今天已加入 10 個記憶中的單字，以已熟練加入 apple 後，再以記憶中加入 pie\n      Given 以 \"記憶中\" 另外加入 10 個 \"英文\" 單字\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 以 \"已熟練\" 加入單字庫\n      Then 解釋面板沒有顯示加入個數的提醒\n      When 關閉解釋面板\n      And 影片播放到句子 \"Apple pie is great.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"pie\"\n      And 以 \"記憶中\" 加入單字庫\n      Then 解釋面板提醒 \"今天已加入 11 個，一天學 10 個新詞左右比較好\"",
+      "groups": 2
+    },
+    "AC-04": {
+      "hash": "8883e65efa53ea56c437e3cb433715995989feb87cc8b23e4a9531ffa0fb51f8",
+      "text": "    Example: AC-04 電腦有英文的本機語音時，在 call it a day 的正面按發音後翻面\n      Given 電腦有 \"英文\" 的本機語音\n      When 點選側邊選單的 \"複習\"\n      Then 沒有念出任何內容\n      When 按下卡片的發音\n      Then 以 \"英文\" 念出 \"call it a day\"\n      And 卡片正面只顯示 \"call it a day\"\n      When 點一下 \"call it a day\" 的卡片，翻到背面\n      Then 沒有再念出任何內容\n",
+      "groups": 3
+    },
+    "AC-05": {
+      "hash": "41c9c3b3ed121439828540bc10d809a1b5c6778a8439c4a6e8dcf668409b3efc",
+      "text": "    Example: AC-05 電腦沒有日文的本機語音、只有日文的線上語音時，在行きました的正面按發音\n      Given 在網站選擇當前學習語言 \"日文\"\n      And 電腦只有 \"日文\" 的線上語音\n      When 點選側邊選單的 \"複習\"\n      And 按下卡片的發音\n      Then 以 \"日文\" 念出 \"行きました\"\n",
+      "groups": 1
+    },
+    "AC-06": {
+      "hash": "33c7b94ea0ecec1ebd3406dfed94643eff15e3180363379ed7e916fcea050171",
+      "text": "    Example: AC-06 電腦沒有任何日文的語音時，複習行きました\n      Given 在網站選擇當前學習語言 \"日文\"\n      And 電腦沒有 \"日文\" 的語音\n      When 點選側邊選單的 \"複習\"\n      Then 卡片的發音不能按，並說明原因\n      When 點一下 \"行きました\" 的卡片，翻到背面\n      And 對 \"行きました\" 選擇 \"記得\"\n      Then 複習結果為複習了 1 張、忘記過 0 張",
+      "groups": 2
+    },
+    "AC-07": {
+      "hash": "d87a3a230d097432da5482b461dfdc4c3fedd189460ac7e7191842f1bcb2909b",
+      "text": "    Example: AC-07 複習沒有翻譯的法文 café 時填寫咖啡，再到單字庫查看\n      Given 單字庫另有下列項目：\n        | 語言 | 原文 | 翻譯 | 狀態   | 例句             |\n        | 法文 | café |      | 記憶中 | Je bois un café. |\n      And 在網站選擇當前學習語言 \"法文\"\n      When 點選側邊選單的 \"複習\"\n      And 點一下 \"café\" 的卡片，翻到背面\n      Then 卡片背面顯示 \"還沒有翻譯\" 與填寫的操作\n      When 在卡片背面輸入翻譯 \"咖啡\" 並儲存\n      Then 卡片背面顯示下列內容：\n        | 原文 | 翻譯 | 例句             |\n        | café | 咖啡 | Je bois un café. |\n      When 開啟網站的單字庫\n      Then 單字庫列出下列項目：\n        | 原文 | 翻譯 | 狀態   | 例句             |\n        | café | 咖啡 | 記憶中 | Je bois un café. |\n",
+      "groups": 3
+    },
+    "AC-08": {
+      "hash": "a97eb9175668308ca5cc0eecba60f7884b5eae2db690dd08f42bd01671fe9600",
+      "text": "    Example: AC-08 在 apple 的背面查看解釋後關閉，再選擇記得，3 天後再進入複習\n      Given \"apple\" 已連續記得 1 次，今天到期\n      When 點選側邊選單的 \"複習\"\n      And 點一下 \"apple\" 的卡片，翻到背面\n      And 在卡片背面查看解釋\n      Then 顯示 \"apple\" 的辭典解釋 \"蘋果\"\n      When 關閉解釋\n      Then 卡片背面顯示下列內容：\n        | 原文  | 翻譯 | 例句                         |\n        | apple | 蘋果 | I ate an apple this morning. |\n      When 對 \"apple\" 選擇 \"記得\"\n      Then 卡片正面只顯示 \"call it a day\"\n      When 選擇 \"今天先到這裡\"\n      Then 複習結果為複習了 1 張、忘記過 0 張\n      And 複習結果顯示今天還有 1 張\n      # 預設值：apple 這次是連續第 2 次記得，所以 3 天後再出現，和沒有查看解釋時一樣\n      When 過了 3 天\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 1 張、新卡 1 張\n      And 卡片正面只顯示 \"apple\"\n",
+      "groups": 5
+    },
+    "AC-13": {
+      "hash": "9f9dcaa3d3937e65e800e290d6c288f2ed3350c061378ad8c968c8dcc8c3cb85",
+      "text": "    Example: AC-13 在 café 的背面輸入咖啡，沒有儲存就選擇記得\n      Given 單字庫另有下列項目：\n        | 語言 | 原文 | 翻譯 | 狀態   | 例句             |\n        | 法文 | café |      | 記憶中 | Je bois un café. |\n      And 在網站選擇當前學習語言 \"法文\"\n      When 點選側邊選單的 \"複習\"\n      And 點一下 \"café\" 的卡片，翻到背面\n      And 在卡片背面輸入翻譯 \"咖啡\" 但不儲存\n      And 對 \"café\" 選擇 \"記得\"\n      And 開啟網站的單字庫\n      Then 單字庫列出下列項目：\n        | 原文 | 翻譯 | 狀態   | 例句             |\n        | café |      | 記憶中 | Je bois un café. |\n",
+      "groups": 1
+    },
+    "AC-14": {
+      "hash": "b55b66fda467a960ca71c1d8b531b072db6aaf12c2a8afb2c551c008379c8bdd",
+      "text": "    Example: AC-14 在 apple 的背面查看解釋時按 2\n      Given \"apple\" 已連續記得 1 次，今天到期\n      When 點選側邊選單的 \"複習\"\n      And 點一下 \"apple\" 的卡片，翻到背面\n      And 在卡片背面查看解釋\n      # 按鍵：2 是「記得」\n      And 按下按鍵 \"2\"\n      Then 卡片背面顯示下列內容：\n        | 原文  | 翻譯 | 例句                         |\n        | apple | 蘋果 | I ate an apple this morning. |\n      And 顯示 \"apple\" 的辭典解釋 \"蘋果\"",
+      "groups": 1
+    },
+    "AC-11": {
+      "hash": "8399be4ebc1a661ae2c6e33b3fa267f3fa70ae8b1dfc3059eceb2a8700ec3706",
+      "text": "    Example: AC-11 連續記得 5 次的 apple 再次記得後改成已熟練，之後在單字庫切回記憶中\n      Given \"apple\" 已連續記得 5 次，今天到期\n      When 點選側邊選單的 \"複習\"\n      And 點一下 \"apple\" 的卡片，翻到背面\n      And 對 \"apple\" 選擇 \"記得\"\n      Then 複習詢問 \"要改成已熟練嗎？\"，並提供 \"改成已熟練\" 與 \"繼續複習\"\n      When 選擇 \"改成已熟練\"\n      Then 卡片正面只顯示 \"call it a day\"\n      When 打開網站\n      Then 首頁顯示下列詞彙量：\n        | 總數 | 已熟練 | 記憶中 |\n        | 3    | 2      | 1      |\n      When 開啟網站的單字庫\n      And 在單字庫把 \"apple\" 切換為 \"記憶中\"\n      And 點選側邊選單的 \"複習\"\n      # 預設值：切回「記憶中」的 apple 變回新卡，連續記得的次數從 0 開始，下次記得算第 1 次、1 天後再出現；另一張新卡是 call it a day\n      Then 複習顯示到期 0 張、新卡 2 張\n",
+      "groups": 4
+    },
+    "AC-12": {
+      "hash": "2b4e16e2836c9aad2dc6d2a1ec1ad77806a1d5fe5577b47105ed22fb5eda313c",
+      "text": "    Example: AC-12 連續記得 5 次的 apple 再次記得後選擇繼續複習，60 天後再記得\n      Given \"apple\" 已連續記得 5 次，今天到期\n      When 點選側邊選單的 \"複習\"\n      And 點一下 \"apple\" 的卡片，翻到背面\n      And 對 \"apple\" 選擇 \"記得\"\n      # 預設值：這是連續第 6 次記得，只會詢問，不會自動改成已熟練\n      Then 複習詢問 \"要改成已熟練嗎？\"，並提供 \"改成已熟練\" 與 \"繼續複習\"\n      When 選擇 \"繼續複習\"\n      And 開啟網站的單字庫\n      And 搜尋 \"apple\"\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句                         |\n        | apple | 蘋果 | 記憶中 | I ate an apple this morning. |\n      # 預設值：連續第 6 次以後，每次記得都是 60 天後再出現\n      When 過了 60 天\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 1 張、新卡 1 張\n      And 卡片正面只顯示 \"apple\"\n      When 點一下 \"apple\" 的卡片，翻到背面\n      And 對 \"apple\" 選擇 \"記得\"\n      Then 複習詢問 \"要改成已熟練嗎？\"，並提供 \"改成已熟練\" 與 \"繼續複習\"",
+      "groups": 4
+    },
+    "AC-01": {
+      "hash": "e4890d127d4be60b151f26e21caea65d64bff85571dfaec372e395683ca3323e",
+      "text": "    Example: AC-01 第一次複習英文的 2 張新卡都記得，1 天後再進入複習\n      When 點選側邊選單的 \"複習\"\n      # 預設值：側邊選單只顯示到期的張數，不含新卡\n      Then 側邊選單的 \"複習\" 旁沒有顯示張數\n      And 複習顯示到期 0 張、新卡 2 張\n      And 卡片正面只顯示 \"call it a day\"\n      When 點一下 \"call it a day\" 的卡片，翻到背面\n      Then 卡片背面顯示下列內容：\n        | 原文          | 翻譯         | 例句                 |\n        | call it a day | 今天到此為止 | Let's call it a day. |\n      When 對 \"call it a day\" 選擇 \"記得\"\n      Then 卡片正面只顯示 \"apple\"\n      When 點一下 \"apple\" 的卡片，翻到背面\n      And 對 \"apple\" 選擇 \"記得\"\n      Then 複習結果為複習了 2 張、忘記過 0 張\n      # 預設值：2 張都是第 1 次記得，所以 1 天後再出現；連續記得越多次，隔越久\n      When 過了 1 天\n      And 點選側邊選單的 \"複習\"\n      Then 側邊選單的 \"複習\" 旁顯示 2\n      And 複習顯示到期 2 張、新卡 0 張\n",
+      "groups": 5
+    },
+    "AC-02": {
+      "hash": "8260f115bdabb993c8b1b22aa7c53c0b4aec3ab24ef7311347ae8af77f20cad4",
+      "text": "    Example: AC-02 連續記得 3 次的 apple 到期時忘記，看完新卡後再記得，1 天後再進入複習\n      Given \"apple\" 已連續記得 3 次，今天到期\n      When 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 1 張、新卡 1 張\n      And 卡片正面只顯示 \"apple\"\n      When 點一下 \"apple\" 的卡片，翻到背面\n      And 對 \"apple\" 選擇 \"忘記\"\n      Then 卡片正面只顯示 \"call it a day\"\n      When 點一下 \"call it a day\" 的卡片，翻到背面\n      And 對 \"call it a day\" 選擇 \"記得\"\n      # 預設值：忘記的卡片平常要等 10 分鐘，但今天已經沒有其他卡片，所以馬上再出現\n      Then 卡片正面只顯示 \"apple\"\n      When 點一下 \"apple\" 的卡片，翻到背面\n      And 對 \"apple\" 選擇 \"記得\"\n      # 預設值：apple 出現過 2 次，只算 1 張\n      Then 複習結果為複習了 2 張、忘記過 1 張\n      # 預設值：apple 忘記後從第 1 次重新算，call it a day 也是第 1 次記得，所以都是 1 天後再出現\n      When 過了 1 天\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 2 張、新卡 0 張\n",
+      "groups": 5
+    },
+    "AC-03": {
+      "hash": "7dd1f766f5db027338dcac0741419d004b3482ebbd834d080fa2c6ad66e9fcb4",
+      "text": "    Example: AC-03 服務無法連線時選擇記得，恢復後重試，再重新開啟瀏覽器繼續複習\n      When 點選側邊選單的 \"複習\"\n      And 點一下 \"call it a day\" 的卡片，翻到背面\n      And LinguaFlow 服務無法連線\n      And 對 \"call it a day\" 選擇 \"記得\"\n      Then 複習顯示保存失敗的原因與重試的操作\n      And 卡片背面顯示下列內容：\n        | 原文          | 翻譯         | 例句                 |\n        | call it a day | 今天到此為止 | Let's call it a day. |\n      When LinguaFlow 服務恢復連線\n      And 重試保存複習結果\n      Then 卡片正面只顯示 \"apple\"\n      When 重新開啟瀏覽器\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 0 張、新卡 1 張\n      And 卡片正面只顯示 \"apple\"\n",
+      "groups": 3
+    },
+    "AC-15": {
+      "hash": "e94430f0a60124d523889fa628c9140f407bc14796d6e6d310aeaef23a5943fd",
+      "text": "    Example: AC-15 服務無法連線時選擇記得\n      When 點選側邊選單的 \"複習\"\n      And 點一下 \"call it a day\" 的卡片，翻到背面\n      And LinguaFlow 服務無法連線\n      And 對 \"call it a day\" 選擇 \"記得\"\n      Then 複習顯示保存失敗的原因與重試的操作\n      And 複習的 \"忘記\" 與 \"記得\" 不能按",
+      "groups": 1
+    },
+    "AC-17": {
+      "hash": "540592d0a0599c24cdd385ac3019ae12144de930494dc2cbc137ce0eac2ec685",
+      "text": "    Example: AC-17 行きました從新卡開始，每次輪到它就記得，連續 7 次\n      Given 在網站選擇當前學習語言 \"日文\"\n      # 預設值：第 6 次起會詢問要不要改成已熟練，都選擇「繼續複習」\n      When 每次輪到 \"行きました\" 時，都翻到背面並選擇 \"記得\"，連續 7 次\n      Then \"行きました\" 每次記得後，再出現的時間如下：\n        | 第幾次記得 | 再出現   |\n        | 第 1 次    | 1 天後  |\n        | 第 2 次    | 3 天後  |\n        | 第 3 次    | 7 天後  |\n        | 第 4 次    | 14 天後 |\n        | 第 5 次    | 30 天後 |\n        | 第 6 次    | 60 天後 |\n        | 第 7 次    | 60 天後 |\n",
+      "groups": 1
+    },
+    "AC-18": {
+      "hash": "f1adad84a8c4e84f636a7183cb50c1ac1d336f8ccc7574129143a28a5dabea8d",
+      "text": "    Example: AC-18 連續記得 3 次的行きました在到期前進入複習，到期那天忘記後再記得 2 次\n      Given 在網站選擇當前學習語言 \"日文\"\n      # 預設值：3 次只是例子，不論已連續記得幾次，都可以選擇「忘記」\n      And \"行きました\" 已連續記得 3 次，1 天後到期\n      When 點選側邊選單的 \"複習\"\n      Then 複習顯示 \"今天沒有要複習的內容\"\n      When 過了 1 天\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 1 張、新卡 0 張\n      And 卡片正面只顯示 \"行きました\"\n      When 點一下 \"行きました\" 的卡片，翻到背面\n      And 對 \"行きました\" 選擇 \"忘記\"\n      # 預設值：忘記的卡片平常要等 10 分鐘，但今天已經沒有其他卡片，所以馬上再出現\n      Then 卡片正面只顯示 \"行きました\"\n      When 點一下 \"行きました\" 的卡片，翻到背面\n      And 對 \"行きました\" 選擇 \"記得\"\n      Then 複習結果為複習了 1 張、忘記過 1 張\n      # 預設值：忘記後從第 1 次重新算，所以 1 天後再出現；如果沒有忘記，會是第 4 次，14 天後才再出現\n      When 過了 1 天\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 1 張、新卡 0 張\n      When 點一下 \"行きました\" 的卡片，翻到背面\n      And 對 \"行きました\" 選擇 \"記得\"\n      Then 複習結果為複習了 1 張、忘記過 0 張\n      # 預設值：這是第 2 次記得，所以 3 天後再出現\n      When 過了 3 天\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 1 張、新卡 0 張\n",
+      "groups": 7
+    },
+    "AC-19": {
+      "hash": "7a5b20f36f6ba98ed4d0ca08eff957c99d87cc7ddb0495f0e5c68a256af9b502",
+      "text": "    Example: AC-19 連續記得 2 次的行きました晚了 3 天才進入複習並記得\n      Given 在網站選擇當前學習語言 \"日文\"\n      And \"行きました\" 已連續記得 2 次，3 天前到期\n      When 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 1 張、新卡 0 張\n      When 點一下 \"行きました\" 的卡片，翻到背面\n      And 對 \"行きました\" 選擇 \"記得\"\n      Then 複習結果為複習了 1 張、忘記過 0 張\n      # 預設值：這是第 3 次記得，從今天算起 7 天後再出現，所以第 6 天還不會出現\n      When 過了 6 天\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示 \"今天沒有要複習的內容\"\n      When 過了 1 天\n      And 點選側邊選單的 \"複習\"\n      Then 複習顯示到期 1 張、新卡 0 張",
+      "groups": 4
+    }
+  },
+  "coverage": [
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "沒有到期的卡片時，側邊選單的複習旁不能顯示數字",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "進入複習時，必須分別提供到期與新卡的張數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "進入複習時，必須分別提供到期與新卡的張數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "翻面前，卡片只能顯示單字或片語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "翻面後，卡片必須顯示翻譯與例句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "複習的卡片必須附上翻譯與全部例句",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "選擇忘記或記得後，必須換下一張",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "選擇忘記或記得後，必須換下一張",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "有到期的卡片時，側邊選單的複習旁必須顯示到期的張數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "5",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "進入複習時，必須分別提供到期與新卡的張數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "進入複習時，必須分別提供到期與新卡的張數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "到期的卡片必須先於新卡出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "到期的卡片必須先於新卡出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "選擇忘記或記得後，必須換下一張",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "選擇忘記或記得後，必須換下一張",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "今天沒有其他卡片時，忘記的卡片必須立即再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "今天沒有其他卡片時，忘記的卡片必須立即再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "5",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "保存失敗時，必須停在同一張並提供重試",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "重試保存成功後，必須換下一張",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "同一次選擇重試時，只能計入一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "重新開啟瀏覽器後，已保存的複習進度必須維持不變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "卡片發音.feature",
+      "rule": "沒有按下發音時，不能念出任何內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "卡片發音.feature",
+      "rule": "按下發音後，必須以當前學習語言念出單字或片語",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "卡片發音.feature",
+      "rule": "發音不能使卡片翻面",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "卡片發音.feature",
+      "rule": "沒有按下發音時，不能念出任何內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "卡片發音.feature",
+      "rule": "沒有本機語音時，必須改用線上語音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "卡片發音.feature",
+      "rule": "沒有可用的語音時，卡片的發音必須標示為不能按並說明原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "卡片發音.feature",
+      "rule": "沒有可用的語音時，複習的其他操作必須照常",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "沒有翻譯的卡片，背面必須說明還沒有翻譯並提供填寫",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "在卡片儲存翻譯後，必須停在同一張並顯示新的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-07",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "修改後的翻譯必須取代單字原本的翻譯",
+      "change": "無"
+    },
+    {
+      "ac": "AC-07",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "在卡片填寫的翻譯必須存進單字庫",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "在卡片背面查看解釋時，必須顯示母語的辭典解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "管理單字庫.feature",
+      "rule": "在單字庫查看解釋時必須使用加入時辨識出的原形",
+      "change": "無"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "關閉解釋後，必須回到同一張卡片的背面",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "查看解釋不能改變複習進度",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "查看解釋不能改變複習進度",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "選擇今天先到這裡後，必須顯示今天還有幾張",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "查看解釋不能改變複習進度",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "改成已熟練.feature",
+      "rule": "連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "改成已熟練.feature",
+      "rule": "連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "改成已熟練.feature",
+      "rule": "改成已熟練的項目不能再出現在複習中",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "改成已熟練.feature",
+      "rule": "改成已熟練的項目不能再出現在複習中",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "改成已熟練.feature",
+      "rule": "同意改成已熟練後，單字庫的狀態與詞彙量必須更新",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "詞彙量.feature",
+      "rule": "詞彙量必須反映單字庫目前的內容",
+      "change": "無"
+    },
+    {
+      "ac": "AC-11",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "改成已熟練.feature",
+      "rule": "已熟練切回記憶中後，必須從新卡重新開始",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "改成已熟練.feature",
+      "rule": "已熟練切回記憶中後，必須從新卡重新開始",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "改成已熟練.feature",
+      "rule": "連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "改成已熟練.feature",
+      "rule": "連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "改成已熟練.feature",
+      "rule": "選擇繼續複習時，狀態必須維持記憶中",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "改成已熟練.feature",
+      "rule": "詢問要不要改成已熟練時，不能自動更改狀態",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "改成已熟練.feature",
+      "rule": "連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "改成已熟練.feature",
+      "rule": "連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "填寫的翻譯還沒儲存就選擇忘記或記得時，不能留下輸入的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-14",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "卡片的翻譯與解釋.feature",
+      "rule": "查看解釋時，按鍵不能換下一張",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-15",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "保存失敗後，不能改選另一個",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-17",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "複習間隔.feature",
+      "rule": "每次記得後，必須依連續記得的次數決定幾天後再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-17",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "複習間隔.feature",
+      "rule": "每次記得後，必須依連續記得的次數決定幾天後再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "複習間隔.feature",
+      "rule": "還沒到期的卡片不能出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "複習間隔.feature",
+      "rule": "還沒到期的卡片不能出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "複習間隔.feature",
+      "rule": "今天沒有要複習的內容時，必須說明",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "今天沒有其他卡片時，忘記的卡片必須立即再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "今天沒有其他卡片時，忘記的卡片必須立即再出現",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "5",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-18",
+      "group": "7",
+      "endpoint": "backend",
+      "feature": "翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "複習間隔.feature",
+      "rule": "過了到期日還沒複習的卡片，必須仍算到期",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "複習間隔.feature",
+      "rule": "過了到期日還沒複習的卡片，必須仍算到期",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "翻卡複習.feature",
+      "rule": "卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "複習間隔.feature",
+      "rule": "晚幾天才複習時，間隔必須從實際複習的那天算起",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "複習間隔.feature",
+      "rule": "晚幾天才複習時，間隔必須從實際複習的那天算起",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "複習間隔.feature",
+      "rule": "晚幾天才複習時，間隔必須從實際複習的那天算起",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-19",
+      "group": "4",
+      "endpoint": "backend",
+      "feature": "複習間隔.feature",
+      "rule": "晚幾天才複習時，間隔必須從實際複習的那天算起",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "當天加入的個數還沒超過建議時，解釋面板不能顯示提醒",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "以記憶中加入後，必須回覆這種語言當天加入的個數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "以記憶中加入後，必須回覆這種語言當天加入的個數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "當天加入的個數超過建議時，解釋面板必須提醒一天建議學的個數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "當天加入的個數超過建議時，仍必須加入成功",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "新的一天，加入的個數必須重新計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-20",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "新的一天，加入的個數必須重新計算",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-21",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "以已熟練加入時，解釋面板不能顯示加入個數的提醒",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-21",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "當天加入的個數超過建議時，解釋面板必須提醒一天建議學的個數",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-21",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "以已熟練加入的內容不能算進當天加入的個數",
+      "change": "ADD"
+    }
+  ]
+}

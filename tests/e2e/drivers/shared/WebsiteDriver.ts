@@ -1,6 +1,5 @@
 import { expect, type Page } from '@playwright/test'
 import { BACKEND_URL } from '../../support/env'
-import { FIXED_NOW } from './PluginControl'
 import { UI_TIMEOUT_MS } from './VideoDriver'
 import type { World } from './World'
 
@@ -14,10 +13,10 @@ export async function websitePageOf(world: World): Promise<Page> {
   return page
 }
 
-/** 同一個瀏覽器情境的新分頁；時鐘與插件測試版同一刻，「今天」「本週」才與插件記下的觀看當天一致。 */
+/** 同一個瀏覽器情境的新分頁；時鐘是測試時刻（與插件測試版同一刻），「今天」「本週」才與插件記下的觀看當天一致。 */
 async function newWebsitePage(world: World): Promise<Page> {
   const page = await world.browser.context.newPage()
-  await page.clock.setFixedTime(FIXED_NOW)
+  await page.clock.setFixedTime(world.testNow)
   return page
 }
 
@@ -55,9 +54,17 @@ export async function openSettingsPage(world: World): Promise<Page> {
   return page
 }
 
-/** 側邊選單三個連結的文字，依畫面順序。 */
+/** 側邊選單四個連結的頁名，依畫面順序；複習讀頁名那一段，連結內另有到期的張數。 */
 export async function navTexts(page: Page): Promise<string[]> {
   const links = page.getByTestId('web-nav').getByRole('link')
-  await expect(links).toHaveCount(3, { timeout: UI_TIMEOUT_MS })
-  return links.allTextContents()
+  await expect(links).toHaveCount(4, { timeout: UI_TIMEOUT_MS })
+  return links.evaluateAll((elements) =>
+    elements.map(
+      (element) =>
+        (
+          element.querySelector('[data-testid="web-nav-review-label"]') ??
+          element
+        ).textContent ?? '',
+    ),
+  )
 }

@@ -102,3 +102,17 @@ export {
   isInterfaceTextsContent,
   type InterfaceTextsContent,
 } from './domain/InterfaceTexts'
+export { localDateTime } from './domain/localDateTime'
+export {
+  remainingCount,
+  type ReviewCard,
+  type ReviewEntry,
+  type ReviewNext,
+  type ReviewOutcome,
+  type ReviewStatus,
+} from './domain/review'
+export { Voice } from './domain/Voice'
+export { PronunciationResult } from './domain/PronunciationResult'
+export type { SpeechSynthesizer } from './application/port/SpeechSynthesizer'
+export { Pronunciation } from './application/Pronunciation'
+export { ReviewSession } from './application/ReviewSession'

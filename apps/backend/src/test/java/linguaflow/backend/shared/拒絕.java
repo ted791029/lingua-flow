@@ -10,6 +10,9 @@ import linguaflow.backend.drivers.modules.服務.AccessDriver;
 import linguaflow.backend.drivers.modules.設定.SettingsDriver;
 import linguaflow.backend.drivers.shared.ApiDriver;
 import linguaflow.backend.drivers.shared.ApiResponse;
+import linguaflow.backend.drivers.shared.TestDatabaseDriver;
+import linguaflow.backend.drivers.modules.複習.ReviewDriver;
+import linguaflow.shared.domain.Language;
 
 /** 「系統拒絕這次操作，因為 {原因}」：各原因對應的狀態碼與 code 依 dsl.md；原因隨各 feature 的任務逐步支援。 */
 public class 拒絕 {
@@ -19,7 +22,13 @@ public class 拒絕 {
     private final ApiDriver api;
     private final AccessDriver access;
 
-    public 拒絕(SettingsDriver settings, VocabularyDriver vocabulary, ApiDriver api, AccessDriver access) {
+    private final ReviewDriver review;
+    private final TestDatabaseDriver database;
+
+    public 拒絕(SettingsDriver settings, VocabularyDriver vocabulary, ApiDriver api, AccessDriver access,
+            ReviewDriver review, TestDatabaseDriver database) {
+        this.review = review;
+        this.database = database;
         this.access = access;
         this.settings = settings;
         this.vocabulary = vocabulary;
@@ -33,8 +42,28 @@ public class 拒絕 {
             case "不能改回沒有學習語言" -> assertSettingsRejected(400, "invalid_request");
             case "翻譯不能是空白" -> assertTranslationRejected();
             case "只能從這台電腦使用" -> assertOriginRejected();
+            case "時刻不正確" -> assertTimeRejected();
             default -> throw new IllegalArgumentException("尚未支援的拒絕原因：" + 原因);
         }
+    }
+
+    /** 回應斷言：400 與 invalid_request；查證斷言：這次的選擇或加入沒有寫入資料庫。 */
+    private void assertTimeRejected() {
+        if (review.hasChoice()) {
+            var choice = review.choice();
+            assertInvalidRequest(choice.response());
+            assertThat(database.freshAnswerIdCount(choice.id())).as("這次的選擇沒有保存").isZero();
+            return;
+        }
+        assertInvalidRequest(vocabulary.lastOperation().responses()[0]);
+        var attempt = vocabulary.lastAddAttempt();
+        assertThat(database.freshTextCount(Language.of(attempt.language()).primary(), attempt.text()))
+                .as("單字庫沒有 %s", attempt.text()).isZero();
+    }
+
+    private static void assertInvalidRequest(ApiResponse response) {
+        assertThat(response.status()).as("回應狀態（本文：%s）", response.body()).isEqualTo(400);
+        assertThat(response.json().path("code").asText()).as("回應的 code").isEqualTo("invalid_request");
     }
 
     /** 回應斷言：403 與 forbidden_origin，只有 code 與 message；查證斷言：以本機的主機與來源讀同一支 API 回 200。 */

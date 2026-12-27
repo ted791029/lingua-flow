@@ -1,0 +1,10 @@
+{
+  "id": "20261225-153844-vocabulary-review",
+  "status": "進行中",
+  "kind": "需求",
+  "base": "79ec8d47ca2c90fc9bf1308cbe2684b129b4d232",
+  "opened": "2026-12-25",
+  "head": "e5f765e9b52fd504b3da6d310af460de3d965299",
+  "deliveries": 1,
+  "delivered": "2026-12-27"
+}

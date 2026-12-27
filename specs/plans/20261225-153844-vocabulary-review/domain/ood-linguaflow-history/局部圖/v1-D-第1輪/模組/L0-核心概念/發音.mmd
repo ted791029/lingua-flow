@@ -1,0 +1,41 @@
+classDiagram
+  %% Level 0 核心概念模組：發音（C-DREQ-01-9）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_發音 {
+    class Pronunciation {
+      +isAvailable(language: Language) bool
+      +pronounce(text: string, language: Language) PronunciationResult
+      +stop()
+      -chooseVoice(language: Language) Voice
+    }
+    class Voice {
+      -languageTag: string
+      -local: bool
+      -preferred: bool
+      +canSpeak(language: Language) bool
+      +isLocal() bool
+      +isPreferred() bool
+    }
+    class SpeechSynthesizer["«interface»<br>SpeechSynthesizer"] {
+      +voices()* Voice[]
+      +speak(text: string, voice: Voice)* PronunciationResult
+      +stop()*
+    }
+    class PronunciationResult["«enumeration»<br>PronunciationResult"] {
+      SPOKEN
+      STOPPED
+      NO_VOICE
+      OFFLINE
+      FAILED
+    }
+  }
+  class Language
+  Pronunciation --> SpeechSynthesizer : 發音
+  Pronunciation ..> Voice : 先本機、沒有才線上
+  Voice ..> Language : 能不能念
+  SpeechSynthesizer ..> PronunciationResult
+  style Pronunciation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Voice fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SpeechSynthesizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PronunciationResult fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

@@ -1,0 +1,11 @@
+description: 新增的單字庫項目與這種語言當天加入的個數
+allOf:
+  - $ref: ./VocabularyEntry.yaml
+  - type: object
+    required:
+      - addedTodayCount
+    properties:
+      addedTodayCount:
+        type: integer
+        minimum: 0
+        description: 這種語言當天加入、目前是「記憶中」的單字與片語個數

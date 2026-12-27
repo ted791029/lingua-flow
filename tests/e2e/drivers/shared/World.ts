@@ -5,6 +5,13 @@ import {
   type LaunchOptions,
 } from '../../support/browser'
 import { FakeYoutube, type FakeVideo } from '../../support/fakeYoutube'
+import {
+  DEFAULT_SPEECH,
+  installFakeSpeech,
+  type FakeSpeechConfig,
+} from '../../support/fakeSpeech'
+import { FIXED_NOW } from './PluginControl'
+import { setBackgroundClock } from './testClock'
 import type { Settings } from './ApiClient'
 import type { KeyBaseline } from './SwitchRecord'
 
@@ -67,6 +74,18 @@ export class World {
   videoSoundGapBaseline: number | undefined
   /** 背景噪音的音檔目前讀取失敗。 */
   noiseBroken = false
+  /** 使用者電腦的現在時刻；「過了幾天」會往後移。 */
+  testNow = FIXED_NOW
+  /** 網站分頁的假的發音目前的設定。 */
+  speech: FakeSpeechConfig = DEFAULT_SPEECH
+  /** 最近一次翻面或換卡片的點按時間與畫面更新時間（頁面內的真實時間）。 */
+  flipTiming: { clickedAt: number; shownAt: number } | undefined
+  swapTiming: { clickedAt: number; shownAt: number } | undefined
+  /** 最近一次做選擇前卡片上的文字。 */
+  chosenText: string | undefined
+  /** 最近一次按下卡片的發音前已有的紀錄筆數與點按時間。 */
+  speakMark: { count: number; clickedAt: number } | undefined
+
   /** 這個情境中瀏覽器發出的所有請求網址。 */
   readonly requests: string[] = []
 
@@ -82,7 +101,13 @@ export class World {
 
   async launch(): Promise<void> {
     this.current = await launchBrowserWithExtension()
+    await this.prepareBrowser()
+  }
+
+  private async prepareBrowser(): Promise<void> {
     this.recordRequests()
+    await installFakeSpeech(this.browser.context, this.speech)
+    await setBackgroundClock(this.browser.context, this.testNow)
   }
 
   private recordRequests(): void {
@@ -99,7 +124,7 @@ export class World {
       previous.userDataDir,
       options,
     )
-    this.recordRequests()
+    await this.prepareBrowser()
     this.youtube = new FakeYoutube()
     this.videoPage = undefined
     this.websitePage = undefined

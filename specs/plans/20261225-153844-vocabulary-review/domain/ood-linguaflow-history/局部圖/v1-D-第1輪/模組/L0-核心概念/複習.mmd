@@ -1,0 +1,81 @@
+classDiagram
+  %% Level 0 核心概念模組：複習（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_複習 {
+    class ReviewDeck {
+      +nextCard(language: Language, now: datetime) ReviewCard
+      +answer(answer: ReviewAnswer, now: datetime) ReviewOutcome
+      +status(language: Language, now: datetime) ReviewStatus
+      +clear(entry: VocabularyEntry)
+    }
+    class ReviewCard {
+      -answerCount: int
+      +isNew() bool
+    }
+    class ReviewAnswer {
+      -id: string
+      -remembered: bool
+      -answerCount: int
+      -answeredAt: datetime
+      +isRemembered() bool
+    }
+    class ReviewProgress {
+      -streak: int
+      -dueDate: date
+      -forgottenAt: datetime
+      -firstReviewedOn: date
+      -answerCount: int
+      -lastAnswerId: string
+      +record(answer: ReviewAnswer)
+      +isRepeat(answer: ReviewAnswer) bool
+      +isOutdated(answer: ReviewAnswer) bool
+      +isDue(today: date) bool
+      +isForgotten() bool
+      +isWaiting(now: datetime) bool
+      +isWorthMastering() bool
+      -intervalDays() int
+    }
+    class ReviewOutcome {
+      -counted: bool
+      -worthMastering: bool
+      +isCounted() bool
+      +isWorthMastering() bool
+    }
+    class ReviewStatus {
+      -dueCount: int
+      -newCount: int
+      -hasMemorizingEntries: bool
+      +remainingCount() int
+      +hasMemorizingEntries() bool
+    }
+    class ReviewSession {
+      +add(card: ReviewCard, remembered: bool)
+      +reviewedCount() int
+      +forgottenCount() int
+    }
+  }
+  class MemorizingProgress["«interface»<br>MemorizingProgress"]
+  class VocabularyEntry
+  class VocabularyBook
+  MemorizingProgress <|.. ReviewDeck
+  ReviewProgress "0..1" --> "1" VocabularyEntry
+  ReviewCard "*" --> "1" VocabularyEntry
+  ReviewCard "*" --> "0..1" ReviewProgress : 沒有時是新卡
+  ReviewAnswer "*" --> "1" ReviewCard
+  ReviewDeck "1" --> "*" ReviewProgress
+  ReviewDeck --> VocabularyBook : 取得「記憶中」的項目
+  ReviewDeck ..> ReviewCard : 取下一張
+  ReviewDeck ..> ReviewOutcome : 保存一次選擇的結果
+  ReviewDeck ..> ReviewStatus : 張數
+  ReviewOutcome "1" --> "0..1" ReviewCard : 下一張
+  ReviewSession "1" --> "*" ReviewCard : 這次複習過的，同一張只算一次
+  style ReviewDeck fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ReviewCard fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ReviewAnswer fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ReviewProgress fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ReviewOutcome fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ReviewStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ReviewSession fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style MemorizingProgress fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VocabularyEntry fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyBook fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

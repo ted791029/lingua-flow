@@ -1,0 +1,63 @@
+classDiagram
+  %% Level 0 核心概念模組：設定與語言（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_設定與語言 {
+    class LanguagePreference["«interface»<br>LanguagePreference"] {
+      +apply()
+      +isLoaded() bool
+      +hasNativeLanguage() bool
+      +hasLearningLanguage() bool
+    }
+    class Settings {
+      +setNativeLanguage(language: Language) bool
+      +chooseLearningLanguage(language: Language) bool
+      +apply()
+      +isLoaded() bool
+      +hasNativeLanguage() bool
+      +hasLearningLanguage() bool
+    }
+    class Language {
+      -spaceSeparated: bool
+      -code: string
+      -script: Script
+      +isSameAs(other: Language) bool
+      +isSpaceSeparated() bool
+      +charsPerLine() int
+      +nameIn(displayLanguage: Language) string
+      +isRightToLeft() bool
+      +isNativeSelectable() bool
+    }
+    class Word {
+      -text: string
+      -baseForm: string
+    }
+    class MachineTranslator["«interface»<br>MachineTranslator"] {
+      +translate(text: string, source: Language, target: Language)* string
+      +canTranslate(source: Language, target: Language)* bool
+    }
+    class JapaneseTokenizer["«interface»<br>JapaneseTokenizer"] {
+      +tokenize(text: string)* Word[]
+      +readingOf(text: string)* string
+    }
+    class Script["«enumeration»<br>Script"] {
+      CHINESE
+      KOREAN
+      JAPANESE
+      OTHER
+    }
+    class ShadowingStatus["«interface»<br>ShadowingStatus"] {
+      +isActive() bool
+    }
+  }
+  LanguagePreference <|.. Settings
+  Settings "*" --> "0..1" Language : 母語
+  Settings "*" --> "0..1" Language : 當前學習語言
+  Language "*" --> "1" Script : script
+  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Settings fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Word fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style MachineTranslator fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Script fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827

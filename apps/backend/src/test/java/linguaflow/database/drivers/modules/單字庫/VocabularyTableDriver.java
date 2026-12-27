@@ -127,7 +127,8 @@ public class VocabularyTableDriver {
         }
     }
 
-    private long entryId(String text) {
+    /** 這個 Example 寫入的項目識別。 */
+    public long entryId(String text) {
         Long id = entryIds.get(text);
         if (id == null) {
             throw new IllegalStateException("單字庫項目 " + text + " 必須已在這個 Example 寫入");

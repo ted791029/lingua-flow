@@ -18,6 +18,7 @@ const TODAY = '2026-12-16'
 const NAV_CODES = [
   'website.nav.home',
   'website.nav.vocabulary',
+  'website.nav.review',
   'website.nav.settings',
 ] as const
 
@@ -25,6 +26,7 @@ const LOADING_TEST_IDS = [
   'web-time-loading',
   'web-count-loading',
   'web-vocab-loading',
+  'web-review-loading',
   'web-settings-loading',
 ]
 
@@ -49,7 +51,11 @@ function recordNavTexts(): void {
   new MutationObserver(() => {
     const texts = [
       ...document.querySelectorAll('[data-testid="web-nav"] a'),
-    ].map((link) => link.textContent ?? '')
+    ].map(
+      (link) =>
+        (link.querySelector('[data-testid="web-nav-review-label"]') ?? link)
+          .textContent ?? '',
+    )
     const isNew = JSON.stringify(texts) !== JSON.stringify(seen.at(-1))
     if (texts.some((text) => text !== '') && isNew) {
       seen.push(texts)
@@ -82,7 +88,7 @@ async function expectNavTexts(
     .toEqual(expected)
 }
 
-/** 側邊選單的三個連結依序是這些文字；剛儲存母語而換了介面語言時，完成訊息出現當下就已換好，且沒有超過時限。 */
+/** 側邊選單的四個連結依序是這些文字；剛儲存母語而換了介面語言時，完成訊息出現當下就已換好，且沒有超過時限。 */
 export async function assertNavTexts(
   world: World,
   text: string,

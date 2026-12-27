@@ -1,0 +1,33 @@
+type: object
+description: 對一張卡片的一次「忘記」或「記得」
+required:
+  - id
+  - entryId
+  - remembered
+  - answerCount
+  - answeredAt
+  - now
+properties:
+  id:
+    type: string
+    format: uuid
+    description: 這次選擇的識別碼，每次選擇產生一個，重試時不變
+  entryId:
+    type: integer
+    format: int64
+    description: 卡片的單字庫項目的識別
+  remembered:
+    type: boolean
+    description: true 為「記得」、false 為「忘記」
+  answerCount:
+    type: integer
+    minimum: 0
+    description: 取得卡片時的 answerCount，重試時不變
+  answeredAt:
+    type: string
+    format: date-time
+    description: 按下「忘記」或「記得」當時的時刻，帶時區位移的 ISO 8601，用來安排這張卡片的日期；重試時不變
+  now:
+    type: string
+    format: date-time
+    description: 送出這個請求當下的時刻，帶時區位移的 ISO 8601，用來決定下一張卡片與張數；重試時重新取得

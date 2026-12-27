@@ -3,12 +3,14 @@ delete:
     - 單字庫
   summary: 刪除單字庫項目
   operationId: deleteVocabularyEntry
-  description: 刪除一筆單字庫項目與它的例句；已經不存在時同樣回應成功。
+  description: 刪除一筆單字庫項目與它的例句、複習進度；已經不存在時同樣回應成功。
   x-inner-needs:
     data:
       - name: vocabulary_entries
         access: delete
       - name: example_sentences
+        access: delete
+      - name: review_progress
         access: delete
     files: []
   parameters:

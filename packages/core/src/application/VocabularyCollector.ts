@@ -12,6 +12,9 @@ import type {
 import type { ShadowingStatus } from './port/ShadowingStatus'
 import type { VocabularyService } from './port/VocabularyService'
 
+/** 一天建議加入的個數；超過時提醒（20261225-153844/FR-019）。 */
+const DAILY_PACE = 10
+
 /**
  * 單字庫的收集：先提出（offer）選取的候選並顯示能做的操作，再以指定的狀態加入（add），
  * 或候選已在單字庫時切換狀態（switchStatus），結果顯示在畫面上。
@@ -114,6 +117,7 @@ export class VocabularyCollector {
               ? 'alreadyAdded'
               : 'added',
         )
+        this.suggestPace(operation, outcome.value, outcome.created)
       } else {
         this.display.showSaveFailure(
           operation,
@@ -123,5 +127,22 @@ export class VocabularyCollector {
       }
     }
     return outcome
+  }
+
+  /** 只有這次真的以「記憶中」新增、當天超過建議個數時提醒。 */
+  private suggestPace(
+    operation: SaveOperation,
+    item: VocabularyItem,
+    created: boolean | undefined,
+  ): void {
+    const added = item.addedTodayCount ?? 0
+    if (
+      operation === 'add' &&
+      created !== false &&
+      item.status === 'memorizing' &&
+      added > DAILY_PACE
+    ) {
+      this.display.suggestDailyPace(added)
+    }
   }
 }

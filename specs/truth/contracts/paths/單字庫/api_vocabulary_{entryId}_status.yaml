@@ -6,11 +6,14 @@ put:
   description: >-
     把一筆單字庫項目改為指定的狀態並回傳更改後的項目；已經是該狀態時同樣回應成功。
     插件的解釋面板切換時帶入這次的顯示句與字幕是否為自動翻譯，由服務決定是否把它存為例句；網站切換時不帶。
+    改為 mastered 時一併清除它的複習進度。
   x-inner-needs:
     data:
       - name: vocabulary_entries
         access: write
       - name: example_sentences
+        access: delete
+      - name: review_progress
         access: delete
     files: []
   parameters:

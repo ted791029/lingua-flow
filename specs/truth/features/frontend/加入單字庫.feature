@@ -343,3 +343,89 @@ Feature: 加入單字庫
       And 插件字幕標示下列內容：
         | 文字  | 狀態   |
         | apple | 已熟練 |
+
+  Rule: 當天加入的個數還沒超過建議時，解釋面板不能顯示提醒
+
+    Example: 今天已加入 9 個記憶中的單字，再以記憶中加入 apple
+      # 預設值：這 9 個都是今天加入的，apple 是第 10 個
+      Given 以 "記憶中" 另外加入 9 個 "英文" 單字
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      When 以 "記憶中" 加入單字庫
+      Then 解釋面板沒有顯示加入個數的提醒
+
+  Rule: 當天加入的個數超過建議時，解釋面板必須提醒一天建議學的個數
+
+    Scenario Outline: 今天已加入 <已加入> 個記憶中的單字，再以記憶中加入 apple
+      Given 以 "記憶中" 另外加入 <已加入> 個 "英文" 單字
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      When 以 "記憶中" 加入單字庫
+      Then 解釋面板提醒 "今天已加入 <個數> 個，一天學 10 個新詞左右比較好"
+
+      Examples:
+        | 已加入 | 個數 |
+        | 10     | 11   |
+        | 11     | 12   |
+
+    Example: 今天已加入 10 個記憶中的單字，以已熟練加入 apple 後再以記憶中加入 pie
+      Given 以 "記憶中" 另外加入 10 個 "英文" 單字
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 以 "已熟練" 加入單字庫
+      And 關閉解釋面板
+      And 影片播放到句子 "Apple pie is great."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "pie"
+      When 以 "記憶中" 加入單字庫
+      # 預設值：以已熟練加入的 apple 不算，pie 是第 11 個
+      Then 解釋面板提醒 "今天已加入 11 個，一天學 10 個新詞左右比較好"
+
+  Rule: 當天加入的個數超過建議時，仍必須加入成功
+
+    Example: 今天已加入 10 個記憶中的單字，再以記憶中加入 apple
+      Given 以 "記憶中" 另外加入 10 個 "英文" 單字
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      When 以 "記憶中" 加入單字庫
+      Then 插件字幕標示下列內容：
+        | 文字  | 狀態   |
+        | apple | 記憶中 |
+
+  Rule: 新的一天，加入的個數必須重新計算
+
+    Example: 加入 10 個記憶中的單字，過了 1 天再以記憶中加入 apple
+      Given 以 "記憶中" 另外加入 10 個 "英文" 單字
+      And 過了 1 天
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      When 以 "記憶中" 加入單字庫
+      # 預設值：apple 是新的一天的第 1 個
+      Then 解釋面板沒有顯示加入個數的提醒
+
+  Rule: 以已熟練加入時，解釋面板不能顯示加入個數的提醒
+
+    Example: 今天已加入 10 個記憶中的單字，再以已熟練加入 apple
+      Given 以 "記憶中" 另外加入 10 個 "英文" 單字
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      When 以 "已熟練" 加入單字庫
+      Then 解釋面板沒有顯示加入個數的提醒
+
+  Rule: 切換狀態時，解釋面板不能顯示加入個數的提醒
+
+    Example: 今天已加入 10 個記憶中的單字，把以已熟練加入的 apple 切換為記憶中
+      Given 以 "記憶中" 另外加入 10 個 "英文" 單字
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 以 "已熟練" 加入單字庫
+      # 預設值：切換後今天有 11 個記憶中的單字，但只有加入時才提醒
+      When 切換狀態為 "記憶中"
+      Then 解釋面板沒有顯示加入個數的提醒

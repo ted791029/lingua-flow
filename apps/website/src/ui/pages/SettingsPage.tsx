@@ -14,6 +14,7 @@ import {
   useInterfaceTexts,
   useText,
 } from '../interfaceTexts'
+import { refreshDueCount } from '../dueCount'
 import { useWebsite, type SaveError } from '../Website'
 import shared from '../styles/shared.module.css'
 import styles from './SettingsPage.module.css'
@@ -124,6 +125,8 @@ export function SettingsPage() {
       const outcome = await website.saveLearningLanguage(language)
       setSavingLearning(false)
       if (outcome.status === 'saved') {
+        // 到期張數依當前學習語言，換語言後重新取得（20261225-153844/R-08）
+        void refreshDueCount()
         setSettings(outcome.settings)
         setLearningChoice(null)
         setMessage(outcome.message)

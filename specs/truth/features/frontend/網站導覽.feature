@@ -66,6 +66,16 @@ Feature: 網站導覽
       When 從 "請先選擇學習語言" 的提示前往設定
       Then 側邊選單標示目前頁為 "設定"
 
+    Example: 從單字庫點選側邊選單的複習
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 打開網站
+      And 點選側邊選單的 "單字庫"
+      When 點選側邊選單的 "複習"
+      Then 側邊選單標示目前頁為 "複習"
+
   Rule: 首頁的頁首必須顯示當前學習語言
 
     Example: 當前學習語言是英文時打開網站
@@ -191,6 +201,16 @@ Feature: 網站導覽
       When 點選側邊選單的 "首頁"
       Then 網站顯示 "首頁"
 
+    Example: 從單字庫點選側邊選單的複習
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 打開網站
+      And 點選側邊選單的 "單字庫"
+      When 點選側邊選單的 "複習"
+      Then 網站顯示 "複習"
+
   Rule: 網站中不存在的網址必須顯示首頁
 
     Example: 尚未選擇學習語言時打開網站中不存在的網址
@@ -233,3 +253,13 @@ Feature: 網站導覽
       And 電腦沒有連上網路
       When 打開網站
       Then 首頁的學習時間與詞彙量卡片沒有重複顯示語言名稱
+
+  Rule: 側邊選單必須依序提供首頁、單字庫、複習與設定
+
+    Example: 當前學習語言是英文時打開網站
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      When 打開網站
+      Then 側邊選單由上而下是 "首頁、單字庫、複習、設定"

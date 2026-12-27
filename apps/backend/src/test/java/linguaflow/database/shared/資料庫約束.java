@@ -47,7 +47,9 @@ public class 資料庫約束 {
         return switch (原因) {
             case "同一語言已有這個單字" -> Violation.duplicateKey("uk_vocabulary_entries_language_key");
             case "這句例句已存在" -> Violation.duplicateKey("uk_example_sentences_entry_original");
-            case "這筆學習時間紀錄已存在", "這筆跟讀紀錄已存在", "這種語言的這段文字已有翻譯" -> Violation.duplicateKey("PRIMARY");
+            case "這筆學習時間紀錄已存在", "這筆跟讀紀錄已存在", "這種語言的這段文字已有翻譯", "這個單字庫項目已有複習進度" ->
+                    Violation.duplicateKey("PRIMARY");
+            case "沒有記下忘記的時刻" -> Violation.check("ck_review_progress_forgotten");
             case "介面文字不能是空白" -> Violation.check("ck_interface_texts_content");
             case "內建翻譯的版本紀錄只能有一筆" -> Violation.check("ck_builtin_translation_release_single_row");
             default -> throw new IllegalArgumentException("尚未支援的原因：" + 原因);

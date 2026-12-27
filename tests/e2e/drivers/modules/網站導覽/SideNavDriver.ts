@@ -1,7 +1,8 @@
-import { expect, type Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
+import { BACKEND_URL } from '../../../support/env'
 import { findBuiltInText } from '../../shared/interfaceTranslations'
 import { UI_TIMEOUT_MS } from '../../shared/VideoDriver'
-import { websitePageOf } from '../../shared/WebsiteDriver'
+import { navTexts, websitePageOf } from '../../shared/WebsiteDriver'
 import type { World } from '../../shared/World'
 
 interface PageInfo {
@@ -13,7 +14,10 @@ interface PageInfo {
 }
 
 type NavCode =
-  'website.nav.home' | 'website.nav.vocabulary' | 'website.nav.settings'
+  | 'website.nav.home'
+  | 'website.nav.vocabulary'
+  | 'website.nav.review'
+  | 'website.nav.settings'
 
 const PAGES: readonly PageInfo[] = [
   {
@@ -29,6 +33,13 @@ const PAGES: readonly PageInfo[] = [
     navTestId: 'web-nav-vocabulary',
     pageTestId: 'web-vocab-page',
     loadingTestIds: ['web-vocab-loading'],
+  },
+  {
+    route: '/review',
+    navCode: 'website.nav.review',
+    navTestId: 'web-nav-review',
+    pageTestId: 'web-review-page',
+    loadingTestIds: ['web-review-loading'],
   },
   {
     route: '/settings',
@@ -80,15 +91,56 @@ async function waitForPage(page: Page, info: PageInfo): Promise<void> {
   }
 }
 
+/** 連結上的頁名：複習讀頁名那一段，連結內另有到期的張數。 */
+function navNameOf(page: Page, info: PageInfo): Locator {
+  return info.route === '/review'
+    ? page.getByTestId('web-nav-review-label')
+    : page.getByTestId(info.navTestId)
+}
+
+/** 複習頁載入完成後的幾種畫面。 */
+async function waitForReviewContent(page: Page): Promise<void> {
+  await expect(
+    page
+      .getByTestId('web-review-card')
+      .or(page.getByTestId('web-review-no-learning'))
+      .or(page.getByTestId('web-review-empty'))
+      .or(page.getByTestId('web-review-nothing-today'))
+      .or(page.getByTestId('web-review-load-error')),
+  ).toBeVisible({ timeout: UI_TIMEOUT_MS })
+}
+
 /** 點側邊選單的連結，等到切換到該頁。 */
 export async function clickNav(world: World, name: string): Promise<void> {
   const info = infoOf(name)
   const page = await websitePageOf(world)
+  // 還沒開啟網站時（包括重新開啟瀏覽器之後）先到首頁
+  if (!page.url().startsWith(BACKEND_URL)) {
+    await page.goto(`${BACKEND_URL}/`)
+    await expect(page.getByTestId('web-nav')).toBeVisible({
+      timeout: UI_TIMEOUT_MS,
+    })
+  }
   const link = page.getByTestId(info.navTestId)
-  await expect(link).toHaveText(name, { timeout: UI_TIMEOUT_MS })
+  await expect(navNameOf(page, info)).toHaveText(name, {
+    timeout: UI_TIMEOUT_MS,
+  })
   world.nativeChange = undefined
+  const review = info.route === '/review'
+  // 已在複習頁時等這次的回應，避免讀到上一次的畫面
+  const reloaded =
+    review && pathOf(page) === info.route
+      ? page.waitForResponse(
+          (response) => new URL(response.url()).pathname === '/api/review',
+          { timeout: UI_TIMEOUT_MS },
+        )
+      : undefined
   await link.click()
+  await reloaded
   await waitForPage(page, info)
+  if (review) {
+    await waitForReviewContent(page)
+  }
 }
 
 /** 依表格順序逐一點側邊選單的連結。 */
@@ -164,7 +216,7 @@ async function assertCurrentNav(page: Page, name: string): Promise<void> {
       await expect(link).toHaveAttribute('aria-current', 'page', {
         timeout: UI_TIMEOUT_MS,
       })
-      await expect(link).toHaveText(name)
+      await expect(navNameOf(page, other)).toHaveText(name)
     } else {
       await expect(link).not.toHaveAttribute('aria-current', 'page')
     }
@@ -190,6 +242,7 @@ async function assertNavAboveContent(page: Page): Promise<void> {
   for (const testId of [
     'web-stats-page',
     'web-vocab-page',
+    'web-review-page',
     'web-settings-page',
   ]) {
     const candidate = page.getByTestId(testId)
@@ -214,4 +267,15 @@ export async function assertNavAbove(world: World): Promise<void> {
   await assertNavAboveContent(page)
   await page.reload()
   await assertNavAboveContent(page)
+}
+
+/** 側邊選單由上而下的頁名；重新整理後仍相同。 */
+export async function assertNavOrder(
+  world: World,
+  names: readonly string[],
+): Promise<void> {
+  const page = await websitePageOf(world)
+  expect(await navTexts(page)).toEqual(names)
+  await page.reload()
+  await expect.poll(() => navTexts(page)).toEqual(names)
 }

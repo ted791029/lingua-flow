@@ -425,6 +425,14 @@ function AddArea({
           />
         </p>
       )}
+      {view.dailyPace !== null && (
+        <p className="lf-panel-pace" data-testid="ext-panel-daily-pace">
+          <Text
+            code="extension.panel.dailyPace"
+            values={{ count: view.dailyPace }}
+          />
+        </p>
+      )}
       {add.canChoose && (
         <div className="lf-panel-buttons">
           {(['memorizing', 'mastered'] as const).map((status) => {
@@ -506,6 +514,7 @@ function useFittedCard(view: PanelView) {
   const contentRef = useRef<HTMLDivElement>(null)
   const selectionRef = useRef(view.selection)
   const failureShown = useRef(false)
+  const paceShown = useRef(false)
 
   // 每次畫面更新（內容或最大高度改變）後重新判定
   useLayoutEffect(() => {
@@ -547,6 +556,17 @@ function useFittedCard(view: PanelView) {
       }
     }
     failureShown.current = failed
+
+    // 提醒剛出現時捲到加入區，狀態、提醒與兩個按鈕都看得到（20261225-153844/UI-04）
+    const paced = view.dailyPace !== null
+    if (tight && paced && !paceShown.current) {
+      const area = card.querySelector('[data-testid="ext-panel-add-area"]')
+      if (area !== null) {
+        all.scrollTop +=
+          area.getBoundingClientRect().top - all.getBoundingClientRect().top
+      }
+    }
+    paceShown.current = paced
   })
 
   return { cardRef, allRef, contentRef }

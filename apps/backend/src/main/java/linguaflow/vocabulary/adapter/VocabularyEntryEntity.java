@@ -1,5 +1,6 @@
 package linguaflow.vocabulary.adapter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -87,6 +88,9 @@ class VocabularyEntryEntity {
     @Column(name = "sort_key", columnDefinition = "mediumtext")
     private String sortKey;
 
+    @Column(name = "added_on")
+    private LocalDate addedOn;
+
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "entry_id", nullable = false)
     @OrderBy("id ASC")
@@ -169,6 +173,14 @@ class VocabularyEntryEntity {
 
     void setSortKey(String sortKey) {
         this.sortKey = sortKey;
+    }
+
+    LocalDate getAddedOn() {
+        return addedOn;
+    }
+
+    void setAddedOn(LocalDate addedOn) {
+        this.addedOn = addedOn;
     }
 
     List<ExampleEntity> getExamples() {

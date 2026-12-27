@@ -335,6 +335,7 @@ export async function assertSiteFonts(world: World): Promise<void> {
     'web-count-title',
     'web-nav-home',
     'web-nav-vocabulary',
+    'web-nav-review',
     'web-nav-settings',
     'web-period-day',
     'web-period-week',

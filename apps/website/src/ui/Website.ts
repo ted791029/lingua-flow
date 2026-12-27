@@ -3,6 +3,8 @@ import {
   ExplanationQuery,
   ExplanationView,
   Language,
+  PronunciationResult,
+  remainingCount,
   Selection,
   Settings,
   type VocabularyType,
@@ -16,6 +18,9 @@ import {
   type LoadingArea,
   type PanelDisplay,
   type Phrase,
+  type ReviewCard,
+  type ReviewSession,
+  type ReviewStatus,
   type ShadowingHistory,
   type ShadowingStatus,
   type StatisticsPeriod,
@@ -31,6 +36,7 @@ import {
 import type { VocabularyEntry } from '../adapter/api/vocabularyApi'
 import { settingsApi, type SettingsReply } from '../adapter/api/settingsApi'
 import { ChromeTranslator } from '../adapter/translator/chrome/ChromeTranslator'
+import { showDueCount } from './dueCount'
 import { failureDetail } from './failures'
 import { useInterfaceTextKeeper } from './interfaceTexts'
 import { labelOf } from './period'
@@ -72,11 +78,56 @@ export interface Confirmation {
     | { readonly kind: 'failed'; readonly reason: string }
 }
 
+/** 一次選擇的保存進度。 */
+export type ReviewSave =
+  | { readonly kind: 'idle' }
+  | { readonly kind: 'saving'; readonly remembered: boolean }
+  | {
+      readonly kind: 'failed'
+      readonly remembered: boolean
+      readonly reason: string
+    }
+
+/** 詢問改成已熟練時的回答；`stop` 為「今天先到這裡」。 */
+export type MasterChoice = 'master' | 'keep' | 'stop'
+
+/** 複習頁中卡片所在的區域（20261225-153844/UI-02）。 */
+export type ReviewView =
+  | { readonly kind: 'loading' }
+  | { readonly kind: 'loadFailed'; readonly reason: string }
+  | { readonly kind: 'noLearning' | 'empty' | 'nothingToday' }
+  | {
+      readonly kind: 'card'
+      readonly card: ReviewCard
+      readonly side: 'front' | 'back'
+      readonly save: ReviewSave
+    }
+  | {
+      readonly kind: 'ask'
+      readonly card: ReviewCard
+      readonly streak: number
+      readonly state:
+        | { readonly kind: 'idle' | 'busy' }
+        | { readonly kind: 'failed'; readonly reason: string }
+    }
+  | {
+      readonly kind: 'result'
+      readonly reviewed: number
+      readonly forgotten: number
+      readonly remaining: number
+    }
+
 /** 會隨操作改變的畫面內容。 */
 export interface WebsiteView {
   readonly tab: VocabularyType
   readonly explanation: ExplanationArea | null
   readonly confirmation: Confirmation | null
+  readonly review: ReviewView
+  /** 最近一次取得的複習張數與學習語言；還沒取得時為 null。 */
+  readonly reviewStatus: ReviewStatus | null
+  /** 最近一次發音沒有念成的原因；沒有時為 null。 */
+  readonly speechError:
+    PronunciationResult.OFFLINE | PronunciationResult.FAILED | null
 }
 
 /** 錯誤的標題與說明。 */
@@ -151,6 +202,7 @@ export class Website implements PanelDisplay, ExplanationDisplay {
   private readonly listeners = new Set<() => void>()
   private answerConfirmation: ((confirmed: boolean) => void) | undefined
   private aiSentence = ''
+  private answerAsk: ((choice: MasterChoice) => void) | undefined
   /** 取得的母語與學習語言。 */
   private readonly settings = new Settings()
   /** 展開中的單字解釋；沒有展開時為 null。 */
@@ -160,7 +212,14 @@ export class Website implements PanelDisplay, ExplanationDisplay {
     private readonly interfaceTexts: InterfaceTextKeeper,
     tab: VocabularyType = 'word',
   ) {
-    this.current = { tab, explanation: null, confirmation: null }
+    this.current = {
+      tab,
+      explanation: null,
+      confirmation: null,
+      review: { kind: 'loading' },
+      reviewStatus: null,
+      speechError: null,
+    }
   }
 
   view(): WebsiteView {
@@ -274,6 +333,132 @@ export class Website implements PanelDisplay, ExplanationDisplay {
 
   closeConfirmation(): void {
     this.update({ confirmation: null })
+  }
+
+  // 複習
+
+  showReviewLoading(): void {
+    this.update({ review: { kind: 'loading' } })
+  }
+
+  showReviewLoadFailure(reason: string): void {
+    this.update({
+      review: { kind: 'loadFailed', reason },
+      reviewStatus: null,
+    })
+    showDueCount(null)
+  }
+
+  /** 取得的張數：進度列、頁首的學習語言與側邊選單的到期張數。 */
+  showReviewStatus(status: ReviewStatus): void {
+    this.update({ reviewStatus: status })
+    showDueCount(status)
+  }
+
+  showReviewFront(card: ReviewCard): void {
+    this.update({
+      review: { kind: 'card', card, side: 'front', save: { kind: 'idle' } },
+    })
+  }
+
+  showReviewBack(): void {
+    const { review } = this.current
+    if (review.kind === 'card' && review.side === 'front') {
+      this.update({ review: { ...review, side: 'back' } })
+    }
+  }
+
+  showReviewSave(save: ReviewSave): void {
+    const { review } = this.current
+    if (review.kind === 'card') {
+      this.update({ review: { ...review, save } })
+    }
+  }
+
+  /** 填寫的翻譯儲存成功；已換到別張時不更新。 */
+  showReviewTranslation(
+    entryId: number,
+    translation: string | null,
+    translationLanguage: string | null,
+  ): void {
+    const { review } = this.current
+    if (review.kind === 'card' && review.card.entry.id === entryId) {
+      const entry = { ...review.card.entry, translation, translationLanguage }
+      this.update({ review: { ...review, card: { ...review.card, entry } } })
+    }
+  }
+
+  /** 進入複習時就沒有卡片：依序判斷，只顯示一種說明。 */
+  showNothingToReview(status: ReviewStatus): void {
+    this.update({
+      review: {
+        kind:
+          status.language === null
+            ? 'noLearning'
+            : status.hasMemorizingEntries
+              ? 'nothingToday'
+              : 'empty',
+      },
+    })
+  }
+
+  /** 詢問要不要改成已熟練，等使用者選擇。 */
+  askToMaster(card: ReviewCard, streak: number): Promise<MasterChoice> {
+    return this.waitForChoice({
+      kind: 'ask',
+      card,
+      streak,
+      state: { kind: 'idle' },
+    })
+  }
+
+  /** 改成已熟練失敗：停在詢問，等使用者按「重試」或「繼續複習」。 */
+  showMasterFailure(reason: string): Promise<MasterChoice> {
+    const { review } = this.current
+    return review.kind === 'ask'
+      ? this.waitForChoice({ ...review, state: { kind: 'failed', reason } })
+      : Promise.resolve('keep')
+  }
+
+  /** 使用者在詢問中按下按鈕。 */
+  chooseMaster(choice: MasterChoice): void {
+    const { review } = this.current
+    if (review.kind !== 'ask' || review.state.kind === 'busy') {
+      return
+    }
+    if (choice === 'master') {
+      this.update({ review: { ...review, state: { kind: 'busy' } } })
+    }
+    this.answerAsk?.(choice)
+  }
+
+  showReviewSummary(session: ReviewSession, status: ReviewStatus): void {
+    this.update({
+      review: {
+        kind: 'result',
+        reviewed: session.reviewedCount(),
+        forgotten: session.forgottenCount(),
+        remaining: remainingCount(status),
+      },
+    })
+  }
+
+  /** 發音的結果：沒有連上網路與失敗時說明原因，其他結果移除說明。 */
+  showPronunciation(result: PronunciationResult | null): void {
+    this.update({
+      speechError:
+        result === PronunciationResult.OFFLINE ||
+        result === PronunciationResult.FAILED
+          ? result
+          : null,
+    })
+  }
+
+  private waitForChoice(review: ReviewView): Promise<MasterChoice> {
+    this.update({ review })
+    return new Promise((resolve) => {
+      this.answerAsk = resolve
+    })
   }
 
   // 首頁的統計與語言設定

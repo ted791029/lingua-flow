@@ -1,5 +1,6 @@
 package linguaflow.vocabulary.application;
 
+import java.time.OffsetDateTime;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -26,11 +27,14 @@ public class AddVocabularyEntry {
 
     /** 要加入的內容。 */
     public record Command(String text, EntryType type, String language, MasteryStatus status,
-            String exampleOriginal) {
+            String exampleOriginal, OffsetDateTime now) {
     }
 
-    /** 加入的結果；{@code created} 為 false 表示已在單字庫。 */
-    public record Result(VocabularyEntry entry, boolean created) {
+    /**
+     * 加入的結果；{@code created} 為 false 表示已在單字庫。{@code addedTodayCount} 是這次新增之後，這種語言當天
+     * 加入、仍是記憶中的個數，沒有新增時為 0。
+     */
+    public record Result(VocabularyEntry entry, boolean created, int addedTodayCount) {
     }
 
     private final VocabularyBook book;
@@ -60,8 +64,9 @@ public class AddVocabularyEntry {
         if (unavailable != null) {
             throw new NotLearningLanguageException(unavailable);
         }
-        VocabularyBook.Added added = book.add(candidate, command.status(), nativeLanguage);
-        return new Result(added.entry(), added.created());
+        VocabularyBook.Added added = book.add(candidate, command.status(), nativeLanguage, command.now());
+        int addedToday = added.created() ? book.countAddedToday(added.entry().language(), command.now()) : 0;
+        return new Result(added.entry(), added.created(), addedToday);
     }
 
     /** 要加入的內容，連同辭典對它的翻譯、詞條寫法、原形與讀音。 */

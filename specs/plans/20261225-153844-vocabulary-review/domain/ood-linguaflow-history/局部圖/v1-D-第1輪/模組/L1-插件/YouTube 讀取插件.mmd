@@ -1,0 +1,17 @@
+classDiagram
+  %% Level 1 YouTube 讀取插件（C-DREQ-01-5：讀取方式會改變）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_1_YouTube_讀取插件 {
+    class YouTube {
+    }
+  }
+  class Playback["«interface»<br>Playback"]
+  class CaptionFeed["«interface»<br>CaptionFeed"]
+  class VideoVolume["«interface»<br>VideoVolume"]
+  Playback <|.. YouTube
+  CaptionFeed <|.. YouTube
+  VideoVolume <|.. YouTube
+  style YouTube fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Playback fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style CaptionFeed fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VideoVolume fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827

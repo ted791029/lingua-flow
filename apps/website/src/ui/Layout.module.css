@@ -56,6 +56,13 @@
   color: var(--color-on-primary);
 }
 
+/* 導覽的到期張數（20261225-153844/UI-01）：「複習」連結右端，與文字同色，只有數字 */
+.count {
+  margin-left: auto;
+  padding-left: var(--space-2);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
 .content {
   display: flex;
   flex-direction: column;
@@ -84,6 +91,13 @@
   .nav {
     flex-direction: row;
     margin-top: 0;
+  }
+}
+
+/* 440px 以下連結固定排在「LinguaFlow」下方，張數出現或消失時內容不會上下跳動 */
+@media (max-width: 440px) {
+  .nav {
+    flex-basis: 100%;
   }
 }
 

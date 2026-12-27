@@ -9,7 +9,9 @@ import {
   closeShadowing,
   openShadowing,
 } from '../drivers/modules/跟讀/ShadowingSwitchDriver'
+import { addBulkEntries } from '../drivers/modules/單字庫/VocabularyPageDriver'
 import { api } from '../drivers/shared/ApiClient'
+import { entryOf } from '../drivers/shared/entries'
 import {
   controlMicrophone,
   saySpeech,
@@ -25,6 +27,7 @@ import {
 } from '../drivers/shared/VideoDriver'
 import { gotoWebsite, openSettingsPage } from '../drivers/shared/WebsiteDriver'
 import type { World } from '../drivers/shared/World'
+import { walkReviewScreens, walkTranslationScreen } from './reviewScreens'
 import { expect, installDeepQuery, report, startFrom, test } from './support'
 
 // 20261225-153802/NFR-005：5 種內建語言的介面文字在每個畫面都完整顯示，不被切掉、不互相重疊
@@ -197,6 +200,11 @@ async function switchMode(
   }
 }
 
+async function removeEntry(text: string): Promise<void> {
+  const { id } = await entryOf(text)
+  expect((await api.delete(`/api/vocabulary/${id}`)).status).toBe(204)
+}
+
 async function changeNativeLanguage(tag: string): Promise<void> {
   const result = await api.put('/api/settings/native-language', {
     nativeLanguage: tag,
@@ -265,6 +273,13 @@ for (const { tag, native, fonts } of LANGUAGES) {
       const settings = await open('/settings', 'web-page-title')
       await check(settings, `設定頁 ${width}px`, 'body')
       await expectFont(settings, id('web-page-title'))
+
+      const checkReview = async (page: Page, screen: string) => {
+        await installDeepQuery(page)
+        await check(page, `${screen} ${width}px`, 'body')
+      }
+      await walkReviewScreens(world, checkReview)
+      await walkTranslationScreen(world, checkReview)
     }
     finish('網站的介面文字')
   })
@@ -273,6 +288,7 @@ for (const { tag, native, fonts } of LANGUAGES) {
     await startFrom(world, '觀看英文影片')
     await changeNativeLanguage(native)
     const { check, finish } = collector()
+    await addBulkEntries(world, '記憶中', 10, '英文', 'word')
     for (const mode of MODES) {
       await openPlugin(world, 'Morning Talk')
       const page = videoPageOf(world)
@@ -317,6 +333,15 @@ for (const { tag, native, fonts } of LANGUAGES) {
       await expect(page.getByTestId('ext-panel-lookup-loading')).toHaveCount(0)
       await check(page, `${mode}模式的解釋面板`, id('ext-panel'))
       await closePanel(world)
+
+      // 當天加入較多的提醒：今天已加入 10 個，再從面板加入第 11 個
+      await clickWord(world, 'ate')
+      await expect(page.getByTestId('ext-panel-lookup-loading')).toHaveCount(0)
+      await page.getByTestId('ext-panel-add-memorizing').click()
+      await expect(page.getByTestId('ext-panel-daily-pace')).toBeVisible()
+      await check(page, `${mode}模式加入個數提醒的解釋面板`, id('ext-panel'))
+      await closePanel(world)
+      await removeEntry('ate')
 
       await openPlugin(world, 'Shadowing Drill')
       await switchMode(page, mode)
