@@ -1,5 +1,6 @@
 package linguaflow.vocabulary.domain;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,8 +18,10 @@ public class VocabularyBook {
 
     private final EntryCatalog catalog;
     private final JapaneseTokenizer tokenizer;
+    private final MemorizingProgress memorizingProgress;
 
-    public VocabularyBook(EntryCatalog catalog, JapaneseTokenizer tokenizer) {
+    public VocabularyBook(EntryCatalog catalog, JapaneseTokenizer tokenizer, MemorizingProgress memorizingProgress) {
+        this.memorizingProgress = memorizingProgress;
         this.catalog = catalog;
         this.tokenizer = tokenizer;
     }
@@ -32,8 +35,10 @@ public class VocabularyBook {
      * 否則依候選內容建立後存入，不論選擇的狀態都存下它的顯示句為例句。
      *
      * @param nativeLanguage 目前的母語，記為翻譯的語言；尚未設定時為 null
+     * @param now 使用者電腦的現在時刻，其中的當地日期記為加入日期（20261225-153844/R-04）
      */
-    public Added add(VocabularyCandidate candidate, MasteryStatus masteryStatus, Language nativeLanguage) {
+    public Added add(VocabularyCandidate candidate, MasteryStatus masteryStatus, Language nativeLanguage,
+            OffsetDateTime now) {
         String language = candidate.getLanguage().primary();
         Optional<VocabularyEntry> existing = find(language, candidate.getText());
         if (existing.isPresent()) {
@@ -42,7 +47,8 @@ public class VocabularyBook {
         String translationLanguage = nativeLanguage == null ? null : nativeLanguage.tag();
         return new Added(catalog.save(new VocabularyEntry(null, language, textOf(candidate), candidate.getEntryType(),
                 masteryStatus, candidate.getTranslation(), translationLanguage, candidate.getBaseForm(),
-                readingOf(candidate), List.of(new ExampleSentence(null, candidate.getSentence())))), true);
+                readingOf(candidate), List.of(new ExampleSentence(null, candidate.getSentence())),
+                now.toLocalDate())), true);
     }
 
     /** 辭典的詞條就是畫面上的詞時用詞條的寫法（大小寫），否則照畫面的寫法。 */
@@ -84,14 +90,42 @@ public class VocabularyBook {
         return catalog.all(language);
     }
 
+    /** 一種語言「記憶中」的項目，單字與片語一起，依加入順序。 */
+    public List<VocabularyEntry> memorizingEntries(String language) {
+        return catalog.memorizing(language);
+    }
+
+    /** 一種語言在使用者的今天加入、目前仍是「記憶中」的單字與片語個數（20261225-153844/FR-019）。 */
+    public int countAddedToday(String language, OffsetDateTime now) {
+        return (int) catalog.countMemorizingAddedOn(language, now.toLocalDate());
+    }
+
     /** 一種語言的詞彙量。 */
     public VocabularySize size(String language) {
         return catalog.size(language);
     }
 
-    /** 刪除項目與它的例句；項目已不存在時同樣成功。 */
+    /**
+     * 刪除項目與它的例句、記憶中的進度；項目已不存在時同樣成功。先刪項目再清進度，和其他寫入一樣先鎖項目那一列。
+     * 必須在交易中呼叫。
+     */
     public void remove(VocabularyEntry entry) {
         catalog.remove(entry.id());
+        memorizingProgress.clear(entry);
+    }
+
+    /**
+     * 切換項目的狀態並保存；改成已熟練時一併清除記憶中的進度，切回記憶中就從頭開始
+     * （20261225-153844/FR-013、FR-014）。必須在交易中呼叫，兩者一起成功或一起失敗。
+     */
+    public VocabularyEntry switchStatus(VocabularyEntry entry, MasteryStatus masteryStatus, String sentence,
+            boolean autoTranslated) {
+        entry.switchStatus(masteryStatus, sentence, autoTranslated);
+        VocabularyEntry saved = catalog.save(entry);
+        if (masteryStatus == MasteryStatus.MASTERED) {
+            memorizingProgress.clear(saved);
+        }
+        return saved;
     }
 
     /** 讓單字庫的內容生效；後端的單字庫寫入資料庫後立即生效，不需要另外套用。 */

@@ -1,5 +1,6 @@
 package linguaflow.vocabulary.adapter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import linguaflow.shared.domain.MatchKey;
@@ -52,6 +54,34 @@ class JpaVocabularyEntryRepository implements VocabularyEntryRepository, Vocabul
     }
 
     @Override
+    public Optional<VocabularyEntry> findByIdForUpdate(long id) {
+        return Optional.ofNullable(entityManager.find(VocabularyEntryEntity.class, id, LockModeType.PESSIMISTIC_WRITE))
+                .map(JpaVocabularyEntryRepository::toDomain);
+    }
+
+    @Override
+    public List<VocabularyEntry> memorizing(String language) {
+        return entityManager
+                .createQuery("select distinct e from VocabularyEntryEntity e left join fetch e.examples"
+                        + " where e.language = :language and e.status = :status order by e.id",
+                        VocabularyEntryEntity.class)
+                .setParameter("language", language)
+                .setParameter("status", MasteryStatus.LEARNING.value())
+                .getResultList().stream().map(JpaVocabularyEntryRepository::toDomain).toList();
+    }
+
+    @Override
+    public long countMemorizingAddedOn(String language, LocalDate date) {
+        return entityManager
+                .createQuery("select count(e) from VocabularyEntryEntity e where e.language = :language"
+                        + " and e.status = :status and e.addedOn = :addedOn", Long.class)
+                .setParameter("language", language)
+                .setParameter("status", MasteryStatus.LEARNING.value())
+                .setParameter("addedOn", date)
+                .getSingleResult();
+    }
+
+    @Override
     public void deleteById(long id) {
         VocabularyEntryEntity entity = entityManager.find(VocabularyEntryEntity.class, id);
         if (entity != null) {
@@ -74,6 +104,7 @@ class JpaVocabularyEntryRepository implements VocabularyEntryRepository, Vocabul
         entity.setMatchKey(entry.matchKey());
         entity.setLemma(entry.lemma());
         entity.setSortKey(entry.sortKey());
+        entity.setAddedOn(entry.addedOn());
         syncExamples(entity, entry.examples());
         entityManager.persist(entity);
         entityManager.flush();
@@ -186,6 +217,6 @@ class JpaVocabularyEntryRepository implements VocabularyEntryRepository, Vocabul
         return new VocabularyEntry(entity.getId(), entity.getLanguage(), entity.getText(),
                 EntryType.parse(entity.getType()), MasteryStatus.parse(entity.getStatus()),
                 entity.getTranslation(), entity.getTranslationLanguage(), entity.getLemma(), readingOf(entity),
-                examples);
+                examples, entity.getAddedOn());
     }
 }

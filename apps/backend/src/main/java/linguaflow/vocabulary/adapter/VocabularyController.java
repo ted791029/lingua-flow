@@ -23,7 +23,6 @@ import linguaflow.vocabulary.application.DeleteVocabularyEntry;
 import linguaflow.vocabulary.application.ListVocabulary;
 import linguaflow.vocabulary.application.LookUpVocabularyEntry;
 import linguaflow.vocabulary.application.port.VocabularyQuery;
-import linguaflow.vocabulary.domain.ExampleSentence;
 import linguaflow.vocabulary.domain.VocabularyEntry;
 import linguaflow.vocabulary.domain.MasteryStatus;
 import linguaflow.vocabulary.domain.EntryType;
@@ -35,7 +34,16 @@ class VocabularyController {
     record NewExample(String original) {
     }
 
-    record AddRequest(String text, String type, String language, String status, NewExample example) {
+    record AddRequest(String text, String type, String language, String status, NewExample example, String now) {
+    }
+
+    /** 新增的項目與這種語言當天加入的個數（VocabularyAdded.yaml）。 */
+    record AddedResponse(long id, String text, String type, String language, String status, int addedTodayCount) {
+
+        static AddedResponse of(VocabularyEntry entry, int addedTodayCount) {
+            return new AddedResponse(entry.id(), entry.text(), entry.type().value(), entry.language(),
+                    entry.status().value(), addedTodayCount);
+        }
     }
 
     record TranslationRequest(String translation) {
@@ -52,27 +60,10 @@ class VocabularyController {
         }
     }
 
-    record ExampleResponse(long id, String original) {
-
-        static ExampleResponse of(ExampleSentence example) {
-            return new ExampleResponse(example.id(), example.original());
-        }
-    }
-
-    record DetailResponse(long id, String text, String type, String language, String translation,
-            String translationLanguage, String lemma, String status, List<ExampleResponse> examples) {
-
-        static DetailResponse of(VocabularyEntry entry) {
-            return new DetailResponse(entry.id(), entry.text(), entry.type().value(), entry.language(),
-                    entry.translation(), entry.translationLanguage(), entry.lemma(), entry.status().value(),
-                    entry.examples().stream().map(ExampleResponse::of).toList());
-        }
-    }
-
     record ListResponse(List<EntryResponse> items) {
     }
 
-    record PageResponse(List<DetailResponse> items, long total, int page, int pageSize) {
+    record PageResponse(List<EntryDetailResponse> items, long total, int page, int pageSize) {
     }
 
     record DictionaryLookupResponse(String result, String lemma, String phonetic, List<Sense> senses,
@@ -97,15 +88,18 @@ class VocabularyController {
     }
 
     @PostMapping
-    ResponseEntity<EntryResponse> add(@RequestBody AddRequest request) {
+    ResponseEntity<Object> add(@RequestBody AddRequest request) {
         if (request.example() == null) {
             throw new IllegalArgumentException("缺少例句");
         }
         var result = addVocabularyEntry.execute(new AddVocabularyEntry.Command(request.text(),
                 EntryType.parse(request.type()), request.language(), MasteryStatus.parse(request.status()),
-                request.example().original()));
-        return ResponseEntity.status(result.created() ? HttpStatus.CREATED : HttpStatus.OK)
-                .body(EntryResponse.of(result.entry()));
+                request.example().original(), RequestTime.parse(request.now())));
+        if (result.created()) {
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(AddedResponse.of(result.entry(), result.addedTodayCount()));
+        }
+        return ResponseEntity.ok(EntryResponse.of(result.entry()));
     }
 
     @GetMapping("/all")
@@ -121,13 +115,13 @@ class VocabularyController {
             @RequestParam(defaultValue = "1") int page) {
         VocabularyQuery.Page result = listVocabulary.page(EntryType.parse(type),
                 status == null ? null : MasteryStatus.parse(status), search, page);
-        return new PageResponse(result.items().stream().map(DetailResponse::of).toList(), result.total(), page,
+        return new PageResponse(result.items().stream().map(EntryDetailResponse::of).toList(), result.total(), page,
                 VocabularyQuery.PAGE_SIZE);
     }
 
     @PutMapping("/{entryId}/translation")
-    DetailResponse changeTranslation(@PathVariable long entryId, @RequestBody TranslationRequest request) {
-        return DetailResponse.of(changeTranslation.execute(entryId, request.translation()));
+    EntryDetailResponse changeTranslation(@PathVariable long entryId, @RequestBody TranslationRequest request) {
+        return EntryDetailResponse.of(changeTranslation.execute(entryId, request.translation()));
     }
 
     @PutMapping("/{entryId}/status")

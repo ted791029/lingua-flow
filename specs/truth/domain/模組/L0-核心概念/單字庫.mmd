@@ -1,15 +1,20 @@
 classDiagram
+%% domain-design 標色：{"plan": "20261225-153844-vocabulary-review", "classes": ["MemorizingProgress"], "members": [["VocabularyBook", "methods", "countAddedToday"], ["VocabularyBook", "methods", "switchStatus"], ["VocabularyBook", "methods", "memorizingEntries"], ["VocabularyEntry", "members", "addedOn"], ["VocabularyActionDisplay", "methods", "suggestDailyPace"]]}
+  note "<b>20261225-153844-vocabulary-review 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 0 核心概念模組：單字庫（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_0_核心概念模組_單字庫 {
     class VocabularyBook {
-      +add(candidate: VocabularyCandidate, masteryStatus: MasteryStatus, nativeLanguage: Language) bool
+      +add(candidate: VocabularyCandidate, masteryStatus: MasteryStatus, nativeLanguage: Language, now: datetime) bool
+      +🔵countAddedToday(language: Language, now: datetime) int
       +addUnavailableReason(candidate: VocabularyCandidate, learningLanguage: Language) string
       +find(text: string, language: Language) VocabularyEntry
       +listEntries(language: Language, entryType: EntryType, masteryStatus: MasteryStatus, keyword: string, page: int) VocabularyEntry[]
       +countEntries(language: Language, entryType: EntryType, masteryStatus: MasteryStatus, keyword: string) int
       +markedEntries(language: Language) VocabularyEntry[]
       +remove(entry: VocabularyEntry) bool
+      +🔵switchStatus(entry: VocabularyEntry, masteryStatus: MasteryStatus) bool
+      +🔵memorizingEntries(language: Language) VocabularyEntry[]
       +size(language: Language) VocabularySize
       +apply()
     }
@@ -36,6 +41,7 @@ classDiagram
       -reading: string
       -entryType: EntryType
       -baseForm: string
+      -🔵addedOn: date
       +switchStatus(masteryStatus: MasteryStatus) bool
       +editTranslation(translation: string, nativeLanguage: Language) bool
       +addExample(text: string)
@@ -57,6 +63,7 @@ classDiagram
       +showAddUnavailable(reason: string)
       +showTranslationToSave(translation: string)
       +showEntryStatus(masteryStatus: MasteryStatus)
+      +🔵suggestDailyPace(addedToday: int)
       +showSaveFailure(message: string)
     }
     class EntryType["«enumeration»<br>EntryType"] {
@@ -66,6 +73,9 @@ classDiagram
     class MasteryStatus["«enumeration»<br>MasteryStatus"] {
       MASTERED
       LEARNING
+    }
+    class MemorizingProgress["«interface»<br>MemorizingProgress"] {
+      +clear(entry: VocabularyEntry)
     }
   }
   class Language
@@ -84,6 +94,7 @@ classDiagram
   VocabularyBook --> JapaneseTokenizer : 依字面推得讀音
   VocabularyBook ..> VocabularySize : 算詞彙量
   VocabularyCollector ..> ShadowingStatus : 加入單字庫
+  VocabularyBook --> "1" MemorizingProgress : 改為已熟練或刪除時清除
   style VocabularyBook fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style VocabularyCollector fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style VocabularyCandidate fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
@@ -94,6 +105,8 @@ classDiagram
   style VocabularyActionDisplay fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style EntryType fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style MasteryStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style MemorizingProgress fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MemorizingProgress stroke:#2563eb,stroke-width:4px

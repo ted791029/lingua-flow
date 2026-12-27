@@ -1,11 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { loadVideoByTitle, type FakeVideo } from '../../support/fakeYoutube'
 import { languageTag } from './languages'
-import {
-  FIXED_NOW,
-  makeTranslatorUnavailable,
-  setPluginClock,
-} from './PluginControl'
+import { makeTranslatorUnavailable, setPluginClock } from './PluginControl'
 import { startSwitchRecord } from './SwitchRecord'
 import type { World } from './World'
 
@@ -77,7 +73,7 @@ export async function openVideo(world: World, title: string): Promise<void> {
   }
   world.currentVideo = video
   await waitForSwitch(page)
-  await setPluginClock(page, FIXED_NOW)
+  await setPluginClock(page, world.testNow)
   await applyInjectedFaults(world, page)
   await playFromStart(page)
 }
@@ -86,7 +82,7 @@ export async function reloadVideoPage(world: World): Promise<void> {
   const page = videoPageOf(world)
   await page.reload()
   await waitForSwitch(page)
-  await setPluginClock(page, FIXED_NOW)
+  await setPluginClock(page, world.testNow)
   await applyInjectedFaults(world, page)
 }
 

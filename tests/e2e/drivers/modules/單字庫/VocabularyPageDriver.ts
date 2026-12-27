@@ -1,3 +1,4 @@
+import { localDateTime } from '../../shared/testClock'
 import { expect, type Locator, type Page } from '@playwright/test'
 import { BACKEND_URL } from '../../../support/env'
 import { api } from '../../shared/ApiClient'
@@ -285,6 +286,7 @@ export async function clearConditions(world: World): Promise<void> {
 
 /** 另外加入多筆測試項目：單字為 `testwordNN`，片語為 `test phrase NN`，序號兩位數，都不在測試辭典中。 */
 export async function addBulkEntries(
+  world: World,
   status: string,
   count: number,
   language: string,
@@ -300,6 +302,7 @@ export async function addBulkEntries(
       language: tag,
       status: statusValue(status),
       example: { original: `This is ${text}.` },
+      now: localDateTime(world.testNow),
     })
     if (result.status !== 201) {
       throw new Error(`另外加入 ${text} 回應 ${result.status}`)

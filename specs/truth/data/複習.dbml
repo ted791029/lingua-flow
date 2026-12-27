@@ -1,0 +1,22 @@
+use {
+  table vocabulary_entries
+} from './單字庫'
+
+Table review_progress {
+  entry_id bigint [pk, note: '所屬的單字庫項目']
+  streak int [not null, note: '連續記得的次數；最近一次選擇是「忘記」時為 0']
+  due_date date [not null, note: '下次複習的日子；最近一次選擇是「忘記」時為按下的那天']
+  forgotten_at datetime(6) [null, note: '最近一次按「忘記」的時刻；之後已按「記得」時為空']
+  first_reviewed_on date [not null, note: '第一次複習的日子']
+  answer_count int [not null, note: '已選擇「忘記」或「記得」的次數']
+  last_answer_id binary(16) [not null, note: '最近一次選擇的識別碼（UUID），由網站產生，用於辨認重試']
+
+  Note: '''
+    單字庫項目的複習進度；沒有列的「記憶中」項目就是新卡。
+    CHECK ck_review_progress_streak：streak 至少為 0。
+    CHECK ck_review_progress_answer_count：answer_count 至少為 1。
+    CHECK ck_review_progress_forgotten：streak 為 0 時 forgotten_at 必須有值，否則必須為空。
+  '''
+}
+
+Ref fk_review_progress_entry_id: review_progress.entry_id > vocabulary_entries.id [delete: cascade]

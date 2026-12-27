@@ -1,0 +1,42 @@
+get:
+  tags:
+    - 複習
+  summary: 取得複習的張數
+  operationId: getReviewStatus
+  description: 只取得當前學習語言的張數，不含卡片，供網站的每一頁顯示到期的張數；複習中改用取得卡片與保存選擇的回應。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: read
+      - name: review_progress
+        access: read
+      - name: settings
+        access: read
+    files: []
+  parameters:
+    - $ref: ../../components/parameters/now.yaml
+  responses:
+    '200':
+      description: 目前的張數
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/ReviewStatus.yaml
+    '400':
+      description: 送出的內容不合格，包括時刻不是帶時區位移的 ISO 8601（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

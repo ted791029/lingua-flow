@@ -6,6 +6,7 @@ required:
   - language
   - status
   - example
+  - now
 properties:
   text:
     type: string
@@ -19,3 +20,7 @@ properties:
     $ref: ./VocabularyStatus.yaml
   example:
     $ref: ./NewExampleSentence.yaml
+  now:
+    type: string
+    format: date-time
+    description: 送出這個請求當下使用者電腦的時刻，帶時區位移的 ISO 8601，其中的當地日期就是加入的日期；重試時重新取得

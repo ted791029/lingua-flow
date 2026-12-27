@@ -1,4 +1,5 @@
 import {
+  localDateTime,
   InterfaceTexts,
   isInterfaceTextsContent,
   type InterfaceTextSource,
@@ -12,6 +13,7 @@ import type {
   ServiceOutcome,
 } from 'core'
 import type { ServiceReply, SettingsApi } from '../../application/syncSettings'
+import type { Clock } from '../../application/port/Clock'
 import type { ServiceEndpoint } from '../../application/port/ServiceEndpoint'
 import type {
   AddVocabularyRequest,
@@ -46,7 +48,10 @@ export class LinguaFlowService
     ServiceStatus,
     InterfaceTextSource
 {
-  constructor(private readonly endpoint: ServiceEndpoint) {}
+  constructor(
+    private readonly endpoint: ServiceEndpoint,
+    private readonly clock: Clock,
+  ) {}
 
   getSettings(): Promise<ServiceReply<SettingsData>> {
     return this.request<SettingsData>(
@@ -108,6 +113,8 @@ export class LinguaFlowService
       language: request.language,
       status: request.status,
       example: { original: request.example },
+      // 每次送出都重新取得，加入的日期以它的當地日期為準（20261225-153844/R-01、R-04）
+      now: localDateTime(this.clock.now()),
     }
     return this.request<VocabularyItem>(
       'POST',

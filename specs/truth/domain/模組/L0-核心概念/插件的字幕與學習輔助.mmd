@@ -1,6 +1,4 @@
 classDiagram
-%% domain-design 標色：{"plan": "20261225-154448-listening-interference", "classes": ["ListeningInterference", "VideoBlur", "BlurScreen", "VideoSound", "ShadowingSwitch"], "members": [["PluginDisplaySettings", "members", "listeningInterference"], ["PluginDisplaySettings", "members", "blurLevel"], ["PluginDisplaySettings", "methods", "chooseInterference"], ["PluginDisplaySettings", "methods", "adoptNoiseSettings"], ["PluginDisplaySettings", "methods", "hasBlur"], ["PluginDisplaySettings", "methods", "hasNoise"], ["PluginDisplaySettings", "methods", "setBlurLevel"], ["PluginDisplaySettings", "methods", "getBlurLevel"], ["BackgroundNoise", "members", "playing"], ["BackgroundNoise", "members", "source"], ["BackgroundNoise", "members", "license"]]}
-  note "<b>20261225-154448-listening-interference 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_0_核心概念模組_插件的字幕與學習輔助 {
@@ -107,21 +105,20 @@ classDiagram
     class PluginDisplaySettings {
       -showTranslation: bool
       -quickSwitchEnabled: bool
-      -🔵listeningInterference: ListeningInterference
-      -🔵blurLevel: int
+      -listeningInterference: ListeningInterference
+      -blurLevel: int
       -noiseVolume: int
       +setShowTranslation(showTranslation: bool)
       -remember()
       +isTranslationShown() bool
       +setQuickSwitchEnabled(enabled: bool)
-      +🔵chooseInterference(listeningInterference: ListeningInterference)
-      -🔵adoptNoiseSettings(noiseEnabled: bool)
-      +🔵hasBlur() bool
-      +🔵hasNoise() bool
-      +🔵setBlurLevel(blurLevel: int)
+      +chooseInterference(listeningInterference: ListeningInterference)
+      -adoptNoiseSettings(noiseEnabled: bool)
+      +hasBlur() bool
+      +hasNoise() bool
+      +setBlurLevel(blurLevel: int)
       +setNoiseVolume(noiseVolume: int)
       +isQuickSwitchEnabled() bool
-      +🔵getBlurLevel() int
     }
     class DisplaySentence {
       -original: string
@@ -164,9 +161,9 @@ classDiagram
     }
     class BackgroundNoise {
       -unplayable: bool
-      -🔵playing: bool
-      -🔵source: string
-      -🔵license: string
+      -playing: bool
+      -source: string
+      -license: string
       +refresh()
       +retry()
       +isUnplayable() bool
@@ -330,8 +327,3 @@ classDiagram
   style StudyTimeSink fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
-  style ListeningInterference stroke:#2563eb,stroke-width:4px
-  style VideoBlur stroke:#2563eb,stroke-width:4px
-  style BlurScreen stroke:#2563eb,stroke-width:4px
-  style VideoSound stroke:#2563eb,stroke-width:4px
-  style ShadowingSwitch stroke:#2563eb,stroke-width:4px

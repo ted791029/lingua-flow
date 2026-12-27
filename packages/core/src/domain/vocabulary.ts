@@ -23,6 +23,8 @@ export interface VocabularyItem {
   readonly type: VocabularyType
   readonly language: string
   readonly status: VocabularyStatus
+  /** 這次新增時服務回覆的當天加入個數；其他情況沒有（20261225-153844/R-04）。 */
+  readonly addedTodayCount?: number
 }
 
 /** 另一種狀態。 */

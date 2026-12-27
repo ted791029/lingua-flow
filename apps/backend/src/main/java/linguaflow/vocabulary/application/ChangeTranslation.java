@@ -26,8 +26,8 @@ public class ChangeTranslation {
     @Transactional
     public VocabularyEntry execute(long entryId, String translation) {
         VocabularyEntry entry = repository.findById(entryId).orElseThrow(() -> new EntryNotFoundException(entryId));
-        String nativeTag = getLanguages.execute().nativeLanguage().map(Language::tag).orElse(null);
-        if (!entry.editTranslation(translation, nativeTag)) {
+        Language nativeLanguage = getLanguages.execute().nativeLanguage().orElse(null);
+        if (!entry.editTranslation(translation, nativeLanguage)) {
             throw new BlankTranslationException();
         }
         return repository.save(entry);

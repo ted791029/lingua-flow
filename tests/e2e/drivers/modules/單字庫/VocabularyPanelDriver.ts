@@ -1,3 +1,4 @@
+import { localDateTime } from '../../shared/testClock'
 import { expect, type Page } from '@playwright/test'
 import { api } from '../../shared/ApiClient'
 import {
@@ -124,6 +125,7 @@ export async function addFromAnotherBrowser(
     language,
     status: statusValue(狀態),
     example: { original: sentence },
+    now: localDateTime(world.testNow),
   })
   expect(result.status).toBe(201)
   for (const testId of ['ext-panel-add-memorizing', 'ext-panel-add-mastered']) {
@@ -278,4 +280,33 @@ export async function assertCurrentStatusButton(
   const stored = await storedItemOfPanel(world)
   expect(stored).toHaveLength(1)
   expect(stored[0].status).toBe(statusValue(狀態))
+}
+
+/** 加入或切換的結果出現後，解釋面板提醒今天加入的個數。 */
+export async function assertDailyPace(
+  world: World,
+  message: string,
+): Promise<void> {
+  const page = videoPageOf(world)
+  const pace = page.getByTestId('ext-panel-daily-pace')
+  await expect(pace).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  await expect(pace).toHaveText(message)
+  await expect(page.getByTestId('ext-panel-vocab-status')).toHaveAttribute(
+    'data-status',
+    'memorizing',
+  )
+  await expect(page.getByTestId('ext-panel-add-mastered')).toBeEnabled()
+  const [item] = await storedItemOfPanel(world)
+  expect(item?.status).toBe('memorizing')
+}
+
+export async function assertNoDailyPace(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  await expect(page.getByTestId('ext-panel')).toBeVisible()
+  const status = page.getByTestId('ext-panel-vocab-status')
+  await expect(status).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  await expect(page.getByTestId('ext-panel-daily-pace')).toHaveCount(0)
+  const [item] = await storedItemOfPanel(world)
+  expect(item).toBeDefined()
+  await expect(status).toHaveAttribute('data-status', item?.status ?? '')
 }

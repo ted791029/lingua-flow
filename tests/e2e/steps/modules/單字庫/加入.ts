@@ -1,16 +1,24 @@
-import { createBdd } from 'playwright-bdd'
+import { expect } from '@playwright/test'
+import { createBdd, type DataTable } from 'playwright-bdd'
 import {
   addFromAnotherBrowser,
   addToVocabulary,
   assertAddAreaButtons,
   assertCannotAdd,
   assertCurrentStatusButton,
+  assertDailyPace,
+  assertNoDailyPace,
   assertSaveTranslation,
   assertSaveTranslationNotEditable,
   assertVocabularyStatus,
   pressStatusButton,
   toggleStatus,
 } from '../../../drivers/modules/單字庫/VocabularyPanelDriver'
+import { api } from '../../../drivers/shared/ApiClient'
+import { addEntries, entryOf } from '../../../drivers/shared/entries'
+import { languageTag } from '../../../drivers/shared/languages'
+import { localDateTime } from '../../../drivers/shared/testClock'
+import { statusValue } from '../../../drivers/modules/單字庫/VocabularyPanelDriver'
 import { test } from '../../fixtures'
 
 const { Step, Then } = createBdd(test)
@@ -69,3 +77,41 @@ Then(
     await assertCurrentStatusButton(world, 狀態)
   },
 )
+
+Step('單字庫另有下列項目：', async ({ world }, dataTable: DataTable) => {
+  const rows: Array<Parameters<typeof addEntries>[0][number]> = []
+  for (const row of dataTable.hashes()) {
+    const last = rows.at(-1)
+    if ((row['原文'] ?? '') === '' && last !== undefined) {
+      last.examples.push(row['例句'] ?? '')
+      continue
+    }
+    rows.push({
+      language: languageTag(row['語言'] ?? ''),
+      text: row['原文'] ?? '',
+      translation: row['翻譯'] ?? '',
+      status: statusValue(row['狀態'] ?? ''),
+      examples: [row['例句'] ?? ''],
+    })
+  }
+  await addEntries(rows, localDateTime(world.testNow))
+})
+
+Step(
+  '在另一個瀏覽器把 {string} 改成 {string}',
+  async ({}, 文字: string, 狀態: string) => {
+    const { id } = await entryOf(文字)
+    const result = await api.put(`/api/vocabulary/${id}/status`, {
+      status: statusValue(狀態),
+    })
+    expect(result.status).toBe(200)
+  },
+)
+
+Then('解釋面板提醒 {string}', async ({ world }, 提醒: string) => {
+  await assertDailyPace(world, 提醒)
+})
+
+Then('解釋面板沒有顯示加入個數的提醒', async ({ world }) => {
+  await assertNoDailyPace(world)
+})

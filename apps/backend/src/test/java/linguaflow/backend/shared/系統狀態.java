@@ -1,9 +1,12 @@
 package linguaflow.backend.shared;
 
+import java.time.OffsetDateTime;
+
 import io.cucumber.java.en.Given;
 import linguaflow.backend.drivers.modules.單字庫.VocabularyDriver;
 import linguaflow.backend.drivers.modules.設定.SettingsDriver;
 import linguaflow.backend.drivers.shared.ApiResponse;
+import linguaflow.backend.drivers.shared.TestClock;
 import linguaflow.backend.drivers.shared.TestDatabaseDriver;
 import linguaflow.support.FakeClaudeApi;
 
@@ -66,7 +69,9 @@ public class 系統狀態 {
     }
 
     private void add(String text, String type, String language, String status, String sentence) {
-        ApiResponse response = vocabulary.add(text, type, language, status, sentence);
+        // 起點加入的項目以測試主機的現在時刻為加入時刻
+        ApiResponse response = vocabulary.add(text, type, language, status, sentence,
+                TestClock.format(OffsetDateTime.now()));
         if (response.status() != 201) {
             throw new IllegalStateException("建立起點時加入 " + text + " 回應 " + response.status() + "：" + response.body());
         }

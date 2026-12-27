@@ -1,0 +1,298 @@
+classDiagram
+  %% Level 0 核心概念模組：插件的字幕與學習輔助（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_插件的字幕與學習輔助 {
+    class BilingualSubtitle {
+      +start()
+      +stop()
+      +show(sentence: SubtitleSentence, displaySentence: DisplaySentence)
+      +applyDisplaySettings()
+      +contextOf(displaySentence: DisplaySentence) ExplanationContext
+      +displaySentences() DisplaySentence[]
+      +refresh()
+      +translationStatus(sentence: SubtitleSentence) TranslationStatus
+    }
+    class HoverPause {
+      -pausedByPlugin: bool
+      -userTookOver: bool
+      +pointerEntered(pointerMoved: bool)
+      +pointerLeft(panelOpen: bool)
+      +userPlayed()
+      +panelClosed(pointerOnSubtitle: bool)
+      +switchedOff()
+    }
+    class VocabularyMarker {
+      +highlight(sentence: SubtitleSentence)
+    }
+    class StudyTimer {
+      +count()
+      -hold(record: StudyTimeRecord)
+    }
+    class PluginSwitch {
+      -enabled: bool
+      +turnOn()
+      +turnOff()
+      -remember()
+      +isEnabled() bool
+    }
+    class SubtitleTrack {
+      -source: CaptionSourceType
+      +splitIntoSentences() SubtitleSentence[]
+      +hasContent() bool
+      +isAutoTranslated() bool
+      +sentenceBefore(displaySentence: DisplaySentence) DisplaySentence
+      +sentenceAfter(displaySentence: DisplaySentence) DisplaySentence
+      +firstSentence() DisplaySentence
+      +sentenceAt(position: number) DisplaySentence
+    }
+    class SubtitleSentence {
+      -original: string
+      -translation: string
+      -startTime: number
+      -endTime: number
+      +isTranslationReady() bool
+      +splitIntoWords() Word[]
+      +attachTranslation(translation: string)
+      +splitIntoDisplaySentences() DisplaySentence[]
+    }
+    class CaptionSegment {
+      -text: string
+      -startTime: number
+      -endTime: number
+      +gapTo(next: CaptionSegment) number
+      +timeAt(charOffset: int) number
+    }
+    class AudioTrack {
+      -isAutoDubbed: bool
+      +isAutoDubbed() bool
+    }
+    class CaptionSourceType["«enumeration»<br>CaptionSourceType"] {
+      MANUAL
+      AUTO_GENERATED
+      AUTO_TRANSLATED
+    }
+    class Playback["«interface»<br>Playback"] {
+      +pause()
+      +resume()
+      +isPlaying() bool
+      +isBuffering() bool
+      +isAdPlaying() bool
+      +playFrom(time: number)
+      +currentTime() number
+      +position() number
+    }
+    class CaptionFeed["«interface»<br>CaptionFeed"] {
+      +isSubtitleOn() bool
+      +readSubtitle() SubtitleTrack
+      +hideSubtitle()
+      +currentAudioTrack() AudioTrack
+      +autoCaptionLanguage() Language
+    }
+    class SubtitleScreen["«interface»<br>SubtitleScreen"] {
+      +showSwitch(enabled: bool)
+      +showSubtitle(displaySentence: DisplaySentence, translation: string)
+      +showNotice(message: string)
+      +showServiceNotRunning()
+      +showSettingsUnreadable()
+      +hideSubtitle()
+    }
+    class MarkScreen["«interface»<br>MarkScreen"] {
+      +mark(text: string, masteryStatus: MasteryStatus)
+    }
+    class ServiceStatus["«interface»<br>ServiceStatus"] {
+      +isReachable() bool
+    }
+    class PluginDisplaySettings {
+      -showTranslation: bool
+      -quickSwitchEnabled: bool
+      -noiseEnabled: bool
+      -noiseType: NoiseType
+      -noiseVolume: int
+      +setShowTranslation(showTranslation: bool)
+      -remember()
+      +isTranslationShown() bool
+      +setQuickSwitchEnabled(enabled: bool)
+      +setNoiseEnabled(enabled: bool)
+      +chooseNoiseType(noiseType: NoiseType)
+      +setNoiseVolume(noiseVolume: int)
+      +isQuickSwitchEnabled() bool
+      +isNoiseEnabled() bool
+    }
+    class DisplaySentence {
+      -original: string
+      +startTime() number
+      +endTime() number
+      +wordsBetween(from: Word, to: Word) Word[]
+      +hasDialogue() bool
+      +gapTo(next: DisplaySentence) number
+      +isSpoken() bool
+      +speechStartTime() number
+    }
+    class WordTiming {
+      -startTime: number
+      -endTime: number
+    }
+    class ExplanationContext {
+    }
+    class TranslationStatus["«enumeration»<br>TranslationStatus"] {
+      READY
+      PREPARING
+      NATIVE_LANGUAGE_UNSET
+      UNSUPPORTED
+      FAILED
+    }
+    class QuickSwitch {
+      +goToPrevious()
+      +replayCurrent()
+      +goToNext()
+      +isTriggerable() bool
+      +isLeadingIn() bool
+      -currentSentence() DisplaySentence
+      -switchTo(displaySentence: DisplaySentence, hint: string)
+    }
+    class QuickSwitchScreen["«interface»<br>QuickSwitchScreen"] {
+      +showSwitchHint(message: string)
+    }
+    class ExplanationPanel["«interface»<br>ExplanationPanel"] {
+      +isOpen() bool
+      +close()
+    }
+    class BackgroundNoise {
+      -unplayable: bool
+      -playingType: NoiseType
+      +refresh()
+      +retry()
+      +isUnplayable() bool
+      -play()
+      -stop()
+      -loudness() number
+    }
+    class NoiseType["«enumeration»<br>NoiseType"] {
+      WHITE_NOISE
+      CAFE_CHATTER
+      STREET
+      RAIN
+    }
+    class NoiseScreen["«interface»<br>NoiseScreen"] {
+      +showNoiseFailure()
+      +clearNoiseFailure()
+    }
+    class VideoVolume["«interface»<br>VideoVolume"] {
+      +volume() number
+      +isMuted() bool
+    }
+    class NoiseOutput["«interface»<br>NoiseOutput"] {
+      +isSoundAllowed()* bool
+      +play(noiseType: NoiseType, loudness: number)* bool
+      +changeLoudness(loudness: number)*
+      +stop()*
+    }
+  }
+  class Language
+  class Word
+  class StudyTimeRecord
+  class LanguagePreference["«interface»<br>LanguagePreference"]
+  class MarkedWords["«interface»<br>MarkedWords"]
+  class MachineTranslator["«interface»<br>MachineTranslator"]
+  class StudyTimeSink["«interface»<br>StudyTimeSink"]
+  class JapaneseTokenizer["«interface»<br>JapaneseTokenizer"]
+  class ShadowingStatus["«interface»<br>ShadowingStatus"]
+  SubtitleTrack "*" --> "1" Language
+  SubtitleTrack "1" --> "*" CaptionSegment
+  SubtitleTrack "1" --> "*" SubtitleSentence
+  SubtitleSentence "1..*" --> "1..*" CaptionSegment
+  SubtitleSentence "1" --> "*" Word
+  AudioTrack "*" --> "0..1" Language
+  StudyTimer "*" --> "*" StudyTimeRecord : 暫記
+  SubtitleSentence "*" --> "*" Language
+  SubtitleTrack "*" --> "1" CaptionSourceType : source
+  SubtitleSentence "1" -- "1..*" DisplaySentence
+  SubtitleTrack "1" --> "*" WordTiming
+  DisplaySentence "*" --> "*" WordTiming
+  DisplaySentence "*" --> "*" Word
+  ExplanationContext "*" --> "1" DisplaySentence
+  ExplanationContext "*" --> "0..2" SubtitleSentence : 前後
+  QuickSwitch "1" --> "0..1" DisplaySentence : 前一次切換到的句子
+  PluginDisplaySettings "0..1" --> "1" NoiseType : noiseType
+  BackgroundNoise "*" --> "0..1" NoiseType : playingType
+  BilingualSubtitle ..> SubtitleScreen : 顯示開關、字幕與提示
+  BilingualSubtitle ..> CaptionFeed : 讀取字幕
+  BilingualSubtitle ..> Playback : 播廣告時不顯示
+  BilingualSubtitle ..> PluginSwitch : 開關開啟才顯示
+  BilingualSubtitle ..> LanguagePreference : 顯示字幕
+  BilingualSubtitle ..> MarkedWords : 套用網站的更改
+  BilingualSubtitle --> MachineTranslator : 顯示母語翻譯
+  BilingualSubtitle ..> ServiceStatus : 提示服務未啟動
+  HoverPause ..> Playback : 暫停與繼續播放
+  HoverPause ..> PluginSwitch : 開關開啟才暫停
+  VocabularyMarker ..> PluginSwitch : 標色
+  VocabularyMarker ..> LanguagePreference : 當前學習語言
+  VocabularyMarker ..> MarkedWords : 取得單字庫項目
+  VocabularyMarker ..> MarkScreen : 標示
+  StudyTimer ..> PluginSwitch : 計時
+  StudyTimer ..> Playback : 播放中與廣告
+  StudyTimer ..> CaptionFeed : 字幕與音軌
+  StudyTimer ..> SubtitleTrack : 計時
+  StudyTimer ..> LanguagePreference : 計時
+  StudyTimer ..> AudioTrack : 計時
+  StudyTimer ..> StudyTimeSink : 計入時間
+  SubtitleSentence --> JapaneseTokenizer : 切詞
+  BilingualSubtitle ..> ExplanationContext : 建立上下文
+  BilingualSubtitle ..> DisplaySentence : 以顯示句為單位顯示
+  BilingualSubtitle ..> PluginDisplaySettings : 顯示字幕
+  QuickSwitch ..> SubtitleTrack : 找本句、上一句與下一句
+  QuickSwitch ..> Playback : 讀播放位置、從句子開頭播放
+  QuickSwitch ..> QuickSwitchScreen : 顯示提示
+  QuickSwitch ..> PluginSwitch : 開關開啟才觸發
+  QuickSwitch ..> PluginDisplaySettings : 快速切換開啟才觸發
+  QuickSwitch ..> CaptionFeed : 字幕是否打開、讀取整份字幕
+  QuickSwitch ..> ExplanationPanel : 切換前關閉解釋面板
+  QuickSwitch ..> HoverPause : 視同手動播放
+  BilingualSubtitle ..> QuickSwitch : 提早播放的期間不顯示前一句
+  BackgroundNoise ..> PluginDisplaySettings : 讀開關、種類與音量
+  BackgroundNoise ..> PluginSwitch : 開關開啟才播放
+  BackgroundNoise ..> Playback : 影片播放中才播放
+  BackgroundNoise ..> VideoVolume : 讀音量與靜音
+  BackgroundNoise ..> NoiseScreen : 顯示與移除無法播放的訊息
+  BackgroundNoise --> NoiseOutput : 准不准發出聲音、播放、停止與改變大小
+  BilingualSubtitle ..> ShadowingStatus : 顯示字幕
+  BilingualSubtitle ..> TranslationStatus : 字幕句的翻譯狀態
+  HoverPause ..> ShadowingStatus : 滑鼠移入或移出字幕
+  VocabularyMarker ..> ShadowingStatus : 標色
+  style BilingualSubtitle fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style HoverPause fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VocabularyMarker fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimer fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style PluginSwitch fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SubtitleTrack fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SubtitleSentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style CaptionSegment fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style AudioTrack fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style CaptionSourceType fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Playback fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style CaptionFeed fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style SubtitleScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MarkScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ServiceStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style PluginDisplaySettings fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style DisplaySentence fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style WordTiming fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ExplanationContext fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style TranslationStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style QuickSwitch fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style QuickSwitchScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ExplanationPanel fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style BackgroundNoise fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style NoiseType fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style NoiseScreen fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VideoVolume fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style NoiseOutput fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Word fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimeRecord fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MarkedWords fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MachineTranslator fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style StudyTimeSink fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style JapaneseTokenizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ShadowingStatus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827

@@ -1,5 +1,5 @@
 import type { ServiceOutcome, VocabularyItem } from 'core'
-import { createServiceEndpoint } from '#platform'
+import { createClock, createServiceEndpoint } from '#platform'
 import { LinguaFlowService } from '../adapter/api/LinguaFlowService'
 import {
   ADD_MESSAGE,
@@ -41,7 +41,7 @@ const RESEND_ALARM = 'linguaflow-resend'
 
 // 背景服務：呼叫 LinguaFlow 服務、日文分詞、跟讀比對、暫存與補送、跨分頁協調（R-04、R-07、R-08、R-12）
 export default defineBackground(() => {
-  const api = new LinguaFlowService(createServiceEndpoint())
+  const api = new LinguaFlowService(createServiceEndpoint(), createClock())
   const cache = new ChromeSettingsCache()
   const interfaceTexts = new ChromeInterfaceTextStore()
   // kuromoji 組路徑時會把連續的 / 合併，完整網址的 // 會被破壞，所以給相對於插件根目錄的路徑

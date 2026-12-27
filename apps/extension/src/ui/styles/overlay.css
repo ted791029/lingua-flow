@@ -349,6 +349,18 @@
   color: var(--color-ink-muted, #555);
 }
 
+/* 當天加入較多的提醒（20261225-153844/UI-04） */
+.lf-panel .lf-panel-pace {
+  margin: var(--space-2, 8px) 0 0;
+  color: var(--color-ink-muted, #555);
+  font-family: var(--text-panel-label-font-family);
+  font-size: var(--text-panel-label-font-size);
+  font-weight: var(--text-panel-label-font-weight);
+  line-height: var(--text-panel-label-line-height);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-wrap: pretty;
+}
+
 .lf-panel-tag {
   display: inline-block;
   padding: 0 var(--space-1, 4px);

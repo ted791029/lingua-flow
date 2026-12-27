@@ -1,0 +1,27 @@
+classDiagram
+%% domain-design 標色：{"plan": "20261225-153844-vocabulary-review", "classes": ["BrowserSpeechSynthesizer", "SpeechSynthesis", "SpeechSynthesizer"], "members": []}
+  note "<b>20261225-153844-vocabulary-review 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
+  %% Level 1 發音插件（C-DREQ-01-9：可抽換）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_1_發音插件 {
+    class BrowserSpeechSynthesizer {
+      +voices() Voice[]
+      +voicesKnown() bool
+      +onVoicesChanged(listener: Callback)
+      +speak(text: string, voice: Voice) PronunciationResult
+      +stop()
+    }
+    class SpeechSynthesis {
+      +speak(utterance: SpeechSynthesisUtterance)
+      +cancel()
+    }
+  }
+  class SpeechSynthesizer["«interface»<br>SpeechSynthesizer"]
+  SpeechSynthesizer <|.. BrowserSpeechSynthesizer
+  BrowserSpeechSynthesizer --> "1" SpeechSynthesis
+  style BrowserSpeechSynthesizer fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SpeechSynthesis fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SpeechSynthesizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style BrowserSpeechSynthesizer stroke:#2563eb,stroke-width:4px
+  style SpeechSynthesis stroke:#2563eb,stroke-width:4px
+  style SpeechSynthesizer stroke:#2563eb,stroke-width:4px

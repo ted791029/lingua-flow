@@ -1,0 +1,37 @@
+classDiagram
+  %% Level 0 核心概念模組：跟讀句數（C-DREQ-01-8）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_跟讀句數 {
+    class ShadowingRecord {
+      -id: string
+      -date: date
+    }
+    class ShadowingSink["«interface»<br>ShadowingSink"] {
+      +add(record: ShadowingRecord)
+    }
+    class ShadowingStore["«interface»<br>ShadowingStore"] {
+      +saveShadowing(record: ShadowingRecord) bool
+    }
+    class UnsentShadowing {
+      +add(record: ShadowingRecord)
+      +resend()
+    }
+    class ShadowingHistory {
+      +totalCount(language: Language) int
+      +countIn(period: StatisticsPeriod, language: Language) int
+    }
+  }
+  class Language
+  class StatisticsPeriod
+  ShadowingSink <|.. UnsentShadowing
+  ShadowingRecord "*" --> "1" Language
+  UnsentShadowing "1" --> "*" ShadowingRecord
+  UnsentShadowing ..> ShadowingStore : 補送
+  ShadowingHistory ..> StatisticsPeriod : 算期間的跟讀句數
+  style ShadowingRecord fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingSink fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style ShadowingStore fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style UnsentShadowing fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style ShadowingHistory fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StatisticsPeriod fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

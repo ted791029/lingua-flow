@@ -1,0 +1,13 @@
+type: object
+description: 下一張複習卡片與目前的張數
+required:
+  - status
+  - nextCard
+properties:
+  status:
+    $ref: ./ReviewStatus.yaml
+  nextCard:
+    description: 下一張卡片；沒有可複習的卡片或尚未選擇學習語言時為 null
+    oneOf:
+      - $ref: ./ReviewCard.yaml
+      - type: 'null'

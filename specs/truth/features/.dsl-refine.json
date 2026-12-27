@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:28:49+00:00",
+  "generated_at": "2026-12-26T17:14:24+00:00",
   "examples": {
     "backend/加入單字庫.feature::加入前，查詢辭典必須回傳加入時將存的翻譯::在英文句子點選單字 apple": {
       "file": "backend/加入單字庫.feature",
@@ -139,6 +139,54 @@
       "title": "以記憶中加入句首的單字 Apple 後查看單字庫",
       "hash": "36cecdd69358d1f86ee81cbe516ca9e34facd5fca40ec84469eb82ddbebd0882"
     },
+    "backend/加入單字庫.feature::以記憶中加入後，必須回覆這種語言當天加入的個數::今天已加入 9 個記憶中的單字，再加入單字 apple": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "以記憶中加入後，必須回覆這種語言當天加入的個數",
+      "title": "今天已加入 9 個記憶中的單字，再加入單字 apple",
+      "hash": "182f314a565720f71e60333998200aed6dbd1960ad791ada7ce14b31febc7976"
+    },
+    "backend/加入單字庫.feature::以記憶中加入後，必須回覆這種語言當天加入的個數::今天已加入 9 個記憶中的單字與 apple，再加入片語 call it a day": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "以記憶中加入後，必須回覆這種語言當天加入的個數",
+      "title": "今天已加入 9 個記憶中的單字與 apple，再加入片語 call it a day",
+      "hash": "085eb7001c27a0ea79eeca6b005a9241b711869ca2130fa17393b86f26947b82"
+    },
+    "backend/加入單字庫.feature::新的一天，加入的個數必須重新計算::加入 10 個記憶中的單字，過了 1 天再加入 pie": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "新的一天，加入的個數必須重新計算",
+      "title": "加入 10 個記憶中的單字，過了 1 天再加入 pie",
+      "hash": "d9eb1210efc18574c0f00dd1660f9cf0ffb98a5d14c97ac6d0ac665e1203870e"
+    },
+    "backend/加入單字庫.feature::以已熟練加入的內容不能算進當天加入的個數::今天已加入 10 個記憶中的單字，以已熟練加入 apple 後，再以記憶中加入 pie": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "以已熟練加入的內容不能算進當天加入的個數",
+      "title": "今天已加入 10 個記憶中的單字，以已熟練加入 apple 後，再以記憶中加入 pie",
+      "hash": "49ffcd87d0dcd6dce6065cc89a32a4d7fc8fa86523ec2f9bcf74d3150d60520b"
+    },
+    "backend/加入單字庫.feature::當天加入的個數必須依學習語言分開計算::今天已加入 10 個英文單字，切換為日文後加入映画": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "當天加入的個數必須依學習語言分開計算",
+      "title": "今天已加入 10 個英文單字，切換為日文後加入映画",
+      "hash": "9b7dda2a5f71cd2ad6ba99c53ba05b95b2aa17bdff06405fb0c133e3f07a1763"
+    },
+    "backend/加入單字庫.feature::當天加入後又刪除或改成已熟練的內容，不能算進當天加入的個數::今天加入 apple 後刪除，再加入 pie": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "當天加入後又刪除或改成已熟練的內容，不能算進當天加入的個數",
+      "title": "今天加入 apple 後刪除，再加入 pie",
+      "hash": "bd4627f7fa496899a0819b4a3609199fcbf5644524f57669a6c39b2476bd6946"
+    },
+    "backend/加入單字庫.feature::當天加入後又刪除或改成已熟練的內容，不能算進當天加入的個數::今天加入 apple 後改成已熟練，再加入 pie": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "當天加入後又刪除或改成已熟練的內容，不能算進當天加入的個數",
+      "title": "今天加入 apple 後改成已熟練，再加入 pie",
+      "hash": "fed5b818e47fddb61bcf109ba00c3d2348c487fddc1dde58fed0fa2d9e874c10"
+    },
+    "backend/加入單字庫.feature::加入的時刻不合格時，不能加入單字庫::送出的時刻<問題>時加入 apple": {
+      "file": "backend/加入單字庫.feature",
+      "rule": "加入的時刻不合格時，不能加入單字庫",
+      "title": "送出的時刻<問題>時加入 apple",
+      "hash": "3d87c8e96e5ce2c3b78c860d10293960a0c457d4ff4b54d39203685de396e877"
+    },
     "backend/匯入介面翻譯.feature::匯入介面翻譯後，介面語言必須換成那個語言::母語是法文時匯入完整的法文翻譯檔": {
       "file": "backend/匯入介面翻譯.feature",
       "rule": "匯入介面翻譯後，介面語言必須換成那個語言",
@@ -149,7 +197,7 @@
       "file": "backend/匯入介面翻譯.feature",
       "rule": "匯入介面翻譯後，介面語言必須換成那個語言",
       "title": "母語是法文時匯入完整的法文翻譯檔後取得介面文字",
-      "hash": "eecffe7962353cf6c97456d9a48797e32b4d669650e5c039f4620aa416913906"
+      "hash": "d24d38133418fee1de63c838a82573d06fc434155b5bad509b84cb1950414438"
     },
     "backend/匯入介面翻譯.feature::翻譯檔缺少的文字必須在匯入後列出::母語是法文時匯入缺少「單字庫」的法文翻譯檔": {
       "file": "backend/匯入介面翻譯.feature",
@@ -161,13 +209,13 @@
       "file": "backend/匯入介面翻譯.feature",
       "rule": "介面語言缺少的文字必須以英文補上，英文也沒有時必須以繁體中文補上",
       "title": "母語是法文時匯入缺少「單字庫」的法文翻譯檔後取得介面文字",
-      "hash": "05bb40a227ac9324dcae54129c7047efe0cfdd182ebe4a27e351b60e9f0e9501"
+      "hash": "6d2dd8b3800966d751f478721b23d249d4b79b920bc4fe59fc654b3116afe8d8"
     },
     "backend/匯入介面翻譯.feature::介面語言缺少的文字必須以英文補上，英文也沒有時必須以繁體中文補上::母語是還沒有介面翻譯的法文時匯入缺少「單字庫」的英文翻譯檔後取得介面文字": {
       "file": "backend/匯入介面翻譯.feature",
       "rule": "介面語言缺少的文字必須以英文補上，英文也沒有時必須以繁體中文補上",
       "title": "母語是還沒有介面翻譯的法文時匯入缺少「單字庫」的英文翻譯檔後取得介面文字",
-      "hash": "f90cc8b3699cd4b1ee5c5d210afdce1c680d727e10b1b1939fdab2f5951b775c"
+      "hash": "73ead5ce0f4dd5962070c31b3022ccb69232cd498a49c5ff72f91ef00664a277"
     },
     "backend/匯入介面翻譯.feature::再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯::匯入缺少「單字庫」的法文翻譯檔後再匯入完整的法文翻譯檔": {
       "file": "backend/匯入介面翻譯.feature",
@@ -179,19 +227,19 @@
       "file": "backend/匯入介面翻譯.feature",
       "rule": "再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯",
       "title": "先後匯入缺少「單字庫」與完整的法文翻譯檔後取得介面文字",
-      "hash": "af4efe5109be22a1f9c0c1de8e89bc4f15c873668645360733fe881d8ca8070f"
+      "hash": "d2741e31a70ab0314fa84c3db52fd1e6cba59779db70dc5adf8166810d6a7cae"
     },
     "backend/匯入介面翻譯.feature::再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯::先後匯入完整與缺少「單字庫」的法文翻譯檔後取得介面文字": {
       "file": "backend/匯入介面翻譯.feature",
       "rule": "再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯",
       "title": "先後匯入完整與缺少「單字庫」的法文翻譯檔後取得介面文字",
-      "hash": "9633cb5b9b6973b8bb9c351f724c9c8a85482bb07d369c3a55d17e83ec7686c2"
+      "hash": "46254f21f2c4e48ae4a376573e549fc22ded5118bdb0681301b66d561d85bce6"
     },
     "backend/匯入介面翻譯.feature::匯入一種語言的翻譯不能改變其他語言的翻譯::母語是日文時匯入法文翻譯檔後取得介面文字": {
       "file": "backend/匯入介面翻譯.feature",
       "rule": "匯入一種語言的翻譯不能改變其他語言的翻譯",
       "title": "母語是日文時匯入法文翻譯檔後取得介面文字",
-      "hash": "4d7bc934ad49a99bfbb5b7fe2baf869c4697da106dfa399806931b5cec8d8f48"
+      "hash": "f682c584dba95b58dea109196f2f7f681b4c96ed3120ce573d4e99993c3d7e78"
     },
     "backend/匯入介面翻譯.feature::格式錯誤的翻譯檔必須被拒絕並說明位置::母語是日文時匯入格式錯誤的日文翻譯檔": {
       "file": "backend/匯入介面翻譯.feature",
@@ -209,13 +257,13 @@
       "file": "backend/匯入介面翻譯.feature",
       "rule": "匯入失敗後，原本的介面文字不能改變",
       "title": "母語是日文時匯入格式錯誤的日文翻譯檔後取得介面文字",
-      "hash": "ddac8a86eb855d33a3ac453c1bb3a0552ff1f7c763ee6d916c828207fc00a795"
+      "hash": "768e13e361edcd5566b461125825f293d56cb360fdfb77af09b03378445442bc"
     },
     "backend/匯入介面翻譯.feature::匯入失敗後，原本的介面文字不能改變::母語是日文時匯入「母語已改為○○」少了語言名稱位置的日文翻譯檔後取得介面文字": {
       "file": "backend/匯入介面翻譯.feature",
       "rule": "匯入失敗後，原本的介面文字不能改變",
       "title": "母語是日文時匯入「母語已改為○○」少了語言名稱位置的日文翻譯檔後取得介面文字",
-      "hash": "8018602639dcfa9120f5f6227c8e5e956bcf63883faaedaf0718e316d662c57c"
+      "hash": "6abfee0a2b1e59bd8c0084b080994ad5c51765e4dc27304214c53b54f5a45450"
     },
     "backend/匯入介面翻譯.feature::母語不能選的語言，翻譯檔必須被拒絕::匯入母語選單中沒有的馬來文翻譯檔": {
       "file": "backend/匯入介面翻譯.feature",
@@ -239,13 +287,13 @@
       "file": "backend/匯入介面翻譯.feature",
       "rule": "更新產品後，內建語言必須換成新版附上的翻譯",
       "title": "匯入把「單字庫」改為 マイ単語 的日文翻譯檔，更新產品後取得介面文字",
-      "hash": "a110fc1ad1f314c8df2c2dbbab881ff37addb6040890da9d2d47ad8f8ba794bb"
+      "hash": "29ec802c215c6b316e987b9d36929cbb117b74b8300fb5dabf8d67bcddf7f3fa"
     },
     "backend/匯入介面翻譯.feature::更新產品後，使用者匯入的其他語言不能改變::母語是法文時匯入法文翻譯檔，更新產品後取得介面文字": {
       "file": "backend/匯入介面翻譯.feature",
       "rule": "更新產品後，使用者匯入的其他語言不能改變",
       "title": "母語是法文時匯入法文翻譯檔，更新產品後取得介面文字",
-      "hash": "354cb6f13eb0bf40e3ecae5e6ff6f5cea3a8ccc4ec07dd7ed48e0da0fcefda9c"
+      "hash": "ae4926160becadbab1f7cbf283f567016c6c50b4d72305feeadb1d3cfa0e2c15"
     },
     "backend/匯入辭典.feature::辭典尚未匯入時，查詢辭典必須回覆沒有可用的辭典::辭典尚未匯入時在英文句子點選單字 apple": {
       "file": "backend/匯入辭典.feature",
@@ -337,11 +385,47 @@
       "title": "插件送出昨天英文 40 秒與今天英文 40 秒的紀錄後查看每天的學習時間",
       "hash": "761010f5ce151fb2f51d0b26b38894587edb02772b306485d13e38f53870a6d6"
     },
+    "backend/改成已熟練.feature::連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練::連續記得 <已連續記得> 次的 apple 再選擇記得": {
+      "file": "backend/改成已熟練.feature",
+      "rule": "連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練",
+      "title": "連續記得 <已連續記得> 次的 apple 再選擇記得",
+      "hash": "487bdd6c183b66aed79c14241b3e4f501a10b2777b0eaea0fe1ca7ccb3d7b372"
+    },
+    "backend/改成已熟練.feature::連續記得還沒達到建議改成已熟練的次數時，不能詢問::連續記得 <已連續記得> 次的 apple 選擇<選擇>": {
+      "file": "backend/改成已熟練.feature",
+      "rule": "連續記得還沒達到建議改成已熟練的次數時，不能詢問",
+      "title": "連續記得 <已連續記得> 次的 apple 選擇<選擇>",
+      "hash": "b9e0a23237d165c96fd09aad1bbcac04b8eea6a34df0a5f179ad830f093ad4ca"
+    },
+    "backend/改成已熟練.feature::詢問要不要改成已熟練時，不能自動更改狀態::連續記得 5 次的 apple 再選擇記得後，在單字庫搜尋 apple": {
+      "file": "backend/改成已熟練.feature",
+      "rule": "詢問要不要改成已熟練時，不能自動更改狀態",
+      "title": "連續記得 5 次的 apple 再選擇記得後，在單字庫搜尋 apple",
+      "hash": "e35940b88cfad23b80b2ab1de6b738b0b1149b491632b58ee7d6b4cca21b0e50"
+    },
+    "backend/改成已熟練.feature::改成已熟練的項目不能再出現在複習中::連續記得 5 次的 apple 再選擇記得並改成已熟練，60 天後進入複習": {
+      "file": "backend/改成已熟練.feature",
+      "rule": "改成已熟練的項目不能再出現在複習中",
+      "title": "連續記得 5 次的 apple 再選擇記得並改成已熟練，60 天後進入複習",
+      "hash": "fd3fab117a2e213526ae41359456d63e1d84d0c871a7b76669de337eb351dc18"
+    },
+    "backend/改成已熟練.feature::已熟練切回記憶中後，必須從新卡重新開始::連續記得 5 次的 apple 再選擇記得並改成已熟練，之後在單字庫切回記憶中": {
+      "file": "backend/改成已熟練.feature",
+      "rule": "已熟練切回記憶中後，必須從新卡重新開始",
+      "title": "連續記得 5 次的 apple 再選擇記得並改成已熟練，之後在單字庫切回記憶中",
+      "hash": "e6bff48f8c67f89491ba2cd0e42c5e32825757e714b4c05c23eff3de0330a742"
+    },
+    "backend/改成已熟練.feature::已熟練切回記憶中後，必須從新卡重新開始::今天到期的 apple 改成已熟練，之後在解釋面板切回記憶中": {
+      "file": "backend/改成已熟練.feature",
+      "rule": "已熟練切回記憶中後，必須從新卡重新開始",
+      "title": "今天到期的 apple 改成已熟練，之後在解釋面板切回記憶中",
+      "hash": "7af5592682f3f1e3de825660bd8d92c4b8c4bf9534f8b45cfdf9cc03c265c6d7"
+    },
     "backend/整體品質要求.feature::其他裝置不能存取 LinguaFlow 服務::其他裝置連線讀取<資料>": {
       "file": "backend/整體品質要求.feature",
       "rule": "其他裝置不能存取 LinguaFlow 服務",
       "title": "其他裝置連線讀取<資料>",
-      "hash": "84a26eb312a8eb886c19daf57e3f9922bb1d410333b5bfaa9e8442a6c5732035"
+      "hash": "1b8c3b334a8119e26707509fd627b4ccac0d44375b96af0317f22f1521bb9789"
     },
     "backend/查詢解釋.feature::查詢有收錄的單字時，必須回傳母語的辭典解釋::在英文句子點選單字 apple": {
       "file": "backend/查詢解釋.feature",
@@ -517,35 +601,47 @@
       "title": "把當前學習語言切換為日文後以記憶中加入 生きた",
       "hash": "79550258a86e840f83febb355098685f9120769517248cea294398a8fba961f5"
     },
+    "backend/管理單字庫.feature::刪除單字庫項目時，它的複習進度必須一併刪除::確認刪除連續記得 2 次的 apple": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "刪除單字庫項目時，它的複習進度必須一併刪除",
+      "title": "確認刪除連續記得 2 次的 apple",
+      "hash": "3e90f37d3ce7da6cf43e3a01c99829b5d45dc927a3aed12062a889ceff474fed"
+    },
+    "backend/管理單字庫.feature::刪除單字庫項目時，它的複習進度必須一併刪除::刪除連續記得 2 次的 apple 後重新加入，再進入複習": {
+      "file": "backend/管理單字庫.feature",
+      "rule": "刪除單字庫項目時，它的複習進度必須一併刪除",
+      "title": "刪除連續記得 2 次的 apple 後重新加入，再進入複習",
+      "hash": "4f2d4327e930382b413726d260830a78a1971d3d1bb25c88dd20936b8dfa1ed8"
+    },
     "backend/網站介面語言.feature::母語有介面翻譯時，介面語言必須是母語::母語是繁體中文時取得介面文字": {
       "file": "backend/網站介面語言.feature",
       "rule": "母語有介面翻譯時，介面語言必須是母語",
       "title": "母語是繁體中文時取得介面文字",
-      "hash": "81e895bd041ff9edd56f90ab5b96538fe258e9acf8b3b27f7e0bb493e5ed6d90"
+      "hash": "a5f6fd3298b5c1174d774bc867253245504b1387ef061bf7dba18ac1aac0c773"
     },
     "backend/網站介面語言.feature::母語有介面翻譯時，介面語言必須是母語::把母語改為日文後取得介面文字": {
       "file": "backend/網站介面語言.feature",
       "rule": "母語有介面翻譯時，介面語言必須是母語",
       "title": "把母語改為日文後取得介面文字",
-      "hash": "52f1d1e3a7c653e921af7ac5eaecf8830c5a10cc2cd03263c8d5a6cfdca190c7"
+      "hash": "4f2c11ad5ac486981795a4e241539c94cdf791d4ddabeab7da896f22a8398055"
     },
     "backend/網站介面語言.feature::母語沒有介面翻譯時，介面語言必須是英文::把母語改為還沒有介面翻譯的法文後取得介面文字": {
       "file": "backend/網站介面語言.feature",
       "rule": "母語沒有介面翻譯時，介面語言必須是英文",
       "title": "把母語改為還沒有介面翻譯的法文後取得介面文字",
-      "hash": "78c084eca0a38111cc6a83503ed28d80806891ba0ceb552d5c1a09a546d8e0eb"
+      "hash": "baee1287f8695fc746f86be7b23ac39f376ad6089420da16fb2c4218e865d9f6"
     },
     "backend/網站介面語言.feature::尚未設定母語時，介面語言必須是繁體中文::尚未設定母語時取得介面文字": {
       "file": "backend/網站介面語言.feature",
       "rule": "尚未設定母語時，介面語言必須是繁體中文",
       "title": "尚未設定母語時取得介面文字",
-      "hash": "4a239ef9a4852b348c7657880415c7dc628ab345ada920f430441bfc0b806c72"
+      "hash": "3c73f5a2f633231e239a6030f30b0d62183080e1132afebce1b07d8a705d4c56"
     },
     "backend/網站介面語言.feature::更改母語被拒絕時，介面語言不能改變::母語是日文時把母語改為當前學習語言英文，再取得介面文字": {
       "file": "backend/網站介面語言.feature",
       "rule": "更改母語被拒絕時，介面語言不能改變",
       "title": "母語是日文時把母語改為當前學習語言英文，再取得介面文字",
-      "hash": "41d7381015968c60d8d4f1ee6295b44854a974190e46f8dbb52b85b4e032db78"
+      "hash": "70d7e15538aeacc0184f8e73a812a6ad91282fd9840e1ae85314d2e4e0ad2daf"
     },
     "backend/網站介面語言.feature::內建語言的介面翻譯必須沒有缺少的文字::把母語改為<母語>後取得<介面語言>的介面文字": {
       "file": "backend/網站介面語言.feature",
@@ -570,6 +666,252 @@
       "rule": "網站取得的設定必須有目前的當前學習語言",
       "title": "尚未選擇學習語言時選擇英文後查看設定",
       "hash": "9ee7ee3b99b4587cc9527edd6471e0f8eb3582e709eeb7dc16a835f0b7e718b9"
+    },
+    "backend/翻卡複習.feature::進入複習時，必須分別提供到期與新卡的張數::call it a day 與 apple 都還沒複習過時進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "進入複習時，必須分別提供到期與新卡的張數",
+      "title": "call it a day 與 apple 都還沒複習過時進入複習",
+      "hash": "9626df377dd3a93abeb5ccd86cc90d523b250dad07cf7511c07f49ce50852eaf"
+    },
+    "backend/翻卡複習.feature::進入複習時，必須分別提供到期與新卡的張數::apple 今天到期、call it a day 還沒複習過時進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "進入複習時，必須分別提供到期與新卡的張數",
+      "title": "apple 今天到期、call it a day 還沒複習過時進入複習",
+      "hash": "c1de82143387b0a3bc9c4da397a2c1d427a0b736d241763dcc4047179793d259"
+    },
+    "backend/翻卡複習.feature::複習的卡片必須附上翻譯與全部例句::進入複習看到 call it a day": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "複習的卡片必須附上翻譯與全部例句",
+      "title": "進入複習看到 call it a day",
+      "hash": "0e25653012276ce59dde16465b7593faaecedfb55612311fcf2d57b29f4f9f59"
+    },
+    "backend/翻卡複習.feature::複習的卡片必須附上翻譯與全部例句::apple 有 2 句例句時進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "複習的卡片必須附上翻譯與全部例句",
+      "title": "apple 有 2 句例句時進入複習",
+      "hash": "fedabb55001cef8915c8f17d47c9bf68ae22eb5b8e2e9a221e82c1c20dc646a0"
+    },
+    "backend/翻卡複習.feature::日文卡片有讀音時，必須提供讀音::把當前學習語言切換為日文後進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "日文卡片有讀音時，必須提供讀音",
+      "title": "把當前學習語言切換為日文後進入複習",
+      "hash": "4407c58fbb019a8d149e216fb3b3d7e80245360c4f955ddbc8177bb0f65f8e29"
+    },
+    "backend/翻卡複習.feature::複習只能包含當前學習語言中記憶中的單字與片語::當前學習語言是英文時看完 call it a day 與 apple": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "複習只能包含當前學習語言中記憶中的單字與片語",
+      "title": "當前學習語言是英文時看完 call it a day 與 apple",
+      "hash": "0a8255d62540b4afc53c98082a225e66be1845895b6d6cf177168183a027e292"
+    },
+    "backend/翻卡複習.feature::複習只能包含當前學習語言中記憶中的單字與片語::當前學習語言是日文時進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "複習只能包含當前學習語言中記憶中的單字與片語",
+      "title": "當前學習語言是日文時進入複習",
+      "hash": "9cd428863c195b52c720175281165d4f482dcc54e82b9f8cce815de156728585"
+    },
+    "backend/翻卡複習.feature::切換回原本的學習語言後，必須保留該語言的複習進度::apple 今天到期時切換為日文，再切換回英文": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "切換回原本的學習語言後，必須保留該語言的複習進度",
+      "title": "apple 今天到期時切換為日文，再切換回英文",
+      "hash": "0959ff6e5ba6e289d9d104c2d81fce39234edf2776ffd63a9aef53dd50d2f9f6"
+    },
+    "backend/翻卡複習.feature::選擇忘記或記得後，必須換下一張::call it a day 選擇記得": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "選擇忘記或記得後，必須換下一張",
+      "title": "call it a day 選擇記得",
+      "hash": "5216718bd8b25d122d1f91bcfe584cb65775feb155c6a26c020530edb732b58a"
+    },
+    "backend/翻卡複習.feature::選擇忘記或記得後，必須換下一張::今天到期的 apple 選擇忘記": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "選擇忘記或記得後，必須換下一張",
+      "title": "今天到期的 apple 選擇忘記",
+      "hash": "b358eed566643acc4a72187fc8023c44cb969b3e502545d8c807468bed9101bb"
+    },
+    "backend/翻卡複習.feature::到期的卡片必須先於新卡出現::apple 今天到期、較早加入的 call it a day 是新卡": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "到期的卡片必須先於新卡出現",
+      "title": "apple 今天到期、較早加入的 call it a day 是新卡",
+      "hash": "ec394add0eaad0a5cd13cad1150e7bf9f0b2980abb0e5d3b21d36030d25591a2"
+    },
+    "backend/翻卡複習.feature::有多張到期的卡片時，必須先出現到期日最早的::call it a day 今天到期、apple 昨天到期": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "有多張到期的卡片時，必須先出現到期日最早的",
+      "title": "call it a day 今天到期、apple 昨天到期",
+      "hash": "ba23e990e5100ea04d167eb6e41ca7bdd9f8e60c1c186b7d7ca4be89e93ffe0b"
+    },
+    "backend/翻卡複習.feature::新卡必須依加入順序出現::先加入 call it a day、再加入 apple，都還沒複習過": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "新卡必須依加入順序出現",
+      "title": "先加入 call it a day、再加入 apple，都還沒複習過",
+      "hash": "d016e7d130c20e9a074f0025e5f9981f59af4b16d700b6d97feb46486b5ad205"
+    },
+    "backend/翻卡複習.feature::今天沒有其他卡片時，忘記的卡片必須立即再出現::忘記 apple 後，看完最後一張新卡 call it a day": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "今天沒有其他卡片時，忘記的卡片必須立即再出現",
+      "title": "忘記 apple 後，看完最後一張新卡 call it a day",
+      "hash": "cf7e8a783ddfc228edf6bf1c53e5959bacb24f1195925115f18513ca47721447"
+    },
+    "backend/翻卡複習.feature::今天沒有其他卡片時，忘記的卡片必須立即再出現::日文只有行きました一張卡片，選擇忘記": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "今天沒有其他卡片時，忘記的卡片必須立即再出現",
+      "title": "日文只有行きました一張卡片，選擇忘記",
+      "hash": "ca8000881c216d92f57d0d7e93245d86358ca5cbfef2c947da30cb113bd6cce3"
+    },
+    "backend/翻卡複習.feature::忘記的卡片等待時間到之前，必須先出現其他卡片::忘記 apple 後過了 9 分鐘，call it a day 還沒看過": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "忘記的卡片等待時間到之前，必須先出現其他卡片",
+      "title": "忘記 apple 後過了 9 分鐘，call it a day 還沒看過",
+      "hash": "10f671e16279e3ca89ac9b76c0a8438f34adab0dd57ce3af875e64afc2a09765"
+    },
+    "backend/翻卡複習.feature::忘記的卡片等待時間到之後，必須優先於其他卡片出現::忘記 apple 後過了 10 分鐘，今天到期的 call it a day 還沒看過": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "忘記的卡片等待時間到之後，必須優先於其他卡片出現",
+      "title": "忘記 apple 後過了 10 分鐘，今天到期的 call it a day 還沒看過",
+      "hash": "3ed7f1146e248778a9ac391e1114a09eb3857c22f28167fd8748d0f84baefdf1"
+    },
+    "backend/翻卡複習.feature::有多張忘記的卡片時，必須先出現最早忘記的::先忘記 apple，1 分鐘後忘記 call it a day": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "有多張忘記的卡片時，必須先出現最早忘記的",
+      "title": "先忘記 apple，1 分鐘後忘記 call it a day",
+      "hash": "e671acc6121f0aed26affbb8bc5abc97f79cdcf513fc8585597987a367183c19"
+    },
+    "backend/翻卡複習.feature::有多張忘記的卡片時，必須先出現最早忘記的::先忘記 apple、1 分鐘後忘記 call it a day，兩張都等了 10 分鐘以上": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "有多張忘記的卡片時，必須先出現最早忘記的",
+      "title": "先忘記 apple、1 分鐘後忘記 call it a day，兩張都等了 10 分鐘以上",
+      "hash": "54810ccc6ee1c3fe59bb65b668203e5f229d2bfe313bd474ca8f30622b5926d0"
+    },
+    "backend/翻卡複習.feature::忘記後，連續記得的次數必須從第 1 次重新計算::連續記得 3 次的行きました忘記後選擇記得": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "title": "連續記得 3 次的行きました忘記後選擇記得",
+      "hash": "f06f0b573542cfd1de21c6d23f3b9e92d0ca02d46f59c87932f2dc56c40e5e85"
+    },
+    "backend/翻卡複習.feature::忘記後，連續記得的次數必須從第 1 次重新計算::連續記得 3 次的行きました忘記後選擇記得，1 天後到期再選擇記得": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "title": "連續記得 3 次的行きました忘記後選擇記得，1 天後到期再選擇記得",
+      "hash": "c94cdcac0bb1c72c609e2eeabfee61afe52c4c00788373238ea8af5d79dc27de"
+    },
+    "backend/翻卡複習.feature::到期的那天，卡片必須再出現::2 張新卡都選擇記得，1 天後再進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "title": "2 張新卡都選擇記得，1 天後再進入複習",
+      "hash": "c0759c1025d9148c573e7766138b4b7871837178cf9be0ac08c0e2cfad5d417e"
+    },
+    "backend/翻卡複習.feature::到期的那天，卡片必須再出現::連續記得 5 次的 apple 再選擇記得，60 天後再進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "title": "連續記得 5 次的 apple 再選擇記得，60 天後再進入複習",
+      "hash": "d73e61ab37819dbb5c1258f4a3b05770e71c478447af80804ee1ebdd2f96ae7a"
+    },
+    "backend/翻卡複習.feature::同一次選擇重試時，只能計入一次::call it a day 選擇記得時服務無法連線，恢復後重試": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "同一次選擇重試時，只能計入一次",
+      "title": "call it a day 選擇記得時服務無法連線，恢復後重試",
+      "hash": "c4e0a0bd4ee8ad9bfdc88f098130ddf6d2e43afc4dfc70d18aeee826fc2dc786"
+    },
+    "backend/翻卡複習.feature::同一次選擇重試時，只能計入一次::call it a day 選擇記得已經保存，但沒有收到結果而重試": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "同一次選擇重試時，只能計入一次",
+      "title": "call it a day 選擇記得已經保存，但沒有收到結果而重試",
+      "hash": "9a0f74e067845f1ee886b7664da4d1f3f24ad71dc3f4d62ec909ba14fbdbadc4"
+    },
+    "backend/翻卡複習.feature::跨過午夜後才重試時，間隔必須從按下選擇的那天算起::對 apple 選擇記得時服務無法連線，過了 1 天才重試": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "跨過午夜後才重試時，間隔必須從按下選擇的那天算起",
+      "title": "對 apple 選擇記得時服務無法連線，過了 1 天才重試",
+      "hash": "3851ecb8fc6df91826cd16ccee644b4700c8ea97302afee5541c50bb2fa98e60"
+    },
+    "backend/翻卡複習.feature::卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張::正在看的 call it a day 已在另一個分頁選擇記得": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張",
+      "title": "正在看的 call it a day 已在另一個分頁選擇記得",
+      "hash": "411f7c3e29f6ea0e5c86376e16f1f90ecdbe16d8c8837521bf3a7d2e234560d0"
+    },
+    "backend/翻卡複習.feature::卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張::正在看的 call it a day 已從單字庫刪除": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張",
+      "title": "正在看的 call it a day 已從單字庫刪除",
+      "hash": "786af7b324ddee43a8ccf494e881410bd310af464a70ce949745694c00d2baf1"
+    },
+    "backend/翻卡複習.feature::卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張::正在看的 call it a day 已在單字庫改成已熟練": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張",
+      "title": "正在看的 call it a day 已在單字庫改成已熟練",
+      "hash": "0d23f13cf147b90dac414ea8b9c53ef3776ad0f60f783bf223afaf9517dd814a"
+    },
+    "backend/翻卡複習.feature::複習的日期必須以使用者電腦的當地日期判斷::電腦在紐西蘭，當地剛過午夜，apple 當地今天到期": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "複習的日期必須以使用者電腦的當地日期判斷",
+      "title": "電腦在紐西蘭，當地剛過午夜，apple 當地今天到期",
+      "hash": "5941bd88129dee393b91b12af6153d9b6f0fe3b361b696343614396bef8fb621"
+    },
+    "backend/翻卡複習.feature::複習的日期必須以使用者電腦的當地日期判斷::電腦在夏威夷，當地快到午夜，apple 當地明天才到期": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "複習的日期必須以使用者電腦的當地日期判斷",
+      "title": "電腦在夏威夷，當地快到午夜，apple 當地明天才到期",
+      "hash": "8f7b061364e44108865503818a0f0df4a905204d59825290850211a9298fc8bc"
+    },
+    "backend/翻卡複習.feature::複習的日期必須以使用者電腦的當地日期判斷::電腦在<時區>、當地是 <今天> <時間> 時對新卡選擇記得": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "複習的日期必須以使用者電腦的當地日期判斷",
+      "title": "電腦在<時區>、當地是 <今天> <時間> 時對新卡選擇記得",
+      "hash": "3dad237aaf7f172352e76c68cbdc48bbdd82e6b36bde99ca210c0654eb0a4450"
+    },
+    "backend/翻卡複習.feature::複習的時刻不合格時，不能保存選擇::送出的時刻<問題>時選擇記得": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "複習的時刻不合格時，不能保存選擇",
+      "title": "送出的時刻<問題>時選擇記得",
+      "hash": "0daf7b8ade263b026e1e419208c1f8409cc74d18cbef13bb384a4203aeeb7f26"
+    },
+    "backend/翻卡複習.feature::尚未選擇學習語言時，複習必須回覆尚未選擇學習語言::尚未選擇學習語言時進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "尚未選擇學習語言時，複習必須回覆尚未選擇學習語言",
+      "title": "尚未選擇學習語言時進入複習",
+      "hash": "1879274c8e7acbc658e564df6aaeb5289b05456d291b61d95042a081c4ecabdd"
+    },
+    "backend/翻卡複習.feature::沒有記憶中的項目時，複習必須回覆沒有可複習的內容::單字庫是空的時進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "沒有記憶中的項目時，複習必須回覆沒有可複習的內容",
+      "title": "單字庫是空的時進入複習",
+      "hash": "4b0bcdc1a787121492e26bc277e5a35d6bf11f32e57e7125429fb8e6f28db03f"
+    },
+    "backend/翻卡複習.feature::沒有記憶中的項目時，複習必須回覆沒有可複習的內容::日文只有已熟練的行きました時進入複習": {
+      "file": "backend/翻卡複習.feature",
+      "rule": "沒有記憶中的項目時，複習必須回覆沒有可複習的內容",
+      "title": "日文只有已熟練的行きました時進入複習",
+      "hash": "232e38492e029871224a871c662bb6691487605a50f83362b2be59a644b5652e"
+    },
+    "backend/複習間隔.feature::每次記得後，必須依連續記得的次數決定幾天後再出現::還沒複習過的行きました選擇記得": {
+      "file": "backend/複習間隔.feature",
+      "rule": "每次記得後，必須依連續記得的次數決定幾天後再出現",
+      "title": "還沒複習過的行きました選擇記得",
+      "hash": "7ae145a584406ba24713b9154859fc102654bbef6a2fbf7407cae43dda80f8cb"
+    },
+    "backend/複習間隔.feature::每次記得後，必須依連續記得的次數決定幾天後再出現::行きました在到期那天連續第 <這次> 次記得": {
+      "file": "backend/複習間隔.feature",
+      "rule": "每次記得後，必須依連續記得的次數決定幾天後再出現",
+      "title": "行きました在到期那天連續第 <這次> 次記得",
+      "hash": "1e92e00a3521dcba789f36d5251728e0bbd8173748b7ef369c6b1e49f3d87556"
+    },
+    "backend/複習間隔.feature::還沒到期的卡片不能出現::行きました明天才到期時進入複習": {
+      "file": "backend/複習間隔.feature",
+      "rule": "還沒到期的卡片不能出現",
+      "title": "行きました明天才到期時進入複習",
+      "hash": "d9071d68daa40cebce3e0d2d8addeecdf7385a08e4d4ed337090339909720b63"
+    },
+    "backend/複習間隔.feature::過了到期日還沒複習的卡片，必須仍算到期::行きました到期 3 天後才進入複習": {
+      "file": "backend/複習間隔.feature",
+      "rule": "過了到期日還沒複習的卡片，必須仍算到期",
+      "title": "行きました到期 3 天後才進入複習",
+      "hash": "9c49b5c2ffb5d4626fd28a923a469f363bbc1bd262b646ba4bf0d950fec3ebb5"
+    },
+    "backend/複習間隔.feature::晚幾天才複習時，間隔必須從實際複習的那天算起::行きました到期 3 天後才選擇記得": {
+      "file": "backend/複習間隔.feature",
+      "rule": "晚幾天才複習時，間隔必須從實際複習的那天算起",
+      "title": "行きました到期 3 天後才選擇記得",
+      "hash": "2aedbb3f5e1e7f8352db55c63d2fe3b47f03c128b56291d1a75d9f83860b3526"
     },
     "backend/設定.feature::尚未選擇學習語言時，查詢辭典必須照常回傳辭典解釋::尚未選擇學習語言時在英文句子點選單字 apple": {
       "file": "backend/設定.feature",
@@ -787,6 +1129,24 @@
       "title": "直接刪除有兩句例句的英文單字 apple",
       "hash": "2ec014090596816582ad18e2085c327105a082272cb379fb4792adb8430544c8"
     },
+    "database/管理單字庫.feature::刪除單字庫項目時，它的複習進度必須一併刪除::直接刪除已複習過的英文單字 apple": {
+      "file": "database/管理單字庫.feature",
+      "rule": "刪除單字庫項目時，它的複習進度必須一併刪除",
+      "title": "直接刪除已複習過的英文單字 apple",
+      "hash": "63ba86d960e89f98217dcaf5e973216969e596c2e09f4244ec0ff661c799188f"
+    },
+    "database/翻卡複習.feature::一個單字庫項目只能有一份複習進度::英文單字 apple 已有複習進度時再寫入一份": {
+      "file": "database/翻卡複習.feature",
+      "rule": "一個單字庫項目只能有一份複習進度",
+      "title": "英文單字 apple 已有複習進度時再寫入一份",
+      "hash": "bde107607d74f4dc3fdebeed2048eb4739edf2e7d48a730ee4bfa0f1969a07bb"
+    },
+    "database/翻卡複習.feature::連續記得的次數為 0 時，必須記下忘記的時刻::把英文單字 apple 連續記得的次數從 1 改為 0，忘記的時刻留空": {
+      "file": "database/翻卡複習.feature",
+      "rule": "連續記得的次數為 0 時，必須記下忘記的時刻",
+      "title": "把英文單字 apple 連續記得的次數從 1 改為 0，忘記的時刻留空",
+      "hash": "7439aa0910e05d67a0b24dd4b93b4a5f9ed719bc70986a3329138d862c92f9d7"
+    },
     "database/跟讀句數.feature::同一筆跟讀紀錄只能存一次::再寫入一次跟讀紀錄 紀錄一": {
       "file": "database/跟讀句數.feature",
       "rule": "同一筆跟讀紀錄只能存一次",
@@ -925,11 +1285,53 @@
       "title": "服務較慢回覆時把記憶中的 apple 切換為已熟練後把滑鼠移到字幕與面板以外",
       "hash": "3290dc6c542eb6831884eb8fcdf9a2d0fa2f50b919f58589a4c0b82a33222cff"
     },
+    "frontend/加入單字庫.feature::當天加入的個數還沒超過建議時，解釋面板不能顯示提醒::今天已加入 9 個記憶中的單字，再以記憶中加入 apple": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "當天加入的個數還沒超過建議時，解釋面板不能顯示提醒",
+      "title": "今天已加入 9 個記憶中的單字，再以記憶中加入 apple",
+      "hash": "c97b3dcec1f3e8ef122714d09e4181e72c42c781c6f5d90f57bf0a2a09069ec9"
+    },
+    "frontend/加入單字庫.feature::當天加入的個數超過建議時，解釋面板必須提醒一天建議學的個數::今天已加入 <已加入> 個記憶中的單字，再以記憶中加入 apple": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "當天加入的個數超過建議時，解釋面板必須提醒一天建議學的個數",
+      "title": "今天已加入 <已加入> 個記憶中的單字，再以記憶中加入 apple",
+      "hash": "5f1e97e7b3a6a924fe12cf65a077e0eaaffc2827d9e665152d17283ce7fa6ac8"
+    },
+    "frontend/加入單字庫.feature::當天加入的個數超過建議時，解釋面板必須提醒一天建議學的個數::今天已加入 10 個記憶中的單字，以已熟練加入 apple 後再以記憶中加入 pie": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "當天加入的個數超過建議時，解釋面板必須提醒一天建議學的個數",
+      "title": "今天已加入 10 個記憶中的單字，以已熟練加入 apple 後再以記憶中加入 pie",
+      "hash": "2874a32b697ae26bcd12b456607772dadd2f8cfa1855ad9c75534d9d8feb4e32"
+    },
+    "frontend/加入單字庫.feature::當天加入的個數超過建議時，仍必須加入成功::今天已加入 10 個記憶中的單字，再以記憶中加入 apple": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "當天加入的個數超過建議時，仍必須加入成功",
+      "title": "今天已加入 10 個記憶中的單字，再以記憶中加入 apple",
+      "hash": "8a64929baf50d3605f74aaa426329d8bf76bd9e025bdfb1a0ead05d13fa35c18"
+    },
+    "frontend/加入單字庫.feature::新的一天，加入的個數必須重新計算::加入 10 個記憶中的單字，過了 1 天再以記憶中加入 apple": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "新的一天，加入的個數必須重新計算",
+      "title": "加入 10 個記憶中的單字，過了 1 天再以記憶中加入 apple",
+      "hash": "b7339b00c5d0bae64a30604128fa1b0320dc1ce9a69dcff921abf9f0a5e3b90e"
+    },
+    "frontend/加入單字庫.feature::以已熟練加入時，解釋面板不能顯示加入個數的提醒::今天已加入 10 個記憶中的單字，再以已熟練加入 apple": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "以已熟練加入時，解釋面板不能顯示加入個數的提醒",
+      "title": "今天已加入 10 個記憶中的單字，再以已熟練加入 apple",
+      "hash": "9a08852d114a1c31ce32fe2a0d65f7f27a8a1d93cb79ff62974f79e50ab50cdf"
+    },
+    "frontend/加入單字庫.feature::切換狀態時，解釋面板不能顯示加入個數的提醒::今天已加入 10 個記憶中的單字，把以已熟練加入的 apple 切換為記憶中": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "切換狀態時，解釋面板不能顯示加入個數的提醒",
+      "title": "今天已加入 10 個記憶中的單字，把以已熟練加入的 apple 切換為記憶中",
+      "hash": "b8e4acafe33465d1c2fff11a1d5720f64a2ae2cf0c8999040ea658b143238a37"
+    },
     "frontend/匯入介面翻譯.feature::匯入介面翻譯後，重新整理的網站必須以那個語言顯示::母語是法文時匯入完整的法文翻譯檔，再重新整理網站": {
       "file": "frontend/匯入介面翻譯.feature",
       "rule": "匯入介面翻譯後，重新整理的網站必須以那個語言顯示",
       "title": "母語是法文時匯入完整的法文翻譯檔，再重新整理網站",
-      "hash": "7155301fd7cc89953317246525feeecbe0327295c6468566657822fffe61309f"
+      "hash": "062c7583a7f06b519fc9f663ed95aedff2751f1185e7a3299a93a879dbb9a9cd"
     },
     "frontend/匯入介面翻譯.feature::匯入介面翻譯後，重新整理的影片頁必須以那個語言顯示插件::母語是法文時匯入完整的法文翻譯檔，再重新整理影片頁": {
       "file": "frontend/匯入介面翻譯.feature",
@@ -941,25 +1343,25 @@
       "file": "frontend/匯入介面翻譯.feature",
       "rule": "匯入的翻譯缺少的文字，網站必須以英文顯示",
       "title": "母語是法文時匯入缺少「單字庫」的法文翻譯檔，再重新整理網站",
-      "hash": "ac4316eac6a484fbce643b52f05cf09ce1c24e94714697e530030009d73cf439"
+      "hash": "fd245766b61671e3463048e78cb357838342589c659d17cec164903dd8f6d568"
     },
     "frontend/匯入介面翻譯.feature::再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯::匯入過缺少「單字庫」的法文翻譯檔後匯入完整的法文翻譯檔，再重新整理網站": {
       "file": "frontend/匯入介面翻譯.feature",
       "rule": "再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯",
       "title": "匯入過缺少「單字庫」的法文翻譯檔後匯入完整的法文翻譯檔，再重新整理網站",
-      "hash": "5d94cba542d7b8a033a03e0ebd8829075f81b8d50053029b5a385ac6ebc88d8a"
+      "hash": "8bbf58540b2e1c2cd58b3f223983e923a9b336c3ffb55a53a7dc7d82220aab53"
     },
     "frontend/匯入介面翻譯.feature::匯入失敗後，原本的介面文字不能改變::母語是日文時匯入格式錯誤的日文翻譯檔，再重新整理網站": {
       "file": "frontend/匯入介面翻譯.feature",
       "rule": "匯入失敗後，原本的介面文字不能改變",
       "title": "母語是日文時匯入格式錯誤的日文翻譯檔，再重新整理網站",
-      "hash": "559bf7540c600224c725fa5e201b909e14a78041faff632b4f8dd53d4b9bdfbc"
+      "hash": "bec6bbf3925e4583e269a3c9fcdf821644e81c197cfa4a6c13fa98e43813a463"
     },
     "frontend/匯入介面翻譯.feature::匯入失敗後，原本的介面文字不能改變::母語是日文時匯入少了語言名稱位置的日文翻譯檔，再重新整理網站": {
       "file": "frontend/匯入介面翻譯.feature",
       "rule": "匯入失敗後，原本的介面文字不能改變",
       "title": "母語是日文時匯入少了語言名稱位置的日文翻譯檔，再重新整理網站",
-      "hash": "c3f4a158f485f39eaeec27b5841c80c1c72398090ec9b44637fe91dbcc0d0f32"
+      "hash": "e300726e0828e205fa97179637cc556d666ee500e6bdd8c123b404de30b8bfcc"
     },
     "frontend/匯入辭典.feature::辭典尚未匯入時，解釋面板必須以標示過的機器翻譯代替辭典解釋::辭典尚未匯入時點選 apple": {
       "file": "frontend/匯入辭典.feature",
@@ -984,6 +1386,180 @@
       "rule": "再次匯入辭典時，必須以新的內容整批取代原本的辭典",
       "title": "已匯入辭典後以內容更新過的辭典檔再執行一次辭典匯入指令並點選 apple",
       "hash": "8e6201547f0e756c1ac627857d0cb837bd9e7efb94471bfd5b03a67dd46dec1a"
+    },
+    "frontend/卡片發音.feature::沒有按下發音時，不能念出任何內容::只進入複習": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "沒有按下發音時，不能念出任何內容",
+      "title": "只進入複習",
+      "hash": "fba29717ff5f94fe5e79705fc7e63a95431ec2ed6c7baef7007ec004ac0d39c3"
+    },
+    "frontend/卡片發音.feature::沒有按下發音時，不能念出任何內容::翻面後換下一張": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "沒有按下發音時，不能念出任何內容",
+      "title": "翻面後換下一張",
+      "hash": "03fafd7761b17898d62ee0f4fde86b85cf7a8f7171919bc529ff754c9ab3a5cb"
+    },
+    "frontend/卡片發音.feature::沒有按下發音時，不能念出任何內容::在正面按過一次發音後翻面": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "沒有按下發音時，不能念出任何內容",
+      "title": "在正面按過一次發音後翻面",
+      "hash": "8a0c62803813cc3f81ed9f56af535c9d08e9213e3667ea1aac1dace4a6f2cdd6"
+    },
+    "frontend/卡片發音.feature::按下發音後，必須以當前學習語言念出單字或片語::在 call it a day 的正面按下發音": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "按下發音後，必須以當前學習語言念出單字或片語",
+      "title": "在 call it a day 的正面按下發音",
+      "hash": "98789385a7a7bfc80d70ae33186849bc1315e0213b29d535dfce7d9790681024"
+    },
+    "frontend/卡片發音.feature::發音不能使卡片翻面::在 call it a day 的正面按下發音": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "發音不能使卡片翻面",
+      "title": "在 call it a day 的正面按下發音",
+      "hash": "7a5bfc90fefd85726fa4d9f0655899f4dc77506d87bf68ed089d14b5c3aae907"
+    },
+    "frontend/卡片發音.feature::沒有本機語音時，必須改用線上語音::只有日文的線上語音時在行きました按下發音": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "沒有本機語音時，必須改用線上語音",
+      "title": "只有日文的線上語音時在行きました按下發音",
+      "hash": "2275454434989db29eff80217336e8622c04ebbbe6617682ce7ecaead01f55f7"
+    },
+    "frontend/卡片發音.feature::沒有可用的語音時，卡片的發音必須標示為不能按並說明原因::沒有日文的語音時進入複習": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "沒有可用的語音時，卡片的發音必須標示為不能按並說明原因",
+      "title": "沒有日文的語音時進入複習",
+      "hash": "e8647436fbaf7e125787d112f0ba41c187ba530f0b59a154dcfe826cb2917f20"
+    },
+    "frontend/卡片發音.feature::沒有可用的語音時，複習的其他操作必須照常::沒有日文的語音時，對行きました選擇記得": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "沒有可用的語音時，複習的其他操作必須照常",
+      "title": "沒有日文的語音時，對行きました選擇記得",
+      "hash": "7fdd67e48c11e325b46770b6b4ef165a3af26e99439a651dc6237891a8210530"
+    },
+    "frontend/卡片發音.feature::有本機語音時，必須使用本機語音::同時有英文的本機語音與線上語音": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "有本機語音時，必須使用本機語音",
+      "title": "同時有英文的本機語音與線上語音",
+      "hash": "5a571be26922a78212400e646177f0c494521ddaa97598cab7ba1557bb4907bd"
+    },
+    "frontend/卡片發音.feature::翻面後也必須能發音::在 call it a day 的背面按下發音": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "翻面後也必須能發音",
+      "title": "在 call it a day 的背面按下發音",
+      "hash": "2cfe3bec48dddd5f8843d8e6f93cdeda03b1ff08f49228fc38b4fe910e3623d5"
+    },
+    "frontend/卡片發音.feature::念的途中再按一次發音時，必須停下並從頭念::call it a day 還沒念完就再按一次": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "念的途中再按一次發音時，必須停下並從頭念",
+      "title": "call it a day 還沒念完就再按一次",
+      "hash": "6c571384bf3db9b36589d83270150d368409ebb806e7f79d0d2ca62be81b3856"
+    },
+    "frontend/卡片發音.feature::換下一張或離開複習時，必須停止發音::call it a day 還沒念完就選擇記得": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "換下一張或離開複習時，必須停止發音",
+      "title": "call it a day 還沒念完就選擇記得",
+      "hash": "b010b8b33439bb43325a74ddd6297ea70d4301d9297cd02a7dcec9a453d65980"
+    },
+    "frontend/卡片發音.feature::換下一張或離開複習時，必須停止發音::call it a day 還沒念完就切換到單字庫": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "換下一張或離開複習時，必須停止發音",
+      "title": "call it a day 還沒念完就切換到單字庫",
+      "hash": "8258e4ccdf3167a772a096282bef38dd9deb332dfd2d196192ff55cf1e36cdab"
+    },
+    "frontend/卡片發音.feature::發音失敗時，必須說明原因並可以再按一次::只有線上語音而且電腦沒有網路": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "發音失敗時，必須說明原因並可以再按一次",
+      "title": "只有線上語音而且電腦沒有網路",
+      "hash": "7be47cc6e0f46f9e36827d18751029045d59c1cd8242f0c0fc3bf96e6304320f"
+    },
+    "frontend/卡片發音.feature::發音失敗時，必須說明原因並可以再按一次::線上語音一直沒有回應": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "發音失敗時，必須說明原因並可以再按一次",
+      "title": "線上語音一直沒有回應",
+      "hash": "8929cf99449e46b95f1b567e4078350192798c50013b95cca5255800dff48d76"
+    },
+    "frontend/卡片發音.feature::使用本機語音時，必須在時限內開始念::在 call it a day 按下發音": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "使用本機語音時，必須在時限內開始念",
+      "title": "在 call it a day 按下發音",
+      "hash": "19f66ddd46758ab97ee26faf096c39011dd5fa73b66a9ddb10d5c93d082cffa5"
+    },
+    "frontend/卡片發音.feature::使用線上語音時，只能送出按下發音的單字或片語與它的語言::在行きました的背面按下發音": {
+      "file": "frontend/卡片發音.feature",
+      "rule": "使用線上語音時，只能送出按下發音的單字或片語與它的語言",
+      "title": "在行きました的背面按下發音",
+      "hash": "0cbe9b52c21bdb80713651dbd128b235fc5a2cafa32594dd4f8400cdd795e621"
+    },
+    "frontend/卡片的翻譯與解釋.feature::沒有翻譯的卡片，背面必須說明還沒有翻譯並提供填寫::把沒有翻譯的法文 café 翻面": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "沒有翻譯的卡片，背面必須說明還沒有翻譯並提供填寫",
+      "title": "把沒有翻譯的法文 café 翻面",
+      "hash": "c26e374d1c5cd65e992aaefc99c3066e44550480958672e0db3a21ff9d685f21"
+    },
+    "frontend/卡片的翻譯與解釋.feature::在卡片儲存翻譯後，必須停在同一張並顯示新的翻譯::在 café 填寫咖啡": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "在卡片儲存翻譯後，必須停在同一張並顯示新的翻譯",
+      "title": "在 café 填寫咖啡",
+      "hash": "266fa76de619666f0732d1ac25142709a0c54107392c2c368d1f5ec38b225c7a"
+    },
+    "frontend/卡片的翻譯與解釋.feature::在卡片填寫的翻譯必須存進單字庫::在 café 填寫咖啡後開啟單字庫": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "在卡片填寫的翻譯必須存進單字庫",
+      "title": "在 café 填寫咖啡後開啟單字庫",
+      "hash": "68397abaa08cada4d3562d78b64933ef2e51741ba1be6ba3b0fe02fc6e0fbb7a"
+    },
+    "frontend/卡片的翻譯與解釋.feature::在卡片背面查看解釋時，必須顯示母語的辭典解釋::在 apple 的背面查看解釋": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "在卡片背面查看解釋時，必須顯示母語的辭典解釋",
+      "title": "在 apple 的背面查看解釋",
+      "hash": "a28aa7bb035c480bca062c9925714727e1ba5452d9e69aa06b3c1cde3c5a8ab1"
+    },
+    "frontend/卡片的翻譯與解釋.feature::在卡片背面請 AI 解釋時，必須顯示依例句以母語寫的解釋::在 apple 的背面查看解釋後依例句 I ate an apple this morning. 請 AI 解釋": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "在卡片背面請 AI 解釋時，必須顯示依例句以母語寫的解釋",
+      "title": "在 apple 的背面查看解釋後依例句 I ate an apple this morning. 請 AI 解釋",
+      "hash": "e412f8be6f5924853087b3b3d97b1561915bf670dd83e05da2c598533c2cc92b"
+    },
+    "frontend/卡片的翻譯與解釋.feature::關閉解釋後，必須回到同一張卡片的背面::在 apple 的背面查看解釋後關閉": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "關閉解釋後，必須回到同一張卡片的背面",
+      "title": "在 apple 的背面查看解釋後關閉",
+      "hash": "fe0d24d206bb021a5b825f34850c272c8c48bc7a1f9eab8a46dd3e6af23de288"
+    },
+    "frontend/卡片的翻譯與解釋.feature::查看解釋不能改變複習進度::在 apple 查看解釋後關閉再選擇記得，3 天後進入複習": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "查看解釋不能改變複習進度",
+      "title": "在 apple 查看解釋後關閉再選擇記得，3 天後進入複習",
+      "hash": "7a3e56bd9451df34f70ae3072641118fe496f3b676973bfa6148c9f4efc2464f"
+    },
+    "frontend/卡片的翻譯與解釋.feature::填寫的翻譯還沒儲存就選擇忘記或記得時，不能留下輸入的翻譯::在 café 輸入咖啡，沒有儲存就選擇記得": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "填寫的翻譯還沒儲存就選擇忘記或記得時，不能留下輸入的翻譯",
+      "title": "在 café 輸入咖啡，沒有儲存就選擇記得",
+      "hash": "b8d3900821e12783e1e1c0619b36569560e15a3f8d582c7a60f7e42d71c04116"
+    },
+    "frontend/卡片的翻譯與解釋.feature::查看解釋時，按鍵不能換下一張::在 apple 查看解釋時按下記得的按鍵": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "查看解釋時，按鍵不能換下一張",
+      "title": "在 apple 查看解釋時按下記得的按鍵",
+      "hash": "bc26f19c425e0d0e8ea0b03dd340c7b880e9076205764b9f91c0173a414f8464"
+    },
+    "frontend/卡片的翻譯與解釋.feature::在卡片填寫的翻譯不能是空白::在 café 沒有輸入內容就儲存": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "在卡片填寫的翻譯不能是空白",
+      "title": "在 café 沒有輸入內容就儲存",
+      "hash": "eae196b62fc6965305e8fe115d29476c5d5e7285279c6dc70a4636883add3f2c"
+    },
+    "frontend/卡片的翻譯與解釋.feature::在卡片儲存翻譯失敗時，必須保留輸入的內容並提供重試::網站連不上服務時在 café 填寫咖啡": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "在卡片儲存翻譯失敗時，必須保留輸入的內容並提供重試",
+      "title": "網站連不上服務時在 café 填寫咖啡",
+      "hash": "0c93cc8c7d05d989a21f3c490e0ca1cde58a3fd01c68c33befe5ad61d29c719c"
+    },
+    "frontend/卡片的翻譯與解釋.feature::在卡片儲存翻譯失敗時，必須保留輸入的內容並提供重試::填寫咖啡時儲存失敗，恢復連線後重試": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "在卡片儲存翻譯失敗時，必須保留輸入的內容並提供重試",
+      "title": "填寫咖啡時儲存失敗，恢復連線後重試",
+      "hash": "232f2120c764d14920a73ed7822c12b154583a0b6b73377377458321ec8ce2c0"
     },
     "frontend/合併下一句.feature::合併下一句時，必須直接從併入的句子的開頭播放::停在 Harbor Walk 第一句時按 E": {
       "file": "frontend/合併下一句.feature",
@@ -1675,6 +2251,66 @@
       "title": "把母語改為<母語>後重新整理影片頁並開啟插件的設定",
       "hash": "763309529b0da9323cf4f4f9fe2ddeb588897b94addc1c1757016fd657832fe0"
     },
+    "frontend/改成已熟練.feature::連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練::已連續記得 <次數> 次的 apple 到期時再記得一次": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "連續記得達到建議改成已熟練的次數後，每次記得都必須詢問要不要改成已熟練",
+      "title": "已連續記得 <次數> 次的 apple 到期時再記得一次",
+      "hash": "5db616237365b83472874cfb3e4d656dd3d12f8081a52ea938c3ae1ae3a43f24"
+    },
+    "frontend/改成已熟練.feature::改成已熟練的項目不能再出現在複習中::連續第 6 次記得 apple 後改成已熟練": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "改成已熟練的項目不能再出現在複習中",
+      "title": "連續第 6 次記得 apple 後改成已熟練",
+      "hash": "442a750c3ef1003c1457ed962a8756cf3df67dba2e5025bc073d675533f39c24"
+    },
+    "frontend/改成已熟練.feature::同意改成已熟練後，單字庫的狀態與詞彙量必須更新::apple 改成已熟練後在單字庫搜尋它": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "同意改成已熟練後，單字庫的狀態與詞彙量必須更新",
+      "title": "apple 改成已熟練後在單字庫搜尋它",
+      "hash": "54f0912492c2ef2e02fc153dc0ab8132626e4b3510a4f35e676df2401ab9e5fa"
+    },
+    "frontend/改成已熟練.feature::同意改成已熟練後，單字庫的狀態與詞彙量必須更新::apple 改成已熟練後打開首頁": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "同意改成已熟練後，單字庫的狀態與詞彙量必須更新",
+      "title": "apple 改成已熟練後打開首頁",
+      "hash": "523374b078b4b23d8dda9e044bb71612023dde999d1ea258043ea9ef5bc421c0"
+    },
+    "frontend/改成已熟練.feature::已熟練切回記憶中後，必須從新卡重新開始::apple 改成已熟練後在單字庫切回記憶中": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "已熟練切回記憶中後，必須從新卡重新開始",
+      "title": "apple 改成已熟練後在單字庫切回記憶中",
+      "hash": "0bd700118a97d7beaae1f6dfcc30fa7a4028c116a01fcb3e65f6b8a0b7e1f1e9"
+    },
+    "frontend/改成已熟練.feature::選擇繼續複習時，狀態必須維持記憶中::連續第 6 次記得 apple 後繼續複習，在單字庫搜尋它": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "選擇繼續複習時，狀態必須維持記憶中",
+      "title": "連續第 6 次記得 apple 後繼續複習，在單字庫搜尋它",
+      "hash": "0cc0fac6711fbaea71d2384175e2cdb78b6e33da96cf4a510fc764b6d4a6009a"
+    },
+    "frontend/改成已熟練.feature::連續記得還沒達到建議改成已熟練的次數時，不能詢問::已連續記得 4 次的 apple 到期時再記得一次": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "連續記得還沒達到建議改成已熟練的次數時，不能詢問",
+      "title": "已連續記得 4 次的 apple 到期時再記得一次",
+      "hash": "f7c45264e1821db6c2d4a997abdd56d0f860c419905c92b161565a155e4869e3"
+    },
+    "frontend/改成已熟練.feature::沒有選擇要不要改成已熟練就離開時，狀態必須維持記憶中::詢問 apple 時直接開啟單字庫搜尋它": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "沒有選擇要不要改成已熟練就離開時，狀態必須維持記憶中",
+      "title": "詢問 apple 時直接開啟單字庫搜尋它",
+      "hash": "7a38636a76cb9559d8a76824cd6d0e7e48b09f726b03884b8eb7e2c439dc8850"
+    },
+    "frontend/改成已熟練.feature::改成已熟練失敗時，必須說明原因並提供重試，狀態必須維持記憶中::網站連不上服務時把 apple 改成已熟練": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "改成已熟練失敗時，必須說明原因並提供重試，狀態必須維持記憶中",
+      "title": "網站連不上服務時把 apple 改成已熟練",
+      "hash": "97d3a25ba5b146ccce941a38dc6006faebc40b08fd37c556292f0e34637d2b54"
+    },
+    "frontend/改成已熟練.feature::改成已熟練失敗時，必須說明原因並提供重試，狀態必須維持記憶中::apple 改成已熟練失敗，恢復連線後重試": {
+      "file": "frontend/改成已熟練.feature",
+      "rule": "改成已熟練失敗時，必須說明原因並提供重試，狀態必須維持記憶中",
+      "title": "apple 改成已熟練失敗，恢復連線後重試",
+      "hash": "9e751cc6366c4e5a3f53d7c5a3313ab5507ea6c7e5ceab945fc7c39a1b88cbe7"
+    },
     "frontend/查詢解釋.feature::點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋::點選英文單字 apple": {
       "file": "frontend/查詢解釋.feature",
       "rule": "點選單字後，解釋面板必須顯示選取的內容、原句與辭典解釋",
@@ -2287,17 +2923,23 @@
       "title": "單字分頁的第 2 頁只有 testword49 時刪除它",
       "hash": "83bcb5aa715cba321d571ce91d9f52d54719c09f773d362f67bae887fc08a1a3"
     },
+    "frontend/管理單字庫.feature::刪除前的確認必須說明會一併刪除複習進度::按下 apple 的刪除，還沒確認": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "刪除前的確認必須說明會一併刪除複習進度",
+      "title": "按下 apple 的刪除，還沒確認",
+      "hash": "78406bd05629a09c4ecae83f4f4d61c1f7bc1f4f736fbbf4c8b4fb4eb5ee5c73"
+    },
     "frontend/網站介面語言.feature::網站必須以母語顯示介面文字::母語是繁體中文時打開網站": {
       "file": "frontend/網站介面語言.feature",
       "rule": "網站必須以母語顯示介面文字",
       "title": "母語是繁體中文時打開網站",
-      "hash": "cf0e72977f7c1f112c3670e41c84f17eb96a0d1bd1bc2e88ad6441fdd86faaff"
+      "hash": "63aefb010d383bd73d8fbcf1d619cf7f00fb75a514662797e66249714da83e63"
     },
     "frontend/網站介面語言.feature::儲存母語後，網站必須立即換成新的介面語言::打開網站後把母語從繁體中文改為日文": {
       "file": "frontend/網站介面語言.feature",
       "rule": "儲存母語後，網站必須立即換成新的介面語言",
       "title": "打開網站後把母語從繁體中文改為日文",
-      "hash": "2afaeb179bde63db085ec40db92506a5917830c7413182aa8491e6e537909750"
+      "hash": "67687e848f19b7af537694cc4cc6535e5121beaa7042231bee845f4981b0a09a"
     },
     "frontend/網站介面語言.feature::母語已更改的說明必須以新的介面語言顯示::打開網站後把母語從繁體中文改為日文": {
       "file": "frontend/網站介面語言.feature",
@@ -2327,7 +2969,7 @@
       "file": "frontend/網站介面語言.feature",
       "rule": "更改母語被拒絕時，介面語言不能改變",
       "title": "介面是日文時把母語改為當前學習語言英文",
-      "hash": "6bf9a3d5424de5bbcd94c62525e7e26d535b1120c60ccbff58a53373b2c7b1b0"
+      "hash": "074103521afed57da401e147ce0b4deea04fe247f9052c4f9c025a2b3c7e56e4"
     },
     "frontend/網站介面語言.feature::母語的選單必須以各語言自己的文字顯示語言名稱::介面是日文時把母語改為當前學習語言英文": {
       "file": "frontend/網站介面語言.feature",
@@ -2339,13 +2981,13 @@
       "file": "frontend/網站介面語言.feature",
       "rule": "母語沒有介面翻譯時，網站必須以英文顯示並說明原因",
       "title": "把母語改為還沒有介面翻譯的法文",
-      "hash": "b20393889f64346f5896c75892a78825796e21ae9622990588192351c427ad17"
+      "hash": "b71a5f7eb7f1fddc5b8a74543fc22d3f4c866ab8e838e0202e756af5e705d52f"
     },
     "frontend/網站介面語言.feature::儲存母語後無法取得介面文字時，網站必須維持原本的介面語言並說明::打開網站後只有介面文字無法取得時把母語改為日文": {
       "file": "frontend/網站介面語言.feature",
       "rule": "儲存母語後無法取得介面文字時，網站必須維持原本的介面語言並說明",
       "title": "打開網站後只有介面文字無法取得時把母語改為日文",
-      "hash": "fad967e67864a2b2197aee807ed48b6cc13123cd09dafaa37f59311d90d6e970"
+      "hash": "e1f14b0788be0162c8852e4dcd5bf6ae4b39c02c449c84e98f02228a1df0fda9"
     },
     "frontend/網站介面語言.feature::數量必須依介面語言的單複數顯示::介面是英文時開啟有 2 個英文單字與 1 個英文片語的單字庫": {
       "file": "frontend/網站介面語言.feature",
@@ -2363,7 +3005,7 @@
       "file": "frontend/網站介面語言.feature",
       "rule": "重新整理網站後，畫面一出現就必須是目前的介面語言",
       "title": "把母語從繁體中文改為日文後重新整理網站",
-      "hash": "ecc8c60a6b3e8e9e7d092eb833d49324be45a86ba2a8d60b88ff997bb3b96de4"
+      "hash": "298187338e1e285223070b51c2eaf86a8c5d10a3bac463cffa9c2d23a630488b"
     },
     "frontend/網站導覽.feature::打開網站時必須顯示首頁::當前學習語言是英文時打開網站": {
       "file": "frontend/網站導覽.feature",
@@ -2400,6 +3042,12 @@
       "rule": "側邊選單必須標示目前所在的頁",
       "title": "尚未選擇學習語言時從首頁的提示前往設定",
       "hash": "9075f285cc1db49a61bc11b0084ce396ee3b234afeecdad46757e5eaa656048c"
+    },
+    "frontend/網站導覽.feature::側邊選單必須標示目前所在的頁::從單字庫點選側邊選單的複習": {
+      "file": "frontend/網站導覽.feature",
+      "rule": "側邊選單必須標示目前所在的頁",
+      "title": "從單字庫點選側邊選單的複習",
+      "hash": "bfb541aba4666d801032aa0b10991f0795295e0115118574ea9a690cadc906e2"
     },
     "frontend/網站導覽.feature::首頁的頁首必須顯示當前學習語言::當前學習語言是英文時打開網站": {
       "file": "frontend/網站導覽.feature",
@@ -2467,6 +3115,12 @@
       "title": "從設定點選側邊選單的首頁",
       "hash": "4887bd409676daaaae2d0d82da8a1ec76469d9ad56d182bc840e18d34ccc6a84"
     },
+    "frontend/網站導覽.feature::點選側邊選單時必須切換到該頁::從單字庫點選側邊選單的複習": {
+      "file": "frontend/網站導覽.feature",
+      "rule": "點選側邊選單時必須切換到該頁",
+      "title": "從單字庫點選側邊選單的複習",
+      "hash": "c805aec7c4f115202593f5685ac4051bac8ce0318b11e9b87c7ab6377f140995"
+    },
     "frontend/網站導覽.feature::網站中不存在的網址必須顯示首頁::尚未選擇學習語言時打開網站中不存在的網址": {
       "file": "frontend/網站導覽.feature",
       "rule": "網站中不存在的網址必須顯示首頁",
@@ -2490,6 +3144,318 @@
       "rule": "首頁的卡片不能重複顯示學習語言的名稱",
       "title": "當前學習語言是英文時打開網站",
       "hash": "b619197ffcb2e86295af4fcee6ca8b4f7a136723d168564e11d157be0ea8b1d5"
+    },
+    "frontend/網站導覽.feature::側邊選單必須依序提供首頁、單字庫、複習與設定::當前學習語言是英文時打開網站": {
+      "file": "frontend/網站導覽.feature",
+      "rule": "側邊選單必須依序提供首頁、單字庫、複習與設定",
+      "title": "當前學習語言是英文時打開網站",
+      "hash": "76bd30e706569ecce9b76e805279cea184e42e0d02d4749efc4c68896a8527cd"
+    },
+    "frontend/翻卡複習.feature::沒有到期的卡片時，側邊選單的複習旁不能顯示數字::只有 2 張新卡時進入複習": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "沒有到期的卡片時，側邊選單的複習旁不能顯示數字",
+      "title": "只有 2 張新卡時進入複習",
+      "hash": "90a12babb4b962d40cd39eb4df4bbc286008a5b32e371736176439025c2d27a7"
+    },
+    "frontend/翻卡複習.feature::有到期的卡片時，側邊選單的複習旁必須顯示到期的張數::call it a day 與 apple 都到期時進入複習": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "有到期的卡片時，側邊選單的複習旁必須顯示到期的張數",
+      "title": "call it a day 與 apple 都到期時進入複習",
+      "hash": "3659111f2eb683217203047a21c6e5775650eab6303e2ef71fa2fb2544e8bfd5"
+    },
+    "frontend/翻卡複習.feature::有到期的卡片時，側邊選單的複習旁必須顯示到期的張數::apple 到期、call it a day 是新卡時打開首頁": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "有到期的卡片時，側邊選單的複習旁必須顯示到期的張數",
+      "title": "apple 到期、call it a day 是新卡時打開首頁",
+      "hash": "310d847cef3af6dba7f3323fecdb08be840e623536870b892ab9ea94cd4327bb"
+    },
+    "frontend/翻卡複習.feature::進入複習時，必須分別提供到期與新卡的張數::call it a day 與 apple 都是新卡": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "進入複習時，必須分別提供到期與新卡的張數",
+      "title": "call it a day 與 apple 都是新卡",
+      "hash": "459ca3c0e6ab98b3ae43422bf623643510bc6df087c5566e2848ce36ac9f6c9b"
+    },
+    "frontend/翻卡複習.feature::進入複習時，必須分別提供到期與新卡的張數::apple 到期、call it a day 是新卡": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "進入複習時，必須分別提供到期與新卡的張數",
+      "title": "apple 到期、call it a day 是新卡",
+      "hash": "8d7689d4cc237382955440f76f5f015038dcc21113cb00534b7bb8db4cdec1b8"
+    },
+    "frontend/翻卡複習.feature::翻面前，卡片只能顯示單字或片語::進入複習看到第一張新卡": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "翻面前，卡片只能顯示單字或片語",
+      "title": "進入複習看到第一張新卡",
+      "hash": "20a697096e5634cecb8a09fd0927939660b3e45de2c82cc2f7d42921e0710820"
+    },
+    "frontend/翻卡複習.feature::翻面後，卡片必須顯示翻譯與例句::把 call it a day 翻面": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "翻面後，卡片必須顯示翻譯與例句",
+      "title": "把 call it a day 翻面",
+      "hash": "882c20fc400699b7c22436cfa4234cf9556c1edf771f03a541424e78a7104b8b"
+    },
+    "frontend/翻卡複習.feature::翻面後，卡片必須顯示翻譯與例句::把有 2 句例句的法文 café 翻面": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "翻面後，卡片必須顯示翻譯與例句",
+      "title": "把有 2 句例句的法文 café 翻面",
+      "hash": "0921d6e52e4be5f79c626ffccc2df92f31a657c2bec31881c5e789239d5a2470"
+    },
+    "frontend/翻卡複習.feature::翻面前，不能選擇忘記或記得::還沒翻面時看可以按的操作": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "翻面前，不能選擇忘記或記得",
+      "title": "還沒翻面時看可以按的操作",
+      "hash": "b1a08d64afaa90199487e25977487990286395a72b47e37dc3580c50aafa4f3c"
+    },
+    "frontend/翻卡複習.feature::翻面前，不能選擇忘記或記得::還沒翻面就按下忘記的按鍵": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "翻面前，不能選擇忘記或記得",
+      "title": "還沒翻面就按下忘記的按鍵",
+      "hash": "1e4000d6b713c62ad1bf905fb5e72ebe91703715135fed17d8bb9495b157a3ae"
+    },
+    "frontend/翻卡複習.feature::翻面前，不能選擇忘記或記得::還沒翻面就按下記得的按鍵": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "翻面前，不能選擇忘記或記得",
+      "title": "還沒翻面就按下記得的按鍵",
+      "hash": "d47881a792774f9d635f9c44eadd51dad90c58f2f63f7cb9a64e7581e6a50594"
+    },
+    "frontend/翻卡複習.feature::選擇忘記或記得後，必須換下一張::看完 call it a day 後選擇<選擇>": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "選擇忘記或記得後，必須換下一張",
+      "title": "看完 call it a day 後選擇<選擇>",
+      "hash": "f60e4d1f808856f8822870e07edad4744987e589f7e7aa101f04b0c6d006a785"
+    },
+    "frontend/翻卡複習.feature::卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次::2 張新卡都記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次",
+      "title": "2 張新卡都記得",
+      "hash": "462c0caa5f15659bd4cf3dcc578520098a8d4432b683325e4edb0089537331a7"
+    },
+    "frontend/翻卡複習.feature::卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次::apple 忘記後再次出現時記得，call it a day 一次就記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "卡片都完成後，必須顯示這次複習與忘記過的張數，同一張只算一次",
+      "title": "apple 忘記後再次出現時記得，call it a day 一次就記得",
+      "hash": "ad86b658c2dc15419d2b1531ae7f4b944987a7aaccf84dc22f87e4d159b33d00"
+    },
+    "frontend/翻卡複習.feature::選擇今天先到這裡後，必須顯示今天還有幾張::還沒選擇任何一張就停下": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "選擇今天先到這裡後，必須顯示今天還有幾張",
+      "title": "還沒選擇任何一張就停下",
+      "hash": "ef8e3d45a8eb765640f356f607734ae22e9f51caf3ec7f0965ec860b3c1847b2"
+    },
+    "frontend/翻卡複習.feature::選擇今天先到這裡後，必須顯示今天還有幾張::對 call it a day 選擇記得後停下": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "選擇今天先到這裡後，必須顯示今天還有幾張",
+      "title": "對 call it a day 選擇記得後停下",
+      "hash": "56b2e32a755645dd8c5a630ab805a140702aa492e90fd7269f828f3329368366"
+    },
+    "frontend/翻卡複習.feature::到期的那天，卡片必須再出現::第一次對 call it a day 選擇記得，1 天後再進入複習": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "title": "第一次對 call it a day 選擇記得，1 天後再進入複習",
+      "hash": "8c8556d71446abbeb333e99bb21df815e45648dd5575a7dc71ba71308b9c66f2"
+    },
+    "frontend/翻卡複習.feature::到期的那天，卡片必須再出現::apple 連續第 6 次記得後選擇繼續複習，60 天後再進入複習": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "到期的那天，卡片必須再出現",
+      "title": "apple 連續第 6 次記得後選擇繼續複習，60 天後再進入複習",
+      "hash": "ed4e2254e6ab724fc25a1720f8a59fb34d66ebc5e5a2cecc6be5912d76983609"
+    },
+    "frontend/翻卡複習.feature::到期的卡片必須先於新卡出現::apple 到期、比它早加入的 call it a day 是新卡": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "到期的卡片必須先於新卡出現",
+      "title": "apple 到期、比它早加入的 call it a day 是新卡",
+      "hash": "f8c078d77ea2c0bb1c7984f827090f094cd5bbbbf49b70c1bc4b411e56d7606a"
+    },
+    "frontend/翻卡複習.feature::今天沒有其他卡片時，忘記的卡片必須立即再出現::日文只有行きました一張卡片時忘記它": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "今天沒有其他卡片時，忘記的卡片必須立即再出現",
+      "title": "日文只有行きました一張卡片時忘記它",
+      "hash": "bf91f9c27be5a523cbb34a733a9df3e0727e09a21eaaf72a325489912b513e6c"
+    },
+    "frontend/翻卡複習.feature::今天沒有其他卡片時，忘記的卡片必須立即再出現::忘記 apple 後看完最後一張新卡": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "今天沒有其他卡片時，忘記的卡片必須立即再出現",
+      "title": "忘記 apple 後看完最後一張新卡",
+      "hash": "4508733e0ee825beefd1abf38e13def18604aea7f2cdac2560ebee51740d346e"
+    },
+    "frontend/翻卡複習.feature::正在看的卡片不能因為忘記的卡片等待時間到而被換掉::忘記 apple 後，看著 call it a day 的正面超過 10 分鐘": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "正在看的卡片不能因為忘記的卡片等待時間到而被換掉",
+      "title": "忘記 apple 後，看著 call it a day 的正面超過 10 分鐘",
+      "hash": "844051eeee249f92507ffa1316e3414be469963fc0934bfbf79cb2a9262687e8"
+    },
+    "frontend/翻卡複習.feature::忘記後，連續記得的次數必須從第 1 次重新計算::連續記得 3 次的行きました忘記後再記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "title": "連續記得 3 次的行きました忘記後再記得",
+      "hash": "e44faa74ccbc3fe5ac0851b6b887b70b608320e9eece712745fe31e5c3016333"
+    },
+    "frontend/翻卡複習.feature::忘記後，連續記得的次數必須從第 1 次重新計算::忘記後第 1 次記得行きました，1 天後到期時第 2 次記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "忘記後，連續記得的次數必須從第 1 次重新計算",
+      "title": "忘記後第 1 次記得行きました，1 天後到期時第 2 次記得",
+      "hash": "23d93939889a2a04fd2ece99395347ad73fce2f55a1580561a32fb504fca4dc5"
+    },
+    "frontend/翻卡複習.feature::保存失敗時，必須停在同一張並提供重試::網站連不上服務時，對 call it a day 選擇記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "保存失敗時，必須停在同一張並提供重試",
+      "title": "網站連不上服務時，對 call it a day 選擇記得",
+      "hash": "eb3500c5d9e0e64618121cd9e668e852851a819f1661b02c36a4a29d69bb2ea4"
+    },
+    "frontend/翻卡複習.feature::重試保存成功後，必須換下一張::對 call it a day 選擇記得時保存失敗，恢復連線後重試": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "重試保存成功後，必須換下一張",
+      "title": "對 call it a day 選擇記得時保存失敗，恢復連線後重試",
+      "hash": "f89001a264b156e68cf069353e7e6d4961c7445e85d3af770ae50ba04d80e740"
+    },
+    "frontend/翻卡複習.feature::重新開啟瀏覽器後，已保存的複習進度必須維持不變::對 call it a day 選擇記得後重新開啟瀏覽器": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "重新開啟瀏覽器後，已保存的複習進度必須維持不變",
+      "title": "對 call it a day 選擇記得後重新開啟瀏覽器",
+      "hash": "0853bd9a000c6e0c3204ab64524dee1341fe7572a9484855fd733f5acaf72fd1"
+    },
+    "frontend/翻卡複習.feature::保存失敗後，不能改選另一個::網站連不上服務時，對 call it a day 選擇記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "保存失敗後，不能改選另一個",
+      "title": "網站連不上服務時，對 call it a day 選擇記得",
+      "hash": "0dea61bf90347d9d7f04a620c0c4832d556f4439457b1609f844a2fd94274aaa"
+    },
+    "frontend/翻卡複習.feature::複習的操作必須都能以按鍵完成::在正面按下翻面的按鍵": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "複習的操作必須都能以按鍵完成",
+      "title": "在正面按下翻面的按鍵",
+      "hash": "3748d24b707332a706f0c7fdd132ea8677067a5bdc5bf3012b4ee9727ef6fc53"
+    },
+    "frontend/翻卡複習.feature::複習的操作必須都能以按鍵完成::在背面按下忘記的按鍵後停下": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "複習的操作必須都能以按鍵完成",
+      "title": "在背面按下忘記的按鍵後停下",
+      "hash": "b3eb0eb911d64de18faaeb3ba180603dda637a76bcfe1f86b181d7cebd6c6c8c"
+    },
+    "frontend/翻卡複習.feature::複習的操作必須都能以按鍵完成::在背面按下記得的按鍵後停下": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "複習的操作必須都能以按鍵完成",
+      "title": "在背面按下記得的按鍵後停下",
+      "hash": "26897378c956f0a6386d0f971e067668835e62f477ebb39ffbd92ba6844504f9"
+    },
+    "frontend/翻卡複習.feature::複習的操作必須都能以按鍵完成::在正面按下發音的按鍵": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "複習的操作必須都能以按鍵完成",
+      "title": "在正面按下發音的按鍵",
+      "hash": "e3cebef95062a6574ef67741f11b561de3dd32fd9868fe26daa3179cb16f3938"
+    },
+    "frontend/翻卡複習.feature::複習的操作必須都能以按鍵完成::在正面點過發音後，按下翻面的按鍵": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "複習的操作必須都能以按鍵完成",
+      "title": "在正面點過發音後，按下翻面的按鍵",
+      "hash": "3e1cf772169b148af3a747a2383c7ab5f331bc44721761677a523114b14cde11"
+    },
+    "frontend/翻卡複習.feature::輸入文字時或同時按著 Ctrl、Alt、Win 時，按鍵不能觸發複習的操作::在 café 填寫翻譯時輸入含有這些按鍵的文字": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "輸入文字時或同時按著 Ctrl、Alt、Win 時，按鍵不能觸發複習的操作",
+      "title": "在 café 填寫翻譯時輸入含有這些按鍵的文字",
+      "hash": "b4f138912ff8ae725d5e0acc233c3cda234196edc07efb892c4cac2bd4d31ed3"
+    },
+    "frontend/翻卡複習.feature::輸入文字時或同時按著 Ctrl、Alt、Win 時，按鍵不能觸發複習的操作::在背面按住 <修飾鍵> 再按下記得的按鍵": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "輸入文字時或同時按著 Ctrl、Alt、Win 時，按鍵不能觸發複習的操作",
+      "title": "在背面按住 <修飾鍵> 再按下記得的按鍵",
+      "hash": "64aaa0ea6ffa5e583548e444159d0e1546d5763fd39a1d16982c6b673276fb71"
+    },
+    "frontend/翻卡複習.feature::尚未選擇學習語言時，複習必須提示先選擇學習語言並提供前往設定的操作::尚未選擇學習語言時進入複習": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "尚未選擇學習語言時，複習必須提示先選擇學習語言並提供前往設定的操作",
+      "title": "尚未選擇學習語言時進入複習",
+      "hash": "2d10c2f976377b10c5b1db57f8fe4518571b5a100b9c34867737edf89fa36d95"
+    },
+    "frontend/翻卡複習.feature::沒有記憶中的項目時，複習必須說明可以從影片字幕加入單字::單字庫是空的時進入複習": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "沒有記憶中的項目時，複習必須說明可以從影片字幕加入單字",
+      "title": "單字庫是空的時進入複習",
+      "hash": "20e429720d4b438c6c2b244c82f2be67b545e12b8886f4ef1bda0c18e45b9c65"
+    },
+    "frontend/翻卡複習.feature::取得卡片失敗時，必須說明原因並提供重試::網站連不上服務時進入複習": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "取得卡片失敗時，必須說明原因並提供重試",
+      "title": "網站連不上服務時進入複習",
+      "hash": "4b46948519b9238276d8fd79f9a398e9373fe194259495d5d6bec4cec0bba1fa"
+    },
+    "frontend/翻卡複習.feature::取得卡片失敗時，必須說明原因並提供重試::無法載入複習，恢復連線後重試": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "取得卡片失敗時，必須說明原因並提供重試",
+      "title": "無法載入複習，恢復連線後重試",
+      "hash": "3408f38ed0bf81c777722ede194e96b22248c4f76b513bdbdeed62bb18c40523"
+    },
+    "frontend/翻卡複習.feature::日文卡片有讀音時，必須提供讀音::把行きました翻面": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "日文卡片有讀音時，必須提供讀音",
+      "title": "把行きました翻面",
+      "hash": "696fac24994d6ed6f22c85af93235d3b2d1beaf09955de723f146551e915e809"
+    },
+    "frontend/翻卡複習.feature::日文卡片沒有讀音時，不能顯示讀音::把 YouTube 翻面": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "日文卡片沒有讀音時，不能顯示讀音",
+      "title": "把 YouTube 翻面",
+      "hash": "374acaf440678cd47e74d431032772263d76356316baf6c6b2c77f26c9658842"
+    },
+    "frontend/翻卡複習.feature::卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張::call it a day 已在另一個瀏覽器選過忘記，這裡再選擇記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張",
+      "title": "call it a day 已在另一個瀏覽器選過忘記，這裡再選擇記得",
+      "hash": "207f19dab6dcb418d58c5e83f1a186cd5fa81cc4771591a4558247c5bec4c425"
+    },
+    "frontend/翻卡複習.feature::卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張::call it a day 已在另一個瀏覽器選過忘記，這裡再選擇記得後停下": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張",
+      "title": "call it a day 已在另一個瀏覽器選過忘記，這裡再選擇記得後停下",
+      "hash": "15324a02d217994ee4dc3cf106c955bb14aa3c7c72ce70df92b1efaf209b4132"
+    },
+    "frontend/翻卡複習.feature::卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張::call it a day 已在另一個瀏覽器刪除，這裡再選擇記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張",
+      "title": "call it a day 已在另一個瀏覽器刪除，這裡再選擇記得",
+      "hash": "b015150b19ab2c96b5c55b2fe1f3c012bd640441839a6c63e4b7c3490298614c"
+    },
+    "frontend/翻卡複習.feature::卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張::call it a day 已在另一個瀏覽器改成已熟練，這裡再選擇記得": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張",
+      "title": "call it a day 已在另一個瀏覽器改成已熟練，這裡再選擇記得",
+      "hash": "cb6bce08887a705924a8cfe6503357049d3954f399e11676989bc111b193316a"
+    },
+    "frontend/翻卡複習.feature::切換回原本的學習語言後，必須保留該語言的複習進度::對 call it a day 選擇記得後切換為日文，再切換回英文": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "切換回原本的學習語言後，必須保留該語言的複習進度",
+      "title": "對 call it a day 選擇記得後切換為日文，再切換回英文",
+      "hash": "54cc20aca5279c6ceaf9fe488b3bac6e69d68ec0cbba16902cd0d78322b391b4"
+    },
+    "frontend/翻卡複習.feature::複習跨過午夜後，新的一天到期的卡片必須一併出現::看著新卡 apple 時過了午夜，call it a day 明天才到期": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "複習跨過午夜後，新的一天到期的卡片必須一併出現",
+      "title": "看著新卡 apple 時過了午夜，call it a day 明天才到期",
+      "hash": "adc866028b5cea150c717b92f5c827d3b866e1bbf3aeae149813ce21b58fb518"
+    },
+    "frontend/翻卡複習.feature::複習的時間不能計入學習時間::停在複習 10 分鐘後打開首頁": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "複習的時間不能計入學習時間",
+      "title": "停在複習 10 分鐘後打開首頁",
+      "hash": "6183d3ab2b8eada3cc7f5d36ab32bb3a55c71389a7d9bca9cef0a5a1922b5d13"
+    },
+    "frontend/翻卡複習.feature::翻面與換下一張必須在時限內完成::把 call it a day 翻面": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "翻面與換下一張必須在時限內完成",
+      "title": "把 call it a day 翻面",
+      "hash": "498dc651809a3ccf94b7c7f6adfa07c19eff07f557ffca5d093d538d9b62b6c2"
+    },
+    "frontend/翻卡複習.feature::翻面與換下一張必須在時限內完成::對 call it a day 選擇記得後換到 apple": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "翻面與換下一張必須在時限內完成",
+      "title": "對 call it a day 選擇記得後換到 apple",
+      "hash": "d13f3047bc3119fdbadc196ee7e078671e2caf09de244304d714ffd46ec4ffa3"
+    },
+    "frontend/翻卡複習.feature::視窗較窄時，複習的操作必須仍可使用且不被遮住::視窗寬 <寬度> 像素時把 call it a day 翻面": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "視窗較窄時，複習的操作必須仍可使用且不被遮住",
+      "title": "視窗寬 <寬度> 像素時把 call it a day 翻面",
+      "hash": "df573308733fd7da994007314e79da85997b2c9e0b1cb3408bed93ca82a866d5"
     },
     "frontend/聽力干擾.feature::使用者從未操作過時，聽力干擾必須為預設的選項::第一次開啟設定": {
       "file": "frontend/聽力干擾.feature",
@@ -3282,6 +4248,36 @@
       "rule": "無法播放後再次打開插件開關時，必須重新嘗試播放",
       "title": "關閉插件開關後恢復可以播放，再打開插件開關",
       "hash": "b8bef6890d4f37f27a0025504b46d7eb00a7e8981417e15eb34c1a83f77485ee"
+    },
+    "frontend/複習間隔.feature::每次記得後，必須依連續記得的次數決定幾天後再出現::行きました連續第 2 次記得，3 天後再進入複習": {
+      "file": "frontend/複習間隔.feature",
+      "rule": "每次記得後，必須依連續記得的次數決定幾天後再出現",
+      "title": "行きました連續第 2 次記得，3 天後再進入複習",
+      "hash": "d805904f8714d51be877077de4649d9bc8a4bfa76c0e7af2f7921a1477b983ce"
+    },
+    "frontend/複習間隔.feature::還沒到期的卡片不能出現::apple 還有 2 天才到期時，看完唯一的新卡": {
+      "file": "frontend/複習間隔.feature",
+      "rule": "還沒到期的卡片不能出現",
+      "title": "apple 還有 2 天才到期時，看完唯一的新卡",
+      "hash": "b8b16048867e8ebaf7c6a29a0c6f3db8e64391762a26348f26c9f6f94c90f864"
+    },
+    "frontend/複習間隔.feature::今天沒有要複習的內容時，必須說明::日文唯一的行きました明天才到期時進入複習": {
+      "file": "frontend/複習間隔.feature",
+      "rule": "今天沒有要複習的內容時，必須說明",
+      "title": "日文唯一的行きました明天才到期時進入複習",
+      "hash": "2db64fb8539d47a3c13d463544cf7b2a5885e620b6d1e1ef125b7324e670f152"
+    },
+    "frontend/複習間隔.feature::過了到期日還沒複習的卡片，必須仍算到期::行きました到期 3 天後才進入複習": {
+      "file": "frontend/複習間隔.feature",
+      "rule": "過了到期日還沒複習的卡片，必須仍算到期",
+      "title": "行きました到期 3 天後才進入複習",
+      "hash": "8bc2986929eee07c2f56a1639313aafb4b61ec9c26cbc382c00d18a897bfea8c"
+    },
+    "frontend/複習間隔.feature::晚幾天才複習時，間隔必須從實際複習的那天算起::行きました到期 3 天後才記得，再過 6 天進入複習": {
+      "file": "frontend/複習間隔.feature",
+      "rule": "晚幾天才複習時，間隔必須從實際複習的那天算起",
+      "title": "行きました到期 3 天後才記得，再過 6 天進入複習",
+      "hash": "80d5417d86231d28336b2137b40c2c1a0cbdf51930f47d7d1c10f51349e99584"
     },
     "frontend/設定.feature::尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋::尚未選擇學習語言時點選 apple": {
       "file": "frontend/設定.feature",

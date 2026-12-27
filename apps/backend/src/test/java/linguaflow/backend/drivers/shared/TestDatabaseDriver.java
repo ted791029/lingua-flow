@@ -214,6 +214,97 @@ public class TestDatabaseDriver {
         }
     }
 
+    /** 資料庫中的一份複習進度。 */
+    public record StoredProgress(int streak, java.time.LocalDate dueDate, int answerCount, java.util.UUID lastAnswerId) {
+    }
+
+    /** 複習斷言用的一筆單字庫項目。 */
+    public record CardEntry(String language, String text, String translation, String status, String sortKey) {
+    }
+
+    /** 「記憶中」的一筆項目與它的下次複習日子；沒有進度時 {@code dueDate} 為 null。 */
+    public record MemorizingCard(long entryId, java.time.LocalDate dueDate) {
+    }
+
+    /** 以新的資料庫連線讀某個項目的複習進度。 */
+    public java.util.Optional<StoredProgress> freshProgress(long entryId) {
+        return freshRows("SELECT streak, due_date, answer_count, last_answer_id FROM " + userSchema
+                + ".review_progress WHERE entry_id = ?", rows -> new StoredProgress(rows.getInt(1),
+                        rows.getDate(2).toLocalDate(), rows.getInt(3), uuid(rows.getBytes(4))), entryId)
+                .stream().findFirst();
+    }
+
+    /** 以新的資料庫連線讀最近一次選擇是某個識別碼的進度列數。 */
+    public long freshAnswerIdCount(java.util.UUID id) {
+        byte[] bytes = java.nio.ByteBuffer.allocate(16)
+                .putLong(id.getMostSignificantBits()).putLong(id.getLeastSignificantBits()).array();
+        return freshRows("SELECT COUNT(*) FROM " + userSchema + ".review_progress WHERE last_answer_id = ?",
+                rows -> rows.getLong(1), (Object) bytes).get(0);
+    }
+
+    /** 以新的資料庫連線讀某語言中文字相同（不分大小寫）的項目列數。 */
+    public long freshTextCount(String language, String text) {
+        return freshRows("SELECT COUNT(*) FROM " + userSchema + ".vocabulary_entries WHERE language = ? AND match_key = ?",
+                rows -> rows.getLong(1), language, MatchKey.of(text).value()).get(0);
+    }
+
+    /** 以新的資料庫連線讀某語言某一天加入、目前是「記憶中」的項目數。 */
+    public long freshAddedOnCount(String language, java.time.LocalDate date) {
+        return freshRows("SELECT COUNT(*) FROM " + userSchema
+                + ".vocabulary_entries WHERE language = ? AND status = 'memorizing' AND added_on = ?",
+                rows -> rows.getLong(1), language, java.sql.Date.valueOf(date)).get(0);
+    }
+
+    public CardEntry freshCardEntry(long id) {
+        return freshRows("SELECT language, text, translation, status, sort_key FROM " + userSchema
+                + ".vocabulary_entries WHERE id = ?", rows -> new CardEntry(rows.getString(1), rows.getString(2),
+                        rows.getString(3), rows.getString(4), rows.getString(5)), id).get(0);
+    }
+
+    public String freshEntryStatus(long id) {
+        return freshCardEntry(id).status();
+    }
+
+    public List<String> freshExamples(long entryId) {
+        return freshRows("SELECT original FROM " + userSchema + ".example_sentences WHERE entry_id = ? ORDER BY id",
+                rows -> rows.getString(1), entryId);
+    }
+
+    public List<MemorizingCard> freshMemorizing(String language) {
+        return freshRows("SELECT e.id, p.due_date FROM " + userSchema + ".vocabulary_entries e LEFT JOIN " + userSchema
+                + ".review_progress p ON p.entry_id = e.id WHERE e.language = ? AND e.status = 'memorizing'",
+                rows -> new MemorizingCard(rows.getLong(1),
+                        rows.getDate(2) == null ? null : rows.getDate(2).toLocalDate()), language);
+    }
+
+    private static java.util.UUID uuid(byte[] bytes) {
+        java.nio.ByteBuffer buffer = java.nio.ByteBuffer.wrap(bytes);
+        return new java.util.UUID(buffer.getLong(), buffer.getLong());
+    }
+
+    @FunctionalInterface
+    private interface RowReader<T> {
+        T read(ResultSet rows) throws SQLException;
+    }
+
+    private <T> List<T> freshRows(String sql, RowReader<T> reader, Object... parameters) {
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            for (int i = 0; i < parameters.length; i++) {
+                statement.setObject(i + 1, parameters[i]);
+            }
+            List<T> result = new java.util.ArrayList<>();
+            try (ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    result.add(reader.read(rows));
+                }
+            }
+            return result;
+        } catch (SQLException e) {
+            throw new IllegalStateException("查詢測試資料庫失敗：" + sql, e);
+        }
+    }
+
     /** 以新的資料庫連線讀 {@code settings} 唯一一列的母語；為空時回傳 null。 */
     public String freshNativeLanguage() {
         return freshSettingsColumn("native_language");

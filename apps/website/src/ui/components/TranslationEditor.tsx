@@ -11,6 +11,7 @@ export function TranslationEditor({
   initial,
   onSave,
   onClose,
+  onSavingChange,
 }: {
   readonly website: Website
   readonly entryText: string
@@ -18,6 +19,8 @@ export function TranslationEditor({
   /** 回傳 null 表示成功；字串是失敗的原因。 */
   readonly onSave: (translation: string) => Promise<string | null>
   readonly onClose: (saved: boolean) => void
+  /** 儲存開始與結束時通知；複習頁儲存中停用操作列。 */
+  readonly onSavingChange?: (saving: boolean) => void
 }) {
   const t = useText()
   const [value, setValue] = useState(initial)
@@ -48,8 +51,10 @@ export function TranslationEditor({
       return
     }
     setSaving(true)
+    onSavingChange?.(true)
     const reason = await onSave(trimmed)
     setSaving(false)
+    onSavingChange?.(false)
     if (reason === null) {
       onClose(true)
     } else {

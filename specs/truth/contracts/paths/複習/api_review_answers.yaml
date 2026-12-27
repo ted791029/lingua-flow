@@ -1,0 +1,51 @@
+post:
+  tags:
+    - 複習
+  summary: 保存一次選擇
+  operationId: submitReviewAnswer
+  description: >-
+    保存對一張卡片的一次「忘記」或「記得」，並一併回傳下一張卡片與張數，不必再取得一次。
+    重試時以相同的 id 送出同一次選擇，只有 now 重新取得；已保存過的不會重複計入，回應和第一次一樣完整。
+    卡片已在別處選過、刪除或改為已熟練時不算失敗，回應 200 且 counted 為 false。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: read
+      - name: example_sentences
+        access: read
+      - name: review_progress
+        access: write
+      - name: settings
+        access: read
+    files: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/ReviewAnswer.yaml
+  responses:
+    '200':
+      description: 這次選擇的結果與下一張卡片；沒有計入時 counted 為 false
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/ReviewOutcome.yaml
+    '400':
+      description: 送出的內容不合格，包括時刻不是帶時區位移的 ISO 8601，選擇未保存（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤，資料維持操作前的內容（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

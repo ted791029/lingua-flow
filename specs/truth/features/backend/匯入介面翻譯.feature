@@ -18,7 +18,7 @@ Feature: 匯入介面翻譯
       And 匯入 "法文" 的介面翻譯檔
       When 取得介面文字
       Then 介面語言為 "法文"
-      And 側邊選單的介面文字依序為 "Accueil、Vocabulaire、Paramètres"
+      And 側邊選單的介面文字依序為 "Accueil、Vocabulaire、Révision、Paramètres"
       And 插件設定的介面文字如下：
         | 項目         | 文字                                   |
         | 標題         | Paramètres de LinguaFlow               |
@@ -38,13 +38,13 @@ Feature: 匯入介面翻譯
       Given 在網站把母語改為 "法文"
       And 匯入缺少選單文字 "單字庫" 的 "法文" 介面翻譯檔
       When 取得介面文字
-      Then 側邊選單的介面文字依序為 "Accueil、Vocabulary、Paramètres"
+      Then 側邊選單的介面文字依序為 "Accueil、Vocabulary、Révision、Paramètres"
 
     Example: 母語是還沒有介面翻譯的法文時匯入缺少「單字庫」的英文翻譯檔後取得介面文字
       Given 在網站把母語改為 "法文"
       And 匯入缺少選單文字 "單字庫" 的 "英文" 介面翻譯檔
       When 取得介面文字
-      Then 側邊選單的介面文字依序為 "Home、單字庫、Settings"
+      Then 側邊選單的介面文字依序為 "Home、單字庫、Review、Settings"
 
   Rule: 再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯
 
@@ -59,14 +59,14 @@ Feature: 匯入介面翻譯
       And 匯入缺少選單文字 "單字庫" 的 "法文" 介面翻譯檔
       And 匯入 "法文" 的介面翻譯檔
       When 取得介面文字
-      Then 側邊選單的介面文字依序為 "Accueil、Vocabulaire、Paramètres"
+      Then 側邊選單的介面文字依序為 "Accueil、Vocabulaire、Révision、Paramètres"
 
     Example: 先後匯入完整與缺少「單字庫」的法文翻譯檔後取得介面文字
       Given 在網站把母語改為 "法文"
       And 匯入 "法文" 的介面翻譯檔
       And 匯入缺少選單文字 "單字庫" 的 "法文" 介面翻譯檔
       When 取得介面文字
-      Then 側邊選單的介面文字依序為 "Accueil、Vocabulary、Paramètres"
+      Then 側邊選單的介面文字依序為 "Accueil、Vocabulary、Révision、Paramètres"
 
   Rule: 匯入一種語言的翻譯不能改變其他語言的翻譯
 
@@ -75,7 +75,7 @@ Feature: 匯入介面翻譯
       And 匯入 "法文" 的介面翻譯檔
       When 取得介面文字
       Then 介面語言為 "日文"
-      And 側邊選單的介面文字依序為 "ホーム、単語帳、設定"
+      And 側邊選單的介面文字依序為 "ホーム、単語帳、復習、設定"
 
   Rule: 格式錯誤的翻譯檔必須被拒絕並說明位置
 
@@ -98,14 +98,14 @@ Feature: 匯入介面翻譯
       Given 在網站把母語改為 "日文"
       And 匯入格式錯誤的 "日文" 介面翻譯檔
       When 取得介面文字
-      Then 側邊選單的介面文字依序為 "ホーム、単語帳、設定"
+      Then 側邊選單的介面文字依序為 "ホーム、単語帳、復習、設定"
 
     Example: 母語是日文時匯入「母語已改為○○」少了語言名稱位置的日文翻譯檔後取得介面文字
       Given 在網站把母語改為 "日文"
       # 預設值：「母語已改為○○」這一段的○○是會變動的語言名稱，翻譯檔中的這一段沒有寫出它的位置
       And 匯入 "母語已改為○○" 少了語言名稱位置的 "日文" 介面翻譯檔
       When 取得介面文字
-      Then 側邊選單的介面文字依序為 "ホーム、単語帳、設定"
+      Then 側邊選單的介面文字依序為 "ホーム、単語帳、復習、設定"
 
   Rule: 母語不能選的語言，翻譯檔必須被拒絕
 
@@ -139,7 +139,7 @@ Feature: 匯入介面翻譯
       And 匯入選單文字 "單字庫" 改為 "マイ単語" 的 "日文" 介面翻譯檔
       And 更新產品
       When 取得介面文字
-      Then 側邊選單的介面文字依序為 "ホーム、単語帳、設定"
+      Then 側邊選單的介面文字依序為 "ホーム、単語帳、復習、設定"
 
   Rule: 更新產品後，使用者匯入的其他語言不能改變
 
@@ -149,4 +149,4 @@ Feature: 匯入介面翻譯
       And 更新產品
       When 取得介面文字
       Then 介面語言為 "法文"
-      And 側邊選單的介面文字依序為 "Accueil、Vocabulaire、Paramètres"
+      And 側邊選單的介面文字依序為 "Accueil、Vocabulaire、Révision、Paramètres"

@@ -37,7 +37,12 @@ public class VocabularyDriver {
     public record TranslationAttempt(String text, String type, String before, ApiResponse response) {
     }
 
+    /** 最近一次加入請求的文字與語言標籤。 */
+    public record AddAttempt(String text, String language) {
+    }
+
     private final ApiDriver api;
+    private AddAttempt lastAddAttempt;
     private Conditions conditions = new Conditions(null, null);
     private PageView lastPage;
     private TranslationAttempt lastTranslationAttempt;
@@ -183,14 +188,25 @@ public class VocabularyDriver {
     }
 
     /** 加入單字或片語（POST /api/vocabulary），請求不帶翻譯。 */
-    public ApiResponse add(String text, String type, String languageTag, String 狀態, String original) {
+    public ApiResponse add(String text, String type, String languageTag, String 狀態, String original, String now) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("text", text);
         body.put("type", type);
         body.put("language", languageTag);
         body.put("status", statusValue(狀態));
         body.put("example", Map.of("original", original));
+        if (now != null) {
+            body.put("now", now);
+        }
+        lastAddAttempt = new AddAttempt(text, languageTag);
         return api.post("/api/vocabulary", body);
+    }
+
+    public AddAttempt lastAddAttempt() {
+        if (lastAddAttempt == null) {
+            throw new IllegalStateException("本情境尚未加入過單字");
+        }
+        return lastAddAttempt;
     }
 
     /** 以「取整份單字庫 → 依文字找 id 與類型 → 依類型與搜尋文字取項目」找到一筆單字庫項目（含例句）。 */

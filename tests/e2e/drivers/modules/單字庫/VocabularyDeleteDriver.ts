@@ -1,4 +1,6 @@
 import { expect } from '@playwright/test'
+import { entryOf } from '../../shared/entries'
+import { builtInTranslation } from '../../shared/interfaceTranslations'
 import { UI_TIMEOUT_MS } from '../../shared/VideoDriver'
 import { websitePageOf } from '../../shared/WebsiteDriver'
 import type { World } from '../../shared/World'
@@ -39,4 +41,17 @@ export async function cancelDelete(world: World): Promise<void> {
   await expect(page.getByTestId('web-delete-dialog')).toHaveCount(0, {
     timeout: UI_TIMEOUT_MS,
   })
+}
+
+export async function assertDeleteExplains(
+  world: World,
+  text: string,
+): Promise<void> {
+  const page = await websitePageOf(world)
+  await expect(page.getByTestId('web-delete-dialog')).toBeVisible()
+  await expect(page.getByTestId('web-delete-title')).toContainText(text)
+  await expect(page.getByTestId('web-delete-detail')).toHaveText(
+    builtInTranslation('zh-Hant')['website.vocabulary.delete.detail'] ?? '',
+  )
+  expect((await entryOf(text)).text).toBe(text)
 }

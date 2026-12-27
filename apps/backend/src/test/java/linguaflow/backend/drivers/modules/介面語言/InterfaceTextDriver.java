@@ -22,7 +22,7 @@ public class InterfaceTextDriver {
 
     /** 側邊選單的代號，依顯示的順序。 */
     public static final List<String> NAV_CODES =
-            List.of("website.nav.home", "website.nav.vocabulary", "website.nav.settings");
+            List.of("website.nav.home", "website.nav.vocabulary", "website.nav.review", "website.nav.settings");
 
     private static final Map<String, String> PLUGIN_SETTINGS_CODES = Map.of(
             "標題", "extension.settings.title",

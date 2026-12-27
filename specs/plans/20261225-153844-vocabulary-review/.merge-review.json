@@ -1,0 +1,2746 @@
+{
+  "conclusion": "可以合併",
+  "blockers": [],
+  "mine": "9e4466fdfcd2d97d634f8e3c86dff8abea309efe",
+  "main": "5daa88a7448141a1c2eee787364f0e23f787a3c7",
+  "checked_at": "2026-12-27 09:03",
+  "tests": {
+    "total": 900,
+    "failed": 0
+  },
+  "questions": [
+    {
+      "id": 1,
+      "title": "網站的側邊選單加上「複習」後，多語系規則寫的選單從 3 項改成 4 項，可以嗎？",
+      "example": "介面是日文時，選單依序是「ホーム、単語帳、復習、設定」",
+      "options": {
+        "A": {
+          "text": "可以，改成 4 項",
+          "origin": "你原本要的",
+          "effect": "每種介面語言的選單都看得到「複習」"
+        },
+        "B": {
+          "text": "不要，維持 3 項",
+          "origin": "main 已經做好的",
+          "effect": "選單看不到「複習」，要另外找地方進入複習"
+        }
+      },
+      "recommend": "A",
+      "why": "複習要從側邊選單進入，選單的文字也要跟著介面語言",
+      "about": [
+        "bc03aed3cd3b",
+        "654ef9bcb3a2",
+        "b394dc792e79",
+        "5499b12f054b",
+        "4d96b24fab4b",
+        "c90c92bb012b",
+        "6a4d4df4503c",
+        "2f2eb05fc87d",
+        "d9f403beaa96",
+        "136dd964c000",
+        "99805d7ccfaa",
+        "95b4d2e8c88e",
+        "fedcd5e7b801",
+        "a9021c7c26a5",
+        "aaac5a218ebe",
+        "7c0ae034caac",
+        "234c7a3c8246",
+        "5219396e24c9",
+        "bbf0baace630",
+        "a1a00081035d",
+        "b49891ba2131",
+        "acd6850d736e",
+        "7096dc3ab885",
+        "f6bbe77ad518",
+        "bef2fb1aeaad",
+        "2d007d00ab8a"
+      ],
+      "overturns": [],
+      "answer": "A",
+      "decision": "可以，改成 4 項"
+    }
+  ],
+  "waivers": [
+    {
+      "fingerprint": "80a112dfa7cc",
+      "path": "apps/backend/src/main/java/linguaflow/config/VocabularyConfig.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0195041f4cb2",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/adapter/EntryDetailResponse.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "bb760a8961cd",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/adapter/JpaVocabularyEntryRepository.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "6b3d3a15505f",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/adapter/RequestTime.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "82975e8d2bad",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/adapter/VocabularyController.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a5a51921801b",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/adapter/VocabularyEntryEntity.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c95dc9196ae3",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/adapter/review/JdbcReviewProgressRepository.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ac0341b23131",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/adapter/review/ReviewController.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c4a87463b142",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/application/AddVocabularyEntry.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e802123f63bc",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/application/ChangeStatus.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1b95872d5a7d",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/application/ChangeTranslation.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "398a6e974246",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/application/review/GetNextReviewCard.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "73d9c13c2b09",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/application/review/GetReviewStatus.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f3d9c70289e7",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/application/review/SubmitReviewAnswer.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f9475675fc14",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/EntryCatalog.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e5321af66b66",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/MemorizingProgress.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "96da155606c2",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/VocabularyBook.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "31ec7af50eb4",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/VocabularyEntry.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "42cb25c1b81a",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/VocabularyEntryRepository.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "bbd57d216d09",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewAnswer.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "94299ec682c2",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewCard.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b2f526dfc7d2",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewDeck.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fed06c5c4505",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewOutcome.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "32d00cbaacea",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewProgress.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c83644a4c410",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewProgressRepository.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f6ecadcec041",
+      "path": "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewStatus.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9a2c06d83fe2",
+      "path": "apps/backend/src/main/resources/db/migration/V20261225201000__create_review_progress.sql",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "新增複習進度的資料表與單字加入日期的欄位（20261225-153844/FR-005、FR-013、FR-019），沒有改到既有的遷移檔；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fb22efc3b17b",
+      "path": "apps/backend/src/main/resources/db/migration/V20261225201100__add_vocabulary_entries_added_on.sql",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "新增複習進度的資料表與單字加入日期的欄位（20261225-153844/FR-005、FR-013、FR-019），沒有改到既有的遷移檔；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d71447a9c0ca",
+      "path": "apps/backend/src/test/java/linguaflow/architecture/LayerRulesTest.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "704180befd0f",
+      "path": "apps/backend/src/test/java/linguaflow/backend/CucumberSpringConfiguration.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "00936d01670a",
+      "path": "apps/backend/src/test/java/linguaflow/backend/drivers/modules/介面語言/InterfaceTextDriver.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "94b72764b8df",
+      "path": "apps/backend/src/test/java/linguaflow/backend/drivers/modules/單字庫/VocabularyDriver.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "10bd70d156a3",
+      "path": "apps/backend/src/test/java/linguaflow/backend/drivers/modules/服務/AccessDriver.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c02809d0b994",
+      "path": "apps/backend/src/test/java/linguaflow/backend/drivers/modules/複習/ReviewDriver.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "afcb6dc41e5e",
+      "path": "apps/backend/src/test/java/linguaflow/backend/drivers/shared/TestClock.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "cebd6638da3c",
+      "path": "apps/backend/src/test/java/linguaflow/backend/drivers/shared/TestDatabaseDriver.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "5d7819459c88",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/單字庫/加入.java",
+      "unit": "以 {string} 另外加入 {int} 個 {string} 單字",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "230ff4abfb8b",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/單字庫/加入.java",
+      "unit": "辭典回覆將存的翻譯為 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4335f66c0358",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/單字庫/加入.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "da5235e2684b",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/單字庫/加入.java",
+      "unit": "當天加入的個數為 {int}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4162079efd7f",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/系統狀態.java",
+      "unit": "linguaflow.backend.drivers.shared.TestClock",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a89b37038562",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/拒絕.java",
+      "unit": "linguaflow.backend.drivers.shared.TestDatabaseDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "5103368bf30b",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "進入複習",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "36758f02f9e4",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "下一張卡片是 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0ced6e4069ce",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "沒有下一張卡片",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "de16bfcc1676",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "下一張卡片附上下列內容：",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1a70c318edd3",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "下一張卡片的讀音是 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7cddda5af815",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "複習回覆尚未選擇學習語言",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9a999ac874cf",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "複習回覆沒有可複習的內容",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "20519c18c1bd",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "static org.assertj.core.api.Assertions.assertThat",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7a7fde26cf99",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "java.util.ArrayList",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "44d883b92d5e",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "java.util.List",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "5ae4242784e9",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "java.util.Map",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b2515438d7d6",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "com.fasterxml.jackson.databind.JsonNode",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d1da0a12ce73",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "io.cucumber.datatable.DataTable",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2c64aa9d87cd",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "io.cucumber.java.en.Given",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4a6c0c49b660",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "io.cucumber.java.en.Then",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0f7f7739a43b",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/拒絕.java",
+      "unit": "linguaflow.backend.drivers.modules.複習.ReviewDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "cd89557c9399",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "linguaflow.backend.drivers.shared.ApiResponse",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "142ad74e4579",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a5e59d9b63cc",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "{string} 已連續記得 {int} 次，今天到期",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "afa7f3cc69f1",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "{string} 已連續記得 {int} 次，{int} 天前到期",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "83fb8c192eb0",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "{string} 已連續記得 {int} 次，{int} 天後到期",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b22ceb4c5b56",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "複習顯示到期 {int} 張、新卡 {int} 張",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ee54aa9d6ac6",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "{string} 在 {int} 天後再出現",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0f41aca809b7",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "{string} 的複習進度已一併刪除",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ac5c7692c6d8",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "java.time.LocalDate",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e3d0a67a103b",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "linguaflow.backend.drivers.modules.單字庫.VocabularyDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7696d1a5fba2",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "linguaflow.backend.drivers.shared.ApiDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2b5fa90ec45a",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "680f6f414e6f",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "對 {string} 選擇 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ac1c7ba8294e",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "重試保存複習結果",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0a8d258a39c7",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "LinguaFlow 服務無法連線",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "80e64fa67395",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "LinguaFlow 服務恢復連線",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "bf7e9317e3c3",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "在另一個分頁對 {string} 選擇 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "66279f3d2bc4",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "這次選擇沒有計入",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0877e3860a4f",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "系統建議把 {string} 改成已熟練",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "067830821781",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "系統沒有建議把 {string} 改成已熟練",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a65c87951cab",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "linguaflow.backend.drivers.modules.複習.ReviewDriver.Choice",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "09338581f1e2",
+      "path": "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1d464881c830",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/拒絕.java",
+      "unit": "系統拒絕這次操作，因為 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fb69058d7126",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/拒絕.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7a30d11e5288",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/拒絕.java",
+      "unit": "linguaflow.shared.domain.Language",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8226e59f94f8",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "今天是 {string}，電腦的時間是 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c1ca4409a7cc",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "電腦的時區是 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "865b96588a76",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "過了 {int} 天",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "18f33ea0bc22",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "{int} 分鐘後",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7cc51062b336",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "之後送出的時刻 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7be158ed60dd",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "java.time.Duration",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "be6786451163",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "java.time.LocalTime",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8864a12571d2",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "java.time.ZoneOffset",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "115247e6b5df",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/時間.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "678ded1cfe66",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/系統狀態.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4fbf3ebd1e17",
+      "path": "apps/backend/src/test/java/linguaflow/backend/shared/系統狀態.java",
+      "unit": "java.time.OffsetDateTime",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "25440b5d9cf3",
+      "path": "apps/backend/src/test/java/linguaflow/database/CucumberSpringConfiguration.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7ddda1c0be7d",
+      "path": "apps/backend/src/test/java/linguaflow/database/drivers/modules/單字庫/VocabularyTableDriver.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b53bc500204e",
+      "path": "apps/backend/src/test/java/linguaflow/database/drivers/modules/複習/ReviewTableDriver.java",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ae3ae37e11c9",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "已寫入單字庫項目 {string} 的複習進度",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "431374f8e6a6",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "再寫入單字庫項目 {string} 的複習進度",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "51534f4cddda",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "把單字庫項目 {string} 連續記得的次數改為 {int}，不記下忘記的時刻",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "622e41e134a9",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "單字庫項目 {string} 的複習進度已一併刪除",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4f53e7868a31",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "java.sql.SQLException",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7e177edff325",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "io.cucumber.java.en.When",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "451c22466f75",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "linguaflow.database.drivers.modules.單字庫.VocabularyTableDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "62fffb300891",
+      "path": "apps/backend/src/test/java/linguaflow/database/shared/系統狀態.java",
+      "unit": "linguaflow.database.drivers.modules.複習.ReviewTableDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f0ef00cdfac3",
+      "path": "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e68592dd71fb",
+      "path": "apps/backend/src/test/java/linguaflow/database/shared/系統狀態.java",
+      "unit": "系統處於 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8455a769648d",
+      "path": "apps/backend/src/test/java/linguaflow/database/shared/系統狀態.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fa6a149882d3",
+      "path": "apps/backend/src/test/java/linguaflow/database/shared/資料庫約束.java",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "782d826ae950",
+      "path": "apps/extension/src/adapter/api/LinguaFlowService.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c833f252e1b6",
+      "path": "apps/extension/src/entrypoints/background.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8dec0c40617d",
+      "path": "apps/extension/src/ui/ExplanationPanel.tsx",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "63a78769f079",
+      "path": "apps/extension/src/ui/PluginUi.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "98905cc380db",
+      "path": "apps/extension/src/ui/styles/overlay.css",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "933583944c4c",
+      "path": "apps/website/src/adapter/api/reviewApi.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a5a2f9b1ce40",
+      "path": "apps/website/src/adapter/api/vocabularyApi.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7e25a481ae24",
+      "path": "apps/website/src/adapter/speech/browser/BrowserSpeechSynthesizer.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "卡片發音（20261225-153844/FR-015、FR-016）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "583a8c8b930d",
+      "path": "apps/website/src/main.tsx",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ddc6e230d2f8",
+      "path": "apps/website/src/ui/Layout.module.css",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "76509679bc7f",
+      "path": "apps/website/src/ui/Layout.tsx",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d2bababf66ba",
+      "path": "apps/website/src/ui/Website.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "10ce119adc10",
+      "path": "apps/website/src/ui/components/TranslationEditor.tsx",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3d480f316edc",
+      "path": "apps/website/src/ui/dueCount.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "519d7797a026",
+      "path": "apps/website/src/ui/pages/ReviewPage.module.css",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "55b30cf5c7e7",
+      "path": "apps/website/src/ui/pages/ReviewPage.tsx",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0e9a31cc746a",
+      "path": "apps/website/src/ui/pages/SettingsPage.tsx",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "037e44fbda17",
+      "path": "apps/website/src/ui/pages/useReview.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a18856035066",
+      "path": "apps/website/src/ui/pronunciation.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "卡片發音（20261225-153844/FR-015、FR-016）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1d5de3c6a681",
+      "path": "packages/core/shared/translations/en.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "36d34e13e145",
+      "path": "packages/core/shared/translations/ja.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b950b82cbade",
+      "path": "packages/core/shared/translations/ko.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "646504a5897b",
+      "path": "packages/core/shared/translations/zh-Hans.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f14f64df8eca",
+      "path": "packages/core/shared/translations/zh-Hant.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3644acd6a407",
+      "path": "packages/core/src/application/Pronunciation.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "卡片發音（20261225-153844/FR-015、FR-016）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "60015598a347",
+      "path": "packages/core/src/application/ReviewSession.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "95126a723f26",
+      "path": "packages/core/src/application/VocabularyCollector.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7c5d9d3baf3d",
+      "path": "packages/core/src/application/port/SpeechSynthesizer.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "卡片發音（20261225-153844/FR-015、FR-016）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4e2d42ea126e",
+      "path": "packages/core/src/application/port/VocabularyActionDisplay.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "285b6d0253d5",
+      "path": "packages/core/src/domain/PronunciationResult.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "卡片發音（20261225-153844/FR-015、FR-016）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4974709d2f62",
+      "path": "packages/core/src/domain/Voice.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "卡片發音（20261225-153844/FR-015、FR-016）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4913298a3150",
+      "path": "packages/core/src/domain/localDateTime.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9b840ae436fa",
+      "path": "packages/core/src/domain/review.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "翻卡複習與間隔安排（20261225-153844/FR-001～FR-014、FR-020、FR-021）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b373aa4f6c1d",
+      "path": "packages/core/src/domain/vocabulary.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e02c9770dfdd",
+      "path": "packages/core/src/index.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "配合複習：帶入使用者電腦的時刻、刪除與改狀態時處理複習進度、側邊選單加上「複習」與加入提醒（20261225-153844/FR-001、FR-008、FR-013、FR-014、FR-019）；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "776630059c1f",
+      "path": "specs/truth/domain/模組/L0-核心概念/發音.mmd",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "類別主圖與模組圖補上實作時確定的方法與欄位，和程式一致（domain_check 通過）；沒有改變操作結果"
+    },
+    {
+      "fingerprint": "2cb55d4e6807",
+      "path": "specs/truth/domain/模組/L0-核心概念/複習.mmd",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "類別主圖與模組圖補上實作時確定的方法與欄位，和程式一致（domain_check 通過）；沒有改變操作結果"
+    },
+    {
+      "fingerprint": "ce1ac859236b",
+      "path": "specs/truth/domain/模組/L1-插件/發音插件.mmd",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "類別主圖與模組圖補上實作時確定的方法與欄位，和程式一致（domain_check 通過）；沒有改變操作結果"
+    },
+    {
+      "fingerprint": "ccae8cf4c926",
+      "path": "tests/e2e/drivers/modules/介面語言/WebsiteInterfaceDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "33b9d1073a27",
+      "path": "tests/e2e/drivers/modules/單字庫/VocabularyDeleteDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e0ef005957b3",
+      "path": "tests/e2e/drivers/modules/單字庫/VocabularyPageDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "964329951dab",
+      "path": "tests/e2e/drivers/modules/單字庫/VocabularyPanelDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "762d40073a9e",
+      "path": "tests/e2e/drivers/modules/發音/SpeechDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "55fdda9a77e3",
+      "path": "tests/e2e/drivers/modules/網站導覽/AppearanceDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2df772afc9b9",
+      "path": "tests/e2e/drivers/modules/網站導覽/SideNavDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "020632b5abfa",
+      "path": "tests/e2e/drivers/modules/複習/CardDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "45971eac1a79",
+      "path": "tests/e2e/drivers/modules/複習/FailureDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "5c578934b6af",
+      "path": "tests/e2e/drivers/modules/複習/KeyDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c0f8efdcfb01",
+      "path": "tests/e2e/drivers/modules/複習/MasterDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "87a2e5ed2636",
+      "path": "tests/e2e/drivers/modules/複習/ProgressDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d6f1811e760c",
+      "path": "tests/e2e/drivers/modules/複習/ResultDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "90622463155c",
+      "path": "tests/e2e/drivers/modules/複習/ReviewPage.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f7bb4af03e83",
+      "path": "tests/e2e/drivers/modules/複習/TranslationDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9157fad8472e",
+      "path": "tests/e2e/drivers/modules/設定/SettingsPageDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3e2032715d9d",
+      "path": "tests/e2e/drivers/shared/ApiClient.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ca24053560ab",
+      "path": "tests/e2e/drivers/shared/SystemStateDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b2cbaf5677a2",
+      "path": "tests/e2e/drivers/shared/TimeTravelDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "21717aac9608",
+      "path": "tests/e2e/drivers/shared/VideoDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "24af854f9429",
+      "path": "tests/e2e/drivers/shared/WebsiteDriver.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d6cf79b9a077",
+      "path": "tests/e2e/drivers/shared/World.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9d7657d97e85",
+      "path": "tests/e2e/drivers/shared/entries.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fa75709c4259",
+      "path": "tests/e2e/drivers/shared/testClock.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7824809d9ecf",
+      "path": "tests/e2e/perf/README.md",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a55dee18aa09",
+      "path": "tests/e2e/perf/interfaceLayout.spec.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "5863edae110d",
+      "path": "tests/e2e/perf/review.spec.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "6af66301d3e0",
+      "path": "tests/e2e/perf/reviewNarrow.spec.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "effb27cc5547",
+      "path": "tests/e2e/perf/reviewScreens.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a4e8080e1755",
+      "path": "tests/e2e/steps/modules/單字庫/分頁.ts",
+      "unit": "以 {string} 另外加入 {int} 個 {string} 單字",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f0045b16af0c",
+      "path": "tests/e2e/steps/modules/單字庫/分頁.ts",
+      "unit": "以 {string} 另外加入 {int} 個 {string} 片語",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "dae1e96ca42c",
+      "path": "tests/e2e/steps/modules/單字庫/刪除.ts",
+      "unit": "../../../drivers/modules/單字庫/VocabularyDeleteDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b613b567d42a",
+      "path": "tests/e2e/steps/modules/單字庫/刪除.ts",
+      "unit": "在另一個瀏覽器刪除 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2c9455526215",
+      "path": "tests/e2e/steps/modules/單字庫/刪除.ts",
+      "unit": "刪除的確認說明複習進度會一併刪除，{string} 還在單字庫中",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "89de10ec63e2",
+      "path": "tests/e2e/steps/modules/複習/失敗與重試.ts",
+      "unit": "@playwright/test",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ffd6528d81d2",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "../../../drivers/shared/ApiClient",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8b828c2a4923",
+      "path": "tests/e2e/steps/modules/單字庫/刪除.ts",
+      "unit": "../../../drivers/shared/entries",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "03af777733b7",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "playwright-bdd",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d499cc4301ee",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "../../../drivers/modules/單字庫/VocabularyPanelDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "869c878cb251",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "單字庫另有下列項目：",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8083426702ce",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "在另一個瀏覽器把 {string} 改成 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "cc8e215be6ca",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "解釋面板提醒 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ae2c40ae02dc",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "解釋面板沒有顯示加入個數的提醒",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4f36fd80f5ca",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "../../../drivers/shared/entries",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "117e05a9a8bf",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "../../../drivers/shared/languages",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a78919e1c03c",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "../../../drivers/shared/testClock",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7b51b96ba7e6",
+      "path": "tests/e2e/steps/modules/單字庫/加入.ts",
+      "unit": "../../../drivers/modules/單字庫/VocabularyPanelDriver（第 2 個）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2893a48e2bc7",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "電腦有 {string} 的本機語音",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "839df96d46f4",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "電腦有 {string} 的本機語音與線上語音",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8f84fdbc980f",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "電腦只有 {string} 的線上語音",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "57bfc9a50b9f",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "電腦沒有 {string} 的語音",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "cd1737a4ec3a",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "每次發音要 {int} 秒才念完",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "57c5a9f3d583",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "線上語音連不上網路",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ce37c518713d",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "線上語音沒有回應",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2199745b8518",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "按下卡片的發音",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "62b641542d75",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "沒有念出任何內容",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7a0d8d9bb1cb",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "沒有再念出任何內容",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "64d8454eea08",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "以 {string} 念出 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7f9e0a5d7822",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "以 {string} 的本機語音念出 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "08de5a5b3cc4",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "停下前一次，從頭念出 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9bd88924e6a9",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "已停止念 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "892e99828695",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "卡片的發音不能按，並說明原因",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1d6140307a02",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "卡片說明無法發音是因為 {string}，並且可以再按一次",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "dde912ce3701",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "在 {int} 秒內開始念 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a503ed7df9c8",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "線上語音只收到 {string} 與語言 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4f98b0ace494",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "playwright-bdd",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7dc44ec27e02",
+      "path": "tests/e2e/steps/modules/發音/發音.ts",
+      "unit": "../../../drivers/modules/發音/SpeechDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c0a06384d592",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "../../fixtures",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ed1f1cf4d778",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d3c47acd508d",
+      "path": "tests/e2e/steps/modules/網站導覽/側邊選單.ts",
+      "unit": "../../../drivers/modules/網站導覽/SideNavDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "77f102f98bcf",
+      "path": "tests/e2e/steps/modules/網站導覽/側邊選單.ts",
+      "unit": "側邊選單由上而下是 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "c9486dc23513",
+      "path": "tests/e2e/steps/modules/網站導覽/側邊選單.ts",
+      "unit": "側邊選單的 {string} 旁顯示 {int}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ec4eac390e5f",
+      "path": "tests/e2e/steps/modules/網站導覽/側邊選單.ts",
+      "unit": "側邊選單的 {string} 旁沒有顯示張數",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ee502c5b702c",
+      "path": "tests/e2e/steps/modules/網站導覽/側邊選單.ts",
+      "unit": "../../../drivers/modules/複習/ProgressDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7b08edd63a9f",
+      "path": "tests/e2e/steps/modules/複習/失敗與重試.ts",
+      "unit": "../../../drivers/modules/複習/ReviewPage",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "80367e449d33",
+      "path": "tests/e2e/steps/modules/複習/失敗與重試.ts",
+      "unit": "重試保存複習結果",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "520facc17341",
+      "path": "tests/e2e/steps/modules/複習/失敗與重試.ts",
+      "unit": "重試載入複習",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f9055c5cda3a",
+      "path": "tests/e2e/steps/modules/複習/失敗與重試.ts",
+      "unit": "複習顯示保存失敗的原因與重試的操作",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "ca8f2ed9e09c",
+      "path": "tests/e2e/steps/modules/複習/失敗與重試.ts",
+      "unit": "複習的 {string} 與 {string} 不能按",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "0ab0bc405093",
+      "path": "tests/e2e/steps/modules/複習/失敗與重試.ts",
+      "unit": "複習顯示無法載入的原因與重試的操作",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8d70d3d779bb",
+      "path": "tests/e2e/steps/modules/複習/失敗與重試.ts",
+      "unit": "../../../drivers/modules/複習/FailureDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "949bc9fed753",
+      "path": "tests/e2e/steps/modules/複習/按鍵.ts",
+      "unit": "在複習按下 {string} 的按鍵",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "37d4508f9f8e",
+      "path": "tests/e2e/steps/modules/複習/按鍵.ts",
+      "unit": "在複習按住 {string} 再按下 {string} 的按鍵",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d62ccdc33b09",
+      "path": "tests/e2e/steps/modules/複習/按鍵.ts",
+      "unit": "../../../drivers/modules/複習/KeyDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "511d90f496c0",
+      "path": "tests/e2e/steps/modules/複習/按鍵.ts",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2ff3c8c7d168",
+      "path": "tests/e2e/steps/modules/複習/改成已熟練.ts",
+      "unit": "重試改成已熟練",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "382764988579",
+      "path": "tests/e2e/steps/modules/複習/改成已熟練.ts",
+      "unit": "複習詢問 {string}，並提供 {string} 與 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4f699417c8d8",
+      "path": "tests/e2e/steps/modules/複習/改成已熟練.ts",
+      "unit": "複習沒有詢問要不要改成已熟練，直接換到 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9ba11db74577",
+      "path": "tests/e2e/steps/modules/複習/改成已熟練.ts",
+      "unit": "複習顯示更新失敗的原因與重試的操作，{string} 仍是 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4ca0c9be1a85",
+      "path": "tests/e2e/steps/modules/複習/改成已熟練.ts",
+      "unit": "../../../drivers/modules/複習/MasterDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8ac5805ccdb0",
+      "path": "tests/e2e/steps/modules/複習/結果.ts",
+      "unit": "複習結果為複習了 {int} 張、忘記過 {int} 張",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "17956144be99",
+      "path": "tests/e2e/steps/modules/複習/結果.ts",
+      "unit": "複習結果顯示今天還有 {int} 張",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3ab021cbb87c",
+      "path": "tests/e2e/steps/modules/複習/結果.ts",
+      "unit": "複習顯示 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a5e74983965a",
+      "path": "tests/e2e/steps/modules/複習/結果.ts",
+      "unit": "複習顯示 {string} 與前往設定的操作",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f233485eb1f2",
+      "path": "tests/e2e/steps/modules/複習/結果.ts",
+      "unit": "複習說明可以從影片字幕加入單字",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "bbd9c6475396",
+      "path": "tests/e2e/steps/modules/複習/結果.ts",
+      "unit": "../../../drivers/modules/複習/ResultDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a47338d346e7",
+      "path": "tests/e2e/steps/modules/複習/結果.ts",
+      "unit": "（句型以外的欄位、建構子與共用方法）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "044b043a761a",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "點一下 {string} 的卡片，翻到背面",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3fb051cdf289",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "對 {string} 選擇 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f6292bfe31ac",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "選擇 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "9fc954a61b00",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "卡片正面只顯示 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f3ba65f43a3e",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "卡片仍停在 {string} 的正面",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a0cd4bba58ad",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "卡片背面顯示下列內容：",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2dbff6aae86e",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "卡片下方的操作只有 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b4c4f125ef52",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "{string} 的背面顯示讀音 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "b3c582d6b8f4",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "{string} 的背面沒有顯示讀音",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "f0b6a37a5097",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "卡片在 {int} 毫秒內翻到背面",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "1b7e15c5e9d5",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "卡片在 {int} 秒內換到 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d35a55c5915f",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "複習的操作都可以按，而且沒有被遮住",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fb3bbf6c0d14",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "playwright-bdd",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "39d121c5fe37",
+      "path": "tests/e2e/steps/modules/複習/翻卡.ts",
+      "unit": "../../../drivers/modules/複習/CardDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "60c751f57571",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "在卡片背面輸入翻譯 {string} 並儲存",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "78493df3b1c9",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "在卡片背面輸入翻譯 {string} 但不儲存",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e6436f370b4b",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "重試儲存卡片的翻譯",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d88c8f1141c7",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "在卡片背面查看解釋",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a51e5bf137cb",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "在卡片背面依例句 {string} 請 AI 解釋",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "80974ae3f698",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "關閉解釋",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3d5b32b3227f",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "卡片背面顯示 AI 依例句寫的 {string} 解釋",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "783ce6bb05d3",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "卡片背面顯示 {string} 與填寫的操作",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "637a59d0f685",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "卡片背面提示 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "426361f755d3",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "卡片背面顯示儲存失敗的原因與重試的操作，並保留輸入的 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "79644f153a61",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "卡片背面仍在填寫翻譯 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e67fc45eb93a",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "顯示 {string} 的辭典解釋 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "432d98fc2d89",
+      "path": "tests/e2e/steps/modules/複習/翻譯與解釋.ts",
+      "unit": "../../../drivers/modules/複習/TranslationDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2a74f1b3f5d9",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "{string} 已連續記得 {int} 次，今天到期",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7d8091d8becb",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "{string} 已連續記得 {int} 次，{int} 天前到期",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "7d3df2e56c34",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "{string} 已連續記得 {int} 次，{int} 天後到期",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "31edaffec03e",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "在另一個瀏覽器對 {string} 選擇 {string}",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "cc9e4a1909f1",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "複習顯示到期 {int} 張、新卡 {int} 張",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fb143d2625c0",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "停在複習 {int} 分鐘",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3a515e9e6f00",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "../../../drivers/modules/複習/ProgressDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "68438019e3de",
+      "path": "tests/e2e/steps/modules/複習/進度.ts",
+      "unit": "../../../drivers/shared/TimeTravelDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "fc3aa4ed4890",
+      "path": "tests/e2e/steps/shared/時鐘.ts",
+      "unit": "過了 {int} 天",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "517ef5e99fb1",
+      "path": "tests/e2e/steps/shared/時鐘.ts",
+      "unit": "../../drivers/shared/TimeTravelDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "d13b31b72040",
+      "path": "tests/e2e/steps/shared/服務連線.ts",
+      "unit": "網站連不上 LinguaFlow 服務",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "6f85dbe4e313",
+      "path": "tests/e2e/steps/shared/服務連線.ts",
+      "unit": "網站恢復連上 LinguaFlow 服務",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "2a27e4444623",
+      "path": "tests/e2e/steps/shared/服務連線.ts",
+      "unit": "../../drivers/modules/複習/FailureDriver",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "4dae9492c358",
+      "path": "tests/e2e/support/db.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e6aa34a41a0f",
+      "path": "tests/e2e/support/fakeSpeech.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "8bc3597e4579",
+      "path": "tests/e2e/support/pageTiming.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "47eefae2699c",
+      "path": "tests/e2e/support/uiCapture.ts",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "測試補上複習、發音與時鐘的步驟，既有步驟改為經過同一個測試時刻，並配合側邊選單四項；既有斷言沒有放寬；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "e643d98f7f35",
+      "path": "tests/test-data/interface-translations/en-missing-vocabulary.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "3b22917dd76f",
+      "path": "tests/test-data/interface-translations/fr-missing-vocabulary.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "041ea8d22070",
+      "path": "tests/test-data/interface-translations/fr-unused-text.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "edc4d587496c",
+      "path": "tests/test-data/interface-translations/fr.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "cbb0c1a4c960",
+      "path": "tests/test-data/interface-translations/ja-edited.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "a39d553e24e6",
+      "path": "tests/test-data/interface-translations/ja-malformed.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "651aa0069134",
+      "path": "tests/test-data/interface-translations/ja-missing-language-name.json",
+      "unit": "（整個檔案）",
+      "question": null,
+      "reason": "介面文字補上複習、發音與加入提醒的文字，刪除的確認說明複習進度會一併刪除（20261225-153844/FR-001、FR-013、FR-019），其他文字沒有改；這是本 plan 在 rebase 之後才接回的實作，內容和 Ted 試用過的版本相同"
+    },
+    {
+      "fingerprint": "bc03aed3cd3b",
+      "path": "specs/truth/features/backend/dsl.md",
+      "unit": "Then 句型：`側邊選單的介面文字依序為 {選單文字}`",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "654ef9bcb3a2",
+      "path": "specs/truth/features/backend/匯入介面翻譯.feature",
+      "unit": "匯入介面翻譯後，介面語言必須換成那個語言",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "b394dc792e79",
+      "path": "specs/truth/features/backend/匯入介面翻譯.feature",
+      "unit": "介面語言缺少的文字必須以英文補上，英文也沒有時必須以繁體中文補上",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "5499b12f054b",
+      "path": "specs/truth/features/backend/匯入介面翻譯.feature",
+      "unit": "再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "4d96b24fab4b",
+      "path": "specs/truth/features/backend/匯入介面翻譯.feature",
+      "unit": "匯入一種語言的翻譯不能改變其他語言的翻譯",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "c90c92bb012b",
+      "path": "specs/truth/features/backend/匯入介面翻譯.feature",
+      "unit": "匯入失敗後，原本的介面文字不能改變",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "6a4d4df4503c",
+      "path": "specs/truth/features/backend/匯入介面翻譯.feature",
+      "unit": "更新產品後，內建語言必須換成新版附上的翻譯",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "2f2eb05fc87d",
+      "path": "specs/truth/features/backend/匯入介面翻譯.feature",
+      "unit": "更新產品後，使用者匯入的其他語言不能改變",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "d9f403beaa96",
+      "path": "specs/truth/features/backend/網站介面語言.feature",
+      "unit": "母語有介面翻譯時，介面語言必須是母語",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "136dd964c000",
+      "path": "specs/truth/features/backend/網站介面語言.feature",
+      "unit": "母語沒有介面翻譯時，介面語言必須是英文",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "99805d7ccfaa",
+      "path": "specs/truth/features/backend/網站介面語言.feature",
+      "unit": "尚未設定母語時，介面語言必須是繁體中文",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "95b4d2e8c88e",
+      "path": "specs/truth/features/backend/網站介面語言.feature",
+      "unit": "更改母語被拒絕時，介面語言不能改變",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "fedcd5e7b801",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`重新整理網站`",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "a9021c7c26a5",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`在網站把母語改為 {語言}`",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "aaac5a218ebe",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`側邊選單依序顯示 {選單文字}`",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "7c0ae034caac",
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`側邊選單從第一次出現文字起就依序顯示 {選單文字}`",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "234c7a3c8246",
+      "path": "specs/truth/features/frontend/匯入介面翻譯.feature",
+      "unit": "匯入介面翻譯後，重新整理的網站必須以那個語言顯示",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "5219396e24c9",
+      "path": "specs/truth/features/frontend/匯入介面翻譯.feature",
+      "unit": "匯入的翻譯缺少的文字，網站必須以英文顯示",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "bbf0baace630",
+      "path": "specs/truth/features/frontend/匯入介面翻譯.feature",
+      "unit": "再次匯入同一種語言時，必須以新的翻譯整份取代原本的翻譯",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "a1a00081035d",
+      "path": "specs/truth/features/frontend/匯入介面翻譯.feature",
+      "unit": "匯入失敗後，原本的介面文字不能改變",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "b49891ba2131",
+      "path": "specs/truth/features/frontend/網站介面語言.feature",
+      "unit": "網站必須以母語顯示介面文字",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "acd6850d736e",
+      "path": "specs/truth/features/frontend/網站介面語言.feature",
+      "unit": "儲存母語後，網站必須立即換成新的介面語言",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "7096dc3ab885",
+      "path": "specs/truth/features/frontend/網站介面語言.feature",
+      "unit": "更改母語被拒絕時，介面語言不能改變",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "f6bbe77ad518",
+      "path": "specs/truth/features/frontend/網站介面語言.feature",
+      "unit": "母語沒有介面翻譯時，網站必須以英文顯示並說明原因",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "bef2fb1aeaad",
+      "path": "specs/truth/features/frontend/網站介面語言.feature",
+      "unit": "儲存母語後無法取得介面文字時，網站必須維持原本的介面語言並說明",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    },
+    {
+      "fingerprint": "2d007d00ab8a",
+      "path": "specs/truth/features/frontend/網站介面語言.feature",
+      "unit": "重新整理網站後，畫面一出現就必須是目前的介面語言",
+      "question": 1,
+      "reason": "選單加上「複習」；Ted 看過列出的修改後於 2026-12-27 回覆「好，我觉得可以，没有问题。」"
+    }
+  ],
+  "line_reasons": [
+    {
+      "path": "specs/truth/contracts/openapi.yaml",
+      "unit": "（整個檔案）",
+      "fingerprint": "b09c57767e00",
+      "result_fingerprint": "5eefd6d9f5c5",
+      "reason": "同一行同時寫入 main 的介面文字或聽力干擾與我的複習，兩邊的意思都保留"
+    },
+    {
+      "path": "specs/truth/data/data-model.dbml",
+      "unit": "（整個檔案）",
+      "fingerprint": "83b2f32bb419",
+      "result_fingerprint": "f0965b2a7c55",
+      "reason": "同一行同時寫入 main 的介面文字或聽力干擾與我的複習，兩邊的意思都保留"
+    },
+    {
+      "path": "specs/truth/domain/ood-linguaflow.puml",
+      "unit": "（整個檔案）",
+      "fingerprint": "f40aef599225",
+      "result_fingerprint": "11222d16e0bc",
+      "reason": "檔頭同一行寫入三個 plan 的編號；複習與發音的類別都在，方法、欄位與箭頭改成和實作一致"
+    },
+    {
+      "path": "specs/truth/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "c13ca863ee08",
+      "result_fingerprint": "18bd9e0c51cd",
+      "reason": "聽力干擾的類別與成員都在，只拿掉上一個 plan 的新增標色與藍點；我這邊漏的是 main 已移除的背景噪音成員"
+    },
+    {
+      "path": "specs/truth/domain/模組/L3-應用/插件畫面.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "266f65a452fa",
+      "result_fingerprint": "c00d7180f300",
+      "reason": "聽力干擾的類別與成員都在，只拿掉上一個 plan 的新增標色與藍點；我這邊漏的是 main 已移除的背景噪音成員"
+    },
+    {
+      "path": "specs/truth/domain/模組/L3-應用/瀏覽器的聲音輸出.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "75eed7d764b7",
+      "result_fingerprint": "88a6a4910147",
+      "reason": "聽力干擾的類別與成員都在，只拿掉上一個 plan 的新增標色與藍點；我這邊漏的是 main 已移除的背景噪音成員"
+    },
+    {
+      "path": "specs/truth/domain/模組/L3-應用/網站畫面.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "e761bc1ea989",
+      "result_fingerprint": "97b0a0800e38",
+      "reason": "模組圖由主圖重新產生，箭頭改成程式實際使用的 ReviewCard、ReviewStatus 與 PronunciationResult；main 的類別都在"
+    },
+    {
+      "path": "specs/truth/domain/模組/總覽.mmd",
+      "unit": "（整個檔案）",
+      "fingerprint": "2d7851c00815",
+      "result_fingerprint": "a8df973c5bbe",
+      "reason": "模組圖由架構設定檔重新產生，兩邊的模組與箭頭都在，只有線的編號往後移"
+    },
+    {
+      "path": "specs/truth/features/backend/dsl.md",
+      "unit": "When 句型：`從其他裝置連線讀取 {資料}`",
+      "fingerprint": "c36e6ab1e6c6",
+      "result_fingerprint": "71a719e2829e",
+      "reason": "同一行同時寫入 main 的介面文字、聽力干擾與我的複習：When 句型：`從其他裝置連線讀取 {資料}`"
+    },
+    {
+      "path": "specs/truth/features/database/dsl.md",
+      "unit": "Given 句型：`系統處於 {前置狀態}`",
+      "fingerprint": "78020a2d627d",
+      "result_fingerprint": "1fe246acf786",
+      "reason": "同一行同時寫入 main 的介面文字、聽力干擾與我的複習：Given 句型：`系統處於 {前置狀態}`"
+    },
+    {
+      "path": "specs/truth/features/database/dsl.md",
+      "unit": "Then 句型：`資料庫拒絕這次寫入，因為 {原因}`",
+      "fingerprint": "75ceb3234455",
+      "result_fingerprint": "fb0b34cc65c0",
+      "reason": "同一行同時寫入 main 的介面文字、聽力干擾與我的複習：Then 句型：`資料庫拒絕這次寫入，因為 {原因}`"
+    },
+    {
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "前端 DSL",
+      "fingerprint": "c3dc0bbcd6c1",
+      "result_fingerprint": "f3c112b764d9",
+      "reason": "同一行同時寫入 main 的介面文字、聽力干擾與我的複習：前端 DSL"
+    },
+    {
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "When 句型：`點選側邊選單的 {頁面}`",
+      "fingerprint": "0e2a6b2d4a88",
+      "result_fingerprint": "0eb86becf43b",
+      "reason": "同一行同時寫入 main 的介面文字、聽力干擾與我的複習：When 句型：`點選側邊選單的 {頁面}`"
+    },
+    {
+      "path": "specs/truth/features/frontend/dsl.md",
+      "unit": "Then 句型：`網站顯示 {頁面}`",
+      "fingerprint": "244966dadbd5",
+      "result_fingerprint": "36c6be0d1416",
+      "reason": "同一行同時寫入 main 的介面文字、聽力干擾與我的複習：Then 句型：`網站顯示 {頁面}`"
+    },
+    {
+      "path": "specs/truth/features/用語表.md",
+      "unit": "端點：DB",
+      "fingerprint": "c7a113d0522b",
+      "result_fingerprint": "3d3d32cf695e",
+      "reason": "同一行同時寫入 main 的介面文字、聽力干擾與我的複習：端點：DB"
+    },
+    {
+      "path": "specs/truth/ui/DESIGN.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "29ba7e475dbe",
+      "result_fingerprint": "bc6cabff40f5",
+      "reason": "側邊選單同一行保留 main 的介面語言說明並改成四個連結；複習卡片補上窄畫面的左右內距"
+    },
+    {
+      "path": "specs/truth/ui/PRODUCT.md",
+      "unit": "（整個檔案）",
+      "fingerprint": "7e9180bb5ced",
+      "result_fingerprint": "8ea27a8ef5cd",
+      "reason": "同一行同時寫入 main 的介面文字或聽力干擾與我的複習，兩邊的意思都保留"
+    }
+  ],
+  "files": {
+    "apps/backend/src/main/java/linguaflow/config/VocabularyConfig.java": "100644 5717c4079818493aa0130b7cd4a498fa2862eb9a",
+    "apps/backend/src/main/java/linguaflow/vocabulary/adapter/EntryDetailResponse.java": "100644 bcae8e1998f7bf90d358612538bb54fc5c419230",
+    "apps/backend/src/main/java/linguaflow/vocabulary/adapter/JpaVocabularyEntryRepository.java": "100644 6808e6d63befdf3d2f2941c89c1bf48f4aed62b5",
+    "apps/backend/src/main/java/linguaflow/vocabulary/adapter/RequestTime.java": "100644 ab06c499465b24ee689db50556be270cc05e9b1b",
+    "apps/backend/src/main/java/linguaflow/vocabulary/adapter/VocabularyController.java": "100644 c18a6703a0ec9e410976e888069027f103ee7281",
+    "apps/backend/src/main/java/linguaflow/vocabulary/adapter/VocabularyEntryEntity.java": "100644 a8fe4cd33451cbf91e0fad3daa932d24359aa317",
+    "apps/backend/src/main/java/linguaflow/vocabulary/adapter/review/JdbcReviewProgressRepository.java": "100644 fc43d7d4869f9c6c03a3610f3c29b82ed0f26b2c",
+    "apps/backend/src/main/java/linguaflow/vocabulary/adapter/review/ReviewController.java": "100644 d8cbc12d2469a86477ac0a81398e2e2fd8a1fde2",
+    "apps/backend/src/main/java/linguaflow/vocabulary/application/AddVocabularyEntry.java": "100644 30232d743ee19a0d47c9c2d220fdeae23f75ad62",
+    "apps/backend/src/main/java/linguaflow/vocabulary/application/ChangeStatus.java": "100644 c38de4d9e21f1c58f8f3c955203d475823a65908",
+    "apps/backend/src/main/java/linguaflow/vocabulary/application/ChangeTranslation.java": "100644 e5fd1293861e7bf55ba9dbe4e1cf29ac8aea39b6",
+    "apps/backend/src/main/java/linguaflow/vocabulary/application/review/GetNextReviewCard.java": "100644 7a7b61516aff20e405ea429be653fdc041a3e841",
+    "apps/backend/src/main/java/linguaflow/vocabulary/application/review/GetReviewStatus.java": "100644 89dd08d1a34f6150da46c81ad07185fcff309ddb",
+    "apps/backend/src/main/java/linguaflow/vocabulary/application/review/SubmitReviewAnswer.java": "100644 5072910de57d7de34b29363479fe763fd9e12e6b",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/EntryCatalog.java": "100644 58bd609687114b5df7afd5f5e1ced34022463da4",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/MemorizingProgress.java": "100644 bbbf03add5e1b512ac93ef0049489f25f34f3eb8",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/VocabularyBook.java": "100644 3fc615219beda9da43ffb275eb17854df4b8baab",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/VocabularyEntry.java": "100644 cead0eabce5efd40fcc7b13f51ca7cff668d509a",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/VocabularyEntryRepository.java": "100644 716a5ad3235e0b6659b29cd821d88ba7ddc5701e",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewAnswer.java": "100644 9461f981bcb7d905724d899f2906a240b0cbab09",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewCard.java": "100644 3227d01b524fd31df4a7223eb3101382ab282309",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewDeck.java": "100644 d6a5c7d9e46a6462e8766b85fc63b001cf8f1e84",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewOutcome.java": "100644 8f76294fcf1423d038130a411272f299196675ef",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewProgress.java": "100644 532d7b49db418bb923332887620134cd1b226854",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewProgressRepository.java": "100644 65ec19dee23d02987c5bdb435ee5490809d8d9b0",
+    "apps/backend/src/main/java/linguaflow/vocabulary/domain/review/ReviewStatus.java": "100644 dc1053a6d2bb8b1b4676706a38d033ab399ab713",
+    "apps/backend/src/main/resources/db/migration/V20261225201000__create_review_progress.sql": "100644 701d7797d849a337807944628f69b7d13fff2d14",
+    "apps/backend/src/main/resources/db/migration/V20261225201100__add_vocabulary_entries_added_on.sql": "100644 af1e0cc26e06d4b79fd684868d6e8b519890c693",
+    "apps/backend/src/test/java/linguaflow/architecture/LayerRulesTest.java": "100644 3d8a07a12a3ecb3d3a03c0e7ba5ecb086c0ad874",
+    "apps/backend/src/test/java/linguaflow/backend/CucumberSpringConfiguration.java": "100644 df4e4be6c04dfb8cb1e8116faeef42f780b34c74",
+    "apps/backend/src/test/java/linguaflow/backend/drivers/modules/介面語言/InterfaceTextDriver.java": "100644 5edaf79dbef0ef1b98fcd6ef09fe465967259e9e",
+    "apps/backend/src/test/java/linguaflow/backend/drivers/modules/單字庫/VocabularyDriver.java": "100644 6d40479d64e55b9709c1e6d1a13a0893e5169a35",
+    "apps/backend/src/test/java/linguaflow/backend/drivers/modules/服務/AccessDriver.java": "100644 6dcdcd29f28042d4b258932ed2853cf60b971392",
+    "apps/backend/src/test/java/linguaflow/backend/drivers/modules/複習/ReviewDriver.java": "100644 ae6f15ac4cbef02c336642e6a32d74a2ebe13898",
+    "apps/backend/src/test/java/linguaflow/backend/drivers/shared/TestClock.java": "100644 30cdd49b02e219b0f4ffa86a02bd39b380cac80d",
+    "apps/backend/src/test/java/linguaflow/backend/drivers/shared/TestDatabaseDriver.java": "100644 3973bc6b65d64d72394ff41102418369e5a09ea1",
+    "apps/backend/src/test/java/linguaflow/backend/modules/單字庫/加入.java": "100644 cccee0455457b4a6fa64a8f4f3b7c8b088778f5f",
+    "apps/backend/src/test/java/linguaflow/backend/modules/複習/卡片.java": "100644 f166cbefc4ec3849ec6741fded10d6c0d794fd6f",
+    "apps/backend/src/test/java/linguaflow/backend/modules/複習/進度.java": "100644 7b361b2878303d112065e057f3d8f9fdb77563cf",
+    "apps/backend/src/test/java/linguaflow/backend/modules/複習/選擇.java": "100644 822e638904a22ed909dee02b15a8e84006a4c051",
+    "apps/backend/src/test/java/linguaflow/backend/shared/拒絕.java": "100644 8aad9085e97d0f79b65ad556f408cee0b5d61fc8",
+    "apps/backend/src/test/java/linguaflow/backend/shared/時間.java": "100644 1340928c11de274db3aa17dcb2e066ce51ad7afa",
+    "apps/backend/src/test/java/linguaflow/backend/shared/系統狀態.java": "100644 bcf199e9dda1c09cee24422195a15f6131d4ad79",
+    "apps/backend/src/test/java/linguaflow/database/CucumberSpringConfiguration.java": "100644 fc8e7006e5a04d95b2739b8593b280c33e2372be",
+    "apps/backend/src/test/java/linguaflow/database/drivers/modules/單字庫/VocabularyTableDriver.java": "100644 3ce1c147b8ff15ef8a3e1c85a25669bb1fd63446",
+    "apps/backend/src/test/java/linguaflow/database/drivers/modules/複習/ReviewTableDriver.java": "100644 2e77faacee0c3db35f9b182503f1e27dec0d4a60",
+    "apps/backend/src/test/java/linguaflow/database/modules/複習/複習進度資料表.java": "100644 d4fbbdac23391a0b8e6f0492ba161314284d4f50",
+    "apps/backend/src/test/java/linguaflow/database/shared/系統狀態.java": "100644 b7179f2c3b532eaa83dc28c695ced448e5709f72",
+    "apps/backend/src/test/java/linguaflow/database/shared/資料庫約束.java": "100644 c55d837ab47540a97ad02030fcf458156fde0b8b",
+    "apps/extension/src/adapter/api/LinguaFlowService.ts": "100644 97cb883ebf6d4a6bfddb288f112e720d39f18282",
+    "apps/extension/src/entrypoints/background.ts": "100644 dd4daaa5647680ca0665f1e8332c5ad122c9bf32",
+    "apps/extension/src/ui/ExplanationPanel.tsx": "100644 0bc36be942783886980663e3ff863b0eeaf6ecfd",
+    "apps/extension/src/ui/PluginUi.ts": "100644 429d4028c2ffa80b746ec05ac160a09a6ed93d6d",
+    "apps/extension/src/ui/styles/overlay.css": "100644 5d3778d45ca1547266fa62c2bcc1530c28480026",
+    "apps/website/src/adapter/api/reviewApi.ts": "100644 a922358b95d18c85c8cc25daf403aaf9a362a76d",
+    "apps/website/src/adapter/api/vocabularyApi.ts": "100644 b07dccd19d160ae161eadb259cc5dbb67ceabd9c",
+    "apps/website/src/adapter/speech/browser/BrowserSpeechSynthesizer.ts": "100644 6c6dd7b5c61a7e958108df8d6b4e02d22bae9324",
+    "apps/website/src/main.tsx": "100644 758d8d48bfd4ec325961be3f8674d95cf4b6552c",
+    "apps/website/src/ui/Layout.module.css": "100644 a619835f64782dbfe4bda6d806e89bedca884d01",
+    "apps/website/src/ui/Layout.tsx": "100644 3d68e80431d34fee2881e8e5b622e2979743a06b",
+    "apps/website/src/ui/Website.ts": "100644 6a202df9cf5c3e43e29bf244e1b375340c2a0690",
+    "apps/website/src/ui/components/TranslationEditor.tsx": "100644 bf1e8c605955cb3c3b33b83c6b8e725a81f8742b",
+    "apps/website/src/ui/dueCount.ts": "100644 073c9a443279ad23e772e919ce648d6620350a92",
+    "apps/website/src/ui/pages/ReviewPage.module.css": "100644 e5e139f98b8d6244671c1f56478c877f2822723e",
+    "apps/website/src/ui/pages/ReviewPage.tsx": "100644 50e287c5d8f61657fea4b7be98c9d62dcf1a7795",
+    "apps/website/src/ui/pages/SettingsPage.tsx": "100644 2313e2e641d373a4eed56c2920642d83e561bb15",
+    "apps/website/src/ui/pages/useReview.ts": "100644 c8fefb986c3622894c8506ded4280e120907f4b4",
+    "apps/website/src/ui/pronunciation.ts": "100644 c4d0eb05e949f5f398446fc1d1596884eba594cf",
+    "packages/core/shared/translations/en.json": "100644 3fc4449db4306a2d4af15f6702f763caac6cbdde",
+    "packages/core/shared/translations/ja.json": "100644 603948d0219459fde2bfa4b76d0e1b3433c907e0",
+    "packages/core/shared/translations/ko.json": "100644 1b431949edddf8fac35463fe2cb0030c5169e986",
+    "packages/core/shared/translations/zh-Hans.json": "100644 f5b86ece53dfa0fb11691ffb8f3a25b471ccb33a",
+    "packages/core/shared/translations/zh-Hant.json": "100644 20d77ff9e7bc0f736b87f08ccadf8ed0a9d8987c",
+    "packages/core/src/application/Pronunciation.ts": "100644 f2a10e9cd49fbdfb9e94b4ab415245eae98d2b61",
+    "packages/core/src/application/ReviewSession.ts": "100644 ccbcb5f6906b66224455cdf5131cd62b9abda016",
+    "packages/core/src/application/VocabularyCollector.ts": "100644 c5f366cdbb858dbcede25f8a6f34c2966a399bb2",
+    "packages/core/src/application/port/SpeechSynthesizer.ts": "100644 2d7b55d4aa47bacef432bf50be0366bfe6e2a9e5",
+    "packages/core/src/application/port/VocabularyActionDisplay.ts": "100644 d50c7612d27bc85b400c9c86fa031f98f3f615b4",
+    "packages/core/src/domain/PronunciationResult.ts": "100644 920d141afce3207781440df808484873856428fc",
+    "packages/core/src/domain/Voice.ts": "100644 816fa5b8f25598a1dd7e0252cb9690a6952812f4",
+    "packages/core/src/domain/localDateTime.ts": "100644 51e94e0a8e1413bb5a9527433f40a1e9357c613b",
+    "packages/core/src/domain/review.ts": "100644 75c1f7152630ff86b588d041cefbbef775057cf8",
+    "packages/core/src/domain/vocabulary.ts": "100644 a29f52ffff2e1984eaa2fb7916bf1384758c1bf9",
+    "packages/core/src/index.ts": "100644 7667c45b1dff4dbdb037a10c33c67ed40f726ea2",
+    "specs/drafts/vocabulary-review.md": "100644 d0e5e3f98b5673ef1e42af42025fc557183a90d2",
+    "specs/plans/20261225-153844-vocabulary-review/data-migration.md": "100644 e60c599d66abb7c1134e4a2e1fab222734da1b4b",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-architecture.json": "100644 010d129bcb333853045d4abfdb8e427a90e60aff",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/主圖/v1-快速畫圖.puml": "100644 70be957fa5d99da67f34f6a6a86f9dba0f8b9717",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/architecture.json": "100644 a40d1b3dd31e414d35c968465b77be988de9727e",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/單字庫.mmd": "100644 b7ca384ddd4b846ff633387799217e0528dbcba0",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/學習時間.mmd": "100644 194244302bfe83a8f7a8dc48ac0ca547ef239d3f",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 1cf94eb0266ecb14b20801df6626124339934fdb",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/查詢解釋.mmd": "100644 1a4ad4da5b2107bcb1c52f0aaa51785b81b8556f",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/發音.mmd": "100644 93e328d7830dd0842639031a0a74e5eb8d016295",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/複習.mmd": "100644 07c007166c560c516ec52919b654907bc36ac4fa",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/解釋檢視.mmd": "100644 661dc88276a2530437fd8650f3cc0c41fdc63e68",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/設定與語言.mmd": "100644 8c9ab1cfe958ee2d96b509f8da8445a78f118b05",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/跟讀.mmd": "100644 1077e8515de1db6faf809faba070b9ccd5896dc5",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L0-核心概念/跟讀句數.mmd": "100644 32843339583c65056128f68c6895cef3360003b5",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L1-插件/AI 解釋插件.mmd": "100644 e5b3a705d04c22cdbe9ae47b8e196486f5db4295",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L1-插件/YouTube 讀取插件.mmd": "100644 69d1966738fb3f0e123e4cf88cae392936ea37d7",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L1-插件/日文斷詞插件.mmd": "100644 66f691055da5e03370f104201e6d6404b134365a",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L1-插件/機器翻譯插件.mmd": "100644 b8ffd61e0a53f48d6b96508f1d3872d26ebd36ac",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L1-插件/發音插件.mmd": "100644 e8b6d4658c74320b62dc5cd2a4a98685998d07a2",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L1-插件/語音辨識插件.mmd": "100644 cc173c46ed621bdfc531777efe45d193c2bbf608",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L1-插件/辭典插件.mmd": "100644 bec878075862b77939a393603775cfddbb94eb82",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L3-應用/插件畫面.mmd": "100644 a0e3fe561448817a732513cba7c7a56d5a3b64bd",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L3-應用/本機服務.mmd": "100644 570b448ae8e0fd44268c302b1140702e11e393e5",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 4599c67b5e94c153b7dee6d59cb0eb124b356f50",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L3-應用/網站畫面.mmd": "100644 5c0650e613e7faafec21f6c6fc89d132e2cf1e57",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/L3-應用/麥克風.mmd": "100644 7ee57cb0b8b7db5a955fb833b0656c656c5838a1",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v1-D-第1輪/模組/總覽.mmd": "100644 c1f56944141fd8de30855d6c575be0f0c3578188",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/architecture.json": "100644 18e1dd4a8a3edf093221e3369aa837fde8188fed",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/介面文字.mmd": "100644 f331bc41c91b036a8f5f4aa40e14b939a9e96593",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/單字庫.mmd": "100644 b7ca384ddd4b846ff633387799217e0528dbcba0",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/學習時間.mmd": "100644 194244302bfe83a8f7a8dc48ac0ca547ef239d3f",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 7433883b70fcb4f7d02fb233677bf3fca80cdc9d",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/查詢解釋.mmd": "100644 1a4ad4da5b2107bcb1c52f0aaa51785b81b8556f",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/發音.mmd": "100644 d20b209a3968b472c26d795670b14044dc0e3fcf",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/複習.mmd": "100644 5d82712dba02c6256b0387609afbd1f7b6ad6ccd",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/解釋檢視.mmd": "100644 661dc88276a2530437fd8650f3cc0c41fdc63e68",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/設定與語言.mmd": "100644 1e35cce35de8624d152a4b8c564727d8b35cffdc",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/跟讀.mmd": "100644 5c555ece24cf9d5f8151729d669ec841574b77ab",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L0-核心概念/跟讀句數.mmd": "100644 32843339583c65056128f68c6895cef3360003b5",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L1-插件/AI 解釋插件.mmd": "100644 e5b3a705d04c22cdbe9ae47b8e196486f5db4295",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L1-插件/YouTube 讀取插件.mmd": "100644 69d1966738fb3f0e123e4cf88cae392936ea37d7",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L1-插件/日文斷詞插件.mmd": "100644 66f691055da5e03370f104201e6d6404b134365a",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L1-插件/機器翻譯插件.mmd": "100644 b8ffd61e0a53f48d6b96508f1d3872d26ebd36ac",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L1-插件/發音插件.mmd": "100644 79d35e037d8cb90115f90a76e807e7fb99119fb6",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L1-插件/語音辨識插件.mmd": "100644 cc173c46ed621bdfc531777efe45d193c2bbf608",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L1-插件/辭典插件.mmd": "100644 bec878075862b77939a393603775cfddbb94eb82",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L3-應用/插件畫面.mmd": "100644 8e5e426795467e776e7ba1fa7c3262c35662b171",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L3-應用/本機服務.mmd": "100644 745d1bf10b9a4010c0a41a61b57a34ff99849d16",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 31f78b79fe109c9053be4adee0d81e9d6ab076ce",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L3-應用/網站畫面.mmd": "100644 d384c26318f751633a1fb7f1338ca454898a1be7",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/L3-應用/麥克風.mmd": "100644 7ee57cb0b8b7db5a955fb833b0656c656c5838a1",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow-history/局部圖/v2-D-第2輪/模組/總覽.mmd": "100644 da6db3f736bc2b3c588cd18b993bc75ce0b7934a",
+    "specs/plans/20261225-153844-vocabulary-review/domain/ood-linguaflow.puml": "100644 8524740b7e588ef4b83c3c5432553ed6ab3acac4",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/介面文字.mmd": "100644 f331bc41c91b036a8f5f4aa40e14b939a9e96593",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/單字庫.mmd": "100644 b7ca384ddd4b846ff633387799217e0528dbcba0",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/學習時間.mmd": "100644 194244302bfe83a8f7a8dc48ac0ca547ef239d3f",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 7433883b70fcb4f7d02fb233677bf3fca80cdc9d",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/查詢解釋.mmd": "100644 1a4ad4da5b2107bcb1c52f0aaa51785b81b8556f",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/發音.mmd": "100644 d20b209a3968b472c26d795670b14044dc0e3fcf",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/複習.mmd": "100644 5d82712dba02c6256b0387609afbd1f7b6ad6ccd",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/解釋檢視.mmd": "100644 661dc88276a2530437fd8650f3cc0c41fdc63e68",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/設定與語言.mmd": "100644 1e35cce35de8624d152a4b8c564727d8b35cffdc",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/跟讀.mmd": "100644 5c555ece24cf9d5f8151729d669ec841574b77ab",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L0-核心概念/跟讀句數.mmd": "100644 32843339583c65056128f68c6895cef3360003b5",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L1-插件/AI 解釋插件.mmd": "100644 e5b3a705d04c22cdbe9ae47b8e196486f5db4295",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L1-插件/YouTube 讀取插件.mmd": "100644 69d1966738fb3f0e123e4cf88cae392936ea37d7",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L1-插件/日文斷詞插件.mmd": "100644 66f691055da5e03370f104201e6d6404b134365a",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L1-插件/機器翻譯插件.mmd": "100644 b8ffd61e0a53f48d6b96508f1d3872d26ebd36ac",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L1-插件/發音插件.mmd": "100644 79d35e037d8cb90115f90a76e807e7fb99119fb6",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L1-插件/語音辨識插件.mmd": "100644 cc173c46ed621bdfc531777efe45d193c2bbf608",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L1-插件/辭典插件.mmd": "100644 bec878075862b77939a393603775cfddbb94eb82",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L3-應用/插件畫面.mmd": "100644 8e5e426795467e776e7ba1fa7c3262c35662b171",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L3-應用/本機服務.mmd": "100644 745d1bf10b9a4010c0a41a61b57a34ff99849d16",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 31f78b79fe109c9053be4adee0d81e9d6ab076ce",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L3-應用/網站畫面.mmd": "100644 d384c26318f751633a1fb7f1338ca454898a1be7",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/L3-應用/麥克風.mmd": "100644 7ee57cb0b8b7db5a955fb833b0656c656c5838a1",
+    "specs/plans/20261225-153844-vocabulary-review/domain/模組/總覽.mmd": "100644 da6db3f736bc2b3c588cd18b993bc75ce0b7934a",
+    "specs/plans/20261225-153844-vocabulary-review/domain/需求.md": "100644 97bc582dbd5c4816ec205bf50df6d7e723b6da69",
+    "specs/plans/20261225-153844-vocabulary-review/features/acceptance/加入單字庫.feature": "100644 703f8fa9a4b0a0100bb71f9b41735b799677d80d",
+    "specs/plans/20261225-153844-vocabulary-review/features/acceptance/卡片發音.feature": "100644 ef2d3613c234c74be6e7eac94b846f69988fe43f",
+    "specs/plans/20261225-153844-vocabulary-review/features/acceptance/卡片的翻譯與解釋.feature": "100644 c6c12f0a07db29d93823c8bb242ed29380973692",
+    "specs/plans/20261225-153844-vocabulary-review/features/acceptance/改成已熟練.feature": "100644 f558dfdc953653ff1dbfeb344402956dc8dfdf24",
+    "specs/plans/20261225-153844-vocabulary-review/features/acceptance/翻卡複習.feature": "100644 526d2691b0f0644d668c74f8f0f562514307c3e4",
+    "specs/plans/20261225-153844-vocabulary-review/features/acceptance/複習間隔.feature": "100644 3bb112960519cbafd1ed3fbefd51907006f6fd40",
+    "specs/plans/20261225-153844-vocabulary-review/features/涵蓋表.md": "100644 fd2628b06dd2065f38126df5566c97849d31fac4",
+    "specs/plans/20261225-153844-vocabulary-review/plan.md": "100644 f3dcdd670cef448f88fd2ab6aaae95a52fc10424",
+    "specs/plans/20261225-153844-vocabulary-review/research.md": "100644 06e120b1c25f75fc05a782f7ef143671c10af020",
+    "specs/plans/20261225-153844-vocabulary-review/spec.md": "100644 5322a559fb69b238d05e1528ef91e8bfe669b454",
+    "specs/plans/20261225-153844-vocabulary-review/tasks.md": "100644 d34f8529bcc1ec7704e9ce6a98c2a9e6b3ec9e4b",
+    "specs/plans/20261225-153844-vocabulary-review/truth-changes.md": "100644 8eeeb2b67291702096b0927597c1b97953362379",
+    "specs/plans/20261225-153844-vocabulary-review/ui/prototype/extension-video.html": "100644 6266093d86504a9b16f64bdd7b47cba18fa34eb2",
+    "specs/plans/20261225-153844-vocabulary-review/ui/prototype/home.html": "100644 13c432739a8a6622befdd7436098ae461bbcc21d",
+    "specs/plans/20261225-153844-vocabulary-review/ui/prototype/review.html": "100644 b3bbe042a395220db24359e4117b81d52da85d7c",
+    "specs/plans/20261225-153844-vocabulary-review/ui/prototype/states.html": "100644 391c6fe9f8a7cd5eda6f6e5b113935402daf1e0a",
+    "specs/plans/20261225-153844-vocabulary-review/ui/prototype/vocabulary.html": "100644 4f09dad806b86f6141cb3ebd3cc5ded4bc7edf80",
+    "specs/plans/20261225-153844-vocabulary-review/ui/prototype/素材清單.md": "100644 6d2511c1bccc08b469b985b91e45bca1b0e463b2",
+    "specs/plans/20261225-153844-vocabulary-review/ui/translations/en.json": "100644 c708f4fe4e52da730474aced2a5efec9c59bd56b",
+    "specs/plans/20261225-153844-vocabulary-review/ui/translations/fr.json": "100644 8cbee8f7b55f8a69cc96a2ea9040210f8bca8a50",
+    "specs/plans/20261225-153844-vocabulary-review/ui/translations/ja.json": "100644 b0def2f7af384c229582b71b094dc0ec958a73e4",
+    "specs/plans/20261225-153844-vocabulary-review/ui/translations/ko.json": "100644 ca7f2f48ac95bdc75c89e9936403573ff1b81f67",
+    "specs/plans/20261225-153844-vocabulary-review/ui/translations/zh-Hans.json": "100644 79223065b7f783fff5142752b9ae1830d4bf52e5",
+    "specs/plans/20261225-153844-vocabulary-review/ui/translations/zh-Hant.json": "100644 dff979454647f77f7b1acafb7fb3f0fe24b7b589",
+    "specs/plans/20261225-153844-vocabulary-review/ui/ui-contract.md": "100644 2e3ba685dc00bed048274346fb82f63f6967ecb1",
+    "specs/plans/20261225-153844-vocabulary-review/ui/檢查報告.md": "100644 35693f9e64ae41b9cd12a004d21d6cdd6e8edc4b",
+    "specs/plans/20261225-153844-vocabulary-review/wave-report.md": "100644 1350c29916ebf16f4c39778622f0d9dee98cbc84",
+    "specs/plans/20261225-153844-vocabulary-review/技術項.md": "100644 69210168fb67b634630228d83726318fc0a6330d",
+    "specs/truth/contracts/components/parameters/now.yaml": "100644 d2fdb60e302e9489fe30b19afb7ef518d13dd124",
+    "specs/truth/contracts/components/schemas/ReviewAnswer.yaml": "100644 c23520ef686d448b761bd9b1fd6fe07a54c17c9c",
+    "specs/truth/contracts/components/schemas/ReviewCard.yaml": "100644 853dfcdadc498e2c70cb56e5a403a8d44e7f6997",
+    "specs/truth/contracts/components/schemas/ReviewNext.yaml": "100644 44500bc1dc316385b80c18bd942dad28d163ca6a",
+    "specs/truth/contracts/components/schemas/ReviewOutcome.yaml": "100644 0f42fa546b574cec2909fafd12e00a0e8aa1fb69",
+    "specs/truth/contracts/components/schemas/ReviewStatus.yaml": "100644 05ff1cc6010cb6c2a5d3aa33a357e505cca7bbd9",
+    "specs/truth/contracts/components/schemas/VocabularyAddRequest.yaml": "100644 9451b890fdc1aa614b54e2e6621033d59de7bbc5",
+    "specs/truth/contracts/components/schemas/VocabularyAdded.yaml": "100644 c016183b49a9659c83d8b9b665d2bb6b91d24b42",
+    "specs/truth/contracts/openapi.yaml": "100644 194eea7a6f2cdc9353d98e34736d9a8f9dc492fb",
+    "specs/truth/contracts/paths/單字庫/api_vocabulary.yaml": "100644 fa26e13dce843d0dd75e54b08071a33500a4990c",
+    "specs/truth/contracts/paths/單字庫/api_vocabulary_{entryId}.yaml": "100644 795f46995b132ef8911c945a07c7040792da71fb",
+    "specs/truth/contracts/paths/單字庫/api_vocabulary_{entryId}_status.yaml": "100644 7b521619b20778f93641b331fd373989b243f460",
+    "specs/truth/contracts/paths/複習/api_review.yaml": "100644 981d3e49474574b0734f48cf87340eefc294064b",
+    "specs/truth/contracts/paths/複習/api_review_answers.yaml": "100644 d86032e563d25c0c7beb9980ccc443a6926760ef",
+    "specs/truth/contracts/paths/複習/api_review_status.yaml": "100644 0e1e5fed8def6e0e284935a52ff1c0ba1c4e3469",
+    "specs/truth/data/data-model.dbml": "100644 f48134fb2999c857bb52252c73508e0b9d9adf24",
+    "specs/truth/data/單字庫.dbml": "100644 fd7bc3217773cc8041d180a0f5f613eaa03b45ad",
+    "specs/truth/data/複習.dbml": "100644 57b44fd9dac219c3ac3630c48f8b7c40e4c8305a",
+    "specs/truth/domain/ood-linguaflow-architecture.json": "100644 010d129bcb333853045d4abfdb8e427a90e60aff",
+    "specs/truth/domain/ood-linguaflow.puml": "100644 8524740b7e588ef4b83c3c5432553ed6ab3acac4",
+    "specs/truth/domain/模組/L0-核心概念/單字庫.mmd": "100644 feaa9d6f1c4dd8412f7439b5d1bac4a98976b547",
+    "specs/truth/domain/模組/L0-核心概念/插件的字幕與學習輔助.mmd": "100644 7433883b70fcb4f7d02fb233677bf3fca80cdc9d",
+    "specs/truth/domain/模組/L0-核心概念/發音.mmd": "100644 95b6b9d679f66957c4986a4f324319e0534c7933",
+    "specs/truth/domain/模組/L0-核心概念/複習.mmd": "100644 8235e2bd7d748047b97dae9c3ae7635bc12bc6db",
+    "specs/truth/domain/模組/L1-插件/發音插件.mmd": "100644 cd1ffd66e4b8994e3c911937588ea103300150bf",
+    "specs/truth/domain/模組/L3-應用/插件畫面.mmd": "100644 8e5e426795467e776e7ba1fa7c3262c35662b171",
+    "specs/truth/domain/模組/L3-應用/本機服務.mmd": "100644 8f581cb62a5d56b4d83709f7145c19f9a106987f",
+    "specs/truth/domain/模組/L3-應用/瀏覽器的聲音輸出.mmd": "100644 31f78b79fe109c9053be4adee0d81e9d6ab076ce",
+    "specs/truth/domain/模組/L3-應用/網站畫面.mmd": "100644 2aa07d7ff32f3b133f65a3e0c829e6688f7a9b33",
+    "specs/truth/domain/模組/總覽.mmd": "100644 da6db3f736bc2b3c588cd18b993bc75ce0b7934a",
+    "specs/truth/features/backend/dsl.md": "100644 858b6fac11cea2e2c10504be669b34ddd5c9e4bc",
+    "specs/truth/features/backend/加入單字庫.feature": "100644 d08cc743b617c80157f2b987ee4f6a4e6c2b7b91",
+    "specs/truth/features/backend/匯入介面翻譯.feature": "100644 a5fb2bdaa1aefe63bcd9dd708a0d908487aa95a4",
+    "specs/truth/features/backend/改成已熟練.feature": "100644 71289d262097d16f3c2cd1e6b74c1b39567eccc8",
+    "specs/truth/features/backend/整體品質要求.feature": "100644 aba16946b3e077dcded4987dbe5937502b024a1c",
+    "specs/truth/features/backend/管理單字庫.feature": "100644 2fe7edb1e82a9e7ace207a5ffec01748910b06d9",
+    "specs/truth/features/backend/網站介面語言.feature": "100644 8ef557383753271832bc41ca1386e0208bd46e7d",
+    "specs/truth/features/backend/翻卡複習.feature": "100644 436cb958eaf62d22abe9d704be813940f21d21ae",
+    "specs/truth/features/backend/複習間隔.feature": "100644 eafb1a443039355bf26de40a3b259321f28f8ae8",
+    "specs/truth/features/database/dsl.md": "100644 51fdd8d84353d10258f531ebe5e683dc629e5d3b",
+    "specs/truth/features/database/管理單字庫.feature": "100644 18fa93d8823609b09f51e58440fc20e7cc0ed3c9",
+    "specs/truth/features/database/翻卡複習.feature": "100644 5275b6428eff083094bc88f23ac9cd4a4338640c",
+    "specs/truth/features/frontend/dsl.md": "100644 5b347ff8a3bef39dbab5bdd9b6fc9172a315da28",
+    "specs/truth/features/frontend/加入單字庫.feature": "100644 cb71822d8704ee49a75ea5048dff4d05a675fabd",
+    "specs/truth/features/frontend/匯入介面翻譯.feature": "100644 285ee6852141165b3acbf7a70dfdbbf8331d5949",
+    "specs/truth/features/frontend/卡片發音.feature": "100644 599d60fcf1a82af6c7eb28a8353279af3a9af01d",
+    "specs/truth/features/frontend/卡片的翻譯與解釋.feature": "100644 55b98776b485ee376767ea43acf94959ba4f475e",
+    "specs/truth/features/frontend/改成已熟練.feature": "100644 02ae519cc729eba6098e0c013bce7cc88e7d7e04",
+    "specs/truth/features/frontend/管理單字庫.feature": "100644 ce0792d75825b5c2945fa7ba03cad05cc645310c",
+    "specs/truth/features/frontend/網站介面語言.feature": "100644 9a63ef89212842b4018f0438da768073005ec56b",
+    "specs/truth/features/frontend/網站導覽.feature": "100644 6faa2526df7e4ebaa858cdc5922a125dc843d936",
+    "specs/truth/features/frontend/翻卡複習.feature": "100644 b1f632d5901a538a4d9c4648b66c7551a1c9504e",
+    "specs/truth/features/frontend/複習間隔.feature": "100644 c843e1227ae9570ae411dcf4015689cbb1801f7d",
+    "specs/truth/features/用語表.md": "100644 a8fb893b1597adcb4ae1354b0d24e0dd30362306",
+    "specs/truth/techstack.md": "100644 130c5b70a1d5558c0abd49859e1ca752d7bdccb8",
+    "specs/truth/ui/DESIGN.md": "100644 c2c3a15eefade3ae42a547323686b481331b147d",
+    "specs/truth/ui/PRODUCT.md": "100644 ba85c806e3c63b408114fd6422f49cb771cb268a",
+    "specs/truth/ui/tokens.json": "100644 15efab0c5b6f58d36abd9f7bab5ae3757331a20f",
+    "tests/e2e/drivers/modules/介面語言/WebsiteInterfaceDriver.ts": "100644 9a159a2f32067551eb7e64769fb081fb744f8b5e",
+    "tests/e2e/drivers/modules/單字庫/VocabularyDeleteDriver.ts": "100644 5a5117b44e8f8de8859278f10b62e2689e2512c2",
+    "tests/e2e/drivers/modules/單字庫/VocabularyPageDriver.ts": "100644 393174a02c3c855012ed46eba35937554597964b",
+    "tests/e2e/drivers/modules/單字庫/VocabularyPanelDriver.ts": "100644 d1b8afa786a8efaf75c0b647e2719c00590ed8aa",
+    "tests/e2e/drivers/modules/發音/SpeechDriver.ts": "100644 8ec03658d67501ec3da08b561ff6f2101a59d500",
+    "tests/e2e/drivers/modules/網站導覽/AppearanceDriver.ts": "100644 64c4b0592cbe5c4e265459862855d4a4a175a19b",
+    "tests/e2e/drivers/modules/網站導覽/SideNavDriver.ts": "100644 be6b57d043200993363a02de5b608fed50401058",
+    "tests/e2e/drivers/modules/複習/CardDriver.ts": "100644 1cd672deb63a46cc7f5094d6b3ba73e5c692fd51",
+    "tests/e2e/drivers/modules/複習/FailureDriver.ts": "100644 260ac7d93fbe6c17283c689332d2035ea2a61872",
+    "tests/e2e/drivers/modules/複習/KeyDriver.ts": "100644 5a8e6eee4a617b6d25fe649cf304c9c7cd0da37d",
+    "tests/e2e/drivers/modules/複習/MasterDriver.ts": "100644 1e9215472d21a6d8d9f8365ee3bc69ae54b62e65",
+    "tests/e2e/drivers/modules/複習/ProgressDriver.ts": "100644 7fcaed1145edbfb4eec2f97992a24c8e2d49e491",
+    "tests/e2e/drivers/modules/複習/ResultDriver.ts": "100644 71e04d5f492174d75271a90491e4f238db4ae4bd",
+    "tests/e2e/drivers/modules/複習/ReviewPage.ts": "100644 48d4798a04fa6bb2afaeb592e9957f8cb8a44c2b",
+    "tests/e2e/drivers/modules/複習/TranslationDriver.ts": "100644 be6bda0d854d3b380c80a5583e7df1c3962e4e8e",
+    "tests/e2e/drivers/modules/設定/SettingsPageDriver.ts": "100644 29c6cef7c37dc682f42e7ed6a6605f38ba0fbe95",
+    "tests/e2e/drivers/shared/ApiClient.ts": "100644 e0c9347c1efb1a32be5e4580e4cdfb50a7aa0ebb",
+    "tests/e2e/drivers/shared/SystemStateDriver.ts": "100644 9ea5d511cd81d6358f9e37bb72d7792614f87da7",
+    "tests/e2e/drivers/shared/TimeTravelDriver.ts": "100644 6bb385ac56322af5deb17bf735d4f6c930a53816",
+    "tests/e2e/drivers/shared/VideoDriver.ts": "100644 b7554847979fd4cdad6bdf11cdcc61c56522a728",
+    "tests/e2e/drivers/shared/WebsiteDriver.ts": "100644 fb2557ee732eb54dc4831782cdc7383875c4c8fe",
+    "tests/e2e/drivers/shared/World.ts": "100644 484a039c26c46334213c1952ce7ea344b5aa6921",
+    "tests/e2e/drivers/shared/entries.ts": "100644 3185685d7f6e669c2c283d6bba5d75ec899c7db5",
+    "tests/e2e/drivers/shared/testClock.ts": "100644 7cac624c2ba1cc99c5153fa6c92fbf28186a1da6",
+    "tests/e2e/perf/README.md": "100644 7296a2aa426778a43abe15f7b57a1b8d0f35128a",
+    "tests/e2e/perf/interfaceLayout.spec.ts": "100644 f30ba607118946e941f834b01d067289cbaa41e2",
+    "tests/e2e/perf/review.spec.ts": "100644 d83479a4284a9b8657793a21e9d94f4ccbc6d275",
+    "tests/e2e/perf/reviewNarrow.spec.ts": "100644 01c897e3e7a978e37f0ab1bb824ba72fddbf7aa8",
+    "tests/e2e/perf/reviewScreens.ts": "100644 3376a565cd0ae02ff630c3c1524c332add1e6bfc",
+    "tests/e2e/steps/modules/單字庫/分頁.ts": "100644 080316865e331d710c3b81166861a3aca5830abf",
+    "tests/e2e/steps/modules/單字庫/刪除.ts": "100644 b6124018b1eea5ff578362ff9b383e733210ba14",
+    "tests/e2e/steps/modules/單字庫/加入.ts": "100644 c2266fd29b1e8cd1c81f8b198bbccf771e8fb157",
+    "tests/e2e/steps/modules/發音/發音.ts": "100644 202c585c28add08ff1bead7d0b137285b627c497",
+    "tests/e2e/steps/modules/網站導覽/側邊選單.ts": "100644 f5a80aebe822cfacbd44dae2f90f0bc132be250a",
+    "tests/e2e/steps/modules/複習/失敗與重試.ts": "100644 ff4c7b6a431af48aed255c50291606b897bbaecc",
+    "tests/e2e/steps/modules/複習/按鍵.ts": "100644 b045e66ce4d0428b695ffe463446a83910282c4b",
+    "tests/e2e/steps/modules/複習/改成已熟練.ts": "100644 02438783695a4fa971d6c958a45ec0c39c84ac68",
+    "tests/e2e/steps/modules/複習/結果.ts": "100644 0236481bee4a1fc3b0c845f6f384898c634e6c31",
+    "tests/e2e/steps/modules/複習/翻卡.ts": "100644 7de30f9f33fa94f37a62aafb0e18ab643f8e2282",
+    "tests/e2e/steps/modules/複習/翻譯與解釋.ts": "100644 6428a6b0ae85a29074f2d88eea980533a1f0a51e",
+    "tests/e2e/steps/modules/複習/進度.ts": "100644 4717283bf9a66ebc81ade33f51c3268f4a0a3cbe",
+    "tests/e2e/steps/shared/時鐘.ts": "100644 f5fa599447ad493f5bc9eda8f24eb4e30a686ce7",
+    "tests/e2e/steps/shared/服務連線.ts": "100644 a6f1ef851560b1289992b9fb8316c82857ae94d8",
+    "tests/e2e/support/db.ts": "100644 cb9aa274d07e070388022fbe73cd61fc1f872b5b",
+    "tests/e2e/support/fakeSpeech.ts": "100644 78bbf31ad690043e4b0d0e71f8b9f80cff90cfda",
+    "tests/e2e/support/pageTiming.ts": "100644 43f02111f6496eec265d22cb8ea2b5109231d92e",
+    "tests/e2e/support/uiCapture.ts": "100644 9197419a7027f7c5a5d3b421632295b14dcab324",
+    "tests/test-data/interface-translations/en-missing-vocabulary.json": "100644 2b3c5d8cdcff4957a4b7aacedac1cafcd6992281",
+    "tests/test-data/interface-translations/fr-missing-vocabulary.json": "100644 85245608de4eeb5c92831b67f1def3d5abcf06ea",
+    "tests/test-data/interface-translations/fr-unused-text.json": "100644 f33be0adbdfc7edac0ceca0898d33cc56abdb864",
+    "tests/test-data/interface-translations/fr.json": "100644 5102196590b162c2c0c7b6c1c370ce55d215a3a3",
+    "tests/test-data/interface-translations/ja-edited.json": "100644 11b6b900f4631fc4bfa88650a1e2b4d993521a8f",
+    "tests/test-data/interface-translations/ja-malformed.json": "100644 cf23480b55046da7d9fe304bb5925570523ba2eb",
+    "tests/test-data/interface-translations/ja-missing-language-name.json": "100644 c7b8885375b81adb35beedf6e7f79ddbaafedcca"
+  },
+  "merge_method": {
+    "main": "5daa88a7448141a1c2eee787364f0e23f787a3c7",
+    "how": "rebase"
+  },
+  "spec_check": {
+    "main": "5daa88a7448141a1c2eee787364f0e23f787a3c7",
+    "questions": []
+  }
+}

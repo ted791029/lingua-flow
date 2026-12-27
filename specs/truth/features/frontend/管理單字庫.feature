@@ -535,3 +535,15 @@ Feature: 管理單字庫
       When 刪除單字庫項目 "testword49"
       And 確認刪除
       Then 單字庫的 "單字" 分頁顯示共 50 筆、第 1 頁
+
+  Rule: 刪除前的確認必須說明會一併刪除複習進度
+
+    Example: 按下 apple 的刪除，還沒確認
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 開啟網站的單字庫
+      When 刪除單字庫項目 "apple"
+      # 預設值：按下刪除後會先出現確認，這裡還沒按下確認
+      Then 刪除的確認說明複習進度會一併刪除，"apple" 還在單字庫中

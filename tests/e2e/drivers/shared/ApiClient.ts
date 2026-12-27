@@ -38,6 +38,7 @@ export const api = {
   get: (path: string) => call('GET', path),
   put: (path: string, body: unknown) => call('PUT', path, body),
   post: (path: string, body: unknown) => call('POST', path, body),
+  delete: (path: string) => call('DELETE', path),
   async settings(): Promise<Settings> {
     const result = await call('GET', '/api/settings')
     if (result.status !== 200) {

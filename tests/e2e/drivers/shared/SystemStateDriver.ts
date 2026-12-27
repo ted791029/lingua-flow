@@ -2,6 +2,8 @@ import { expect } from '@playwright/test'
 import { clearUserData, restoreInterfaceTexts } from '../../support/db'
 import { control } from '../../support/control'
 import { api } from './ApiClient'
+import { ensureTranslation } from './entries'
+import { localDateTime } from './testClock'
 import { openVideo, videoPageOf, UI_TIMEOUT_MS } from './VideoDriver'
 import { BUILT_IN_TRANSLATIONS } from './interfaceTranslations'
 import { resetShadowingFakes } from './PluginControl'
@@ -51,13 +53,14 @@ async function prepareService(setup: ServiceSetup = {}): Promise<void> {
 }
 
 /** 「已有單字」的單字庫（設定 feature 的 `# 預設值：` 註解）；加入的語言必須是當前學習語言，所以先加日文再回到英文。 */
-async function addVocabulary(): Promise<void> {
+async function addVocabulary(world: World): Promise<void> {
   const add = async (
     text: string,
     type: string,
     language: string,
     status: string,
     original: string,
+    translation: string,
   ) => {
     const result = await api.post('/api/vocabulary', {
       text,
@@ -65,13 +68,22 @@ async function addVocabulary(): Promise<void> {
       language,
       status,
       example: { original },
+      now: localDateTime(world.testNow),
     })
     if (result.status !== 201) {
       throw new Error(`建立起點時加入 ${text} 回應 ${result.status}`)
     }
+    await ensureTranslation(text, translation)
   }
   await putOk('/api/settings/learning-language', { learningLanguage: 'ja' })
-  await add('行きました', 'word', 'ja', 'memorizing', '映画を見に行きました。')
+  await add(
+    '行きました',
+    'word',
+    'ja',
+    'memorizing',
+    '映画を見に行きました。',
+    '去',
+  )
   await putOk('/api/settings/learning-language', {
     learningLanguage: DEFAULT_LEARNING_LANGUAGE,
   })
@@ -81,6 +93,7 @@ async function addVocabulary(): Promise<void> {
     'en',
     'mastered',
     'So long story short, we stayed home.',
+    '家',
   )
   await add(
     'call it a day',
@@ -88,8 +101,16 @@ async function addVocabulary(): Promise<void> {
     'en',
     'memorizing',
     "Let's call it a day.",
+    '今天到此為止',
   )
-  await add('apple', 'word', 'en', 'memorizing', 'I ate an apple this morning.')
+  await add(
+    'apple',
+    'word',
+    'en',
+    'memorizing',
+    'I ate an apple this morning.',
+    '蘋果',
+  )
 }
 
 /** 設定完成：不寫入開關，先開啟一次假 YouTube 頁面讓插件取得一次設定，再前往空白頁。 */
@@ -124,15 +145,18 @@ export async function setUpState(world: World, state: string): Promise<void> {
         : {}
   await prepareService(setup)
   if (state === '已有單字') {
-    await addVocabulary()
+    await addVocabulary(world)
   }
   await world.launch()
   switch (state) {
     case '設定完成':
       await settleSettings(world)
       break
-    case '觀看英文影片':
     case '已有單字':
+      // 停在空白頁：不開啟影片，停在複習的時間不會計入看影片的時間
+      await writeSwitch(world, true)
+      break
+    case '觀看英文影片':
     case '尚未選擇學習語言':
     case '尚未設定母語':
       await watchEnglishVideo(world)

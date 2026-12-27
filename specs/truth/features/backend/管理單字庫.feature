@@ -186,3 +186,18 @@ Feature: 管理單字庫
         | 原文       | 翻譯 | 狀態   | 例句                   |
         | 生きた     | 活   | 記憶中 | 彼は百歳まで生きた。   |
         | 行きました | 去   | 記憶中 | 映画を見に行きました。 |
+
+  Rule: 刪除單字庫項目時，它的複習進度必須一併刪除
+
+    Example: 確認刪除連續記得 2 次的 apple
+      Given "apple" 已連續記得 2 次，今天到期
+      When 確認刪除單字庫項目 "apple"
+      Then "apple" 的複習進度已一併刪除
+
+    Example: 刪除連續記得 2 次的 apple 後重新加入，再進入複習
+      Given "apple" 已連續記得 2 次，今天到期
+      And 確認刪除單字庫項目 "apple"
+      And 以 "記憶中" 加入 "英文" 單字 "apple"，例句 "I ate an apple this morning."
+      When 進入複習
+      # 預設值：2 張新卡是 call it a day 與重新加入的 apple
+      Then 複習顯示到期 0 張、新卡 2 張

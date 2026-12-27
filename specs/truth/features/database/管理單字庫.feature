@@ -10,3 +10,10 @@ Feature: 管理單字庫
     Example: 直接刪除有兩句例句的英文單字 apple
       When 直接刪除單字庫項目 "apple"
       Then 單字庫項目 "apple" 的例句已一併刪除
+
+  Rule: 刪除單字庫項目時，它的複習進度必須一併刪除
+
+    Example: 直接刪除已複習過的英文單字 apple
+      Given 已寫入單字庫項目 "apple" 的複習進度
+      When 直接刪除單字庫項目 "apple"
+      Then 單字庫項目 "apple" 的複習進度已一併刪除

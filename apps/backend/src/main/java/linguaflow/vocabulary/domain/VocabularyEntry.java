@@ -1,9 +1,11 @@
 package linguaflow.vocabulary.domain;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import linguaflow.shared.domain.Language;
 import linguaflow.shared.domain.MatchKey;
 
 /** 單字庫項目：同一語言、比對鍵相同的文字只有一筆；只存翻譯，不存解釋。 */
@@ -25,10 +27,12 @@ public final class VocabularyEntry {
     private final String lemma;
     private final String reading;
     private final List<ExampleSentence> examples;
+    private final LocalDate addedOn;
 
     public VocabularyEntry(Long id, String language, String text, EntryType type, MasteryStatus status,
             String translation, String translationLanguage, String lemma, String reading,
-            List<ExampleSentence> examples) {
+            List<ExampleSentence> examples, LocalDate addedOn) {
+        this.addedOn = addedOn;
         this.id = id;
         this.language = Objects.requireNonNull(language, "language");
         this.text = Objects.requireNonNull(text, "text");
@@ -78,13 +82,13 @@ public final class VocabularyEntry {
      *
      * @return 去除前後空白後是空白時不改並回傳 false
      */
-    public boolean editTranslation(String newTranslation, String nativeLanguage) {
+    public boolean editTranslation(String newTranslation, Language nativeLanguage) {
         String stripped = newTranslation == null ? "" : newTranslation.strip();
         if (stripped.isEmpty()) {
             return false;
         }
         this.translation = stripped;
-        this.translationLanguage = nativeLanguage;
+        this.translationLanguage = nativeLanguage == null ? null : nativeLanguage.tag();
         return true;
     }
 
@@ -116,6 +120,11 @@ public final class VocabularyEntry {
 
     public List<ExampleSentence> getExamples() {
         return examples();
+    }
+
+    /** 加入單字庫的當地日期；沒有記下加入日期的項目為 null（20261225-153844/FR-019）。 */
+    public LocalDate addedOn() {
+        return addedOn;
     }
 
     public Long id() {

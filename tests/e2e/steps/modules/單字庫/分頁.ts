@@ -14,15 +14,15 @@ const { Step, Then } = createBdd(test)
 
 Step(
   '以 {string} 另外加入 {int} 個 {string} 單字',
-  async ({}, 狀態: string, 數量: number, 語言: string) => {
-    await addBulkEntries(狀態, 數量, 語言, 'word')
+  async ({ world }, 狀態: string, 數量: number, 語言: string) => {
+    await addBulkEntries(world, 狀態, 數量, 語言, 'word')
   },
 )
 
 Step(
   '以 {string} 另外加入 {int} 個 {string} 片語',
-  async ({}, 狀態: string, 數量: number, 語言: string) => {
-    await addBulkEntries(狀態, 數量, 語言, 'phrase')
+  async ({ world }, 狀態: string, 數量: number, 語言: string) => {
+    await addBulkEntries(world, 狀態, 數量, 語言, 'phrase')
   },
 )
 

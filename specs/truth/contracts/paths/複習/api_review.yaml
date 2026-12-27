@@ -1,0 +1,44 @@
+get:
+  tags:
+    - 複習
+  summary: 取得下一張複習卡片
+  operationId: getNextReviewCard
+  description: 取得當前學習語言的下一張卡片，連同張數；進入複習、取得失敗後重試與改成已熟練之後使用。沒有卡片時同樣回應 200，由 status 分辨原因。
+  x-inner-needs:
+    data:
+      - name: vocabulary_entries
+        access: read
+      - name: example_sentences
+        access: read
+      - name: review_progress
+        access: read
+      - name: settings
+        access: read
+    files: []
+  parameters:
+    - $ref: ../../components/parameters/now.yaml
+  responses:
+    '200':
+      description: 下一張卡片與目前的張數
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/ReviewNext.yaml
+    '400':
+      description: 送出的內容不合格，包括時刻不是帶時區位移的 ISO 8601（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

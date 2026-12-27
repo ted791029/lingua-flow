@@ -117,6 +117,8 @@ export interface PanelView {
   readonly canAskAi: boolean
   readonly add: AddAreaView
   readonly save: SaveState
+  /** 當天加入超過建議個數時要提醒的個數；沒有提醒時為 null（20261225-153844/UI-04）。 */
+  readonly dailyPace: number | null
   /** 剛完成的加入或切換，供播報；沒有時為 null。 */
   readonly completion: {
     readonly kind: SaveCompletion
@@ -860,6 +862,7 @@ export class PluginUi
               canAskAi: false,
               add: EMPTY_ADD_AREA,
               save: { kind: 'idle' },
+              dailyPace: null,
               completion: null,
             },
     })
@@ -1003,8 +1006,16 @@ export class PluginUi
       this.updatePanel({
         save: { kind: 'idle' },
         completion: { kind: completion, status },
+        // 在面板中改成已熟練後不再提醒；切回記憶中也不再出現
+        ...(completion === 'switched' && status === 'mastered'
+          ? { dailyPace: null }
+          : {}),
       })
     }
+  }
+
+  suggestDailyPace(addedToday: number): void {
+    this.updatePanel({ dailyPace: addedToday })
   }
 
   showSaveFailure(

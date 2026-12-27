@@ -3,6 +3,7 @@ package linguaflow.vocabulary.application;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import linguaflow.vocabulary.domain.VocabularyBook;
 import linguaflow.vocabulary.domain.VocabularyEntry;
 import linguaflow.vocabulary.domain.VocabularyEntryRepository;
 import linguaflow.vocabulary.domain.MasteryStatus;
@@ -13,15 +14,17 @@ public class ChangeStatus {
 
     private final VocabularyEntryRepository repository;
 
-    public ChangeStatus(VocabularyEntryRepository repository) {
+    private final VocabularyBook book;
+
+    public ChangeStatus(VocabularyEntryRepository repository, VocabularyBook book) {
         this.repository = repository;
+        this.book = book;
     }
 
     /** @throws EntryNotFoundException 項目已不存在 */
     @Transactional
     public VocabularyEntry execute(long entryId, MasteryStatus status, String sentence, boolean autoTranslated) {
         VocabularyEntry entry = repository.findById(entryId).orElseThrow(() -> new EntryNotFoundException(entryId));
-        entry.switchStatus(status, sentence, autoTranslated);
-        return repository.save(entry);
+        return book.switchStatus(entry, status, sentence, autoTranslated);
     }
 }

@@ -21,6 +21,8 @@ export interface VocabularyActionDisplay {
   showTranslationToSave(translation: string | null): void
   /** 內容已在單字庫：顯示它實際的狀態。`completion` 為剛完成的操作。 */
   showEntryStatus(status: VocabularyStatus, completion?: SaveCompletion): void
+  /** 當天加入的單字與片語超過建議的個數：提醒但不阻止（20261225-153844/FR-019）。 */
+  suggestDailyPace(addedToday: number): void
   /** 送出失敗：畫面顯示訊息與「重試」，狀態與標色維持原狀。 */
   showSaveFailure(
     operation: SaveOperation,

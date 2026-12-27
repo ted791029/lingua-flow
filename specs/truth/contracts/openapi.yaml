@@ -3,7 +3,7 @@ info:
   title: LinguaFlow API
   version: 1.0.0
   description: >-
-    設定、單字庫、查詢解釋、學習時間、詞彙量、跟讀句數與介面文字，供本機的網站與插件使用。
+    設定、單字庫、查詢解釋、學習時間、詞彙量、跟讀句數、介面文字與複習，供本機的網站與插件使用。
     只接受 Host 的主機為 127.0.0.1 或 localhost 的請求；帶 Origin 時必須是與 Host 相同主機與連接埠的 http 來源（網站），
     或 chrome-extension://{插件識別碼}（插件，識別碼由服務的設定指定）；其他請求一律回應 403（code 為 forbidden_origin）。
 servers:
@@ -17,6 +17,7 @@ tags:
   - name: 詞彙量
   - name: 跟讀句數
   - name: 介面文字
+  - name: 複習
 paths:
   /api/settings:
     $ref: paths/設定/api_settings.yaml
@@ -52,10 +53,18 @@ paths:
     $ref: paths/跟讀句數/api_shadowing_records.yaml
   /api/interface-texts:
     $ref: paths/介面文字/api_interface-texts.yaml
+  /api/review:
+    $ref: paths/複習/api_review.yaml
+  /api/review/status:
+    $ref: paths/複習/api_review_status.yaml
+  /api/review/answers:
+    $ref: paths/複習/api_review_answers.yaml
 components:
   parameters:
     entryId:
       $ref: components/parameters/entryId.yaml
+    now:
+      $ref: components/parameters/now.yaml
   schemas:
     DictionaryLookup:
       $ref: components/schemas/DictionaryLookup.yaml
@@ -79,6 +88,16 @@ components:
       $ref: components/schemas/LanguageTag.yaml
     NewExampleSentence:
       $ref: components/schemas/NewExampleSentence.yaml
+    ReviewAnswer:
+      $ref: components/schemas/ReviewAnswer.yaml
+    ReviewCard:
+      $ref: components/schemas/ReviewCard.yaml
+    ReviewNext:
+      $ref: components/schemas/ReviewNext.yaml
+    ReviewOutcome:
+      $ref: components/schemas/ReviewOutcome.yaml
+    ReviewStatus:
+      $ref: components/schemas/ReviewStatus.yaml
     Settings:
       $ref: components/schemas/Settings.yaml
     ShadowingReceipts:
@@ -93,6 +112,8 @@ components:
       $ref: components/schemas/StudyTimeRecord.yaml
     StudyTimeSummary:
       $ref: components/schemas/StudyTimeSummary.yaml
+    VocabularyAdded:
+      $ref: components/schemas/VocabularyAdded.yaml
     VocabularyAddRequest:
       $ref: components/schemas/VocabularyAddRequest.yaml
     VocabularyCounts:
