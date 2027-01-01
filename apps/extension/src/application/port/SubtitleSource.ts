@@ -30,6 +30,8 @@ export interface AudioTrackRef {
 
 /** 播放器自己請求並取得的一份字幕。 */
 export interface CaptionData {
+  /** 字幕所屬的影片。 */
+  readonly videoId: string
   readonly track: CaptionTrackRef
   readonly segments: readonly CaptionSegmentData[]
 }
@@ -38,6 +40,6 @@ export interface CaptionData {
 export interface SubtitleSource {
   onCaptions(listener: (data: CaptionData) => void): void
   onPlayerState(listener: (state: PlayerState) => void): void
-  /** YouTube 以單頁方式換影片。 */
-  onNavigate(listener: () => void): void
+  /** YouTube 以單頁方式換影片；`videoId` 是換到的影片，不在影片頁時為 null。 */
+  onNavigate(listener: (videoId: string | null) => void): void
 }

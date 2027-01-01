@@ -19,7 +19,11 @@ export type PageMessage =
       readonly type: 'player'
       readonly state: PlayerState
     }
-  | { readonly channel: typeof CHANNEL; readonly type: 'navigate' }
+  | {
+      readonly channel: typeof CHANNEL
+      readonly type: 'navigate'
+      readonly videoId: string | null
+    }
 
 type Payload = PageMessage extends infer Message
   ? Message extends unknown
@@ -61,6 +65,7 @@ function parse(event: MessageEvent): PageMessage | undefined {
       const data = message.data
       if (
         data === undefined ||
+        typeof data.videoId !== 'string' ||
         typeof data.track?.language !== 'string' ||
         !Array.isArray(data.segments) ||
         !data.segments.every(isSegment)
@@ -75,7 +80,9 @@ function parse(event: MessageEvent): PageMessage | undefined {
         ? (message as PageMessage)
         : undefined
     case 'navigate':
-      return message as PageMessage
+      return message.videoId === null || typeof message.videoId === 'string'
+        ? (message as PageMessage)
+        : undefined
     default:
       return undefined
   }
@@ -85,7 +92,8 @@ function parse(event: MessageEvent): PageMessage | undefined {
 export class PageBridge implements SubtitleSource {
   private readonly captionListeners: Array<(data: CaptionData) => void> = []
   private readonly stateListeners: Array<(state: PlayerState) => void> = []
-  private readonly navigateListeners: Array<() => void> = []
+  private readonly navigateListeners: Array<(videoId: string | null) => void> =
+    []
 
   constructor() {
     window.addEventListener('message', (event) => {
@@ -101,7 +109,9 @@ export class PageBridge implements SubtitleSource {
           this.stateListeners.forEach((listener) => listener(message.state))
           break
         case 'navigate':
-          this.navigateListeners.forEach((listener) => listener())
+          this.navigateListeners.forEach((listener) =>
+            listener(message.videoId),
+          )
           break
       }
     })
@@ -115,7 +125,7 @@ export class PageBridge implements SubtitleSource {
     this.stateListeners.push(listener)
   }
 
-  onNavigate(listener: () => void): void {
+  onNavigate(listener: (videoId: string | null) => void): void {
     this.navigateListeners.push(listener)
   }
 }

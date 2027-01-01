@@ -49,6 +49,11 @@ export interface FakeYoutubeOptions {
   audioReadDelayMs: number
   /** 字幕請求的延後回應時間（FR-047）。 */
   captionDelayMs: number
+  /**
+   * 模擬真實 YouTube 有時字幕回應比 `yt-navigate-finish` 早到：首次載入與換影片都先取得字幕，之後才觸發換頁通知。
+   * 預設 false（首次載入不觸發換頁通知，換影片時先通知再請求字幕）。
+   */
+  captionsBeforeNavigate?: boolean
   /** 音軌是否為 YouTube 自動配音，覆寫影片檔的設定。 */
   isAutoDubbed?: boolean
   /** 覆寫影片檔的音軌語言代碼（例如 `ja`）；`und` 表示讀不到。 */
@@ -63,7 +68,12 @@ export interface FakeYoutubeOptions {
 const LOUDNESS_NORMALIZATION = 0.5
 
 export function defaultOptions(): FakeYoutubeOptions {
-  return { audioReadDelayMs: 0, captionDelayMs: 0, captionsOn: true }
+  return {
+    audioReadDelayMs: 0,
+    captionDelayMs: 0,
+    captionsBeforeNavigate: false,
+    captionsOn: true,
+  }
 }
 
 const VIDEOS_DIR = join(E2E_DIR, 'fixtures', 'videos')
@@ -198,6 +208,7 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
     isAutoDubbed: config.options.isAutoDubbed ?? config.video.audioTrack.isAutoDubbed,
     loadedAt: Date.now(),
     events: [],
+    navigationsFinished: 0,
   }
   const player = document.getElementById('movie_player')
   const media = player.querySelector('video')
@@ -222,6 +233,17 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
         }
       })
       .catch(() => {})
+  }
+
+  function finishNavigation() {
+    document.dispatchEvent(new Event('yt-navigate-finish'))
+    state.navigationsFinished += 1
+  }
+  // 字幕回應比換頁通知早到：字幕請求完成後再等 50 毫秒讓插件收到
+  function requestCaptionsThenFinishNavigation() {
+    return requestCaptions()
+      .then(() => new Promise((resolve) => setTimeout(resolve, 50)))
+      .then(finishNavigation)
   }
 
   // YouTube 原本的字幕：依影片位置顯示目前字幕軌的內容（容器永遠存在，插件開啟時以樣式隱藏它）
@@ -450,7 +472,8 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
       media.src = '/fake-media/' + video.id + '.wav'
       applyVideo()
       document.title = video.title + ' - YouTube'
-      document.dispatchEvent(new Event('yt-navigate-finish'))
+      if (options.captionsBeforeNavigate) return requestCaptionsThenFinishNavigation()
+      finishNavigation()
       return requestCaptions()
     },
   }
@@ -460,7 +483,8 @@ function pageHtml(video: FakeVideo, options: FakeYoutubeOptions): string {
   const pluginWaitStart = Date.now()
   ;(function requestWhenPluginReady() {
     if (document.documentElement.hasAttribute('data-linguaflow-page') || Date.now() - pluginWaitStart > 3000) {
-      requestCaptions()
+      if (state.options.captionsBeforeNavigate) requestCaptionsThenFinishNavigation()
+      else requestCaptions()
     } else {
       setTimeout(requestWhenPluginReady, 20)
     }

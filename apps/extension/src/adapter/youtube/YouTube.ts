@@ -413,7 +413,10 @@ export class YouTube implements Playback, CaptionFeed, VideoVolume {
     document.addEventListener('yt-navigate-finish', () => {
       last = ''
       loadedAt = Date.now()
-      postToContent({ type: 'navigate' })
+      postToContent({
+        type: 'navigate',
+        videoId: new URLSearchParams(location.search).get('v'),
+      })
       poll()
     })
   }

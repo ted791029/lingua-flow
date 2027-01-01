@@ -20,11 +20,19 @@ import { YouTube } from '../youtube/YouTube'
  */
 export class PageCaptionFeed implements CaptionFeed {
   private state: PlayerState = { captionsOn: false, adShowing: false }
-  private readonly tracks = new Map<string, SubtitleTrack>()
+  /** 依影片分開保存的字幕：字幕可能比換頁通知早到，也可能在換影片後才晚到。 */
+  private readonly tracks = new Map<string, Map<string, SubtitleTrack>>()
+  /** 目前的影片；不在影片頁時為 null。 */
+  private videoId = new URLSearchParams(location.search).get('v')
 
   constructor(source: SubtitleSource, phrases: JapanesePhraseSplitter) {
     source.onCaptions((data: CaptionData) => {
-      this.tracks.set(
+      let videoTracks = this.tracks.get(data.videoId)
+      if (videoTracks === undefined) {
+        videoTracks = new Map()
+        this.tracks.set(data.videoId, videoTracks)
+      }
+      videoTracks.set(
         trackKeyOf(data.track),
         new SubtitleTrack(
           data.segments,
@@ -38,7 +46,18 @@ export class PageCaptionFeed implements CaptionFeed {
       this.state = state
     })
     // 播放器的狀態留到下一次讀取：換影片時字幕仍是打開的，不能當成使用者關閉了字幕
-    source.onNavigate(() => this.tracks.clear())
+    source.onNavigate((videoId) => {
+      this.videoId = videoId
+      // 不在影片頁（例如回首頁以小視窗續播）時先保留：回到同一部影片時 YouTube 不會再送一次字幕
+      if (videoId === null) {
+        return
+      }
+      for (const other of this.tracks.keys()) {
+        if (other !== videoId) {
+          this.tracks.delete(other)
+        }
+      }
+    })
   }
 
   isSubtitleOn(): boolean {
@@ -51,7 +70,10 @@ export class PageCaptionFeed implements CaptionFeed {
 
   readSubtitle(): SubtitleTrack | null {
     const key = this.trackKey()
-    return key === null ? null : (this.tracks.get(key) ?? null)
+    if (key === null || this.videoId === null) {
+      return null
+    }
+    return this.tracks.get(this.videoId)?.get(key) ?? null
   }
 
   trackKey(): string | null {
