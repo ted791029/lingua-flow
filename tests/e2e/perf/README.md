@@ -148,3 +148,9 @@
 - 字幕是研究時（2026-12-29）保存的 YouTube 字幕（`json3`），放在 `captions/`；內容屬於影片作者，所以不放進版控（根目錄 `.gitignore` 排除）。缺少任何一份時量測失敗。檔名為 `<語言>-<影片編號>.<字幕語言>.json3`，字幕語言帶 `-orig` 的是自動產生的字幕。
 - 英文：`6PJnEdbq8qc`、`c1iXs66uYSk`、`Eo6nSjUWe68`（`en-orig`）。日文：`4EeTnIV05j4`、`67-fAdvRpSA`、`FLjSd3SL5NA`（`ja`、`ja-orig`）。韓文：`8D3X8uCv_bA`、`KREOAfy32R4`、`pUxlwAcBeh0`（`ko`、`ko-orig`）。中文：`lUNoOxTZJi4`（`zh-TW`）。
 - 日文、韓文與中文沒有自己翻譯比例的門檻。量到：日文 27.0～67.3%、韓文 9.8～58.0%、中文 99.9%。
+
+## 字幕比換頁通知早到（本機 Chromium headless）
+
+`captionsBeforeNavigate.spec.ts` 不量時間，檢查字幕以影片區分：直接開啟、重新整理與站內換影片時字幕回應比 `yt-navigate-finish` 早到仍顯示原文；上一部影片晚到的字幕、以及新影片字幕還沒到之前，都不顯示上一部影片的字幕。假 YouTube 頁面以 `captionsBeforeNavigate` 選項模擬早到（預設關閉）。
+
+- 執行：`npx playwright test -c tests/e2e/playwright.perf.config.ts captionsBeforeNavigate`。

@@ -50,8 +50,9 @@ export function parseCaptionBody(body: string): CaptionSegmentData[] {
 }
 
 function report(url: URL, body: string): void {
+  const videoId = url.searchParams.get('v')
   const language = url.searchParams.get('lang')
-  if (language === null) {
+  if (videoId === null || language === null) {
     return
   }
   const kind = url.searchParams.get('kind') ?? undefined
@@ -59,6 +60,7 @@ function report(url: URL, body: string): void {
   postToContent({
     type: 'captions',
     data: {
+      videoId,
       track: { language, kind, translationLanguage },
       segments: parseCaptionBody(body),
     },
