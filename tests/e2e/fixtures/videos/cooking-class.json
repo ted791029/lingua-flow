@@ -1,0 +1,43 @@
+{
+  "id": "cooking-class",
+  "videoId": "cooking-class",
+  "title": "Cooking Class",
+  "durationMs": 24000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "sentences": {
+    "en": [
+      "Welcome to our cooking class.",
+      "today we will learn how to make fresh bread at home with only flour water and salt",
+      "next week my sister will bake a big chocolate cake and we will share it with all of our neighbors"
+    ]
+  },
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 2000,
+        "text": "Welcome to our cooking class."
+      },
+      {
+        "startMs": 2000,
+        "durationMs": 6000,
+        "text": "today we will learn how to make fresh bread at home with only flour water and salt"
+      },
+      {
+        "startMs": 8000,
+        "durationMs": 6000,
+        "text": "next week my sister will bake a big chocolate cake and we will share it with all of our neighbors"
+      }
+    ]
+  }
+}

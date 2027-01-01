@@ -9,6 +9,7 @@ import {
   clickWord,
   closePanel,
   dragPhrase,
+  makeMachineTranslationFail,
   makeMachineTranslationUnavailable,
 } from '../../../drivers/modules/查詢解釋/PanelDriver'
 import { test } from '../../fixtures'
@@ -29,6 +30,10 @@ Step('關閉解釋面板', async ({ world }) => {
 
 Step('機器翻譯暫時無法使用', async ({ world }) => {
   await makeMachineTranslationUnavailable(world)
+})
+
+Step('機器翻譯無法翻譯 {string}', async ({ world }, 句子: string) => {
+  await makeMachineTranslationFail(world, 句子)
 })
 
 Then('解釋面板顯示下列內容：', async ({ world }, dataTable: DataTable) => {

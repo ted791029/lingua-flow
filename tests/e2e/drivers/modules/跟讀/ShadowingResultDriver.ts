@@ -64,16 +64,17 @@ export async function assertResult(
   const translations = result(page).getByTestId(
     'ext-shadowing-result-translation',
   )
-  if (rows.some((row) => row.翻譯 === FAILED_TITLE)) {
-    await expect(status).toHaveText(FAILED_TITLE)
-    await expect(translations).toHaveCount(0)
-    return
-  }
-  // 所屬字幕句相同的相鄰列只顯示一次翻譯
-  const expected = rows
-    .map((row) => row.翻譯)
-    .filter((text, index, all) => index === 0 || all[index - 1] !== text)
-  await expect(translations).toHaveText(expected, { timeout: UI_TIMEOUT_MS })
+  // 留白的列和上一列共用同一段翻譯，畫面只顯示一次；翻譯失敗的列顯示在提示
+  await expect(translations).toHaveText(
+    rows
+      .map((row) => row.翻譯)
+      .filter((text) => text !== '' && text !== FAILED_TITLE),
+    { timeout: UI_TIMEOUT_MS },
+  )
+  await expect(status).toHaveText(
+    rows.map((row) => row.翻譯).filter((text) => text === FAILED_TITLE),
+    { timeout: UI_TIMEOUT_MS },
+  )
 }
 
 export async function assertOnlyOriginal(

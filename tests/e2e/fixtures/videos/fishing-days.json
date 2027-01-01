@@ -1,0 +1,26 @@
+{
+  "id": "fishing-days",
+  "videoId": "fishing-days",
+  "title": "Fishing Days",
+  "durationMs": 21000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 11000,
+        "text": "When I was a little boy living in a small town by the sea, my father took me fishing every Sunday morning before breakfast, and we always came home with a big basket full of fresh fish."
+      }
+    ]
+  }
+}

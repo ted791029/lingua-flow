@@ -298,6 +298,24 @@ Feature: 加入單字庫
         | practice | 練習 | 記憶中 | you have to practice every single day.            |
         | store    | 商店 | 已熟練 | So I went to the store, and I bought some apples. |
 
+  Rule: 新存的例句不能有換人說話的符號
+
+    Example: 加入 Street Interview 第二個人說的 apple 後開啟網站的單字庫
+      # 預設值：影片 "Street Interview" 是英文原音，只有英文自動產生的字幕，YouTube 字幕已打開並選擇它；字幕是 ">> so what did you eat today >> I ate an apple"，兩個人說話之間沒有停頓
+      # 預設值：兩句的翻譯依序為「那你今天吃了什麼」「我吃了一顆蘋果」
+      Given 開啟影片 "Street Interview"
+      And 影片播放到句子 "so what did you eat today"
+      And 影片播放到句子 "I ate an apple"
+      When 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 以 "記憶中" 加入單字庫
+      And 開啟網站的單字庫
+      # 預設值：英文辭典中 "apple" 的第一個意思是「蘋果」
+      Then 單字庫列出下列項目：
+        | 原文  | 翻譯 | 狀態   | 例句           |
+        | apple | 蘋果 | 記憶中 | I ate an apple |
+      And 單字庫中 "apple" 存的例句是 "I ate an apple"
+
   Rule: 加入時才發現內容已在單字庫，必須維持並顯示它實際的狀態
 
     Example: 解釋面板開啟後 apple 已在另一個瀏覽器以已熟練加入，再按記憶中

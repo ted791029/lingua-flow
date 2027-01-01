@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import { api } from '../../shared/ApiClient'
-import { sendTestCommand } from '../../shared/PluginControl'
+import { makeTranslatorFail, sendTestCommand } from '../../shared/PluginControl'
 import {
   captionState,
   UI_TIMEOUT_MS,
@@ -351,6 +351,19 @@ export async function makeMachineTranslationUnavailable(
     target: 'translator',
     action: 'unavailable-all',
   })
+}
+
+/**
+ * 通知插件測試版的翻譯器之後收到這段原文時都失敗，並記下以便載入頁面後再通知（還沒有影片分頁時只記下）。
+ */
+export async function makeMachineTranslationFail(
+  world: World,
+  text: string,
+): Promise<void> {
+  world.failingTexts.push(text)
+  if (world.videoPage !== undefined) {
+    await makeTranslatorFail(world.videoPage, text)
+  }
 }
 
 export { AI_LIMIT_MS, panel, waitForLookup }

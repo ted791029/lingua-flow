@@ -29,6 +29,15 @@ export function makeTranslatorUnavailable(page: Page): Promise<void> {
   })
 }
 
+/** 插件測試版的翻譯器之後每次收到這段原文時都失敗，其他原文照常翻譯。 */
+export function makeTranslatorFail(page: Page, text: string): Promise<void> {
+  return sendTestCommand(page, {
+    target: 'translator',
+    action: 'fail-text',
+    text,
+  })
+}
+
 /** 假麥克風寫在 `html` 元素上的狀態（adapter/platform-test/fakeMicrophone.ts）。 */
 export interface MicrophoneState {
   readonly permission: 'granted' | 'denied' | 'prompt'

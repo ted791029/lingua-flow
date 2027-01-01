@@ -42,7 +42,7 @@ test('播放中強制關閉瀏覽器後重新開啟，遺失不超過 10 秒且�
   const page = videoPageOf(world)
   const start = await currentPosition(page)
   const playedSeconds = 295
-  // 與補送的時間點錯開，關閉時還有尚未補送的暫存紀錄（不經過 tickSeconds 結尾的補送）
+  // 與補送的時間點錯開，關閉時還有尚未補送的暫存紀錄（不經過 playForMinutes 結尾的補送）
   await page.waitForTimeout(700)
   await page.evaluate(
     ([selector, from, count]) => {

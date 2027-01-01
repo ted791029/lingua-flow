@@ -1,0 +1,29 @@
+{
+  "id": "osaka-interview",
+  "videoId": "osaka-interview",
+  "title": "Osaka Interview",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "ja.4",
+    "languageCode": "ja",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "ja",
+      "name": "日本語"
+    }
+  ],
+  "sentences": {
+    "ja": ["お元気ですか", "はい、元気です"]
+  },
+  "captions": {
+    "ja": [
+      {
+        "startMs": 0,
+        "durationMs": 5000,
+        "text": "＞＞ お元気ですか ＞＞ はい、元気です"
+      }
+    ]
+  }
+}

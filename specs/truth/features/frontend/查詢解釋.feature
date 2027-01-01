@@ -410,6 +410,20 @@ Feature: 查詢解釋
         | 選取的內容 | cheap            |
         | 原句       | They were cheap. |
 
+  Rule: 解釋面板的原句不能有換人說話的符號
+
+    Example: 點選 Street Interview 第二個人說的 apple
+      # 預設值：影片 "Street Interview" 是英文原音，只有英文自動產生的字幕，YouTube 字幕已打開並選擇它；字幕是 ">> so what did you eat today >> I ate an apple"，兩個人說話之間沒有停頓
+      # 預設值：兩句的翻譯依序為「那你今天吃了什麼」「我吃了一顆蘋果」
+      Given 開啟影片 "Street Interview"
+      When 影片播放到句子 "I ate an apple"
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      Then 解釋面板顯示下列內容：
+        | 項目       | 內容           |
+        | 選取的內容 | apple          |
+        | 原句       | I ate an apple |
+
   Rule: 請 AI 解釋時，解釋必須參考原句前後的字幕句
 
     Example: 點選 cheap 後請 AI 解釋
@@ -439,6 +453,18 @@ Feature: 查詢解釋
         | So I went to the store, and I bought some apples.                                                                |
         | They were cheap.                                                                                                 |
         | So what I'm trying to say is that if you really want to learn a language, you have to practice every single day. |
+
+  Rule: 請 AI 解釋時，送出的內容不能有換人說話的符號
+
+    Example: 點選 Street Interview 第二個人說的 apple 後請 AI 解釋
+      # 預設值：影片 "Street Interview" 是英文原音，只有英文自動產生的字幕，YouTube 字幕已打開並選擇它；字幕是 ">> so what did you eat today >> I ate an apple"，兩個人說話之間沒有停頓
+      # 預設值：兩句的翻譯依序為「那你今天吃了什麼」「我吃了一顆蘋果」
+      Given 開啟影片 "Street Interview"
+      And 影片播放到句子 "I ate an apple"
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      When 請 AI 解釋
+      Then AI 收到的內容沒有換人說話的符號
 
   Rule: 顯示字幕翻譯關閉時，解釋面板仍必須顯示標示過的機器翻譯
 

@@ -26,6 +26,7 @@ import { FlushTracker } from '../../adapter/messaging/flushTracker'
 import { BrowserNoiseOutput } from '../../adapter/noise/BrowserNoiseOutput'
 import { BrowserVideoSound } from '../../adapter/video-sound/BrowserVideoSound'
 import { PageCaptionFeed } from '../../adapter/messaging/PageCaptionFeed'
+import { BudouxPhraseSplitter } from '../../adapter/phrase/budoux/BudouxPhraseSplitter'
 import { BackgroundInterfaceTextSource } from '../../adapter/messaging/backgroundInterfaceTexts'
 import { BackgroundSettingsSync } from '../../adapter/messaging/backgroundSync'
 import { PageBridge } from '../../adapter/messaging/bridge'
@@ -92,7 +93,7 @@ export default defineContentScript({
     const pluginUi = new PluginUi(clock, interfaceTexts)
     const youtube = new YouTube()
     // 先於其他用例接收字幕與播放器狀態，其他用例收到通知時讀到的才是新的內容
-    const captions = new PageCaptionFeed(source)
+    const captions = new PageCaptionFeed(source, new BudouxPhraseSplitter())
     const vocabularyService = new BackgroundVocabularyService()
     const settingsSync = new BackgroundSettingsSync()
     const switchStore = new ChromeSwitchStore()

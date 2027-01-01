@@ -1,0 +1,26 @@
+{
+  "id": "quick-talk",
+  "videoId": "quick-talk",
+  "title": "Quick Talk",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 6500,
+        "text": "You know, many young children really enjoy watching funny animal videos every single evening these days."
+      }
+    ]
+  }
+}

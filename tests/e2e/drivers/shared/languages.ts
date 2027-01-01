@@ -5,6 +5,7 @@ const LANGUAGE_TAGS: Readonly<Record<string, string>> = {
   法文: 'fr',
   阿拉伯文: 'ar',
   韓文: 'ko',
+  泰文: 'th',
   繁體中文: 'zh-Hant',
   簡體中文: 'zh-Hans',
   中文: 'zh',

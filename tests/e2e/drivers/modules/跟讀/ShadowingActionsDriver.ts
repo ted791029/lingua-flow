@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { microphoneState } from '../../shared/PluginControl'
 import {
+  currentPosition,
   RESPONSE_MS,
   settleFrames,
   UI_TIMEOUT_MS,
@@ -8,6 +9,9 @@ import {
 } from '../../shared/VideoDriver'
 import type { World } from '../../shared/World'
 import { focusByTab } from './focus'
+
+/** 「影片播放到第 N 秒」之後，畫面要在這個秒數以內就沒有原文與翻譯（秒）。 */
+const SECOND_TOLERANCE_S = 1.5
 
 /** 一個跟讀按鈕在畫面上的樣子。 */
 export interface ActionRow {
@@ -254,6 +258,14 @@ export async function assertNoOriginalAndTranslation(
     await expect(
       page.locator('.ytp-caption-window-container'),
     ).not.toBeVisible()
+  }
+  // 剛播放到指定秒數時：要在那個時間附近就不顯示，不是播到字幕本身結束才消失
+  if (world.playedToSecond !== undefined) {
+    await check()
+    expect(
+      await currentPosition(page),
+      '在指定的秒數附近就沒有顯示原文與翻譯',
+    ).toBeLessThan(world.playedToSecond + SECOND_TOLERANCE_S)
   }
   // 播放中持續觀察 0.5 秒，期間都沒有出現
   for (let round = 0; round < 5; round += 1) {

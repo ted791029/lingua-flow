@@ -139,6 +139,36 @@ Feature: 合併下一句
         | I saw a ship near the beach.                    | 我在海灘附近看到一艘船。   |
         | She bought three books for twenty-five dollars. | 她花了二十五美元買三本書。 |
 
+    Example: 停在 Store Story 長句的第一條時合併第二條並對答案
+      # 預設值：影片 "Store Story" 是英文原音，YouTube 字幕已打開並選擇英文；其中一句是被切成兩條顯示的長句 "So what I'm trying to say is that if you really want to learn a language, you have to practice every single day."，兩條的翻譯依序為「所以我想說的是，如果你真的想學好一種語言，」「你必須每天練習。」
+      Given 開啟影片 "Store Story"
+      And 影片播放到句子 "So what I'm trying to say is that if you really want to learn a language,"
+      And 打開跟讀
+      And 影片播完句子 "So what I'm trying to say is that if you really want to learn a language,"
+      And 按下跟讀的按鈕 "合併下一句"
+      And 影片播完句子 "you have to practice every single day."
+      When 按下跟讀的按鈕 "對答案"
+      Then 跟讀結果顯示下列內容：
+        | 原文                                                                      | 翻譯                                       |
+        | So what I'm trying to say is that if you really want to learn a language, | 所以我想說的是，如果你真的想學好一種語言， |
+        | you have to practice every single day.                                    | 你必須每天練習。                           |
+
+  Rule: 合併的各條共用同一段翻譯時，對答案必須只顯示一次這段翻譯
+
+    Example: 停在 Funny Animals 長句的第一條時合併第二條並對答案
+      # 預設值：影片 "Funny Animals" 是英文原音，有英文人工字幕，YouTube 字幕已打開並選擇英文；字幕只有一句 "Many young children really enjoy watching funny animal videos every single evening these days."，長度 6 秒，翻譯是「現在很多小朋友每天晚上都很喜歡看好笑的動物影片。」
+      Given 開啟影片 "Funny Animals"
+      And 打開跟讀
+      And 影片播完句子 "Many young children really enjoy watching funny"
+      And 按下跟讀的按鈕 "合併下一句"
+      And 影片播完句子 "animal videos every single evening these days."
+      When 按下跟讀的按鈕 "對答案"
+      # 預設值：翻譯留白表示和上一列共用同一段翻譯，畫面只顯示一次
+      Then 跟讀結果顯示下列內容：
+        | 原文                                            | 翻譯                                             |
+        | Many young children really enjoy watching funny | 現在很多小朋友每天晚上都很喜歡看好笑的動物影片。 |
+        | animal videos every single evening these days.  |                                                  |
+
   Rule: 合併後必須以合併的全部句子比對念出的內容
 
     Example: 合併三句後把 ship 念成 sheep 並對答案

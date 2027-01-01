@@ -5,6 +5,7 @@ import {
 } from 'core'
 import type { SubtitleSentence } from './SubtitleSentence'
 import { segmentByIntl, type TextSegment } from './textSegment'
+import type { TranslationUnit } from './TranslationUnit'
 import type { WordTiming } from './WordTiming'
 
 /** 括號內的音效說明與音符：跟讀判定有沒有對白、比對聽到的內容時都不算。 */
@@ -40,20 +41,42 @@ export class DisplaySentence implements CoreDisplaySentence {
     readonly text: string,
     readonly startMs: number,
     readonly endMs: number,
-    /** 所屬字幕句在字幕軌中的順序；翻譯以字幕句為單位。 */
+    /** 所屬字幕句在字幕軌中的順序。 */
     readonly sentenceIndex: number,
     private readonly language: string,
     private readonly subtitleSentence: SubtitleSentence,
+    /** 這條的翻譯；和同一個字幕句的其他條共用，或只屬於這條。 */
+    private readonly translationUnit: TranslationUnit,
     /** 這條在所屬字幕句原文中的起始位置（字元）。 */
     private readonly offset: number = 0,
     /** 有每個字時間的字幕中，最後一個字的時間；`char` 為它在這條原文中的位置。 */
     private readonly lastWord: WordTiming | null = null,
     /** 這條原文第 `index` 個字元說出的時間（毫秒）。 */
     private readonly timeAt: (index: number) => number = () => startMs,
+    /** 這條在翻譯單位中是第幾條。 */
+    private readonly unitIndex: number = 0,
   ) {}
 
   getSubtitleSentence(): SubtitleSentence {
     return this.subtitleSentence
+  }
+
+  getTranslationUnit(): TranslationUnit {
+    return this.translationUnit
+  }
+
+  /** 這條顯示的母語翻譯：自己的、整句中對應的一段，或各條共用的整句；還沒有翻譯時為 null。 */
+  getTranslation(): string | null {
+    return this.translationUnit.getTranslation(this.unitIndex)
+  }
+
+  /** 和 `other` 顯示同一段翻譯。 */
+  sharesTranslationWith(other: DisplaySentence): boolean {
+    return (
+      this.translationUnit === other.translationUnit &&
+      this.translationUnit.partOf(this.unitIndex) ===
+        other.translationUnit.partOf(other.unitIndex)
+    )
   }
 
   /** 這一條結束到下一條開始的秒數。 */

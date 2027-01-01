@@ -1,0 +1,26 @@
+{
+  "id": "bedtime",
+  "videoId": "bedtime",
+  "title": "Bedtime",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 10000,
+        "text": "Goodnight."
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "generated_at": "2027-01-01T02:34:46+00:00",
+  "acceptance": {
+    "AC-01": {
+      "hash": "0e9f6502f944c169a63fda00bba801fb783b73d8bc22e547352b7f1184bac73f",
+      "text": "    Example: AC-01 播放 Soup Diary 中沒有標點的長段，再播放日文影片 Tokyo Dinner\n      # 預設值：影片 \"Soup Diary\" 只有英文自動產生的字幕，YouTube 字幕已打開並選擇它；開頭是 \"Welcome back.\"，後面都沒有標點\n      # 預設值：沒有標點的部分是 \"today I want to show you how my grandmother made this tomato soup for all of us on cold winter days\"，停頓 0.8 秒後接著說 \"you only need a few simple things from the market and one big pot\"\n      Given 開啟影片 \"Soup Diary\"\n      And 打開插件開關\n      # 預設值：停頓前、後的翻譯依序為「今天我想讓你們看看，我奶奶在寒冷的冬天是怎麼為我們大家煮這道番茄湯的」「你只需要從市場買幾樣簡單的東西，再準備一個大鍋子」\n      When 影片播放到句子 \"today I want to show you how my grandmother made this tomato soup\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                                             | 翻譯                                                                 |\n        | today I want to show you how my grandmother made this tomato soup | 今天我想讓你們看看，我奶奶在寒冷的冬天是怎麼為我們大家煮這道番茄湯的 |\n      When 影片播放到句子 \"for all of us on cold winter days\"\n      Then 插件字幕顯示下列內容：\n        | 原文                              | 翻譯                                                                 |\n        | for all of us on cold winter days | 今天我想讓你們看看，我奶奶在寒冷的冬天是怎麼為我們大家煮這道番茄湯的 |\n      When 影片播放到句子 \"you only need a few simple things from the market and one big pot\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                                              | 翻譯                                                 |\n        | you only need a few simple things from the market and one big pot | 你只需要從市場買幾樣簡單的東西，再準備一個大鍋子 |\n      # 預設值：影片 \"Tokyo Dinner\" 有日文人工字幕，YouTube 字幕已打開並選擇日文；字幕依序為 \"本当ですか?はい、そうです。\" 與 \"昨日は友達と一緒に新しくできた駅前のレストランでおいしい晩ご飯を食べました。\"\n      # 預設值：翻譯依序為「真的嗎？」「是的，沒錯。」「昨天我和朋友一起在車站前新開的餐廳吃了美味的晚餐。」\n      When 開啟影片 \"Tokyo Dinner\"\n      And 影片播放到句子 \"本当ですか?\"\n      Then 插件字幕顯示下列內容：\n        | 原文        | 翻譯     |\n        | 本当ですか? | 真的嗎？ |\n      When 影片播放到句子 \"はい、そうです。\"\n      Then 插件字幕顯示下列內容：\n        | 原文             | 翻譯         |\n        | はい、そうです。 | 是的，沒錯。 |\n      When 影片播放到句子 \"昨日は友達と一緒に新しくできた駅前の\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                 | 翻譯                                                   |\n        | 昨日は友達と一緒に新しくできた駅前の | 昨天我和朋友一起在車站前新開的餐廳吃了美味的晚餐。 |\n      When 影片播放到句子 \"レストランでおいしい晩ご飯を食べました。\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                     | 翻譯                                                   |\n        | レストランでおいしい晩ご飯を食べました。 | 昨天我和朋友一起在車站前新開的餐廳吃了美味的晚餐。 |\n",
+      "groups": 7
+    },
+    "AC-02": {
+      "hash": "df125410dc7ea200d2201452274c1743813f326a3be023a6d496ef5a98f3016b",
+      "text": "    Example: AC-02 播放切在逗號後的英文長句，再播放翻譯能照標點分開的英文長句、翻譯中間沒有標點的英文長句與翻譯能照標點分開的韓文長句\n      # 預設值：影片 \"Store Story\" 有英文人工字幕，YouTube 字幕已打開並選擇英文；其中一句是 \"So what I'm trying to say is that if you really want to learn a language, you have to practice every single day.\"\n      Given 開啟影片 \"Store Story\"\n      And 打開插件開關\n      When 影片播放到句子 \"So what I'm trying to say is that if you really want to learn a language,\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                                                      | 翻譯                                           |\n        | So what I'm trying to say is that if you really want to learn a language, | 所以我想說的是，如果你真的想學好一種語言， |\n      When 影片播放到句子 \"you have to practice every single day.\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                   | 翻譯                 |\n        | you have to practice every single day. | 你必須每天練習。 |\n      # 預設值：影片 \"Kind Talk\" 有英文人工字幕，YouTube 字幕已打開並選擇英文；字幕只有一句 \"As a psychologist, I have my own beliefs and ideas that make it hurt less to get an angry email like that.\"，長度 8 秒，整句翻譯是「身為一名心理學家，我有自己的信念和想法，這些信念和想法讓收到這樣的憤怒電子郵件變得不那麼痛苦。」\n      When 開啟影片 \"Kind Talk\"\n      And 影片播放到句子 \"As a psychologist,\"\n      Then 插件字幕顯示下列內容：\n        | 原文               | 翻譯               |\n        | As a psychologist, | 身為一名心理學家， |\n      When 影片播放到句子 \"I have my own beliefs and ideas\"\n      Then 插件字幕顯示下列內容：\n        | 原文                            | 翻譯                     |\n        | I have my own beliefs and ideas | 我有自己的信念和想法， |\n      When 影片播放到句子 \"that make it hurt less to get an angry email like that.\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                                    | 翻譯                                                       |\n        | that make it hurt less to get an angry email like that. | 這些信念和想法讓收到這樣的憤怒電子郵件變得不那麼痛苦。 |\n      # 預設值：影片 \"Funny Animals\" 有英文人工字幕，YouTube 字幕已打開並選擇英文；字幕只有一句 \"Many young children really enjoy watching funny animal videos every single evening these days.\"，長度 6 秒，翻譯是「現在很多小朋友每天晚上都很喜歡看好笑的動物影片。」\n      When 開啟影片 \"Funny Animals\"\n      And 影片播放到句子 \"Many young children really enjoy watching funny\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                            | 翻譯                                                 |\n        | Many young children really enjoy watching funny | 現在很多小朋友每天晚上都很喜歡看好笑的動物影片。 |\n      When 影片播放到句子 \"animal videos every single evening these days.\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                           | 翻譯                                                 |\n        | animal videos every single evening these days. | 現在很多小朋友每天晚上都很喜歡看好笑的動物影片。 |\n      # 預設值：影片 \"Seoul Morning\" 有韓文人工字幕，YouTube 字幕已打開並選擇韓文；字幕只有一句 \"저는 매일 아침 일찍 일어나 따뜻한 커피를 마시고, 지하철을 타고 회사에 가면서 한국어 뉴스를 듣습니다.\"，長度 6 秒，翻譯是「我每天早上很早起床喝熱咖啡，搭地鐵上班時聽韓文新聞。」\n      When 開啟影片 \"Seoul Morning\"\n      And 影片播放到句子 \"저는 매일 아침 일찍 일어나 따뜻한 커피를 마시고,\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                             | 翻譯                         |\n        | 저는 매일 아침 일찍 일어나 따뜻한 커피를 마시고, | 我每天早上很早起床喝熱咖啡， |\n      When 影片播放到句子 \"지하철을 타고 회사에 가면서 한국어 뉴스를 듣습니다.\"\n      Then 插件字幕顯示下列內容：\n        | 原文                                                | 翻譯                       |\n        | 지하철을 타고 회사에 가면서 한국어 뉴스를 듣습니다. | 搭地鐵上班時聽韓文新聞。 |\n",
+      "groups": 9
+    },
+    "AC-03": {
+      "hash": "78e34e6e4758c1c1d683ac1931829822d354b76e6358deff10e22104b855e686",
+      "text": "    Example: AC-03 播放 Street Interview 中兩個人的對話，再把第二個人說的 apple 加入單字庫\n      # 預設值：影片 \"Street Interview\" 只有英文自動產生的字幕，YouTube 字幕已打開並選擇它；字幕是 \">> so what did you eat today >> I ate an apple\"，兩個人說話之間沒有停頓\n      # 預設值：兩句的翻譯依序為「那你今天吃了什麼」「我吃了一顆蘋果」\n      Given 開啟影片 \"Street Interview\"\n      And 打開插件開關\n      When 影片播放到句子 \"so what did you eat today\"\n      Then 插件字幕顯示下列內容：\n        | 原文                      | 翻譯             |\n        | so what did you eat today | 那你今天吃了什麼 |\n      When 影片播放到句子 \"I ate an apple\"\n      Then 插件字幕顯示下列內容：\n        | 原文           | 翻譯           |\n        | I ate an apple | 我吃了一顆蘋果 |\n      When 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 以 \"記憶中\" 加入單字庫\n      And 開啟網站的單字庫\n      # 預設值：英文辭典中 \"apple\" 的第一個意思是「蘋果」\n      Then 單字庫列出下列項目：\n        | 原文  | 翻譯 | 狀態   | 例句           |\n        | apple | 蘋果 | 記憶中 | I ate an apple |",
+      "groups": 3
+    }
+  },
+  "coverage": [
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點與停頓可以切開時，必須在連接詞或介系詞之前切開",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點與停頓可以切開時，必須在連接詞或介系詞之前切開",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "沒有句末標點的長段必須優先在說話的停頓處切成不同的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "中文、日文與韓文的句末標點後面直接接著文字時，必須切成不同的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "中文、日文與韓文的句末標點後面直接接著文字時，必須切成不同的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "日文不能在詞組中間切開",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "日文不能在詞組中間切開",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "英文長句都切在逗號或分號後時，每條必須只顯示自己的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "英文長句都切在逗號或分號後時，每條必須只顯示自己的翻譯",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "整句的翻譯能照標點分給各條時，每條必須只顯示對應的那一段",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "整句的翻譯能照標點分給各條時，每條必須只顯示對應的那一段",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "整句的翻譯能照標點分給各條時，每條必須只顯示對應的那一段",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "6",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點、停頓、連接詞與介系詞可以切開時，必須在前後長度較平均的兩個詞之間切開",
+      "change": "MOD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "7",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點、停頓、連接詞與介系詞可以切開時，必須在前後長度較平均的兩個詞之間切開",
+      "change": "MOD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "8",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "超過兩行的句子必須切成多條依序顯示",
+      "change": "MOD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "9",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "整句的翻譯能照標點分給各條時，每條必須只顯示對應的那一段",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "插件字幕不能顯示換人說話的符號",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "雙語字幕.feature",
+      "rule": "換人說話的地方必須切成不同的句子",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "加入單字庫.feature",
+      "rule": "新存的例句不能有換人說話的符號",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "加入單字庫.feature",
+      "rule": "加入時，不論選擇的狀態都必須存下這次的例句",
+      "change": "無"
+    }
+  ]
+}

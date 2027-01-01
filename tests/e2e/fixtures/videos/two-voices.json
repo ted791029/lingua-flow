@@ -1,0 +1,39 @@
+{
+  "id": "two-voices",
+  "videoId": "two-voices",
+  "title": "Two Voices",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "sentences": {
+    "en": ["Hello everyone.", "I ate an apple."]
+  },
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 2000,
+        "text": "Hello everyone."
+      },
+      {
+        "startMs": 2000,
+        "durationMs": 2000,
+        "text": ">>"
+      },
+      {
+        "startMs": 4000,
+        "durationMs": 2000,
+        "text": ">> I ate an apple."
+      }
+    ]
+  }
+}

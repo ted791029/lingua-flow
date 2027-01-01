@@ -1,6 +1,7 @@
 import { createBdd, type DataTable } from 'playwright-bdd'
 import {
   assertItem,
+  assertStoredExample,
   assertNotice,
   assertTab,
   assertTabCount,
@@ -30,6 +31,13 @@ Step(
   '在單字庫把 {string} 切換為 {string}',
   async ({ world }, 文字: string, 狀態: string) => {
     await toggleItemStatus(world, 文字, 狀態)
+  },
+)
+
+Then(
+  '單字庫中 {string} 存的例句是 {string}',
+  async ({ world }, 文字: string, 例句: string) => {
+    await assertStoredExample(world, 文字, 例句)
   },
 )
 

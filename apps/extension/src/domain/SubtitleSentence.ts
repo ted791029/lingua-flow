@@ -1,8 +1,10 @@
 import { Language, Word } from 'core'
-import { isSpaceSeparated, primaryLanguage } from './captionTrack'
+import type { CaptionUnit } from './captionUnits'
 import { DisplaySentence } from './DisplaySentence'
 import type { JapaneseTokenizer } from './JapaneseTokenizer'
+import { MAX_DISPLAY_MS, type SentenceCutter } from './SentenceCutter'
 import { segmentByIntl, type TextSegment } from './textSegment'
+import { TranslationUnit } from './TranslationUnit'
 import { WordTiming } from './WordTiming'
 
 /** 字幕軌合併後的文字與時間（字元位置為整份字幕文字的位置）。 */
@@ -14,63 +16,25 @@ export interface TrackTimeline {
   wordStartAt?(charIndex: number): number | null
 }
 
-/** 兩行合計的字數上限依字幕語言的主語言子標籤：每行 `ja` 13、`zh` 與 `ko` 16、其他 42。 */
-export function charsPerLine(language: string): number {
-  return new Language(language).charsPerLine()
-}
-
-/** 一句在畫面上的時間上限（毫秒）。 */
-const MAX_DISPLAY_MS = 7000
-/** 逗號、分號、冒號、破折號、頓號之後可以切開。 */
-const PUNCTUATION_BREAKS = new Set([
-  ',',
-  ';',
-  ':',
-  '—',
-  '–',
-  '、',
-  '，',
-  '；',
-  '：',
-])
-const CONNECTIVES = new Set([
-  'and',
-  'but',
-  'or',
-  'so',
-  'because',
-  'that',
-  'which',
-  'who',
-  'when',
-  'if',
-  'to',
-  'of',
-  'in',
-  'on',
-  'at',
-  'for',
-  'with',
-  'from',
-  'about',
-])
-
-/** 字幕句：以句末標點或說話停頓切出的完整句子（R-01）。 */
+/** 字幕句：以句末標點或說話停頓切出的句子，太長時是切短後的一段（20261230-233539/R-01）。 */
 export class SubtitleSentence {
   readonly text: string
   readonly startMs: number
   readonly endMs: number
-  private translation: string | null = null
+  /** 在整份字幕文字中的開始位置。 */
+  private readonly from: number
   /** 切好的詞與標點；日文要等分詞完成才有。 */
   private segments: readonly TextSegment[] | null = null
   private segmenting: Promise<readonly TextSegment[]> | null = null
 
   constructor(
     private readonly timeline: TrackTimeline,
-    /** 在整份字幕文字中的範圍（不含前後空白）。 */
-    private readonly from: number,
-    private readonly to: number,
+    /** 這句的內容，依序相連，至少一個。 */
+    private readonly units: readonly CaptionUnit[],
+    private readonly cutter: SentenceCutter,
   ) {
+    const { from, to } = rangeOf(units)
+    this.from = from
     this.text = timeline.text.slice(from, to)
     this.startMs = timeline.timeAt(from)
     this.endMs = timeline.endAt(to)
@@ -80,25 +44,12 @@ export class SubtitleSentence {
     return this.text
   }
 
-  /** 母語翻譯：還沒有翻譯時為 null。 */
-  getTranslation(): string | null {
-    return this.translation
-  }
-
-  isTranslationReady(): boolean {
-    return this.translation !== null
-  }
-
-  attachTranslation(translation: string): void {
-    this.translation = translation
-  }
-
   /** 原文的詞（不含空白與標點）：不以空白分隔的日文以分詞器切詞（帶原形），其餘依 `Intl.Segmenter` 切開（R-12）。 */
   async splitIntoWords(
     language: string,
     tokenizer: JapaneseTokenizer,
   ): Promise<Word[]> {
-    if (primaryLanguage(language) === 'ja') {
+    if (isJapanese(language)) {
       return [...(await tokenizer.tokenize(this.text))]
     }
     return segmentByIntl(this.text, language)
@@ -111,7 +62,7 @@ export class SubtitleSentence {
    * 結果記下來，之後同一句不再重切。
    */
   readySegments(language: string): readonly TextSegment[] | null {
-    if (this.segments === null && primaryLanguage(language) !== 'ja') {
+    if (this.segments === null && !isJapanese(language)) {
       this.segments = segmentByIntl(this.text, language)
     }
     return this.segments
@@ -152,53 +103,42 @@ export class SubtitleSentence {
     return this.segmenting
   }
 
-  /** 依每行字數的兩行上限與 7 秒切成顯示句；沒超過就是一條。 */
+  /** 切成最多兩行、最多 7 秒的顯示句，沒超過就是一條；每條附上它的翻譯單位（20261230-233539/R-03）。 */
   splitIntoDisplaySentences(
     language: string,
     sentenceIndex = 0,
   ): DisplaySentence[] {
-    const maxChars = charsPerLine(language) * 2
-    const spaced = isSpaceSeparated(language)
-    const { text } = this.timeline
-    const pieces: Array<{ from: number; to: number }> = []
-    let position = this.from
-    while (position < this.to) {
-      const fits =
-        this.to - position <= maxChars &&
-        this.timeline.endAt(this.to) - this.timeline.timeAt(position) <=
-          MAX_DISPLAY_MS
-      if (fits) {
-        pieces.push({ from: position, to: this.to })
-        break
-      }
-      const limit = this.limitFrom(position, maxChars)
-      let cut = this.cutPoint(position, limit, spaced, text, language)
-      if (cut <= position) {
-        cut = limit
-      }
-      pieces.push({ from: position, to: cut })
-      position = cut
-      while (position < this.to && /\s/.test(text[position] ?? '')) {
-        position += 1
-      }
-    }
-    return pieces.map((piece, index) => {
-      const shown = text.slice(piece.from, piece.to).trimEnd()
-      const ended = this.timeline.endAt(piece.from + shown.length)
-      const next = pieces[index + 1]
+    const pieces = this.cutter.cutIntoDisplays(this.units)
+    const ranges = pieces.map(rangeOf)
+    const shared = this.cutter.translatesSeparately(pieces)
+      ? null
+      : new TranslationUnit(
+          this.text,
+          ranges.length > 1
+            ? ranges.map(({ from, to }) => this.timeline.text.slice(from, to))
+            : [],
+        )
+    return ranges.map(({ from, to }, index) => {
+      const shown = this.timeline.text.slice(from, to)
+      const startMs = this.timeline.timeAt(from)
+      const next = ranges[index + 1]
       return new DisplaySentence(
         shown,
-        this.timeline.timeAt(piece.from),
-        // 最後一個字說完時消失；下一條先出現時也消失，兩條之間的空檔只留翻譯列
-        next === undefined
-          ? ended
-          : Math.min(ended, this.timeline.timeAt(next.from)),
+        startMs,
+        // 最後一個字說完時消失；下一條先出現或滿 7 秒時也消失，兩條之間的空檔只留翻譯列
+        Math.min(
+          this.timeline.endAt(to),
+          startMs + MAX_DISPLAY_MS,
+          next === undefined ? Infinity : this.timeline.timeAt(next.from),
+        ),
         sentenceIndex,
         language,
         this,
-        piece.from - this.from,
-        this.lastWordOf(shown, piece.from, language),
-        (index) => this.timeline.timeAt(piece.from + index),
+        shared ?? new TranslationUnit(shown),
+        from - this.from,
+        this.lastWordOf(shown, from, language),
+        (index) => this.timeline.timeAt(from + index),
+        shared === null ? 0 : index,
       )
     })
   }
@@ -227,72 +167,21 @@ export class SubtitleSentence {
     }
     return null
   }
+}
 
-  /** 從 `position` 起字數與時間都不超過上限的最遠位置（不含）。 */
-  private limitFrom(position: number, maxChars: number): number {
-    let limit = Math.min(this.to, position + maxChars)
-    while (
-      limit > position + 1 &&
-      this.timeline.endAt(limit) - this.timeline.timeAt(position) >
-        MAX_DISPLAY_MS
-    ) {
-      limit -= 1
-    }
-    return limit
+/** 相連的單位在整份字幕文字中的範圍，不含後面的空白。 */
+function rangeOf(units: readonly CaptionUnit[]): {
+  readonly from: number
+  readonly to: number
+} {
+  const last = units[units.length - 1]
+  return {
+    from: units[0]?.from ?? 0,
+    to: last === undefined ? 0 : last.from + last.text.length,
   }
+}
 
-  /** 不以空白分隔的語言：在不超過 `limit` 的最後一個詞界切開，不把一個詞切成兩半；沒有詞界時才取 `limit`。 */
-  private wordBoundaryBefore(
-    position: number,
-    limit: number,
-    language: string,
-  ): number {
-    let boundary = this.from
-    let best = -1
-    for (const segment of segmentByIntl(this.text, language)) {
-      boundary += segment.text.length
-      if (boundary > limit) {
-        break
-      }
-      if (boundary > position) {
-        best = boundary
-      }
-    }
-    return best > position ? best : limit
-  }
-
-  /** 切點的優先序：標點之後 → 連接詞與介系詞之前 → 任一詞界；同一優先序取最接近上限者。 */
-  private cutPoint(
-    position: number,
-    limit: number,
-    spaced: boolean,
-    text: string,
-    language: string,
-  ): number {
-    for (let cut = limit; cut > position; cut -= 1) {
-      if (PUNCTUATION_BREAKS.has(text[cut - 1] ?? '')) {
-        return cut
-      }
-    }
-    if (!spaced) {
-      return this.wordBoundaryBefore(position, limit, language)
-    }
-    for (let cut = limit; cut > position; cut -= 1) {
-      if (cut < text.length && text[cut - 1] === ' ') {
-        const word = /^[A-Za-z]+/.exec(text.slice(cut))?.[0]
-        if (word !== undefined && CONNECTIVES.has(word.toLowerCase())) {
-          return cut - 1
-        }
-      }
-    }
-    if (limit < this.to && /\s/.test(text[limit] ?? '')) {
-      return limit
-    }
-    for (let cut = limit; cut > position; cut -= 1) {
-      if (text[cut - 1] === ' ') {
-        return cut - 1
-      }
-    }
-    return limit
-  }
+/** 日文要以分詞器切詞，其他語言由瀏覽器切詞。 */
+function isJapanese(language: string): boolean {
+  return new Language(language).getCode() === 'ja'
 }

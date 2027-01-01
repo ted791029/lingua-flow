@@ -44,6 +44,8 @@ export class World {
   translationBefore: string | undefined
   /** 網站單字庫頁目前展開解釋的單字或片語。 */
   explained: string | undefined
+  /** 最後一次請 AI 解釋的分頁。 */
+  aiRequestedOn: 'video' | 'website' | undefined
   /** 網站單字庫頁最近修改翻譯的那一筆的文字。 */
   pendingTranslationText: string | undefined
   /** 關閉 YouTube 字幕前的字幕軌，打開時恢復。 */
@@ -51,6 +53,12 @@ export class World {
     { language: string; translationLanguage: string | undefined } | undefined
   /** 「機器翻譯暫時無法使用」之後，每次載入頁面都要再通知插件測試版的翻譯器。 */
   translatorUnavailable = false
+  /** 「機器翻譯無法翻譯」指定的原文，每次載入頁面都要再通知插件測試版的翻譯器。 */
+  failingTexts: string[] = []
+  /** 最近一次「影片播放到句子」的顯示句，給空檔時另開分頁先播放前一條用。 */
+  lastSentence: string | undefined
+  /** 最近一次「影片播放到第 N 秒」的秒數；之後播放到句子時清除。 */
+  playedToSecond: number | undefined
   /** 最近一次點選或拖曳選取的內容與類型（單字或片語），給解釋面板的再讀確認。 */
   selection: { text: string; type: 'word' | 'phrase' } | undefined
   /** 最近一次快速切換按鍵前的視角與按鍵次數。 */
@@ -62,6 +70,8 @@ export class World {
   nextHeard: string | undefined
   /** 這個情境中假語音辨識送出過的文字，給「服務收到的內容」檢查。 */
   heardTexts: string[] = []
+  /** 這個情境中存的例句帶有換人說話的符號的單字或片語。 */
+  storedWithSpeakerMarks = new Set<string>()
   /** 廣告開始前的影片位置（秒），廣告結束時設回。 */
   positionBeforeAd: number | undefined
   /** 測試最近一次設定的 YouTube 音量與靜音（起點的預設是 100%、沒有靜音）。 */

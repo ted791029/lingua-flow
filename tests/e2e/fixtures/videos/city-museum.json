@@ -1,0 +1,26 @@
+{
+  "id": "city-museum",
+  "videoId": "city-museum",
+  "title": "City Museum",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 6500,
+        "text": "The city museum near our school opens at 3:00 in the afternoon and more than 1,000 people will visit it today."
+      }
+    ]
+  }
+}

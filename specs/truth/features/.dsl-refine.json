@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:14:24+00:00",
+  "generated_at": "2027-01-01T02:34:46+00:00",
   "examples": {
     "backend/加入單字庫.feature::加入前，查詢辭典必須回傳加入時將存的翻譯::在英文句子點選單字 apple": {
       "file": "backend/加入單字庫.feature",
@@ -1267,6 +1267,12 @@
       "title": "加入跨兩段字幕的句子中的 store 與長句第二條中的 practice 後開啟網站的單字庫",
       "hash": "9a2cdf7d28dc903ae1830ba13f8cae71fa785a6f801487502028b19098adf6f7"
     },
+    "frontend/加入單字庫.feature::新存的例句不能有換人說話的符號::加入 Street Interview 第二個人說的 apple 後開啟網站的單字庫": {
+      "file": "frontend/加入單字庫.feature",
+      "rule": "新存的例句不能有換人說話的符號",
+      "title": "加入 Street Interview 第二個人說的 apple 後開啟網站的單字庫",
+      "hash": "ca8d6512e88db59b369bda3bd3907c842096e32b1ab5251d9c5a1fbc64694761"
+    },
     "frontend/加入單字庫.feature::加入時才發現內容已在單字庫，必須維持並顯示它實際的狀態::解釋面板開啟後 apple 已在另一個瀏覽器以已熟練加入，再按記憶中": {
       "file": "frontend/加入單字庫.feature",
       "rule": "加入時才發現內容已在單字庫，必須維持並顯示它實際的狀態",
@@ -1519,6 +1525,12 @@
       "title": "在 apple 的背面查看解釋後依例句 I ate an apple this morning. 請 AI 解釋",
       "hash": "e412f8be6f5924853087b3b3d97b1561915bf670dd83e05da2c598533c2cc92b"
     },
+    "frontend/卡片的翻譯與解釋.feature::在卡片背面請 AI 解釋時，送出的例句不能有換人說話的符號::在例句存有換人說話符號的 store 背面依這句例句請 AI 解釋": {
+      "file": "frontend/卡片的翻譯與解釋.feature",
+      "rule": "在卡片背面請 AI 解釋時，送出的例句不能有換人說話的符號",
+      "title": "在例句存有換人說話符號的 store 背面依這句例句請 AI 解釋",
+      "hash": "77171520246639e7291cc323a4788f5b90c400d95053c09699c2a55bef9b700e"
+    },
     "frontend/卡片的翻譯與解釋.feature::關閉解釋後，必須回到同一張卡片的背面::在 apple 的背面查看解釋後關閉": {
       "file": "frontend/卡片的翻譯與解釋.feature",
       "rule": "關閉解釋後，必須回到同一張卡片的背面",
@@ -1620,6 +1632,18 @@
       "rule": "合併後對答案必須依序顯示合併的每一句與它的翻譯",
       "title": "重播合併的兩句後對答案",
       "hash": "336644230eaf2f0f1ccac5756ace48562b894e59cf38ab2eadde545c8d5fa8e3"
+    },
+    "frontend/合併下一句.feature::合併後對答案必須依序顯示合併的每一句與它的翻譯::停在 Store Story 長句的第一條時合併第二條並對答案": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併後對答案必須依序顯示合併的每一句與它的翻譯",
+      "title": "停在 Store Story 長句的第一條時合併第二條並對答案",
+      "hash": "5aa01d39f48df08c9bbad3c48884ae397c7642e519cabf30ad31c079b2d3411c"
+    },
+    "frontend/合併下一句.feature::合併的各條共用同一段翻譯時，對答案必須只顯示一次這段翻譯::停在 Funny Animals 長句的第一條時合併第二條並對答案": {
+      "file": "frontend/合併下一句.feature",
+      "rule": "合併的各條共用同一段翻譯時，對答案必須只顯示一次這段翻譯",
+      "title": "停在 Funny Animals 長句的第一條時合併第二條並對答案",
+      "hash": "dd4f98a737537c2d5aec521f92dba1a28d02ead523950851980848ba011c8843"
     },
     "frontend/合併下一句.feature::合併後必須以合併的全部句子比對念出的內容::合併三句後把 ship 念成 sheep 並對答案": {
       "file": "frontend/合併下一句.feature",
@@ -1902,6 +1926,12 @@
       "rule": "提早開始播放的期間，不能顯示前一句的字幕",
       "title": "本句是一句話分成兩條的第二條時按「重播本句」鍵",
       "hash": "36e0e23d033ce98e37c79d26602f7d1fdb8f9f8d31be6f0e2db1053cbe6b92f8"
+    },
+    "frontend/快速切換.feature::提早開始播放的期間，不能顯示前一條自己的翻譯::本句是各翻各的長句的第二條時按「重播本句」鍵": {
+      "file": "frontend/快速切換.feature",
+      "rule": "提早開始播放的期間，不能顯示前一條自己的翻譯",
+      "title": "本句是各翻各的長句的第二條時按「重播本句」鍵",
+      "hash": "8f81d080108e9794a8ba279550dc469b8f53c44f4f0ebf568ba6081417fa0f41"
     },
     "frontend/快速切換.feature::本句是第一句時，回到上一句必須從第一句的開頭播放::在 Street Coffee 的第一句按「上一句」鍵": {
       "file": "frontend/快速切換.feature",
@@ -2521,6 +2551,12 @@
       "title": "關閉 store 的解釋面板後點選下一句中的 cheap",
       "hash": "34ac553cfdbef0052e0ea48df1d3a3b782e5f8811f0bb173a675cf81f4da320d"
     },
+    "frontend/查詢解釋.feature::解釋面板的原句不能有換人說話的符號::點選 Street Interview 第二個人說的 apple": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "解釋面板的原句不能有換人說話的符號",
+      "title": "點選 Street Interview 第二個人說的 apple",
+      "hash": "c517e4868865c7e0d340a6f629e1f02d799dbbcf4e4581f18bd4aca8f1fd2d7a"
+    },
     "frontend/查詢解釋.feature::請 AI 解釋時，解釋必須參考原句前後的字幕句::點選 cheap 後請 AI 解釋": {
       "file": "frontend/查詢解釋.feature",
       "rule": "請 AI 解釋時，解釋必須參考原句前後的字幕句",
@@ -2532,6 +2568,12 @@
       "rule": "請 AI 解釋時，送出的上下文只能有所屬的字幕句與前後各一句",
       "title": "點選 cheap 後請 AI 解釋",
       "hash": "84829f0d081e7806578966c04d8c8d36673b25d21d778ec9b7c9660bea93d697"
+    },
+    "frontend/查詢解釋.feature::請 AI 解釋時，送出的內容不能有換人說話的符號::點選 Street Interview 第二個人說的 apple 後請 AI 解釋": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "請 AI 解釋時，送出的內容不能有換人說話的符號",
+      "title": "點選 Street Interview 第二個人說的 apple 後請 AI 解釋",
+      "hash": "1ea661ec06aae03690ea955cdd8de18baab511d3a358ffa4fdcd72fabe285cab"
     },
     "frontend/查詢解釋.feature::顯示字幕翻譯關閉時，解釋面板仍必須顯示標示過的機器翻譯::關閉顯示字幕翻譯後選取辭典沒有收錄的片語 long story short": {
       "file": "frontend/查詢解釋.feature",
@@ -2772,6 +2814,24 @@
       "rule": "在單字庫請 AI 解釋時，必須顯示依例句以母語寫的解釋",
       "title": "查看 apple 的解釋後依例句 I ate an apple this morning. 請 AI 解釋",
       "hash": "caacae64967ae7a6697affc672800ca654af24c22e611aac1c409e2091b3b266"
+    },
+    "frontend/管理單字庫.feature::單字庫顯示的例句不能有換人說話的符號::store 的例句存有換人說話的符號時開啟網站的單字庫": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "單字庫顯示的例句不能有換人說話的符號",
+      "title": "store 的例句存有換人說話的符號時開啟網站的單字庫",
+      "hash": "15e66e42da21b48bafbe6ea229975d192b63be6c273c42a0477724a298ac9440"
+    },
+    "frontend/管理單字庫.feature::單字庫隱藏例句中換人說話的符號時，不能修改存的例句::store 的例句存有換人說話的符號時開啟網站的單字庫": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "單字庫隱藏例句中換人說話的符號時，不能修改存的例句",
+      "title": "store 的例句存有換人說話的符號時開啟網站的單字庫",
+      "hash": "472cdf3804b400809177d066609486d7fe7dfa394611f5af34ddc60cc0b8d312"
+    },
+    "frontend/管理單字庫.feature::在單字庫請 AI 解釋時，送出的例句不能有換人說話的符號::store 的例句存有換人說話的符號時依這句例句請 AI 解釋": {
+      "file": "frontend/管理單字庫.feature",
+      "rule": "在單字庫請 AI 解釋時，送出的例句不能有換人說話的符號",
+      "title": "store 的例句存有換人說話的符號時依這句例句請 AI 解釋",
+      "hash": "180ba0661147f2d63ee22f9fe9441b608b833f34a0e19a570759e3f582e1e942"
     },
     "frontend/管理單字庫.feature::單字的翻譯不能改成空白::把 apple 的翻譯改成空白": {
       "file": "frontend/管理單字庫.feature",
@@ -3198,6 +3258,12 @@
       "rule": "翻面後，卡片必須顯示翻譯與例句",
       "title": "把有 2 句例句的法文 café 翻面",
       "hash": "0921d6e52e4be5f79c626ffccc2df92f31a657c2bec31881c5e789239d5a2470"
+    },
+    "frontend/翻卡複習.feature::卡片背面的例句不能有換人說話的符號::把例句存有換人說話符號的 store 翻面": {
+      "file": "frontend/翻卡複習.feature",
+      "rule": "卡片背面的例句不能有換人說話的符號",
+      "title": "把例句存有換人說話符號的 store 翻面",
+      "hash": "0206e0b6c4fddc0574b5c6f031d8eab4e6bc29d00787f7ff26b98660a9b33c2e"
     },
     "frontend/翻卡複習.feature::翻面前，不能選擇忘記或記得::還沒翻面時看可以按的操作": {
       "file": "frontend/翻卡複習.feature",
@@ -4645,11 +4711,29 @@
       "title": "跳過長句的第一條後播完第二條",
       "hash": "e0dfec1bd8dbd8a8cd487a19a592b930f21f53d245df4432476626d170a441d2"
     },
-    "frontend/跟讀.feature::停在被切開的長句時，對答案必須顯示停下的那一條與整句的翻譯::停在長句的第二條時對答案": {
+    "frontend/跟讀.feature::停在各翻各的長句時，對答案必須只顯示停下的那一條與它的翻譯::停在長句的第二條時對答案": {
       "file": "frontend/跟讀.feature",
-      "rule": "停在被切開的長句時，對答案必須顯示停下的那一條與整句的翻譯",
+      "rule": "停在各翻各的長句時，對答案必須只顯示停下的那一條與它的翻譯",
       "title": "停在長句的第二條時對答案",
-      "hash": "d3587f45b9422514fb807f69f099cd054abd86b4fad358a38d1c952adc8ab266"
+      "hash": "07c7e19b29c6feaf157732075b73f1ea8d38f0e02f6ca2f2af4833cfb0ef6ea9"
+    },
+    "frontend/跟讀.feature::停在整句翻譯分給各條的長句時，對答案必須只顯示停下的那一條與對應的那一段翻譯::停在 Kind Talk 長句的第一條時對答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "停在整句翻譯分給各條的長句時，對答案必須只顯示停下的那一條與對應的那一段翻譯",
+      "title": "停在 Kind Talk 長句的第一條時對答案",
+      "hash": "16cb963a02f1d9e0fb20df007c80455296db50fcc6eda55d9ec1a168dd1a7fef"
+    },
+    "frontend/跟讀.feature::停在共用翻譯的長句時，對答案必須顯示停下的那一條與整句的翻譯::停在 Funny Animals 長句的第二條時對答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "停在共用翻譯的長句時，對答案必須顯示停下的那一條與整句的翻譯",
+      "title": "停在 Funny Animals 長句的第二條時對答案",
+      "hash": "941e06f6aa2968ba284316ceff409f2486eaa73114b2eea2544b25a9cbea8aa3"
+    },
+    "frontend/跟讀.feature::對答案時的原文不能有換人說話的符號::停在 Street Interview 第二個人說的話時對答案": {
+      "file": "frontend/跟讀.feature",
+      "rule": "對答案時的原文不能有換人說話的符號",
+      "title": "停在 Street Interview 第二個人說的話時對答案",
+      "hash": "c07fc06a99b75617e43dab3c159de61a484ca2d64d92b4acdc1a972f1b1865e1"
     },
     "frontend/跟讀.feature::沒有對白的字幕必須直接播過去，不能停下::對完長句的答案後播完只有音樂說明的 [Music]": {
       "file": "frontend/跟讀.feature",
@@ -5297,49 +5381,277 @@
       "file": "frontend/雙語字幕.feature",
       "rule": "超過兩行的句子必須切成多條依序顯示",
       "title": "播放 Store Story 到超過兩行的長句的第一條",
-      "hash": "4f10db091edcb7b58b3ed21be184a63ef763a99b8fa899f4d4550cb53c4f3d6a"
+      "hash": "b1a28035cc7a7bfef65df4c80acde5e812b22b009fc494873a7ad8cb4325384a"
     },
     "frontend/雙語字幕.feature::超過兩行的句子必須切成多條依序顯示::播放 Store Story 到超過兩行的長句的第二條": {
       "file": "frontend/雙語字幕.feature",
       "rule": "超過兩行的句子必須切成多條依序顯示",
       "title": "播放 Store Story 到超過兩行的長句的第二條",
-      "hash": "a2966f755452c5e49e1d48b2f3cf899daab0fc58904313c5da55b095c0d06733"
+      "hash": "0dfcdef39736de13986f61d9279f38afcee7b83b9029dc89a94d483d602422db"
     },
     "frontend/雙語字幕.feature::超過兩行的句子必須切成多條依序顯示::播放 <影片> 到超過兩行的<語言>長句的第一條": {
       "file": "frontend/雙語字幕.feature",
       "rule": "超過兩行的句子必須切成多條依序顯示",
       "title": "播放 <影片> 到超過兩行的<語言>長句的第一條",
-      "hash": "33094dbe333a532572983ebbcd549aca1a1d172b3c6af9d66756e39a3bc65416"
+      "hash": "923afc9bf29c37d6848786f7e11fb611ed5dfdfb1f2f0f64dcf9fe6a6f166459"
     },
-    "frontend/雙語字幕.feature::同一句切成多條時，翻譯列必須持續顯示整句的翻譯::播放 Store Story 到超過兩行的長句的第一條": {
+    "frontend/雙語字幕.feature::英文長句都切在逗號或分號後時，每條必須只顯示自己的翻譯::直接播放 <影片> 到長句的<條次>": {
       "file": "frontend/雙語字幕.feature",
-      "rule": "同一句切成多條時，翻譯列必須持續顯示整句的翻譯",
-      "title": "播放 Store Story 到超過兩行的長句的第一條",
-      "hash": "4f10db091edcb7b58b3ed21be184a63ef763a99b8fa899f4d4550cb53c4f3d6a"
+      "rule": "英文長句都切在逗號或分號後時，每條必須只顯示自己的翻譯",
+      "title": "直接播放 <影片> 到長句的<條次>",
+      "hash": "8f9194b63e42ea016c9190b371251d8760b909e3913cadbd51eaff656915e4e0"
     },
-    "frontend/雙語字幕.feature::同一句切成多條時，翻譯列必須持續顯示整句的翻譯::播放 Store Story 到超過兩行的長句的第二條": {
+    "frontend/雙語字幕.feature::英文長句都切在逗號或分號後時，每條必須只顯示自己的翻譯::播過 Store Story 長句的第一條後播放到第二條": {
       "file": "frontend/雙語字幕.feature",
-      "rule": "同一句切成多條時，翻譯列必須持續顯示整句的翻譯",
-      "title": "播放 Store Story 到超過兩行的長句的第二條",
-      "hash": "a2966f755452c5e49e1d48b2f3cf899daab0fc58904313c5da55b095c0d06733"
+      "rule": "英文長句都切在逗號或分號後時，每條必須只顯示自己的翻譯",
+      "title": "播過 Store Story 長句的第一條後播放到第二條",
+      "hash": "5a93cd419083ededbd3d6c40e9377a658e139958e2a3830da3d3f59d9b0944ef"
+    },
+    "frontend/雙語字幕.feature::整句的翻譯能照標點分給各條時，每條必須只顯示對應的那一段::直接播放 <影片> 到長句的<條次>": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "整句的翻譯能照標點分給各條時，每條必須只顯示對應的那一段",
+      "title": "直接播放 <影片> 到長句的<條次>",
+      "hash": "217c5f62f2051edfbccc1e93f6ab0a8002d6e5fbde8e48fd4d4d7b29d420fcf1"
+    },
+    "frontend/雙語字幕.feature::整句的翻譯能照標點分給各條時，每條必須只顯示對應的那一段::播過 Kind Talk 的第一條後播放到第二條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "整句的翻譯能照標點分給各條時，每條必須只顯示對應的那一段",
+      "title": "播過 Kind Talk 的第一條後播放到第二條",
+      "hash": "bada73a980c162ab8228b579941387b5ae4b373a53362953135b38f1cbbc4883"
+    },
+    "frontend/雙語字幕.feature::整句的翻譯必須在母語自己的標點處分開，以空格分隔片語的母語在空格處分開::把母語改為<母語>後播放 Kind Talk 到長句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "整句的翻譯必須在母語自己的標點處分開，以空格分隔片語的母語在空格處分開",
+      "title": "把母語改為<母語>後播放 Kind Talk 到長句的第一條",
+      "hash": "19ef2dccb5461b298dfd9896b5c2aaf6a4b2ad222a88f4a5e7a5576be3aa0fec"
+    },
+    "frontend/雙語字幕.feature::相鄰幾條的翻譯分不開時，這幾條必須共用包含它們內容的那一段::播過 Mountain Trip 的第一條後播放到第二條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "相鄰幾條的翻譯分不開時，這幾條必須共用包含它們內容的那一段",
+      "title": "播過 Mountain Trip 的第一條後播放到第二條",
+      "hash": "fcc2995148037be61c13b4b96e97bb1ee350ec27db9de8669c985f3220a6a900"
+    },
+    "frontend/雙語字幕.feature::整句的翻譯和原文順序相反時，各條必須共用整句的翻譯::播放 Family Bakery 到長句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "整句的翻譯和原文順序相反時，各條必須共用整句的翻譯",
+      "title": "播放 Family Bakery 到長句的第一條",
+      "hash": "014fbe9a2223816ff13035ded0be663829a04ce32125da18855f565466704d08"
+    },
+    "frontend/雙語字幕.feature::整句的翻譯和原文順序相反時，各條必須共用整句的翻譯::播過 Family Bakery 的第一條後播放到第二條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "整句的翻譯和原文順序相反時，各條必須共用整句的翻譯",
+      "title": "播過 Family Bakery 的第一條後播放到第二條",
+      "hash": "1e56bbe50e5f79ba72af4222014be9998f9572c300657ba44670bce23bb5f9af"
+    },
+    "frontend/雙語字幕.feature::各翻各的兩條之間有空檔時，翻譯列必須維持前一條的翻譯::播過 Morning Walk 的第一條後到第二條出現之前": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "各翻各的兩條之間有空檔時，翻譯列必須維持前一條的翻譯",
+      "title": "播過 Morning Walk 的第一條後到第二條出現之前",
+      "hash": "c51244c230a7c1973645572570b8e260b5939f0a15a0eb923a609c9800add1da"
+    },
+    "frontend/雙語字幕.feature::各翻各的其中一條翻譯失敗時，這一條必須顯示原文與失敗的提示::Store Story 長句的第二條無法翻譯時播放到第二條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "各翻各的其中一條翻譯失敗時，這一條必須顯示原文與失敗的提示",
+      "title": "Store Story 長句的第二條無法翻譯時播放到第二條",
+      "hash": "04ab8e1605cbee90f52070a1d8a20c2907da1f88f06f5b57c3ed84bc82ae5f2d"
+    },
+    "frontend/雙語字幕.feature::各翻各的其中一條翻譯失敗時，其他條必須照常顯示翻譯::Store Story 長句的第二條無法翻譯時，播過第二條後播放到第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "各翻各的其中一條翻譯失敗時，其他條必須照常顯示翻譯",
+      "title": "Store Story 長句的第二條無法翻譯時，播過第二條後播放到第一條",
+      "hash": "508a59901f46b6350a61ae02eca884830a5a7460bcac75df1b70a6b1e3ff9b9f"
     },
     "frontend/雙語字幕.feature::沒有標點的自動產生字幕必須依說話的停頓切句::看完 Store Story 的長句後播放 Daily English 到說出停頓前的 today": {
       "file": "frontend/雙語字幕.feature",
       "rule": "沒有標點的自動產生字幕必須依說話的停頓切句",
       "title": "看完 Store Story 的長句後播放 Daily English 到說出停頓前的 today",
-      "hash": "0eb21110dce9d16c7933dfd23ceb6734c7f42094a9da19449dc1ead892820ff1"
+      "hash": "3618f3c4ff60c0b916f5825a6b91730225bded19062988799774defb5c5807c5"
     },
     "frontend/雙語字幕.feature::沒有標點的自動產生字幕必須依說話的停頓切句::播放 Daily English 到說出停頓後的 how": {
       "file": "frontend/雙語字幕.feature",
       "rule": "沒有標點的自動產生字幕必須依說話的停頓切句",
       "title": "播放 Daily English 到說出停頓後的 how",
-      "hash": "31a4d5fdd095f3142426931ee185805203e12437386ef0d9067d1862145632a2"
+      "hash": "bee215026524fff647d3097bc32ab3967614cffc7fdb6e38003a75fbb73b19b2"
+    },
+    "frontend/雙語字幕.feature::沒有句末標點的長段必須優先在說話的停頓處切成不同的句子::播過 Soup Diary 停頓前的兩條後播放到停頓後": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "沒有句末標點的長段必須優先在說話的停頓處切成不同的句子",
+      "title": "播過 Soup Diary 停頓前的兩條後播放到停頓後",
+      "hash": "bf93eb5876c9fa74e4de78e901b9d7556548a5febbbadf70b3745db2f5abd115"
+    },
+    "frontend/雙語字幕.feature::沒有句末標點的長段中間沒有停頓時，也必須切成多個句子::播放 Village Visit 到第二句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "沒有句末標點的長段中間沒有停頓時，也必須切成多個句子",
+      "title": "播放 Village Visit 到第二句的第一條",
+      "hash": "d18361600d7a29ff2e3f3b463be1091339840dd7abba75e768243bc131ba719b"
+    },
+    "frontend/雙語字幕.feature::沒有句末標點的人工字幕必須優先在原本的分段處切成不同的句子::播放 Cooking Class 到第三段的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "沒有句末標點的人工字幕必須優先在原本的分段處切成不同的句子",
+      "title": "播放 Cooking Class 到第三段的第一條",
+      "hash": "ccb1b1b8eb5bd3da2059a058c0dcf4d4154a57fb1f1254de215c912c70121005"
+    },
+    "frontend/雙語字幕.feature::有句末標點的長句沒有超過條數上限時，必須維持為同一句::播放 Mountain Trip 到四條中的第四條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "有句末標點的長句沒有超過條數上限時，必須維持為同一句",
+      "title": "播放 Mountain Trip 到四條中的第四條",
+      "hash": "082371e549094595ccfcb75773c61b775913cc821a2e790db93443085c4c1faa"
+    },
+    "frontend/雙語字幕.feature::有句末標點的長句超過條數上限時，必須切成多個句子::播放 New City 到最後一句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "有句末標點的長句超過條數上限時，必須切成多個句子",
+      "title": "播放 New City 到最後一句的第一條",
+      "hash": "43a000c82cb85eb9cc4a85a503969526cc7311240c69e3f87c92ce431c114c08"
+    },
+    "frontend/雙語字幕.feature::中文、日文與韓文的句末標點後面直接接著文字時，必須切成不同的句子::看完 Soup Diary 後播放 Tokyo Dinner 到第一句": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "中文、日文與韓文的句末標點後面直接接著文字時，必須切成不同的句子",
+      "title": "看完 Soup Diary 後播放 Tokyo Dinner 到第一句",
+      "hash": "c17a2743200b99c2903cb7c05aacde26f6f0d76d8bbedfa6e5b2df9f542c1a8d"
+    },
+    "frontend/雙語字幕.feature::中文、日文與韓文的句末標點後面直接接著文字時，必須切成不同的句子::播過 Tokyo Dinner 的第一句後播放到第二句": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "中文、日文與韓文的句末標點後面直接接著文字時，必須切成不同的句子",
+      "title": "播過 Tokyo Dinner 的第一句後播放到第二句",
+      "hash": "3e96b59297e37c49cd3ada81db26990779bcae3dd37c035d2b314f7882c7c74e"
+    },
+    "frontend/雙語字幕.feature::中文、日文與韓文的句末標點後面直接接著文字時，必須切成不同的句子::播放 Seoul Lunch 到第一句": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "中文、日文與韓文的句末標點後面直接接著文字時，必須切成不同的句子",
+      "title": "播放 Seoul Lunch 到第一句",
+      "hash": "0f616aadbfa0513828962089583e57f4f202227115cc133f2c80a18cdd61f000"
+    },
+    "frontend/雙語字幕.feature::每種文字的句末標點都必須視為句子結束::播放印地文影片 Delhi Market 到第一句": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "每種文字的句末標點都必須視為句子結束",
+      "title": "播放印地文影片 Delhi Market 到第一句",
+      "hash": "9910b25b7b00cbf992a92d09d3dea115825e4e16b07f0799bcf318152c95baca"
     },
     "frontend/雙語字幕.feature::縮寫與小數點不能視為句末::播放含有縮寫 Mr. 與小數 3.5 的一句": {
       "file": "frontend/雙語字幕.feature",
       "rule": "縮寫與小數點不能視為句末",
       "title": "播放含有縮寫 Mr. 與小數 3.5 的一句",
       "hash": "1b8f23763e61cbfa7be155706ee48fc76ec6eeeb800197e6392871db09f88c4e"
+    },
+    "frontend/雙語字幕.feature::數字中間的標點不能當成切開的位置::播放 City Museum 到含有 3:00 的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "數字中間的標點不能當成切開的位置",
+      "title": "播放 City Museum 到含有 3:00 的第一條",
+      "hash": "e406e4ad0f0fa02aabd31da7aaf4da11fc1bee8026186e64a14d5175e4380ba8"
+    },
+    "frontend/雙語字幕.feature::超過兩行的句子沒有標點可以切開時，必須在說話的停頓處切開::播放 Family Bakery 到長句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點可以切開時，必須在說話的停頓處切開",
+      "title": "播放 Family Bakery 到長句的第一條",
+      "hash": "014fbe9a2223816ff13035ded0be663829a04ce32125da18855f565466704d08"
+    },
+    "frontend/雙語字幕.feature::超過兩行的句子沒有標點與停頓可以切開時，必須在連接詞或介系詞之前切開::播放 Soup Diary 到停頓前的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點與停頓可以切開時，必須在連接詞或介系詞之前切開",
+      "title": "播放 Soup Diary 到停頓前的第一條",
+      "hash": "f3e9a9ab7fb592902aec3038a87b6406851a76cc8200658fd581abf11c591d4b"
+    },
+    "frontend/雙語字幕.feature::超過兩行的句子沒有標點與停頓可以切開時，必須在連接詞或介系詞之前切開::播過 Soup Diary 停頓前的第一條後播放到第二條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點與停頓可以切開時，必須在連接詞或介系詞之前切開",
+      "title": "播過 Soup Diary 停頓前的第一條後播放到第二條",
+      "hash": "d5efc85151c4504b6af315b77eb62897b47bb120e46ef04b90869a80311acf71"
+    },
+    "frontend/雙語字幕.feature::超過兩行的句子沒有標點、停頓、連接詞與介系詞可以切開時，必須在前後長度較平均的兩個詞之間切開::播放 Funny Animals 到長句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點、停頓、連接詞與介系詞可以切開時，必須在前後長度較平均的兩個詞之間切開",
+      "title": "播放 Funny Animals 到長句的第一條",
+      "hash": "845ba2cf636e3917c277544d9b9d9c1f8bc823864c15f58da1368a5d084b009d"
+    },
+    "frontend/雙語字幕.feature::超過兩行的句子沒有標點、停頓、連接詞與介系詞可以切開時，必須在前後長度較平均的兩個詞之間切開::播放 Funny Animals 到長句的第二條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "超過兩行的句子沒有標點、停頓、連接詞與介系詞可以切開時，必須在前後長度較平均的兩個詞之間切開",
+      "title": "播放 Funny Animals 到長句的第二條",
+      "hash": "43d9eabd3b9c396bf70f7cb63304fb360dcfcac5a373d6661573c963ad2735ff"
+    },
+    "frontend/雙語字幕.feature::英文的停頓在 I、and、to 這類字後面時，不能在這個停頓處切開::播放 Tomato Garden 到長句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "英文的停頓在 I、and、to 這類字後面時，不能在這個停頓處切開",
+      "title": "播放 Tomato Garden 到長句的第一條",
+      "hash": "bf1628e9b0d981663040e867d509764ee865a3a37908e0608178b3c995168815"
+    },
+    "frontend/雙語字幕.feature::英文同一類的位置有多個可以切開時，必須優先選不在 I、and、to 這類字後面的位置::播放 Funny Stories 到長句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "英文同一類的位置有多個可以切開時，必須優先選不在 I、and、to 這類字後面的位置",
+      "title": "播放 Funny Stories 到長句的第一條",
+      "hash": "4b88cb1f193a2e228bfbcc99a4e98cf9f4f0c3681e47a09d4da78a9445fd3022"
+    },
+    "frontend/雙語字幕.feature::英文同一類的位置有多個可以切開時，必須優先選不在 I、and、to 這類字後面的位置::播放 Street Cats 到長句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "英文同一類的位置有多個可以切開時，必須優先選不在 I、and、to 這類字後面的位置",
+      "title": "播放 Street Cats 到長句的第一條",
+      "hash": "d723014ed2201f14ccd8602370a85990197e79d328e5a18505cf8dcacf584710"
+    },
+    "frontend/雙語字幕.feature::日文不能在詞組中間切開::播過 Tokyo Dinner 的前兩句後播放到長句的第一條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "日文不能在詞組中間切開",
+      "title": "播過 Tokyo Dinner 的前兩句後播放到長句的第一條",
+      "hash": "cd009c11dd216314fae08966ff27d0336b64766f98c8b83de2ccb0a0f05a93eb"
+    },
+    "frontend/雙語字幕.feature::日文不能在詞組中間切開::播過 Tokyo Dinner 長句的第一條後播放到第二條": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "日文不能在詞組中間切開",
+      "title": "播過 Tokyo Dinner 長句的第一條後播放到第二條",
+      "hash": "15dc9f4f103ec25bd82e78bd8dc7f20b5612fef69e5e43692eca32b988a6f5ff"
+    },
+    "frontend/雙語字幕.feature::還有其他位置可以切時，不能留下只有一個單字的一條::播放 Honest Talk 到逗號前只有一個單字的長句": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "還有其他位置可以切時，不能留下只有一個單字的一條",
+      "title": "播放 Honest Talk 到逗號前只有一個單字的長句",
+      "hash": "644bcab8a73cd6080781b07de3faaba8eec9ddf6bd0435c68038d38bc1f01c83"
+    },
+    "frontend/雙語字幕.feature::還有其他位置可以切時，不能留下顯示時間太短的一條::播放 Quick Talk 到逗號前很快就說完的長句": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "還有其他位置可以切時，不能留下顯示時間太短的一條",
+      "title": "播放 Quick Talk 到逗號前很快就說完的長句",
+      "hash": "2d7eb7ac1ef92569f858d8f59b262b2116bd4d5a6d4cebc2b57e8ca0ee91ad61"
+    },
+    "frontend/雙語字幕.feature::說話時間超過上限的句子，即使沒有超過兩行也必須切成多條::播放 Quiet Lake 到兩行放得下、要說 9 秒的句子": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "說話時間超過上限的句子，即使沒有超過兩行也必須切成多條",
+      "title": "播放 Quiet Lake 到兩行放得下、要說 9 秒的句子",
+      "hash": "b6d13deac85852048ebfeb999d19d73c1c9e5d3eb96a79236d6888fc730582a0"
+    },
+    "frontend/雙語字幕.feature::自動產生的字幕和下一段的時間重疊時，兩行放得下的句子必須維持為一條::播放 Online Shops 到第一句": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "自動產生的字幕和下一段的時間重疊時，兩行放得下的句子必須維持為一條",
+      "title": "播放 Online Shops 到第一句",
+      "hash": "5e54bb87483262d7be5ebcdeafc2d01a6f889c423541c63d92f4784fc939c8a9"
+    },
+    "frontend/雙語字幕.feature::一條字幕顯示的時間不能超過上限::播放 Bedtime 到長度 10 秒的字幕的第 8 秒": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "一條字幕顯示的時間不能超過上限",
+      "title": "播放 Bedtime 到長度 10 秒的字幕的第 8 秒",
+      "hash": "95ed9a1260c91287553ff044e8edddfcebea743b1d7010b186428d40247bfe67"
+    },
+    "frontend/雙語字幕.feature::插件字幕不能顯示換人說話的符號::播放<語言>影片 <影片> 到第一句": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "插件字幕不能顯示換人說話的符號",
+      "title": "播放<語言>影片 <影片> 到第一句",
+      "hash": "6e33c731a700b6e97dac47b247f493a021356741bb279b8f08d0476c086ae235"
+    },
+    "frontend/雙語字幕.feature::換人說話的地方必須切成不同的句子::播過 Street Interview 第一個人說的話後播放到第二個人說的話": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "換人說話的地方必須切成不同的句子",
+      "title": "播過 Street Interview 第一個人說的話後播放到第二個人說的話",
+      "hash": "e6ae94b101901b31c653fc17930070f44038ad715d80feceba68ba3e430c9cdf"
+    },
+    "frontend/雙語字幕.feature::只有換人說話符號的字幕不能顯示::播放 Two Voices 到只有換人說話符號的那一段": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "只有換人說話符號的字幕不能顯示",
+      "title": "播放 Two Voices 到只有換人說話符號的那一段",
+      "hash": "8adfb7b41c98dffd537a6f70d05f5bd44989915373cf268a43b700c554005ea7"
+    },
+    "frontend/雙語字幕.feature::單獨一個大於符號必須照原樣顯示::播放 Math Class 到含有一個大於符號的句子": {
+      "file": "frontend/雙語字幕.feature",
+      "rule": "單獨一個大於符號必須照原樣顯示",
+      "title": "播放 Math Class 到含有一個大於符號的句子",
+      "hash": "53049e603a738bd5fbaecb39745a39b6a24f0158be64cbffcf90afca0d0acd7b"
     },
     "frontend/雙語字幕.feature::插件開關、跟讀與設定按鈕必須依序顯示在播放器控制列右側的同一組::開啟影片 Morning Talk 並把滑鼠移到播放器上": {
       "file": "frontend/雙語字幕.feature",
@@ -5388,18 +5700,6 @@
       "rule": "顯示字幕翻譯關閉時，插件字幕不能顯示翻譯相關的提示",
       "title": "機器翻譯暫時無法使用且關閉顯示字幕翻譯時播放到 I ate an apple this morning.",
       "hash": "2c08b59041351b72ea3762ae9070149f26b6bafbb8a415195c81a4b2acd6474b"
-    },
-    "frontend/雙語字幕.feature::超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開::播放 Funny Animals 到長句的第一條": {
-      "file": "frontend/雙語字幕.feature",
-      "rule": "超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開",
-      "title": "播放 Funny Animals 到長句的第一條",
-      "hash": "a96a9aef93dfa2bf004347a7c72e1d016ecf2558a3a6e5d90b974b97248de5a1"
-    },
-    "frontend/雙語字幕.feature::超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開::播放 Funny Animals 到長句的第二條": {
-      "file": "frontend/雙語字幕.feature",
-      "rule": "超過兩行的句子沒有標點、連接詞與介系詞可以切開時，必須在最接近兩行上限的兩個詞之間切開",
-      "title": "播放 Funny Animals 到長句的第二條",
-      "hash": "56afa9ff02ec730df28526149adff3ec1629aeed9230346ad65f4f07bfc8b463"
     }
   }
 }

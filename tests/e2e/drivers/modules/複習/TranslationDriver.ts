@@ -77,15 +77,16 @@ export async function closeExplanation(world: World): Promise<void> {
 
 export async function askAi(world: World, sentence: string): Promise<void> {
   const { page, root } = await reviewPageOf(world)
-  await root
-    .getByTestId('web-example-item')
-    .filter({
-      has: page
-        .getByTestId('web-example-original')
-        .getByText(sentence, { exact: true }),
-    })
-    .getByTestId('web-explain-ai-request')
-    .click()
+  const example = root.getByTestId('web-example-item').filter({
+    has: page
+      .getByTestId('web-example-original')
+      .getByText(sentence, { exact: true }),
+  })
+  await expect(example, `畫面上的例句「${sentence}」`).toHaveCount(1, {
+    timeout: UI_TIMEOUT_MS,
+  })
+  await example.getByTestId('web-explain-ai-request').click()
+  world.aiRequestedOn = 'website'
   await expect(
     root
       .getByTestId('web-explain-ai-result')

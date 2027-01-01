@@ -15,12 +15,14 @@ function pairKey(sourceLanguage: string, targetLanguage: string): string {
 }
 
 /**
- * 測試版的翻譯器：測試以 `translator.set` 指定句子的翻譯、以 `translator.unavailable` 指定無法翻譯的語言組合；
+ * 測試版的翻譯器：測試以 `translator.set` 指定句子的翻譯、以 `translator.unavailable` 指定無法翻譯的語言組合、
+ * 以 `translator.fail-text` 指定翻譯失敗的原文；
  * 沒有指定的句子固定翻成「原文（目標語言）」，讓重複執行的結果一致（NFR-016）。
  */
 export class FakeTranslator implements MachineTranslator {
   private readonly translations = new Map<string, string>()
   private readonly unavailablePairs = new Set<string>()
+  private readonly failedTexts = new Set<string>()
   private allUnavailable = false
 
   setTranslation(
@@ -35,6 +37,10 @@ export class FakeTranslator implements MachineTranslator {
     this.unavailablePairs.add(pairKey(sourceLanguage, targetLanguage))
   }
 
+  setFailed(text: string): void {
+    this.failedTexts.add(text)
+  }
+
   setAllUnavailable(): void {
     this.allUnavailable = true
   }
@@ -42,6 +48,7 @@ export class FakeTranslator implements MachineTranslator {
   reset(): void {
     this.allUnavailable = false
     this.translations.clear()
+    this.failedTexts.clear()
     this.unavailablePairs.clear()
   }
 
@@ -55,7 +62,7 @@ export class FakeTranslator implements MachineTranslator {
   async translate(
     request: MachineTranslationRequest,
   ): Promise<MachineTranslation> {
-    if (this.allUnavailable) {
+    if (this.allUnavailable || this.failedTexts.has(request.text)) {
       return { status: 'failed' }
     }
     if (
@@ -87,6 +94,8 @@ onTestCommand('translator', (command) => {
       String(command.sourceLanguage),
       String(command.targetLanguage),
     )
+  } else if (command.action === 'fail-text') {
+    fakeTranslator.setFailed(String(command.text))
   } else if (command.action === 'unavailable-all') {
     fakeTranslator.setAllUnavailable()
   } else if (command.action === 'reset') {

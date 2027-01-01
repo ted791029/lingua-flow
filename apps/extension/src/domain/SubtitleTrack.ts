@@ -1,35 +1,15 @@
-import { Language } from 'core'
+import { Language, SpeakerChangeMark } from 'core'
 import { CaptionSegment } from './CaptionSegment'
 import { CaptionSourceType } from './CaptionSourceType'
 import type { DisplaySentence } from './DisplaySentence'
 import type { CaptionSegmentData } from './captionTrack'
+import { CaptionUnitSplitter, type CaptionUnit } from './captionUnits'
+import type { JapanesePhraseSplitter } from './JapanesePhraseSplitter'
+import { SentenceCutter } from './SentenceCutter'
+import { endsSentence, sentenceEndsIn } from './sentenceEndings'
 import { SubtitleSentence, type TrackTimeline } from './SubtitleSentence'
 import type { WordTiming } from './WordTiming'
 
-/** 句末標點：句號、問號、驚嘆號與刪節號，含全形與半形（FR-007）。 */
-const ENDINGS = new Set(['.', '?', '!', '…', '。', '．', '？', '！'])
-/** 全形的句末標點後一定切開；半形的要後接空白、引號或段尾。 */
-const ALWAYS_BREAK = new Set(['。', '．', '？', '！'])
-const CLOSERS = new Set(['"', "'", '”', '’', ')', ']', '）', '」', '』'])
-/** 句點前是這些縮寫時不切（不分大小寫）。 */
-const ABBREVIATIONS = new Set([
-  'mr',
-  'mrs',
-  'ms',
-  'dr',
-  'prof',
-  'sr',
-  'jr',
-  'st',
-  'vs',
-  'etc',
-  'e.g',
-  'i.e',
-  'a.m',
-  'p.m',
-  'u.s',
-  'no',
-])
 /** 相鄰兩段間隔超過這個毫秒數時切開。 */
 const MAX_GAP_MS = 1000
 /** 沒有標點的自動產生字幕：兩個字開始時間的差扣除前一個字的估計長度後達這個毫秒數時切開。 */
@@ -59,6 +39,11 @@ class JoinedTrack implements TrackTimeline {
     }
     this.text = text
     this.placed = placed
+  }
+
+  /** 有每個字的時間（自動產生的字幕）。 */
+  get hasWordTimes(): boolean {
+    return this.placed.some(({ segment }) => segment.hasWordTimes)
   }
 
   timeAt(charIndex: number): number {
@@ -119,24 +104,19 @@ class JoinedTrack implements TrackTimeline {
   }
 }
 
-/** 句點是否為縮寫、姓名縮寫或小數點，不是句末。 */
-function isAbbreviation(text: string, dot: number): boolean {
-  const before = /[A-Za-z]+(?:\.[A-Za-z]+)*$/.exec(text.slice(0, dot))?.[0]
-  if (before === undefined) {
-    return /\d/.test(text[dot - 1] ?? '') && /\d/.test(text[dot + 1] ?? '')
-  }
-  return ABBREVIATIONS.has(before.toLowerCase()) || /^[A-Z]$/.test(before)
-}
-
 /** 一份字幕軌：YouTube 提供的字幕段與它的語言，切成字幕句（R-01）。 */
 export class SubtitleTrack {
-  /** 有人說話的顯示句，依時間排列；第一次用到時切好。 */
+  /** 切好的字幕句與顯示句；字幕的內容不會變，第一次用到時切好。 */
+  private sentences: readonly SubtitleSentence[] | undefined
+  private displays: readonly DisplaySentence[] | undefined
+  /** 有人說話的顯示句，依時間排列。 */
   private spoken: readonly DisplaySentence[] | undefined
 
   constructor(
     private readonly segments: readonly CaptionSegmentData[],
     private readonly language: string,
-    private readonly source: CaptionSourceType = CaptionSourceType.MANUAL,
+    private readonly source: CaptionSourceType,
+    private readonly phrases: JapanesePhraseSplitter,
   ) {}
 
   getLanguage(): string {
@@ -178,60 +158,51 @@ export class SubtitleTrack {
     return this.spokenSentences()[0]
   }
 
+  /** 全部的顯示句，依時間排列。 */
+  displaySentences(): readonly DisplaySentence[] {
+    this.displays ??= this.splitIntoSentences().flatMap((sentence, index) =>
+      sentence.splitIntoDisplaySentences(this.language, index),
+    )
+    return this.displays
+  }
+
   private spokenSentences(): readonly DisplaySentence[] {
-    this.spoken ??= this.splitIntoSentences()
-      .flatMap((sentence, index) =>
-        sentence.splitIntoDisplaySentences(this.language, index),
-      )
-      .filter((sentence) => sentence.isSpoken())
+    this.spoken ??= this.displaySentences().filter((sentence) =>
+      sentence.isSpoken(),
+    )
     return this.spoken
   }
 
-  /** 依句末標點、縮寫、段與段的間隔與說話的停頓切成字幕句。 */
-  splitIntoSentences(): SubtitleSentence[] {
+  /** 依句末標點、換人說話的符號、段與段的間隔與說話的停頓切成字幕句，太長的再切短（20261230-233539/R-01）。 */
+  splitIntoSentences(): readonly SubtitleSentence[] {
+    this.sentences ??= this.cutSentences()
+    return this.sentences
+  }
+
+  private cutSentences(): readonly SubtitleSentence[] {
     const joiner = new Language(this.language).isSpaceSeparated() ? ' ' : ''
     const segments = this.segments
       .map((data) => new CaptionSegment(data, joiner))
       .filter((segment) => segment.getText() !== '')
     const track = new JoinedTrack(segments, joiner)
-    const { text } = track
-    const cuts = new Set<number>()
+    const segmentStarts = new Set(track.placed.map((p) => p.charStart))
+    const cutter = new SentenceCutter(
+      this.language,
+      track.hasWordTimes,
+      (index) => segmentStarts.has(index),
+    )
+    return this.unitsBySentence(track)
+      .flatMap((units) => cutter.cutIntoSentences(units))
+      .map((units) => new SubtitleSentence(track, units, cutter))
+  }
+
+  /** 句子的邊界：句末標點與超過 1 秒的間隔；整份沒有句末標點時再加上說話的停頓或分段處。 */
+  private sentenceCuts(track: JoinedTrack): ReadonlySet<number> {
     const segmentEnds = new Set(
       track.placed.map((p) => p.charStart + p.segment.text.length),
     )
-
-    let punctuated = false
-    for (let index = 0; index < text.length; index += 1) {
-      if (!ENDINGS.has(text[index] ?? '')) {
-        continue
-      }
-      let end = index + 1
-      while (
-        end < text.length &&
-        (ENDINGS.has(text[end] ?? '') || CLOSERS.has(text[end] ?? ''))
-      ) {
-        end += 1
-      }
-      punctuated = true
-      const next = text[end] ?? ''
-      const breaks =
-        end >= text.length ||
-        segmentEnds.has(end) ||
-        ALWAYS_BREAK.has(text[index] ?? '') ||
-        /\s/.test(next)
-      if (
-        breaks &&
-        !(
-          end === index + 1 &&
-          text[index] === '.' &&
-          isAbbreviation(text, index)
-        )
-      ) {
-        cuts.add(end)
-      }
-      index = end - 1
-    }
-
+    const ends = sentenceEndsIn(track.text, (index) => segmentEnds.has(index))
+    const cuts = new Set(ends)
     track.placed.forEach((current, order) => {
       const next = track.placed[order + 1]
       if (
@@ -241,10 +212,8 @@ export class SubtitleTrack {
         cuts.add(next.charStart)
       }
     })
-
-    if (!punctuated) {
-      const timed = track.placed.some((p) => p.segment.hasWordTimes)
-      if (timed) {
+    if (ends.length === 0) {
+      if (track.hasWordTimes) {
         this.cutAtPauses(track, cuts)
       } else {
         for (const placed of track.placed.slice(1)) {
@@ -252,23 +221,74 @@ export class SubtitleTrack {
         }
       }
     }
+    return cuts
+  }
 
-    const bounds = [0, ...[...cuts].sort((a, b) => a - b), text.length]
-    const sentences: SubtitleSentence[] = []
-    for (let order = 0; order + 1 < bounds.length; order += 1) {
-      let from = bounds[order] ?? 0
-      let to = bounds[order + 1] ?? text.length
-      while (from < to && /\s/.test(text[from] ?? '')) {
-        from += 1
-      }
-      while (to > from && /\s/.test(text[to - 1] ?? '')) {
-        to -= 1
-      }
-      if (to > from) {
-        sentences.push(new SubtitleSentence(track, from, to))
+  /** 每個句子的單位；換人說話的符號不屬於任何句子，前後是不同的句子。 */
+  private unitsBySentence(track: JoinedTrack): readonly CaptionUnit[][] {
+    const cuts = [...this.sentenceCuts(track)].sort((a, b) => a - b)
+    const splitter = new CaptionUnitSplitter(this.language, this.phrases)
+    const sentences = new SpeakerChangeMark()
+      .rangesBetween(track.text)
+      .flatMap(({ from, to }) => {
+        const bounds = [from, ...cuts.filter((c) => c > from && c < to), to]
+        return bounds
+          .slice(1)
+          .map((end, order) =>
+            this.unitsIn(track, bounds[order] ?? from, end, splitter),
+          )
+      })
+      .filter((units) => units.length > 0)
+    return withoutOverlap(sentences)
+  }
+
+  /** 人工字幕沒有句末標點的一段在原本的分段處分開，切詞時不把前後兩段的字併成一個詞；其他的不分開。 */
+  private partsOf(
+    track: JoinedTrack,
+    from: number,
+    to: number,
+  ): readonly string[] {
+    const sentence = track.text.slice(from, to)
+    if (track.hasWordTimes || endsSentence(sentence)) {
+      return [sentence]
+    }
+    const starts = track.placed
+      .map((placed) => placed.charStart)
+      .filter((start) => start > from && start < to)
+    return [from, ...starts].map((start, order) =>
+      track.text.slice(start, starts[order] ?? to),
+    )
+  }
+
+  private unitsIn(
+    track: JoinedTrack,
+    from: number,
+    to: number,
+    splitter: CaptionUnitSplitter,
+  ): CaptionUnit[] {
+    const sentence = track.text.slice(from, to)
+    const units: CaptionUnit[] = []
+    let at = from + sentence.length - sentence.trimStart().length
+    for (const raw of this.partsOf(
+      track,
+      at,
+      from + sentence.trimEnd().length,
+    ).flatMap((part) => splitter.split(part))) {
+      const text = raw.trim()
+      const start = at + raw.length - raw.trimStart().length
+      at += raw.length
+      if (text !== '') {
+        units.push({
+          from: start,
+          to: at,
+          text,
+          words: splitter.countWords(text),
+          startMs: track.timeAt(start),
+          endMs: track.endAt(start + text.length),
+        })
       }
     }
-    return sentences
+    return units
   }
 
   /** 自動產生的字幕沒有標點時，在說話的停頓切開。 */
@@ -295,4 +315,21 @@ export class SubtitleTrack {
       }
     }
   }
+}
+
+/** 每個單位說完的時間不晚於下一個單位的開始：自動產生的字幕標示的結束時間常和下一段重疊。 */
+function withoutOverlap(
+  sentences: readonly CaptionUnit[][],
+): readonly CaptionUnit[][] {
+  const starts = sentences.flat().map((unit) => unit.startMs)
+  let order = 0
+  return sentences.map((units) =>
+    units.map((unit) => {
+      order += 1
+      const next = starts[order] ?? Infinity
+      return next < unit.endMs
+        ? { ...unit, endMs: Math.max(unit.startMs, next) }
+        : unit
+    }),
+  )
 }

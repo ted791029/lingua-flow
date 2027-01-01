@@ -1,0 +1,187 @@
+{
+  "id": "village-visit",
+  "videoId": "village-visit",
+  "title": "Village Visit",
+  "durationMs": 21400,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English (auto-generated)",
+      "kind": "asr"
+    }
+  ],
+  "sentences": {
+    "en": [
+      "today we are going to visit a small village near the mountains where my best friend grew up",
+      "with her family and they still make cheese by hand every morning before the sun comes up over the hills"
+    ]
+  },
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 11400,
+        "text": "today we are going to visit a small village near the mountains where my best friend grew up with her family and they still make cheese by hand every morning before the sun comes up over the hills",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "today"
+          },
+          {
+            "offsetMs": 300,
+            "text": " we"
+          },
+          {
+            "offsetMs": 600,
+            "text": " are"
+          },
+          {
+            "offsetMs": 900,
+            "text": " going"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " to"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " visit"
+          },
+          {
+            "offsetMs": 1800,
+            "text": " a"
+          },
+          {
+            "offsetMs": 2100,
+            "text": " small"
+          },
+          {
+            "offsetMs": 2400,
+            "text": " village"
+          },
+          {
+            "offsetMs": 2700,
+            "text": " near"
+          },
+          {
+            "offsetMs": 3000,
+            "text": " the"
+          },
+          {
+            "offsetMs": 3300,
+            "text": " mountains"
+          },
+          {
+            "offsetMs": 3600,
+            "text": " where"
+          },
+          {
+            "offsetMs": 3900,
+            "text": " my"
+          },
+          {
+            "offsetMs": 4200,
+            "text": " best"
+          },
+          {
+            "offsetMs": 4500,
+            "text": " friend"
+          },
+          {
+            "offsetMs": 4800,
+            "text": " grew"
+          },
+          {
+            "offsetMs": 5100,
+            "text": " up"
+          },
+          {
+            "offsetMs": 5400,
+            "text": " with"
+          },
+          {
+            "offsetMs": 5700,
+            "text": " her"
+          },
+          {
+            "offsetMs": 6000,
+            "text": " family"
+          },
+          {
+            "offsetMs": 6300,
+            "text": " and"
+          },
+          {
+            "offsetMs": 6600,
+            "text": " they"
+          },
+          {
+            "offsetMs": 6900,
+            "text": " still"
+          },
+          {
+            "offsetMs": 7200,
+            "text": " make"
+          },
+          {
+            "offsetMs": 7500,
+            "text": " cheese"
+          },
+          {
+            "offsetMs": 7800,
+            "text": " by"
+          },
+          {
+            "offsetMs": 8100,
+            "text": " hand"
+          },
+          {
+            "offsetMs": 8400,
+            "text": " every"
+          },
+          {
+            "offsetMs": 8700,
+            "text": " morning"
+          },
+          {
+            "offsetMs": 9000,
+            "text": " before"
+          },
+          {
+            "offsetMs": 9300,
+            "text": " the"
+          },
+          {
+            "offsetMs": 9600,
+            "text": " sun"
+          },
+          {
+            "offsetMs": 9900,
+            "text": " comes"
+          },
+          {
+            "offsetMs": 10200,
+            "text": " up"
+          },
+          {
+            "offsetMs": 10500,
+            "text": " over"
+          },
+          {
+            "offsetMs": 10800,
+            "text": " the"
+          },
+          {
+            "offsetMs": 11100,
+            "text": " hills"
+          }
+        ]
+      }
+    ]
+  }
+}

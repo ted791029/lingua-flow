@@ -15,6 +15,9 @@
       "kind": "asr"
     }
   ],
+  "sentences": {
+    "en": ["so today we are going to talk about", "how to learn english"]
+  },
   "captions": {
     "en": [
       {

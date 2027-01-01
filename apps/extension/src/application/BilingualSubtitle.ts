@@ -16,7 +16,11 @@ import {
   type Word,
 } from 'core'
 import { addAreaOf, type LearningLanguageState } from '../domain/addEligibility'
-import { isSameLanguage, sentenceAt } from '../domain/captionTrack'
+import {
+  isSameLanguage,
+  lastStartedBy,
+  sentenceAt,
+} from '../domain/captionTrack'
 import type { DisplaySentence } from '../domain/DisplaySentence'
 import { ExplanationContext } from '../domain/ExplanationContext'
 import type { PluginDisplaySettings } from '../domain/PluginDisplaySettings'
@@ -60,7 +64,7 @@ import type {
   TranslationView,
 } from './port/SubtitleScreen'
 import type { WordRange } from './selectWord'
-import { SubtitleTranslation } from './subtitleTranslation'
+import { SubtitleTranslation, textsToTranslate } from './subtitleTranslation'
 
 /** 字幕已打開但沒有取得該語言的內容時，等這麼久才提示沒有字幕內容（UI-02「空狀態」）。 */
 const NO_CONTENT_WAIT_MS = 5000
@@ -131,7 +135,7 @@ export interface BilingualSubtitlePorts {
 interface TrackContent {
   /** 字幕軌：內容、來源與語言。 */
   readonly track: SubtitleTrack
-  /** 字幕句：翻譯、快取與解釋的單位。 */
+  /** 字幕句：切詞與解釋的單位。 */
   readonly sentences: readonly SubtitleSentence[]
   /** 顯示句：依時間排列，畫面一次顯示一條。 */
   readonly displays: readonly DisplaySentence[]
@@ -302,7 +306,7 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       : { key: content, language, displays: this.displaySentences() }
   }
 
-  /** 整份字幕的顯示句；所屬字幕句附有已準備好的翻譯。 */
+  /** 整份字幕的顯示句；每條的翻譯單位附有已準備好的翻譯。 */
   displaySentences(): readonly DisplaySentence[] {
     return this.currentContent()?.displays ?? []
   }
@@ -313,39 +317,35 @@ export class BilingualSubtitle implements ShadowingSubtitles {
     return ready == null ? [] : display.projectSegments(ready).segments
   }
 
-  /** 對答案時：失敗過的句子再試一次，從最前面的一句開始翻譯。 */
-  prepareTranslations(sentenceIndexes: readonly number[]): void {
+  /** 對答案時：失敗過的再試一次，從最前面的一條開始翻譯。 */
+  prepareTranslations(displays: readonly DisplaySentence[]): void {
     const content = this.currentContent()
     const native = this.ports.preference.getNativeLanguage()
-    if (content === undefined || native === null) {
+    const [first] = displays
+    if (content === undefined || native === null || first === undefined) {
       return
     }
     const language = content.track.getLanguage()
-    if (isSameLanguage(language, native) || sentenceIndexes.length === 0) {
+    if (isSameLanguage(language, native)) {
       return
     }
-    const texts = content.sentences.map((sentence) => sentence.text)
-    for (const index of sentenceIndexes) {
-      this.translation.retry(texts[index] ?? '', language, native)
+    for (const display of displays) {
+      const unit = display.getTranslationUnit()
+      for (const text of [unit.getOriginal(), ...unit.getPieces()]) {
+        this.translation.retry(text, language, native)
+      }
     }
-    const first = Math.min(...sentenceIndexes)
-    this.scheduledKey = `${this.trackKey()}|${first}|${language}>${native}`
-    this.translation.schedule(texts, first, language, native)
+    this.scheduledKey = undefined
+    this.scheduleFrom(content, first, language, native)
   }
 
-  translationOf(sentenceIndex: number): SentenceTranslation {
+  translationOf(display: DisplaySentence): SentenceTranslation {
     const content = this.currentContent()
     if (content === undefined) {
       return null
     }
     const language = content.track.getLanguage()
-    const row = this.translationFor(
-      content.sentences,
-      sentenceIndex,
-      language,
-      content.sentences[sentenceIndex],
-      false,
-    )
+    const row = this.translationRowOf(display, language)
     const of = (status: TranslationStatus, text: string | null = null) => ({
       status,
       text,
@@ -392,14 +392,10 @@ export class BilingualSubtitle implements ShadowingSubtitles {
     }
     let content = this.contents.get(track)
     if (content === undefined) {
-      const language = track.getLanguage()
-      const sentences = track.splitIntoSentences()
       content = {
         track,
-        sentences,
-        displays: sentences.flatMap((sentence, index) =>
-          sentence.splitIntoDisplaySentences(language, index),
-        ),
+        sentences: track.splitIntoSentences(),
+        displays: track.displaySentences(),
       }
       this.contents.set(track, content)
     }
@@ -816,13 +812,7 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       if (positionMs !== null && !playback.isPaused()) {
         const playing = sentenceAt(content.displays, positionMs)
         if (playing !== undefined) {
-          const index = playing.sentence.sentenceIndex
-          this.translationFor(
-            content.sentences,
-            index,
-            language,
-            content.sentences[index],
-          )
+          this.translationFor(content, playing.sentence, language)
         }
       }
       return {
@@ -850,17 +840,13 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       playing !== undefined &&
       this.quickSwitch?.isLeadingIn() === true
     ) {
-      // 位置還在前一句：不顯示它；切換到的句子與它同屬一個字幕句時只留翻譯列
+      // 位置還在前一條：不顯示它的原文
       this.shown = null
-      const next = content.displays[playing.index + 1]
       return {
         switchOn: true,
         notice: null,
         serviceNotice: this.serviceNotice,
-        subtitle:
-          next?.sentenceIndex === playing.sentence.sentenceIndex
-            ? this.gap(content, positionMs, language)
-            : null,
+        subtitle: this.gap(content, positionMs, language),
         hideOriginalCaption: true,
       }
     }
@@ -891,25 +877,29 @@ export class BilingualSubtitle implements ShadowingSubtitles {
   }
 
   /**
-   * 同一句前後兩條顯示句之間的空檔：原文已說完，只留這句的翻譯列；
-   * 關閉「顯示字幕翻譯」或沒有翻譯列時不顯示字幕框（20261218-234241/UI-02）。
+   * 同一個字幕句前後兩條顯示句之間：不顯示原文，翻譯列維持前一條的翻譯；快速切換提早播放時顯示要播放的那一條的翻譯
+   * （20261230-233539/FR-011）。關閉「顯示字幕翻譯」或沒有翻譯列時不顯示字幕框（20261218-234241/UI-02）。
    */
   private gap(
     content: TrackContent,
     positionMs: number,
     language: string,
   ): SubtitleState['subtitle'] {
-    const inSentence = sentenceAt(content.sentences, positionMs)
-    if (inSentence === undefined) {
+    const index = lastStartedBy(content.displays, positionMs)
+    const previous = content.displays[index]
+    const next = content.displays[index + 1]
+    if (
+      previous === undefined ||
+      next === undefined ||
+      previous.sentenceIndex !== next.sentenceIndex
+    ) {
       return null
     }
-    const index = content.sentences.indexOf(inSentence.sentence)
     const translation = this.visibleTranslation(
       this.translationFor(
-        content.sentences,
-        index,
+        content,
+        this.quickSwitch?.isLeadingIn() === true ? next : previous,
         language,
-        inSentence.sentence,
       ),
     )
     if (translation.kind === 'none') {
@@ -923,7 +913,7 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       segments: null,
       parts: [],
       autoTranslated: content.track.isAutoTranslated(),
-      sentenceIndex: index,
+      sentenceIndex: previous.sentenceIndex,
       selected: null,
     }
   }
@@ -945,12 +935,7 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       language,
       original: displaySentence.text,
       translation: this.visibleTranslation(
-        this.translationFor(
-          content.sentences,
-          displaySentence.sentenceIndex,
-          language,
-          sentence,
-        ),
+        this.translationFor(content, displaySentence, language),
       ),
       segments,
       parts: segments === null ? [] : displaySentence.getParts(),
@@ -1002,12 +987,48 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       : { kind: 'none' }
   }
 
+  /** 顯示句的翻譯列；播放到這一條時開始翻譯它與後面的字幕。 */
   private translationFor(
-    sentences: readonly SubtitleSentence[],
-    index: number,
+    content: TrackContent,
+    display: DisplaySentence,
     language: string,
-    sentence: SubtitleSentence | undefined,
-    schedule = true,
+  ): TranslationRow {
+    const { preference } = this.ports
+    const native = preference.getNativeLanguage()
+    if (
+      preference.isLoaded() &&
+      preference.isAvailable() &&
+      native !== null &&
+      !isSameLanguage(language, native)
+    ) {
+      this.scheduleFrom(content, display, language, native)
+    }
+    return this.translationRowOf(display, language)
+  }
+
+  /** 從這條顯示句開始排程；只在要翻譯的原文或語言對改變時排程，避免每次更新畫面都捨棄進行中的翻譯。 */
+  private scheduleFrom(
+    content: TrackContent,
+    display: DisplaySentence,
+    language: string,
+    native: string,
+  ): void {
+    const original = display.getTranslationUnit().getOriginal()
+    const key = `${this.trackKey()}|${display.sentenceIndex}|${original}|${language}>${native}`
+    if (key !== this.scheduledKey) {
+      this.scheduledKey = key
+      this.translation.schedule(
+        textsToTranslate(content.displays, display),
+        language,
+        native,
+      )
+    }
+  }
+
+  /** 這條目前的翻譯或提示，各段各自判斷（20261230-233539/FR-013）；翻譯好時附到翻譯單位上。 */
+  private translationRowOf(
+    display: DisplaySentence,
+    language: string,
   ): TranslationRow {
     const { preference } = this.ports
     if (!preference.isLoaded()) {
@@ -1023,22 +1044,34 @@ export class BilingualSubtitle implements ShadowingSubtitles {
     if (isSameLanguage(language, native)) {
       return { kind: 'none' }
     }
-    const texts = sentences.map((sentence) => sentence.text)
-    // 只在目前句或語言對改變時排程，避免每次更新畫面都捨棄進行中的翻譯
-    const scheduleKey = `${this.trackKey()}|${index}|${language}>${native}`
-    if (schedule && scheduleKey !== this.scheduledKey) {
-      this.scheduledKey = scheduleKey
-      this.translation.schedule(texts, index, language, native)
-    }
-    const currentText = texts[index]
-    if (currentText === undefined) {
-      return { kind: 'none' }
-    }
-    const outcome = this.translation.lookup(currentText, language, native)
+    const unit = display.getTranslationUnit()
+    const outcome = this.translation.lookup(
+      unit.getOriginal(),
+      language,
+      native,
+    )
     switch (outcome.status) {
-      case 'translated':
-        sentence?.attachTranslation(outcome.text)
-        return { kind: 'text', text: outcome.text, language: native }
+      case 'translated': {
+        const anchors = unit
+          .getPieces()
+          .map((piece) => this.translation.lookup(piece, language, native))
+        // 對位置的翻譯還沒好時先等，避免整句出現後又換成一段；翻不出來的就共用整句
+        if (anchors.some(({ status }) => status === 'pending')) {
+          return { kind: 'preparing' }
+        }
+        unit.attachTranslation(
+          outcome.text,
+          native,
+          anchors.map((anchor) =>
+            anchor.status === 'translated' ? anchor.text : null,
+          ),
+        )
+        return {
+          kind: 'text',
+          text: display.getTranslation() ?? outcome.text,
+          language: native,
+        }
+      }
       case 'unavailable':
         return {
           kind: 'unavailable',

@@ -1,0 +1,24 @@
+classDiagram
+  %% Level 1 語音辨識插件（C-DREQ-01-8：可抽換）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_1_語音辨識插件 {
+    class WebSpeechRecognizer {
+      +recognize(language: Language) string
+      +stop()
+      +isSupported(language: Language) bool
+      +isReachable() bool
+    }
+    class SpeechRecognition {
+      +start(audioTrack: MediaStreamTrack)
+      +stop()
+    }
+  }
+  class SpeechRecognizer["«interface»<br>SpeechRecognizer"]
+  class MediaDevices
+  SpeechRecognizer <|.. WebSpeechRecognizer
+  WebSpeechRecognizer --> "1" SpeechRecognition
+  MediaDevices <.. WebSpeechRecognizer : 取得收音的音軌（Ⓓ：附註裡的依賴）
+  style WebSpeechRecognizer fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SpeechRecognition fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style SpeechRecognizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style MediaDevices fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

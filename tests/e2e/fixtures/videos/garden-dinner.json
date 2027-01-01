@@ -1,0 +1,26 @@
+{
+  "id": "garden-dinner",
+  "videoId": "garden-dinner",
+  "title": "Garden Dinner",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 6500,
+        "text": "The weather was beautiful all day long and everyone was happy; we decided to have dinner outside in the garden."
+      }
+    ]
+  }
+}

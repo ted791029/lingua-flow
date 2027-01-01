@@ -2,6 +2,7 @@ import { localDateTime } from '../../shared/testClock'
 import { expect, type Locator, type Page } from '@playwright/test'
 import { BACKEND_URL } from '../../../support/env'
 import { api } from '../../shared/ApiClient'
+import { withoutSpeakerMarks } from '../../shared/speakerMarks'
 import { builtInTranslation } from '../../shared/interfaceTranslations'
 import { languageTag } from '../../shared/languages'
 import { UI_TIMEOUT_MS } from '../../shared/VideoDriver'
@@ -548,10 +549,14 @@ export async function toggleItemStatus(
   )
 }
 
-function describeItems(items: ReadonlyArray<ApiItem>): string[] {
+/** `stripMarks`：預期存的例句帶有換人說話的符號時，比對前先去掉。 */
+function describeItems(
+  items: ReadonlyArray<ApiItem>,
+  stripMarks: boolean,
+): string[] {
   return items.map(
     (item) =>
-      `${item.text}|${item.translation ?? ''}|${item.status}|${item.examples.map((e) => e.original).join('/')}`,
+      `${item.text}|${item.translation ?? ''}|${item.status}|${item.examples.map((e) => (stripMarks ? withoutSpeakerMarks(e.original) : e.original)).join('/')}`,
   )
 }
 
@@ -586,9 +591,39 @@ export async function assertItem(
     (candidate) => candidate.text.toLowerCase() === text.toLowerCase(),
   )
   expect(stored).toBeDefined()
-  expect(describeItems(stored === undefined ? [] : [stored])).toEqual([
+  expect(
+    describeItems(
+      stored === undefined ? [] : [stored],
+      world.storedWithSpeakerMarks.has(text),
+    ),
+  ).toEqual([
     `${item.text}|${item.translation}|${statusValue(item.status)}|${item.examples.join('/')}`,
   ])
+}
+
+/**
+ * 畫面上這一筆只有一句例句、顯示時不含換人說話的符號；存的例句原封不動。
+ */
+export async function assertStoredExample(
+  world: World,
+  text: string,
+  example: string,
+): Promise<void> {
+  const page = await websitePage(world)
+  const { type } = await locateEntry(text)
+  await activateTab(page, type === 'word' ? '單字' : '片語')
+  const row = itemOf(page, text)
+  await expect(row).toHaveCount(1, { timeout: UI_TIMEOUT_MS })
+  await expect(row.getByTestId('web-example-original')).toHaveText(
+    [withoutSpeakerMarks(example)],
+    { timeout: UI_TIMEOUT_MS },
+  )
+  // 再讀確認
+  const result = await apiPage(type, new URLSearchParams({ search: text }))
+  const stored = result.items.find(
+    (candidate) => candidate.text.toLowerCase() === text.toLowerCase(),
+  )
+  expect(stored?.examples.map((item) => item.original)).toEqual([example])
 }
 
 export async function assertNotice(world: World, 提示: string): Promise<void> {

@@ -101,6 +101,25 @@ Feature: 翻卡複習
         | café | 咖啡 | Je bois un café. |
         |      |      | J'aime ce café.  |
 
+  Rule: 卡片背面的例句不能有換人說話的符號
+
+    Example: 把例句存有換人說話符號的 store 翻面
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      # 預設值：所有「記憶中」的項目都還沒複習過
+      Given 系統處於 "已有單字"
+      And 單字庫另有下列項目：
+        | 語言 | 原文  | 翻譯 | 狀態   | 例句                       |
+        | 英文 | store | 商店 | 記憶中 | >> We walked to the store. |
+      # 預設值：store 到期，所以比新卡 call it a day 先出現
+      And "store" 已連續記得 1 次，今天到期
+      And 點選側邊選單的 "複習"
+      When 點一下 "store" 的卡片，翻到背面
+      Then 卡片背面顯示下列內容：
+        | 原文  | 翻譯 | 例句                    |
+        | store | 商店 | We walked to the store. |
+
   Rule: 翻面前，不能選擇忘記或記得
 
     Example: 還沒翻面時看可以按的操作

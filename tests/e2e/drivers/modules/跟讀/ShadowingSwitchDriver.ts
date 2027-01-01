@@ -32,13 +32,18 @@ async function expectChecked(page: Page, checked: boolean): Promise<void> {
   )
 }
 
-export async function openShadowing(world: World): Promise<void> {
-  const page = videoPageOf(world)
+/** 等跟讀可以按：插件判讀完字幕與音軌之前，按了沒有作用。 */
+async function waitForEnabled(page: Page): Promise<void> {
   await expect(shadowingSwitch(page)).not.toHaveAttribute(
     'aria-disabled',
     'true',
     { timeout: UI_TIMEOUT_MS },
   )
+}
+
+export async function openShadowing(world: World): Promise<void> {
+  const page = videoPageOf(world)
+  await waitForEnabled(page)
   await clickSwitch(page)
   await expectChecked(page, true)
 }
@@ -55,6 +60,7 @@ export async function pressControlByKeyboard(
 ): Promise<void> {
   expect(feature).toBe('跟讀')
   const page = videoPageOf(world)
+  await waitForEnabled(page)
   await focusByTab(
     page,
     (focused) => focused.testId === 'ext-shadowing-switch',

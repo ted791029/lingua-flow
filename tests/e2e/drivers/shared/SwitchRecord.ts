@@ -18,6 +18,14 @@ export interface SwitchRecord {
     readonly text: string | null
     readonly position: number
   }[]
+  /** 開始紀錄時的插件翻譯列文字。 */
+  readonly startTranslation: string | null
+  /** 插件翻譯列文字的每次改變；`null` 表示翻譯列不存在。 */
+  readonly translations: readonly {
+    readonly t: number
+    readonly text: string | null
+    readonly position: number
+  }[]
   /** YouTube 原本的字幕容器可見與否的變化，第一筆是開始時的狀態。 */
   readonly native: readonly { readonly t: number; readonly visible: boolean }[]
   readonly hints: readonly {
@@ -77,6 +85,8 @@ function installRecorder(): KeyBaseline {
   }
   const originalText = () =>
     findAll('ext-subtitle-original')[0]?.textContent ?? null
+  const translationText = () =>
+    findAll('ext-subtitle-translation')[0]?.textContent ?? null
   const hintText = () =>
     findAll('ext-quick-switch-hint')[0]?.textContent ?? null
   const nativeVisible = () =>
@@ -89,6 +99,8 @@ function installRecorder(): KeyBaseline {
   const seeks: { t: number; position: number; text: string | null }[] = []
   const pauses: number[] = []
   const captions: { t: number; text: string | null; position: number }[] = []
+  const translations: { t: number; text: string | null; position: number }[] =
+    []
   const native = [{ t: startTime, visible: nativeVisible() }]
   const hints: { t: number; text: string | null }[] = []
   const startPosition = media.currentTime
@@ -96,6 +108,8 @@ function installRecorder(): KeyBaseline {
   const startHint = hintText()
   let lastText = originalText()
   let lastHint = startHint
+  const startTranslation = translationText()
+  let lastTranslation = startTranslation
   let maxHints = findAll('ext-quick-switch-hint').length
   let hintOutsideStatus = false
   let frame = 0
@@ -106,6 +120,11 @@ function installRecorder(): KeyBaseline {
     if (text !== lastText) {
       lastText = text
       captions.push({ t, text, position: media.currentTime })
+    }
+    const translation = translationText()
+    if (translation !== lastTranslation) {
+      lastTranslation = translation
+      translations.push({ t, text: translation, position: media.currentTime })
     }
     const shown = findAll('ext-quick-switch-hint')
     maxHints = Math.max(maxHints, shown.length)
@@ -151,9 +170,11 @@ function installRecorder(): KeyBaseline {
       startPosition,
       startPaused,
       startHint,
+      startTranslation,
       seeks,
       pauses,
       captions,
+      translations,
       native,
       hints,
       maxHints,

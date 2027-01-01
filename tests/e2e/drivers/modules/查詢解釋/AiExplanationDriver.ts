@@ -37,6 +37,7 @@ async function waitForAiOutcome(world: World): Promise<void> {
 export async function requestAi(world: World): Promise<void> {
   const page = videoPageOf(world)
   await page.getByTestId('ext-panel-ai-request').click()
+  world.aiRequestedOn = 'video'
   await waitForAiOutcome(world)
 }
 

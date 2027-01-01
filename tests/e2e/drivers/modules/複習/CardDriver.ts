@@ -2,6 +2,7 @@
 import { expect, type Page } from '@playwright/test'
 import { entryOf } from '../../shared/entries'
 import { twoFrames } from '../../../support/pageTiming'
+import { withoutSpeakerMarks } from '../../shared/speakerMarks'
 import { UI_TIMEOUT_MS } from '../../shared/VideoDriver'
 import { websitePageOf } from '../../shared/WebsiteDriver'
 import type { World } from '../../shared/World'
@@ -187,7 +188,10 @@ export async function assertBack(
   }
   const entry = await entryOf(text)
   expect(entry.translation).toBe(translation)
-  expect(entry.examples.map((example) => example.original)).toEqual(examples)
+  // 存的例句可以有換人說話的符號
+  expect(
+    entry.examples.map((example) => withoutSpeakerMarks(example.original)),
+  ).toEqual(examples)
   await expectNextCard(world, text)
 }
 

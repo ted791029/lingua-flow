@@ -1,0 +1,31 @@
+{
+  "id": "morning-walk",
+  "videoId": "morning-walk",
+  "title": "Morning Walk",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 4000,
+        "text": "When you wake up early and have a little time before work starts,"
+      },
+      {
+        "startMs": 4800,
+        "durationMs": 4000,
+        "text": "you can take a short walk around the park and enjoy the fresh air."
+      }
+    ]
+  }
+}

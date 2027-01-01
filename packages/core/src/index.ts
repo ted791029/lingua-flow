@@ -47,6 +47,7 @@ export {
 export type { ExplanationContext } from './domain/ExplanationContext'
 export type { DisplaySentence } from './domain/DisplaySentence'
 export { Language, Script } from './domain/Language'
+export { SpeakerChangeMark } from './domain/SpeakerChangeMark'
 export { Word } from './domain/Word'
 export {
   Selection,

@@ -132,3 +132,19 @@
 - 假的發音只量網站呼叫 `speak()` 之前花的時間，不含實際語音引擎開始出聲的時間。
 - `interfaceLayout.spec.ts` 另外檢查複習頁的各狀態與解釋面板的加入個數提醒：5 種語言的網站各 24 個畫面、插件各 33 個畫面，0 項。
 - `reviewNarrow.spec.ts`（NFR-007）：寬 720 與 390 像素共 24 個畫面，0 項。
+
+## 字幕切句（20261230-233539，2027-01-01，本機 Node，不開瀏覽器）
+
+| 項目                                                    | 對照   | 門檻           | 量到                                          | 腳本                           |
+| ------------------------------------------------------- | ------ | -------------- | --------------------------------------------- | ------------------------------ |
+| 有標點的兩部英文影片中，有自己翻譯的顯示句比例          | SC-001 | 各 80% 以上    | c1iXs66uYSk 86.2%、Eo6nSjUWe68 94.2%          | `subtitleSegmentation.spec.ts` |
+| 幾乎沒有標點的英文影片中，有自己翻譯的顯示句比例        | SC-002 | 20% 以上       | 6PJnEdbq8qc 20.2%                             | `subtitleSegmentation.spec.ts` |
+| 超過兩行的顯示句；顯示句在畫面上最長的時間（16 份字幕） | SC-003 | 0；7 秒內      | 0 條；最長 7.00 秒                            | `subtitleSegmentation.spec.ts` |
+| 一個字幕句最多的顯示句數（沒有句末標點；有句末標點）    | SC-004 | 2 條內；4 條內 | 最多 2 條；最多 4 條                          | `subtitleSegmentation.spec.ts` |
+| 被切開的數字（中間有「.」「,」「:」）                   | SC-006 | 0              | 0 個（只有 c1iXs66uYSk 含這類數字，共 11 個） | `subtitleSegmentation.spec.ts` |
+
+- 執行：`npx playwright test -c tests/e2e/playwright.perf.config.ts subtitleSegmentation`。
+- 以產品的 `parseCaptionBody`、`SubtitleTrack` 與 `BudouxPhraseSplitter` 切句，只計入會顯示的顯示句（只有聲音標示的不算）。「有自己翻譯」指所屬字幕句只有一條顯示句，或各條的翻譯單位都不同。每份字幕另外確認切兩次結果相同。
+- 字幕是研究時（2026-12-29）保存的 YouTube 字幕（`json3`），放在 `captions/`；內容屬於影片作者，所以不放進版控（根目錄 `.gitignore` 排除）。缺少任何一份時量測失敗。檔名為 `<語言>-<影片編號>.<字幕語言>.json3`，字幕語言帶 `-orig` 的是自動產生的字幕。
+- 英文：`6PJnEdbq8qc`、`c1iXs66uYSk`、`Eo6nSjUWe68`（`en-orig`）。日文：`4EeTnIV05j4`、`67-fAdvRpSA`、`FLjSd3SL5NA`（`ja`、`ja-orig`）。韓文：`8D3X8uCv_bA`、`KREOAfy32R4`、`pUxlwAcBeh0`（`ko`、`ko-orig`）。中文：`lUNoOxTZJi4`（`zh-TW`）。
+- 日文、韓文與中文沒有自己翻譯比例的門檻。量到：日文 27.0～67.3%、韓文 9.8～58.0%、中文 99.9%。

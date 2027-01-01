@@ -62,7 +62,7 @@ export interface ShadowingContent {
   readonly displays: readonly DisplaySentence[]
 }
 
-/** 一個字幕句在對答案時的翻譯；沒有翻譯列時為 null。 */
+/** 一段原文在對答案時的翻譯；沒有翻譯列時為 null。 */
 export type SentenceTranslation =
   | (ResultTranslation & {
       readonly sourceLanguage: string
@@ -78,10 +78,10 @@ export interface ShadowingSubtitles {
   shadowingContent(): ShadowingContent | null
   /** 這條顯示句原文切成的詞與標點。 */
   segmentsOf(display: DisplaySentence): readonly TextSegment[]
-  /** 對答案時開始翻譯這幾句，失敗過的再試一次。 */
-  prepareTranslations(sentenceIndexes: readonly number[]): void
-  /** 這一句的翻譯與狀態，不論有沒有打開「顯示字幕翻譯」。 */
-  translationOf(sentenceIndex: number): SentenceTranslation
+  /** 對答案時開始翻譯這幾條，失敗過的再試一次。 */
+  prepareTranslations(displays: readonly DisplaySentence[]): void
+  /** 這條顯示句的翻譯與狀態，不論有沒有打開「顯示字幕翻譯」。 */
+  translationOf(display: DisplaySentence): SentenceTranslation
   /** 跟讀開啟或暫停作用改變：藏住或恢復字幕。 */
   shadowingChanged(active: boolean): void
   /** 停下時關閉跟讀：影片位置沒變之前顯示停下的那一條顯示句。 */
@@ -477,7 +477,7 @@ export class Shadowing implements ShadowingStatus, ShadowingSwitch {
       recording !== null &&
       this.selfCheckReason === null &&
       (!this.finalSettled || recording.hasHeardContent())
-    this.ports.subtitles.prepareTranslations(this.sentenceIndexesOf(sentence))
+    this.ports.subtitles.prepareTranslations(originals)
     const { translations, note } = this.translationsOf(sentence)
     this.translationNote = note
     this.answer = new ShadowingResult(originals, translations, null, comparing)
@@ -1063,26 +1063,19 @@ export class Shadowing implements ShadowingStatus, ShadowingSwitch {
     this.renderActions()
   }
 
-  private sentenceIndexesOf(sentence: ShadowingSentence): number[] {
-    return [
-      ...new Set(
-        sentence.getDisplaySentences().map((display) => display.sentenceIndex),
-      ),
-    ]
-  }
-
   private translationsOf(sentence: ShadowingSentence): {
     readonly translations: ResultTranslation[]
     readonly note: SentenceTranslation
   } {
-    const all = this.sentenceIndexesOf(sentence)
-      .map((index) => this.shownTranslationOf(index))
+    const all = sentence
+      .displaysByTranslation()
+      .map((display) => this.shownTranslationOf(display))
       .filter((translation) => translation !== null)
     const note =
       all.find(
         (translation) => translation.status !== TranslationStatus.READY,
       ) ?? null
-    // 每一句都翻譯好時，以字幕句上的整句翻譯為準
+    // 每一段都翻譯好時，以這一句各條的翻譯為準
     const translations =
       note === null && all.length > 0 && sentence.isTranslationReady()
         ? sentence
@@ -1093,8 +1086,8 @@ export class Shadowing implements ShadowingStatus, ShadowingSwitch {
   }
 
   /** 關閉「顯示字幕翻譯」時結果不顯示翻譯與它的提示，尚未設定母語的提示除外。 */
-  private shownTranslationOf(sentenceIndex: number): SentenceTranslation {
-    const translation = this.ports.subtitles.translationOf(sentenceIndex)
+  private shownTranslationOf(display: DisplaySentence): SentenceTranslation {
+    const translation = this.ports.subtitles.translationOf(display)
     return this.ports.displaySettings.isTranslationShown() ||
       translation?.status === TranslationStatus.NATIVE_LANGUAGE_UNSET
       ? translation

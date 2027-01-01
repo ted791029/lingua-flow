@@ -1,0 +1,29 @@
+{
+  "id": "delhi-market",
+  "videoId": "delhi-market",
+  "title": "Delhi Market",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "hi.4",
+    "languageCode": "hi",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "hi",
+      "name": "हिन्दी"
+    }
+  ],
+  "sentences": {
+    "hi": ["यह सेब है।", "मुझे सेब पसंद है।"]
+  },
+  "captions": {
+    "hi": [
+      {
+        "startMs": 0,
+        "durationMs": 4000,
+        "text": "यह सेब है। मुझे सेब पसंद है।"
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
-import type { MachineTranslator } from 'core'
+import type { MachineTranslation, MachineTranslator } from 'core'
+import type { DisplaySentence } from '../domain/DisplaySentence'
 
-/** 提前翻譯目前句後面的句數（R-10）。 */
+/** 提前翻譯目前字幕句後面的句數（R-10）。 */
 const LOOKAHEAD_SENTENCES = 10
 /** 記憶體中保存的翻譯上限（R-10）。 */
 const CACHE_LIMIT = 2000
@@ -13,7 +14,34 @@ export type TranslationOutcome =
   | { readonly status: 'failed' }
 
 /**
- * 字幕句的翻譯排程（R-10）：目前句最優先，其次依序翻譯後面 10 句；跳轉時捨棄還沒開始的工作。
+ * 播放到 `current` 時要翻譯的原文，依先後：目前這條、同一個字幕句的其餘各條、後面 10 個字幕句的各條；
+ * 相同的只有一段。整句翻譯要分給各條時，整句後面接著各條的原文（20261230-233539/R-03）。
+ */
+export function textsToTranslate(
+  displays: readonly DisplaySentence[],
+  current: DisplaySentence,
+): readonly string[] {
+  const within = (first: number, last: number) =>
+    displays.filter(
+      ({ sentenceIndex }) => sentenceIndex >= first && sentenceIndex <= last,
+    )
+  const own = current.sentenceIndex
+  return [
+    ...new Set(
+      [
+        current,
+        ...within(own, own),
+        ...within(own + 1, own + LOOKAHEAD_SENTENCES),
+      ].flatMap((display) => {
+        const unit = display.getTranslationUnit()
+        return [unit.getOriginal(), ...unit.getPieces()]
+      }),
+    ),
+  ]
+}
+
+/**
+ * 字幕的翻譯排程（R-10）：依給的順序翻譯，排在最前面的是目前這條；跳轉時捨棄還沒開始的工作。
  * 結果以「語言對＋原文」為鍵保存在記憶體。
  */
 export class SubtitleTranslation {
@@ -22,6 +50,8 @@ export class SubtitleTranslation {
   private readonly unavailablePairs = new Set<string>()
   /** 要等使用者在頁面上操作後才能開始翻譯的語言對（R-10）。 */
   private readonly awaitingPairs = new Set<string>()
+  /** 正在翻譯的原文：排程改變後又輪到同一段時等同一個結果，不重複翻譯。 */
+  private readonly inProgress = new Map<string, Promise<MachineTranslation>>()
   private generation = 0
   private readonly listeners = new Set<() => void>()
 
@@ -66,10 +96,9 @@ export class SubtitleTranslation {
     return wasAwaiting
   }
 
-  /** 依目前句排程：目前句先翻，再翻後面的句子；上一次排程還沒開始的工作捨棄。 */
+  /** 依序翻譯 `texts`，第一段是目前這條；上一次排程還沒開始的工作捨棄。 */
   schedule(
     texts: readonly string[],
-    currentIndex: number,
     sourceLanguage: string,
     targetLanguage: string,
   ): void {
@@ -79,11 +108,9 @@ export class SubtitleTranslation {
     if (this.unavailablePairs.has(pair)) {
       return
     }
-    // 下次播放到失敗的那一句時再試
-    this.failed.delete(`${pair}|${texts[currentIndex]}`)
-    const queue = texts
-      .slice(currentIndex, currentIndex + 1 + LOOKAHEAD_SENTENCES)
-      .filter((text) => !this.cache.has(`${pair}|${text}`))
+    // 下次播放到失敗的那一條時再試
+    this.failed.delete(`${pair}|${texts[0]}`)
+    const queue = texts.filter((text) => !this.cache.has(`${pair}|${text}`))
     void this.run(queue, generation, sourceLanguage, targetLanguage)
   }
 
@@ -100,11 +127,7 @@ export class SubtitleTranslation {
       }
       const key = `${pair}|${text}`
       try {
-        const result = await this.translator.translate({
-          text,
-          sourceLanguage: source,
-          targetLanguage: target,
-        })
+        const result = await this.translate(key, text, source, target)
         if (result.status === 'unavailable') {
           this.unavailablePairs.add(pair)
           this.notify()
@@ -118,7 +141,7 @@ export class SubtitleTranslation {
           return
         }
         if (result.status === 'failed') {
-          // 只有這一句失敗：不影響語言對，下次播放到這一句時再試
+          // 只有這一段失敗：不影響語言對，下次播放到這一條時再試
           this.failed.add(key)
         } else {
           this.awaitingPairs.delete(pair)
@@ -129,6 +152,22 @@ export class SubtitleTranslation {
       }
       this.notify()
     }
+  }
+
+  private translate(
+    key: string,
+    text: string,
+    sourceLanguage: string,
+    targetLanguage: string,
+  ): Promise<MachineTranslation> {
+    let translating = this.inProgress.get(key)
+    if (translating === undefined) {
+      translating = this.translator
+        .translate({ text, sourceLanguage, targetLanguage })
+        .finally(() => this.inProgress.delete(key))
+      this.inProgress.set(key, translating)
+    }
+    return translating
   }
 
   private remember(key: string, translation: string): void {
