@@ -1,18 +1,21 @@
-import { expect } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { expectedTranslation } from '../../shared/translations'
 import { advancePluginClock } from '../../shared/PluginControl'
 import { api } from '../../shared/ApiClient'
 import { findBuiltInText } from '../../shared/interfaceTranslations'
 import { languageTag } from '../../shared/languages'
 import {
+  applyInjectedFaults,
   captionState,
   currentPosition,
   isPaused,
+  pauseVideo,
   playToSentence,
   reloadVideoPage,
   seekTo,
   UI_TIMEOUT_MS,
   videoPageOf,
+  eventsOf,
   waitForSwitch,
   whilePaused,
 } from '../../shared/VideoDriver'
@@ -109,6 +112,110 @@ export async function assertSubtitleContent(
   } finally {
     await tab.close()
   }
+}
+
+/** 目前影片位置沒有任何字幕事件，而且前面已經播過字幕（兩段字幕之間的空檔）。 */
+async function expectInGap(world: World, page: Page): Promise<void> {
+  const { language, translationLanguage } = await captionState(page)
+  const video = world.currentVideo
+  if (video === undefined) {
+    throw new Error('還沒有開啟影片')
+  }
+  const events = eventsOf(video, language, translationLanguage)
+  const at = (await currentPosition(page)) * 1000
+  expect(
+    events.filter(
+      (event) => event.startMs <= at && at < event.startMs + event.durationMs,
+    ),
+    '影片位置仍在空檔之內',
+  ).toEqual([])
+  expect(
+    events.some((event) => event.startMs + event.durationMs <= at),
+    '空檔之前有字幕',
+  ).toBe(true)
+}
+
+async function expectTranslationOnly(
+  page: Page,
+  translation: string,
+): Promise<void> {
+  const row = page.getByTestId('ext-subtitle-translation')
+  await expect(row).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  await expect(row).toHaveText(translation, { timeout: UI_TIMEOUT_MS })
+  await expect(page.getByTestId('ext-subtitle-original')).toHaveCount(0, {
+    timeout: UI_TIMEOUT_MS,
+  })
+}
+
+async function expectTranslationNotice(
+  page: Page,
+  original: string,
+  notice: string,
+): Promise<void> {
+  await expect(page.getByTestId('ext-subtitle-original')).toHaveText(original, {
+    timeout: UI_TIMEOUT_MS,
+  })
+  const status = page.getByTestId('ext-subtitle-status')
+  await expect(status).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  await expect(status).toHaveText(notice, { timeout: UI_TIMEOUT_MS })
+  await expect(page.getByTestId('ext-subtitle-translation')).toHaveCount(0)
+}
+
+/** 跨視角：在同一個瀏覽器情境另開分頁，開啟同一部影片並選同一個字幕軌；`check` 期間它是目前的影片分頁。 */
+async function inAnotherTab(
+  world: World,
+  check: (tab: Page) => Promise<void>,
+): Promise<void> {
+  const video = world.currentVideo
+  if (video === undefined) {
+    throw new Error('還沒有開啟影片')
+  }
+  const previous = videoPageOf(world)
+  const { language } = await captionState(previous)
+  const tab = await world.browser.context.newPage()
+  try {
+    await world.youtube.open(tab, video)
+    await waitForSwitch(tab)
+    await applyInjectedFaults(world, tab)
+    await world.youtube.setCaptions(tab, true, language)
+    world.videoPage = tab
+    await check(tab)
+  } finally {
+    world.videoPage = previous
+    await tab.close()
+  }
+}
+
+export async function assertTranslationOnly(
+  world: World,
+  translation: string,
+): Promise<void> {
+  const page = videoPageOf(world)
+  await expectTranslationOnly(page, translation)
+  await expectInGap(world, page)
+  const position = await currentPosition(page)
+  const sentence = world.lastSentence
+  if (sentence === undefined) {
+    throw new Error('空檔之前沒有播放過任何顯示句')
+  }
+  await inAnotherTab(world, async (tab) => {
+    await pauseVideo(tab)
+    await playToSentence(world, sentence)
+    await seekTo(tab, position)
+    await expectTranslationOnly(tab, translation)
+  })
+}
+
+export async function assertTranslationNotice(
+  world: World,
+  original: string,
+  notice: string,
+): Promise<void> {
+  await expectTranslationNotice(videoPageOf(world), original, notice)
+  await inAnotherTab(world, async (tab) => {
+    await playToSentence(world, original)
+    await expectTranslationNotice(tab, original, notice)
+  })
 }
 
 export async function assertTranslationLanguage(

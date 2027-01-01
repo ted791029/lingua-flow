@@ -3,6 +3,7 @@ import {
   assertContinuesTo,
   assertHintShownBriefly,
   assertNoHint,
+  assertNoTranslationBefore,
   assertNothingElseBefore,
   assertNotSwitched,
   holdSwitchKey,
@@ -48,6 +49,13 @@ Then('影片沒有切換句子', async ({ world }) => {
 Then('影片接著播放句子 {string}', async ({ world }, 句子: string) => {
   await assertContinuesTo(world, 句子)
 })
+
+Then(
+  '插件字幕在句子 {string} 出現之前沒有顯示翻譯 {string}',
+  async ({ world }, 句子: string, 翻譯: string) => {
+    await assertNoTranslationBefore(world, 句子, 翻譯)
+  },
+)
 
 Then(
   '插件字幕在句子 {string} 出現之前沒有顯示其他句子',

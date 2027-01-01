@@ -1,0 +1,26 @@
+{
+  "id": "quiet-lake",
+  "videoId": "quiet-lake",
+  "title": "Quiet Lake",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 9000,
+        "text": "We sat by the lake and listened to the quiet water until the sun went down."
+      }
+    ]
+  }
+}

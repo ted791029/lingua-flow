@@ -18,6 +18,7 @@ import { api } from '../../../drivers/shared/ApiClient'
 import { addEntries, entryOf } from '../../../drivers/shared/entries'
 import { languageTag } from '../../../drivers/shared/languages'
 import { localDateTime } from '../../../drivers/shared/testClock'
+import { withoutSpeakerMarks } from '../../../drivers/shared/speakerMarks'
 import { statusValue } from '../../../drivers/modules/單字庫/VocabularyPanelDriver'
 import { test } from '../../fixtures'
 
@@ -93,6 +94,11 @@ Step('單字庫另有下列項目：', async ({ world }, dataTable: DataTable) =
       status: statusValue(row['狀態'] ?? ''),
       examples: [row['例句'] ?? ''],
     })
+  }
+  for (const { text, examples } of rows) {
+    if (examples.some((e) => withoutSpeakerMarks(e) !== e)) {
+      world.storedWithSpeakerMarks.add(text)
+    }
   }
   await addEntries(rows, localDateTime(world.testNow))
 })

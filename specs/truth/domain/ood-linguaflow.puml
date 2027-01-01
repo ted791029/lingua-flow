@@ -107,6 +107,7 @@ skinparam classAttributeIconSize 0
 ' R105 直接修：模糊程度由使用者調整，新增 PluginDisplaySettings.blurLevel 與它的調整、查詢；VideoSound.blur 收模糊程度（20261225-154448/FR-002）
 ' [C#] 是 Ⓒ 後半套模式的改動，C# 的編號就是衝突編號；關係線上的 C2–C5 是同一個地方之前的編號，只供追溯，現在的模式依序是 C6–C9；C1 已移除（R71）
 ' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181–S224 是 20261223-190509-playback-controls；S225 起有三個 plan 各自編號，介面語言的類別是 20261225-153802-multilingual-ui（快速畫圖，S# 在 domain/需求.md），聽力干擾的類別是 20261225-154448-listening-interference
+' S274–S317 是 20261230-233539-subtitle-segmentation，以快速畫圖加入（S# 在 domain/需求.md）
 ' S225–S273 是 20261225-153844-vocabulary-review，以快速畫圖加入；只有把瀏覽器語音轉接成 SpeechSynthesizer 用 Adapter（C14，S273）
 ' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：Context 黃、抽象角色（目標）藍、具體角色（Adapter）綠、第三方依賴（Adaptee）灰，Client 沒有顏色
 
@@ -561,12 +562,12 @@ class TranslationImportResult {
 class BilingualSubtitle <<C7 Client>> {
   +start()
   +stop()
-  +show(sentence: SubtitleSentence, displaySentence: DisplaySentence)
+  +show(displaySentence: DisplaySentence)
   +applyDisplaySettings()
   +contextOf(displaySentence: DisplaySentence): ExplanationContext
   +displaySentences(): DisplaySentence[*]
   +refresh()
-  +translationStatus(sentence: SubtitleSentence): TranslationStatus
+  +translationStatus(unit: TranslationUnit): TranslationStatus
 }
 class HoverPause {
   -pausedByPlugin: bool
@@ -652,18 +653,30 @@ class SubtitleTrack {
 }
 class SubtitleSentence <<C8 Client>> {
   -original: string
-  -translation: string
   -startTime: number
   -endTime: number
-  +isTranslationReady(): bool
   +splitIntoWords(): Word[*]
   +getOriginal(): string
-  +getTranslation(): string
-  +attachTranslation(translation: string)
   +splitIntoDisplaySentences(): DisplaySentence[*]
+}
+class TranslationUnit {
+  -original: string
+  -translation: string
+  -pieces: string[*]
+  -parts: string[*]
+  +getOriginal(): string
+  +getPieces(): string[*]
+  +getTranslation(index: number): string
+  +partOf(index: number): number
+  +isTranslationReady(): bool
+  +attachTranslation(translation: string, language: string, anchors: string[*])
+}
+class SpeakerChangeMark {
+  +removeFrom(text: string): string
 }
 class DisplaySentence {
   -original: string
+  -unitIndex: number
   +startTime(): number
   +endTime(): number
   +getOriginal(): string
@@ -673,6 +686,9 @@ class DisplaySentence {
   +hasDialogue(): bool
   +gapTo(next: DisplaySentence): number
   +getSubtitleSentence(): SubtitleSentence
+  +getTranslationUnit(): TranslationUnit
+  +getTranslation(): string
+  +sharesTranslationWith(other: DisplaySentence): bool
   +isSpoken(): bool
   +speechStartTime(): number
 }
@@ -1085,7 +1101,6 @@ Settings "*" --> "0..1" Language : 當前學習語言 [S28-L1]
 SubtitleTrack "*" --> "1" Language : [S5-L1]
 SubtitleTrack "1" --> "*" CaptionSegment : [S7-L1]
 SubtitleTrack "1" --> "*" SubtitleSentence : [S7-L2]
-SubtitleSentence "1..*" --> "1..*" CaptionSegment : [S93-L2]
 SubtitleSentence "1" --> "*" Word : [S18-L1]
 Selection "*" --> "1..*" Word : [S18-L2]
 ExplanationView "1" --> "0..1" Selection : [S18-L3]
@@ -1109,12 +1124,13 @@ VocabularyEntry "*" --> "1" EntryType : entryType [S46-P2]
 SubtitleTrack "*" --> "1" CaptionSourceType : source [S5-P2]
 StatisticsPeriod "*" --> "1" PeriodUnit : unit [S55-P2]
 SubtitleSentence "1" -- "1..*" DisplaySentence : [S93-L1、S95-L1]
+DisplaySentence "1..*" --> "1" TranslationUnit : 這一條的翻譯，整句一起翻譯的各條同一個 [S289、S290、S321]
+SubtitleTrack ..> SpeakerChangeMark : 去掉換人說話的符號 [S294、S297]
+Website ..> SpeakerChangeMark : 顯示以前存的例句與請 AI 解釋前去掉 [S300]
 SubtitleTrack "1" --> "*" WordTiming : [S94-L1]
 DisplaySentence "*" --> "*" WordTiming : [S94-L2]
 DisplaySentence "*" --> "*" Word : [S96-L1]
 Selection "*" --> "1" DisplaySentence : [S18-L4、S100-L1、S102-L1、R24]
-ExplanationContext "*" --> "1" DisplaySentence : [S103-L1]
-ExplanationContext "*" --> "0..2" SubtitleSentence : 前後 [S103-L3]
 Language "*" --> "1" Script : script [S93-P11、Q15、R20、R32]
 QuickSwitch "1" --> "0..1" DisplaySentence : 前一次切換到的句子 [S181-L2、S182-L2]
 PluginDisplaySettings "0..1" --> "1" ListeningInterference : listeningInterference [S225-P1]
@@ -1173,8 +1189,8 @@ ExplanationView ..> PointerPosition : 自動關閉、停留 [S97-L1、R25、S126
 ExplanationView ..> ExplanationContext : 請 AI 時附上 [S103、R23]
 ExplanationQuery ..> ExplanationContext : 請 AI 解釋 [S103-L4]
 ClaudeAiService ..> ExplanationContext : 讀出上下文 [S103、R23]
-BilingualSubtitle ..> ExplanationContext : 建立上下文 [S103、R23]
-BilingualSubtitle ..> DisplaySentence : 以顯示句為單位顯示 [S93、S94、R21]
+BilingualSubtitle ..> ExplanationContext : 建立上下文，寫入所屬與前後各一句的原文 [S103、R23]
+BilingualSubtitle ..> DisplaySentence : 以顯示句為單位顯示，並由它排程與顯示翻譯 [S93、S94、R21、S289、S293]
 PluginUi ..> PluginDisplaySettings : 調整顯示字幕翻譯、快速切換與聽力干擾 [S104-L1、S189-P2、S235]
 PluginUi ..> VideoBlur : 轉達選項、開關、廣告、跟讀與影片的改變，重試，讀無法模糊的狀態 [S228-L2、R100、R102]
 VideoBlur ..> PluginDisplaySettings : 讀聽力干擾的選項與模糊程度 [S225-L1、R105]
@@ -1221,8 +1237,7 @@ Shadowing ..> LanguagePreference : 判斷能不能使用 [S132-L4]
 Shadowing ..> AudioTrack : 判斷能不能使用 [S132-L5]
 Shadowing ..> Language : 比對語言 [S132-L6]
 Shadowing "*" --> "0..1" ShadowingSentence : 目前這一句 [S133-L1]
-ShadowingSentence "*" --> "1..*" DisplaySentence : [S133-L2]
-ShadowingSentence "*" --> "1..*" SubtitleSentence : 所屬字幕句 [S137-L2、S154、R51]
+ShadowingSentence "*" --> "1..*" DisplaySentence : 各條與它們的翻譯 [S133-L2、S292]
 Shadowing ..> Playback : 從句子開頭播放、播完暫停 [S133-L3]
 Shadowing ..> DisplaySentence : 找出目前或接下來的一句 [S133-L4]
 BilingualSubtitle ..> ShadowingStatus : 顯示字幕 [S135-L1、R42、R43]
@@ -1458,7 +1473,7 @@ note left of SubtitleScreen::showSwitch
   顯示在 YouTube 影片頁的播放器區域內（S2、R5）
 end note
 note left of SubtitleScreen::showSubtitle
-  顯示一條顯示句的原文與所屬字幕句的翻譯（S5、S93、S95、R5、R21）
+  顯示一條顯示句的原文與這一條的翻譯（S5、S93、S95、S289、S290、R5、R21）
   原文以顯示句的詞顯示，可點選與拖曳（S96、R21）
 end note
 note left of SubtitleScreen::showNotice
@@ -1551,17 +1566,18 @@ note left of BilingualSubtitle::start
   載入影片頁、換影片或打開開關：套用設定與單字庫、讀取字幕（S63、R3）
   IF 服務無法連線 → 提示服務未啟動，字幕照常（S61、S76）
   IF 從未取得設定且連不上 → 只顯示原文並提示無法讀取設定（S62）
-  字幕切成字幕句再切成顯示句，後面的字幕句提前翻譯（S6、S93）
+  字幕切成字幕句再切成顯示句，後面的字幕句提前翻譯（S6、S93、S293）
   IF 字幕未打開 →「請開啟 YouTube 字幕」；沒有內容 →「這部影片目前沒有字幕內容」（S8）
   隱藏 YouTube 原本的字幕（S5）
-  翻譯 → machineTranslator.translate(整句, 字幕語言, 母語)（S5、C7）
+  翻譯 → machineTranslator.translate(unit.getOriginal(), 字幕語言, 母語)，每個 TranslationUnit 翻譯一次，再翻譯 getPieces() 的各條原文供對位置（S5、S289、S290、S321、C7）
 end note
 note right of BilingualSubtitle::show
   IF 開關關閉、廣告或字幕未打開 → 不顯示；換語言或軌道隨之更換（S3、S5、S59、R3）
   IF 翻譯未準備好 →「正在準備翻譯」，好了自動顯示；無法翻成母語 →「無法翻譯這個語言」；失敗 →「翻譯失敗」，都只顯示原文（S9、S10）
   IF 字幕語言與母語相同 → 只顯示原文；未設定母語 → 只顯示原文並提示到網站設定（S11、S12）
   displaySentence 在 startTime() 出現，endTime() 或下一條出現時消失，一次不顯示多個字幕句（S93、S94、R21）
-  翻譯列顯示 sentence 的翻譯，同一字幕句的各條間持續顯示，下一句開始時換掉（S95、R21）
+  翻譯列顯示 displaySentence.getTranslation()，共用同一段的各條間持續顯示；對位置用的翻譯還沒好時提示「正在準備翻譯」（S95、S290、S321、R21）
+  兩條之間的空檔維持前一條的翻譯，下一條出現時換掉；跳轉時直接顯示那一條的翻譯（S291、S309）
   IF displaySettings.isTranslationShown() 為否 → 只顯示原文，不顯示翻譯與翻譯提示（S105、R16）
   IF shadowingStatus.isActive() → 不顯示原文、翻譯與翻譯相關的提示（S135、R42、R43）
   IF quickSwitch.isLeadingIn() → 不顯示前一句的字幕（S183、R85）
@@ -1577,7 +1593,7 @@ note right of BilingualSubtitle::stop
   開關關閉時不顯示插件字幕，YouTube 原本的字幕照常（S3、R3）
 end note
 note left of BilingualSubtitle::displaySentences
-  依序列出整份字幕的顯示句，所屬字幕句附有已準備好的翻譯（S133、S137、R50）
+  依序列出整份字幕的顯示句，每條的 TranslationUnit 附有已準備好的翻譯（S133、S137、S292、R50）
 end note
 note left of BilingualSubtitle::refresh
   跟讀開啟、關閉、暫停作用或恢復時執行（S135、S142、S143、R50）
@@ -1585,7 +1601,7 @@ note left of BilingualSubtitle::refresh
   影片停在一句的結尾時，目前的顯示句是剛播完的那一條（S142、AC-01）
 end note
 note left of BilingualSubtitle::translationStatus
-  這個字幕句的翻譯狀態：READY、PREPARING（還沒準備好）、NATIVE_LANGUAGE_UNSET（尚未設定母語）、UNSUPPORTED（無法翻成母語）、FAILED（翻譯失敗）（S9、S10、S12、S165、S166、R56、R62）
+  這段原文的翻譯狀態，各段各自判斷（S293）：READY、PREPARING（還沒準備好）、NATIVE_LANGUAGE_UNSET（尚未設定母語）、UNSUPPORTED（無法翻成母語）、FAILED（翻譯失敗）（S9、S10、S12、S165、S166、R56、R62）
 end note
 
 note left of HoverPause::pointerEntered
@@ -1623,15 +1639,23 @@ note left of PluginSwitch::remember
   換影片、開新分頁與重新開啟瀏覽器後狀態不變（S4、R9）
 end note
 note left of SubtitleTrack::splitIntoSentences
-  依句末標點切開，含一段中間的句末標點，一句可跨多段（S93）
-  縮寫與數字中的小數點不視為句末（S93）
-  相鄰兩段間隔超過 1 秒也視為句子結束（S93）
+  依所有書寫系統的句末標點與「…」切開，含一段中間的句末標點，一句可跨多段；中文、日文與韓文的半形句末標點後直接接文字時也切開（S93、S274、S275）
+  縮寫與數字中的小數點不視為句末（S93、S276）；兩個數字之間的「.」「,」「:」不是切點（S277）
+  相鄰兩段間隔超過 1 秒也視為句子結束（S93、S308）
+  連續兩個以上的「>」或「＞」視為句子結束，並以 SpeakerChangeMark 去掉；只有這個符號的內容不產生字幕句（S294、S295、S296）
   整份沒有句末標點時：自動產生的字幕在說話停頓 0.5 秒以上處切開，其他一段為一句（S93、Q13、R33）
+  有句末標點的句子，切成顯示句超過四條時再切成多個字幕句，每個最多兩條；四條以內維持一句（S278、S279）
+  沒有句末標點的一段，超過兩條時再切成多個字幕句，每個最多兩條；人工字幕優先在原本的分段處切開（S280、S281、S282）
+  再切開的位置與 splitIntoDisplaySentences 的選法相同（S283、S284）
+  同一份字幕每次切出的結果相同（S298）
 end note
 note left of SubtitleSentence::splitIntoDisplaySentences
-  IF 超過兩行（每行字數 language.charsPerLine()）或超過 7 秒 → 在標點後、連接詞或介系詞前切成多條（S93、Q15、R19）
-  找不到這些位置 → 在最接近上限的兩個詞之間切開（S93、Q14、R33）
-  每條最多兩行、最多 7 秒；否則整個字幕句就是一條顯示句（S93）
+  IF 超過兩行（每行字數 language.charsPerLine()）或超過 7 秒（含說話中間的停頓）→ 切成多條，每條最多兩行、最多 7 秒；否則整個字幕句就是一條顯示句（S93、S287）
+  切點依序選：標點之後 → 停頓 0.5 秒以上處 → 連接詞或介系詞之前 → 其他兩個詞之間；同一類選前後長度較平均的（S283、S284）
+  英文不能結束一段話的字（例如 I、and、to）後面沒有標點時：後面的停頓不算停頓，同一類先選不在這些字後面的（S318、S319）；整份沒有句末標點時依停頓切句不變（S320）
+  還有其他位置可切時，不留下只有一個單字或不到 0.83 秒的一條；這條優先於上面的順序（S285、S286）
+  日文不在詞組中間切開，單一詞組超過兩行時才在詞與詞之間切開；一個詞就超過兩行時在上限處切開（S288、S307）
+  為每條附上 TranslationUnit：英文而且每個切點都在逗號或分號之後 → 每條各一個，內容是該條的原文；否則 → 各條共用一個，內容是整個字幕句的原文，超過一條時另附各條的原文供對位置（S289、S290、S305、S306、S321）
 end note
 note left of DisplaySentence::startTime
   有每個字的時間 → 第一個字的 WordTiming.getStartTime()；否則 → 所在字幕段.timeAt(第一個字的位置)（S94、R18）
@@ -1667,7 +1691,7 @@ end note
 note left of SubtitleTrack::hasContent
   沒有內容（S8）
 end note
-note left of SubtitleSentence::isTranslationReady
+note left of TranslationUnit::isTranslationReady
   翻譯尚未準備好（S9）
 end note
 note left of SubtitleSentence::splitIntoWords
@@ -2074,11 +2098,34 @@ end note
 note left of SubtitleSentence::getOriginal
   讀出原文（S7、R8）
 end note
-note left of SubtitleSentence::getTranslation
-  讀出整句翻譯（S7、R8）
+note left of TranslationUnit::getOriginal
+  讀出要翻譯的原文，不含換人說話的符號（S289、S290、S297）
 end note
-note left of SubtitleSentence::attachTranslation
-  附上整句翻譯，同一字幕句的各條顯示句共用（S7、S95、R8）
+note left of TranslationUnit::getTranslation
+  第 index 條的翻譯：分得開時是對應的一段，否則是整段的翻譯（S7、S289、S290、S321、R8）
+end note
+note left of TranslationUnit::getPieces
+  整句的翻譯要分給各條時，每條的原文；它們的翻譯只用來對位置，不顯示（S321）
+end note
+note left of TranslationUnit::partOf
+  第 index 條顯示的是第幾段，共用同一段的各條相同（S321）
+end note
+note left of TranslationUnit::attachTranslation
+  附上翻譯，並在譯文自己的標點處依順序分給各條（S7、S290、S321、R8）
+  IF 相鄰幾條分不開 → 這幾條同一段（S321）
+  IF 譯文中間沒有標點、內容對不上、順序相反，或有一條的翻譯失敗 → 各條都是整句的翻譯（S321）
+end note
+note left of DisplaySentence::getTranslationUnit
+  讀出這一條的翻譯來源（S289、S290）
+end note
+note left of DisplaySentence::getTranslation
+  這一條顯示的翻譯：自己的、整句中對應的一段，或整句（S289、S290、S321）
+end note
+note left of DisplaySentence::sharesTranslationWith
+  兩條是否顯示同一段翻譯，對答案時同一段只列一次（S292、S321）
+end note
+note left of SpeakerChangeMark::removeFrom
+  去掉連續兩個以上的「>」或「＞」與它後面的空白；只有一個時不變（S294、S311、S312）
 end note
 note left of CaptionSegment::getText
   讀出文字（S32、R8）
@@ -2131,7 +2178,7 @@ note left of Shadowing::replay
 end note
 note left of Shadowing::showAnswer
   IF 錄音中，或已顯示結果且影片還沒再次播放 → 不能執行（S137、S145）
-  建立 ShadowingResult，顯示本句（含併成或合併的全部句子）的原文與所屬字幕句的翻譯（S134、S137、S154、R55）
+  建立 ShadowingResult，顯示本句（含併成或合併的全部句子）的原文與各條的翻譯，同一段只列一次（S134、S137、S154、S292、R55）
   IF 顯示字幕翻譯為關閉 → 只顯示原文，也不說明翻譯的狀態；否則還沒有翻譯時以 showTranslationStatus 說明 bilingualSubtitle.translationStatus(…)（S137、S165、S166、R56、R62）
   IF 念過內容 → 以 answerComparison.unrecognizedWords(各條原文, 聽到的內容, 字幕語言) 取得位置，換成本句的單字後標出沒辨識到的字，並顯示聽到的內容（S148、R47、R68）
   IF 自己核對 → 不比對，只顯示原文與翻譯；中斷前已聽到內容時也不比對（S151、Q5、R58）
@@ -2307,7 +2354,7 @@ note left of ShadowingResult::getDisplaySentences
   依序讀出每一條原文（S136、S154、R55）
 end note
 note left of ShadowingResult::getTranslations
-  依序讀出所屬字幕句的翻譯，同一個字幕句只有一次；不顯示翻譯時為空（S137、S154、R55）
+  依序讀出各條顯示句的翻譯，同一段翻譯只有一次；不顯示翻譯時為空（S137、S154、S292、R55）
 end note
 note left of ShadowingResult::getHeardText
   讀出聽到的內容（S148、R49）
@@ -2339,7 +2386,7 @@ note left of ShadowingSentence::absorbShortSentences
   沒有對白的字幕不併入也不計單字數，往後找下一條有對白的顯示句，間隔也算到那一條（Q2、R58）
 end note
 note left of ShadowingSentence::translations
-  每個所屬字幕句的整句翻譯，依句子的順序列出，同一個字幕句只列一次（S137、S154、R51）
+  每條顯示句的 getTranslation()，依順序列出，同一段只列一次（S137、S154、S292、S321、R51）
 end note
 note left of AnswerComparison::unrecognizedWords
   依順序與本句（含合併的全部句子）原文逐字比對，回傳沒有對應到的原文單字在各條原文中的位置；只收送文字與位置，不傳遞 ShadowingSentence 與 Word（S148、S154、R47、R68）
@@ -2353,7 +2400,7 @@ note left of ShadowingSentence::merge
   對過答案後重播，停下後再合併下一句，仍視為同一句，是否已計入維持原值（S157）
 end note
 note left of ShadowingSentence::isTranslationReady
-  所屬字幕句的翻譯是否都準備好（S165）
+  各條顯示句的翻譯是否都準備好（S165、S292）
 end note
 note left of ShadowingSentence::contains
   這個時間是否在這一句的範圍內，合併後以合併的全部句子計（S157、Q4、R58）
@@ -2768,7 +2815,8 @@ note top of StatisticsPeriod : 週從星期一開始；預設每天與今天；�
 note top of ExampleSentence : 單字庫項目的來源句（S84）
 note top of PluginDisplaySettings : 只有一個實例；從未操作過時顯示字幕翻譯為開啟、快速切換與聽力干擾為關閉、模糊程度 50%、噪音音量 30%；所有分頁共用；只存在插件；解釋面板的機器翻譯與解釋不受影響（S104、S105、S106、S189、S192、S200、S235、S237）
 note top of DisplaySentence : 字幕的顯示單位，最多兩行、最多 7 秒；也是面板原句與例句的來源；同一份字幕中依出現的時間有前後順序（S93、S122、S216）
-note top of SubtitleSentence : 翻譯的單位，也是 AI 解釋的上下文（S121）
+note top of SubtitleSentence : AI 解釋的上下文（S121、S315）
+note top of TranslationUnit : 翻譯的單位：一條顯示句自己的原文，或整個字幕句的原文；整個字幕句的翻譯能分開時，各條只顯示對應的一段（S289、S290、S302、S321）
 note top of CaptionSegment : 只有自動產生的字幕才有每個字的時間；作為切成字幕句的來源，不直接顯示（S120）
 note top of ExplanationContext : 請 AI 解釋時附上的上下文：所屬字幕句與前後各一個字幕句（S103）
 note top of ListeningInterference : 使用者選擇的練習方式：關閉、高斯模糊、噪音，一次只有一個（S235、S253）

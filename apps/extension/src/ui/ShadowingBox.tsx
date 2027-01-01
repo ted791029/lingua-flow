@@ -91,62 +91,39 @@ function Heard({ children }: { readonly children: ReactNode }) {
 
 function Result({ box }: { readonly box: ShadowingBoxView }) {
   const { result, translationStatus } = box
-  const texts = useInterfaceTexts()
   if (result === null) {
     return null
   }
-  const status =
-    translationStatus === null
-      ? null
-      : translationStatusText(
-          texts,
-          translationStatus.status,
-          translationStatus.sourceLanguage,
-          translationStatus.nativeLanguage,
-        )
+  const translations = result.getTranslations()
   const heard = result.getHeardText()
   return (
     <div data-testid="ext-shadowing-result">
       {result.getDisplaySentences().map((display) => (
         <Original key={display.startMs} display={display} result={result} />
       ))}
-      {result.getTranslations().map(
-        (translation, index) =>
-          translation.status === TranslationStatus.READY && (
-            <div
-              key={index}
-              className="lf-translation"
-              data-testid="ext-shadowing-result-translation"
-              lang={box.nativeLanguage ?? undefined}
-            >
-              {translation.text}
-            </div>
-          ),
-      )}
-      {status !== null && (
-        <div className="lf-status">
-          <div data-testid="ext-shadowing-result-status">
-            <Text {...status.title} />
-          </div>
+      {translations.map(({ status, text }, index) =>
+        status === TranslationStatus.READY ? (
           <div
-            className="lf-status-detail"
-            data-testid="ext-shadowing-result-status-detail"
+            key={index}
+            className="lf-translation"
+            data-testid="ext-shadowing-result-translation"
+            lang={box.nativeLanguage ?? undefined}
           >
-            <Text {...status.detail} />
+            {text}
           </div>
-          {translationStatus?.status ===
-            TranslationStatus.NATIVE_LANGUAGE_UNSET && (
-            <a
-              className="lf-caption-button"
-              data-testid="ext-shadowing-open-settings"
-              href={SETTINGS_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Text code="extension.openSettings" />
-            </a>
-          )}
-        </div>
+        ) : (
+          translationStatus !== null &&
+          // 尚未設定母語和翻譯的段數無關，只提示一次
+          (status !== TranslationStatus.NATIVE_LANGUAGE_UNSET ||
+            index === 0) && (
+            <TranslationNote
+              key={index}
+              status={status}
+              sourceLanguage={translationStatus.sourceLanguage}
+              nativeLanguage={translationStatus.nativeLanguage}
+            />
+          )
+        ),
       )}
       {(result.isComparing() || heard !== null) && (
         <Heard>
@@ -165,6 +142,46 @@ function Result({ box }: { readonly box: ShadowingBoxView }) {
         </Heard>
       )}
     </div>
+  )
+}
+
+/** 一段原文還沒有翻譯的提示，在這段翻譯的位置。 */
+function TranslationNote({
+  status,
+  sourceLanguage,
+  nativeLanguage,
+}: NonNullable<ShadowingBoxView['translationStatus']>) {
+  const text = translationStatusText(
+    useInterfaceTexts(),
+    status,
+    sourceLanguage,
+    nativeLanguage,
+  )
+  return (
+    text !== null && (
+      <div className="lf-status">
+        <div data-testid="ext-shadowing-result-status">
+          <Text {...text.title} />
+        </div>
+        <div
+          className="lf-status-detail"
+          data-testid="ext-shadowing-result-status-detail"
+        >
+          <Text {...text.detail} />
+        </div>
+        {status === TranslationStatus.NATIVE_LANGUAGE_UNSET && (
+          <a
+            className="lf-caption-button"
+            data-testid="ext-shadowing-open-settings"
+            href={SETTINGS_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Text code="extension.openSettings" />
+          </a>
+        )}
+      </div>
+    )
   )
 }
 

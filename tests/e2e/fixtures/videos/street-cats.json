@@ -1,0 +1,26 @@
+{
+  "id": "street-cats",
+  "videoId": "street-cats",
+  "title": "Street Cats",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 6000,
+        "text": "Every Sunday morning my neighbor always feeds the hungry street cats behind our apartment building."
+      }
+    ]
+  }
+}

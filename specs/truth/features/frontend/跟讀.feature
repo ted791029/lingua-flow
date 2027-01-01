@@ -418,7 +418,7 @@ Feature: 跟讀
       And 影片播完句子 "you have to practice every single day."
       Then 影片因跟讀停在句子 "you have to practice every single day."
 
-  Rule: 停在被切開的長句時，對答案必須顯示停下的那一條與整句的翻譯
+  Rule: 停在各翻各的長句時，對答案必須只顯示停下的那一條與它的翻譯
 
     Example: 停在長句的第二條時對答案
       # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
@@ -426,6 +426,7 @@ Feature: 跟讀
       Given 系統處於 "觀看英文影片"
       # 預設值：影片 "Store Story" 是英文原音，有英文人工字幕，YouTube 字幕已打開並選擇英文；內容依序為 "Okay."、"So I went to the store, and I bought some apples."、"They were cheap."、被切成兩條顯示的長句 "So what I'm trying to say is that if you really want to learn a language, you have to practice every single day."、只有音樂說明的 "[Music]"，最後一句是 "Thank you."
       # 預設值："Okay." 說完後馬上接著說下一句
+      # 預設值：長句兩條的翻譯依序為「所以我想說的是，如果你真的想學好一種語言，」「你必須每天練習。」
       And 開啟影片 "Store Story"
       And 打開跟讀
       And 影片播完句子 "Okay."
@@ -439,8 +440,59 @@ Feature: 跟讀
       And 影片播完句子 "you have to practice every single day."
       When 按下跟讀的按鈕 "對答案"
       Then 跟讀結果顯示下列內容：
-        | 原文                                   | 翻譯                                                       |
-        | you have to practice every single day. | 所以我想說的是，如果你真的想學好一種語言，就必須每天練習。 |
+        | 原文                                   | 翻譯             |
+        | you have to practice every single day. | 你必須每天練習。 |
+
+  Rule: 停在整句翻譯分給各條的長句時，對答案必須只顯示停下的那一條與對應的那一段翻譯
+
+    Example: 停在 Kind Talk 長句的第一條時對答案
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      # 預設值：影片 "Kind Talk" 是英文原音，有英文人工字幕，YouTube 字幕已打開並選擇英文；字幕只有一句 "As a psychologist, I have my own beliefs and ideas that make it hurt less to get an angry email like that."，長度 8 秒，整句翻譯是「身為一名心理學家，我有自己的信念和想法，這些信念和想法讓收到這樣的憤怒電子郵件變得不那麼痛苦。」
+      And 開啟影片 "Kind Talk"
+      And 打開跟讀
+      And 影片播完句子 "As a psychologist,"
+      When 按下跟讀的按鈕 "對答案"
+      Then 跟讀結果顯示下列內容：
+        | 原文               | 翻譯               |
+        | As a psychologist, | 身為一名心理學家， |
+
+  Rule: 停在共用翻譯的長句時，對答案必須顯示停下的那一條與整句的翻譯
+
+    Example: 停在 Funny Animals 長句的第二條時對答案
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      # 預設值：影片 "Funny Animals" 是英文原音，有英文人工字幕，YouTube 字幕已打開並選擇英文；字幕只有一句 "Many young children really enjoy watching funny animal videos every single evening these days."，長度 6 秒，翻譯是「現在很多小朋友每天晚上都很喜歡看好笑的動物影片。」
+      And 開啟影片 "Funny Animals"
+      And 打開跟讀
+      And 影片播完句子 "Many young children really enjoy watching funny"
+      And 按下跟讀的按鈕 "跳過這句"
+      And 影片播完句子 "animal videos every single evening these days."
+      When 按下跟讀的按鈕 "對答案"
+      Then 跟讀結果顯示下列內容：
+        | 原文                                           | 翻譯                                             |
+        | animal videos every single evening these days. | 現在很多小朋友每天晚上都很喜歡看好笑的動物影片。 |
+
+  Rule: 對答案時的原文不能有換人說話的符號
+
+    Example: 停在 Street Interview 第二個人說的話時對答案
+      # 預設值：母語是繁體中文，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開，電腦有可用的麥克風，跟讀為關閉，插件設定的「顯示字幕翻譯」是預設的開啟，還沒有回答過瀏覽器的麥克風權限要求
+      # 預設值：正在播放影片 "Morning Talk"，影片是英文原音，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "觀看英文影片"
+      # 預設值：影片 "Street Interview" 是英文原音，只有英文自動產生的字幕，YouTube 字幕已打開並選擇它；字幕是 ">> so what did you eat today >> I ate an apple"，兩個人說話之間沒有停頓
+      # 預設值：兩句的翻譯依序為「那你今天吃了什麼」「我吃了一顆蘋果」
+      # 預設值：第一句說完馬上接第二句，兩句都不算太短的句子
+      And 開啟影片 "Street Interview"
+      And 打開跟讀
+      And 影片播完句子 "so what did you eat today"
+      And 按下跟讀的按鈕 "跳過這句"
+      And 影片播完句子 "I ate an apple"
+      When 按下跟讀的按鈕 "對答案"
+      Then 跟讀結果顯示下列內容：
+        | 原文           | 翻譯           |
+        | I ate an apple | 我吃了一顆蘋果 |
 
   Rule: 沒有對白的字幕必須直接播過去，不能停下
 

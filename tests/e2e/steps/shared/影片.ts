@@ -1,4 +1,4 @@
-import { createBdd } from 'playwright-bdd'
+import { createBdd, type DataTable } from 'playwright-bdd'
 import {
   assertSearchBox,
   assertViewChanged,
@@ -15,7 +15,9 @@ import {
   playForMinutes,
   playToCaption,
   playToEnd,
+  playToSecond,
   playToSentence,
+  playToSentences,
   playToWord,
   reloadVideoPageAsUser,
   startAd,
@@ -39,6 +41,17 @@ Step('重新整理影片頁', async ({ world }) => {
 
 Step('影片播放到句子 {string}', async ({ world }, 句子: string) => {
   await playToSentence(world, 句子)
+})
+
+Step('影片播放到第 {float} 秒', async ({ world }, 秒數: number) => {
+  await playToSecond(world, 秒數)
+})
+
+Step('影片依序播放到下列句子：', async ({ world }, dataTable: DataTable) => {
+  await playToSentences(
+    world,
+    dataTable.hashes().map((row) => row['句子']),
+  )
 })
 
 Step('影片播放到說出單字 {string} 的時候', async ({ world }, 單字: string) => {

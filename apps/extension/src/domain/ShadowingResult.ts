@@ -2,14 +2,14 @@ import type { Word } from 'core'
 import type { DisplaySentence } from './DisplaySentence'
 import { TranslationStatus } from './TranslationStatus'
 
-/** 一個字幕句的翻譯。 */
+/** 一段原文（一條顯示句，或各條共用的整個字幕句）的翻譯。 */
 export interface ResultTranslation {
   readonly status: TranslationStatus
   /** 翻譯好的文字；還沒有時為 null。 */
   readonly text: string | null
 }
 
-/** 對答案的結果：原文（每條顯示句）、翻譯（每個字幕句）、聽到的內容與沒辨識到的詞。 */
+/** 對答案的結果：原文（每條顯示句）、各條的翻譯（共用的只有一段）、聽到的內容與沒辨識到的詞。 */
 export class ShadowingResult {
   constructor(
     private readonly originals: readonly DisplaySentence[],

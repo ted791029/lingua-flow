@@ -69,6 +69,20 @@ Feature: 卡片的翻譯與解釋
       When 在卡片背面依例句 "I ate an apple this morning." 請 AI 解釋
       Then 卡片背面顯示 AI 依例句寫的 "繁體中文" 解釋
 
+  Rule: 在卡片背面請 AI 解釋時，送出的例句不能有換人說話的符號
+
+    Example: 在例句存有換人說話符號的 store 背面依這句例句請 AI 解釋
+      Given 單字庫另有下列項目：
+        | 語言 | 原文  | 翻譯 | 狀態   | 例句                       |
+        | 英文 | store | 商店 | 記憶中 | >> We walked to the store. |
+      # 預設值：store 到期，所以比新卡 call it a day 先出現
+      And "store" 已連續記得 1 次，今天到期
+      And 點選側邊選單的 "複習"
+      And 點一下 "store" 的卡片，翻到背面
+      And 在卡片背面查看解釋
+      When 在卡片背面依例句 "We walked to the store." 請 AI 解釋
+      Then AI 收到的內容沒有換人說話的符號
+
   Rule: 關閉解釋後，必須回到同一張卡片的背面
 
     Example: 在 apple 的背面查看解釋後關閉

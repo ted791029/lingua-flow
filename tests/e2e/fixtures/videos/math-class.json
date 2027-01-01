@@ -1,0 +1,26 @@
+{
+  "id": "math-class",
+  "videoId": "math-class",
+  "title": "Math Class",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "Five > three is always true."
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "online-shops",
+  "videoId": "online-shops",
+  "title": "Online Shops",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English (auto-generated)",
+      "kind": "asr"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 8500,
+        "text": "Many online shops use the same little trick.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "Many"
+          },
+          {
+            "offsetMs": 600,
+            "text": " online"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " shops"
+          },
+          {
+            "offsetMs": 1800,
+            "text": " use"
+          },
+          {
+            "offsetMs": 2400,
+            "text": " the"
+          },
+          {
+            "offsetMs": 3000,
+            "text": " same"
+          },
+          {
+            "offsetMs": 3600,
+            "text": " little"
+          },
+          {
+            "offsetMs": 4200,
+            "text": " trick."
+          }
+        ]
+      },
+      {
+        "startMs": 4800,
+        "durationMs": 5000,
+        "text": "They say that only two items are left.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "They"
+          },
+          {
+            "offsetMs": 500,
+            "text": " say"
+          },
+          {
+            "offsetMs": 1000,
+            "text": " that"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " only"
+          },
+          {
+            "offsetMs": 2000,
+            "text": " two"
+          },
+          {
+            "offsetMs": 2500,
+            "text": " items"
+          },
+          {
+            "offsetMs": 3000,
+            "text": " are"
+          },
+          {
+            "offsetMs": 3500,
+            "text": " left."
+          }
+        ]
+      }
+    ]
+  }
+}

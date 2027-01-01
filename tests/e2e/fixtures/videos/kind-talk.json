@@ -1,0 +1,26 @@
+{
+  "id": "kind-talk",
+  "videoId": "kind-talk",
+  "title": "Kind Talk",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 8000,
+        "text": "As a psychologist, I have my own beliefs and ideas that make it hurt less to get an angry email like that."
+      }
+    ]
+  }
+}

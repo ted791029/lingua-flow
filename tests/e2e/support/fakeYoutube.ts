@@ -34,6 +34,8 @@ export interface FakeVideo {
     name: string
     kind?: string
   }[]
+  /** 只給測試讀：沒有句末標點或含換人說話符號的字幕軌，明寫依序的字幕句。假頁面不使用。 */
+  readonly sentences?: Readonly<Record<string, readonly string[]>>
   /** 各字幕語言的事件；`asr` 軌的 key 同樣是語言代碼。 */
   readonly captions: Readonly<Record<string, readonly FakeCaptionEvent[]>>
   /** 自動翻譯的字幕，key 為「來源語言>目標語言」。 */

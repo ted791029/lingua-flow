@@ -232,6 +232,21 @@ Feature: 快速切換
       When 按下 "重播本句" 的按鍵
       Then 插件字幕在句子 "you have to practice every single day." 出現之前沒有顯示其他句子
 
+  Rule: 提早開始播放的期間，不能顯示前一條自己的翻譯
+
+    Example: 本句是各翻各的長句的第二條時按「重播本句」鍵
+      Given 開啟插件的設定
+      And 打開插件設定的 "快速切換"
+      # 按鍵：Esc
+      And 關閉插件的設定
+      # 預設值：影片 "Store Story" 有英文字幕，YouTube 字幕已打開並選擇英文；"So what I'm trying to say is that if you really want to learn a language," 與 "you have to practice every single day." 是同一句話分成的兩條，後者是最後一句
+      # 預設值：兩條的翻譯依序為「所以我想說的是，如果你真的想學好一種語言，」「你必須每天練習。」
+      And 開啟影片 "Store Story"
+      And 影片播放到句子 "you have to practice every single day."
+      # 按鍵：S
+      When 按下 "重播本句" 的按鍵
+      Then 插件字幕在句子 "you have to practice every single day." 出現之前沒有顯示翻譯 "所以我想說的是，如果你真的想學好一種語言，"
+
   Rule: 本句是第一句時，回到上一句必須從第一句的開頭播放
 
     Example: 在 Street Coffee 的第一句按「上一句」鍵

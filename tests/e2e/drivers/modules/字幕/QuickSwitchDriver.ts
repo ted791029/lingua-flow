@@ -373,6 +373,51 @@ export async function assertNothingElseBefore(
   ).toEqual([])
 }
 
+/** 以切換紀錄判斷：從主播放器跳轉到該句出現為止，翻譯列沒有出現過這段翻譯。 */
+export async function assertNoTranslationBefore(
+  world: World,
+  sentence: string,
+  translation: string,
+): Promise<void> {
+  const page = videoPageOf(world)
+  const { start } = await rangeOf(world, sentence)
+  await waitForSeek(page)
+  await expect
+    .poll(() => currentPosition(page), { timeout: UI_TIMEOUT_MS })
+    .toBeGreaterThan(start + 0.5)
+  await expect(page.getByTestId('ext-subtitle-original')).toHaveText(sentence, {
+    timeout: UI_TIMEOUT_MS,
+  })
+  const record = await readSwitchRecord(page)
+  const seek = record.seeks[0]
+  expect(
+    seek.position,
+    '跳轉目標早於該句的出現時間（有提早播放）',
+  ).toBeLessThan(start)
+  const appeared = record.captions.find(
+    (entry) => entry.t > seek.t && entry.text === sentence,
+  )
+  if (appeared === undefined) {
+    // 跳轉前後畫面一直是該句
+    expect(seek.text).toBe(sentence)
+  } else {
+    expect(appeared.position, '不早於該句的出現時間').toBeGreaterThanOrEqual(
+      start - APPEAR_TOLERANCE_S,
+    )
+  }
+  const atSeek = record.translations.findLast((entry) => entry.t <= seek.t)
+  const shown = [
+    atSeek === undefined ? record.startTranslation : atSeek.text,
+    ...record.translations
+      .filter(
+        (entry) =>
+          entry.t > seek.t && (appeared === undefined || entry.t <= appeared.t),
+      )
+      .map((entry) => entry.text),
+  ]
+  expect(shown, '提早播放的期間翻譯列顯示過的文字').not.toContain(translation)
+}
+
 export async function assertHintShownBriefly(
   world: World,
   hint: string,

@@ -1,0 +1,80 @@
+{
+  "id": "street-interview",
+  "videoId": "street-interview",
+  "title": "Street Interview",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English (auto-generated)",
+      "kind": "asr"
+    }
+  ],
+  "sentences": {
+    "en": ["so what did you eat today", "I ate an apple"]
+  },
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 3600,
+        "text": ">> so what did you eat today >> I ate an apple",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": ">>"
+          },
+          {
+            "offsetMs": 300,
+            "text": " so"
+          },
+          {
+            "offsetMs": 600,
+            "text": " what"
+          },
+          {
+            "offsetMs": 900,
+            "text": " did"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " you"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " eat"
+          },
+          {
+            "offsetMs": 1800,
+            "text": " today"
+          },
+          {
+            "offsetMs": 2100,
+            "text": " >>"
+          },
+          {
+            "offsetMs": 2400,
+            "text": " I"
+          },
+          {
+            "offsetMs": 2700,
+            "text": " ate"
+          },
+          {
+            "offsetMs": 3000,
+            "text": " an"
+          },
+          {
+            "offsetMs": 3300,
+            "text": " apple"
+          }
+        ]
+      }
+    ]
+  }
+}

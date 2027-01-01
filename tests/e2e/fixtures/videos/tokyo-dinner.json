@@ -1,0 +1,38 @@
+{
+  "id": "tokyo-dinner",
+  "videoId": "tokyo-dinner",
+  "title": "Tokyo Dinner",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "ja.4",
+    "languageCode": "ja",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "ja",
+      "name": "日本語"
+    }
+  ],
+  "sentences": {
+    "ja": [
+      "本当ですか?",
+      "はい、そうです。",
+      "昨日は友達と一緒に新しくできた駅前のレストランでおいしい晩ご飯を食べました。"
+    ]
+  },
+  "captions": {
+    "ja": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "本当ですか?はい、そうです。"
+      },
+      {
+        "startMs": 3000,
+        "durationMs": 6000,
+        "text": "昨日は友達と一緒に新しくできた駅前のレストランでおいしい晩ご飯を食べました。"
+      }
+    ]
+  }
+}

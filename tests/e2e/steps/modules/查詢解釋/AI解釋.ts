@@ -8,9 +8,14 @@ import {
   requestAi,
   retryAi,
 } from '../../../drivers/modules/查詢解釋/AiExplanationDriver'
+import { assertAiReceivedNoSpeakerMarks } from '../../../drivers/modules/查詢解釋/SpeakerMarkDriver'
 import { test } from '../../fixtures'
 
 const { Step, Then } = createBdd(test)
+
+Then('AI 收到的內容沒有換人說話的符號', async ({ world }) => {
+  await assertAiReceivedNoSpeakerMarks(world)
+})
 
 Step('AI 解釋暫時無法使用', async () => {
   await makeAiUnavailable()

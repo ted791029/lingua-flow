@@ -1,0 +1,26 @@
+{
+  "id": "new-city",
+  "videoId": "new-city",
+  "title": "New City",
+  "durationMs": 31000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 21000,
+        "text": "When I first moved to this city I did not know anyone, so I walked around the old streets every evening after work, looking for small shops that sold warm bread, and slowly I learned the names of the people who worked there, because they always asked me about my day, and in the end I stopped feeling like a stranger because everyone on my street knew my name."
+      }
+    ]
+  }
+}

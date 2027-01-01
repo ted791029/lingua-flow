@@ -47,6 +47,11 @@ export function isSpaceSeparated(language: string): boolean {
   return new Language(language).isSpaceSeparated()
 }
 
+/** 每行的字數上限依字幕語言的主語言子標籤：`ja` 13、`zh` 與 `ko` 16、其他 42。 */
+export function charsPerLine(language: string): number {
+  return new Language(language).charsPerLine()
+}
+
 /** 字幕軌的來源：自動翻譯的字幕、YouTube 自動產生的字幕（`asr`），或人工字幕。 */
 export function sourceTypeOf(track: CaptionTrackRef): CaptionSourceType {
   if (track.translationLanguage !== undefined) {
@@ -57,13 +62,11 @@ export function sourceTypeOf(track: CaptionTrackRef): CaptionSourceType {
     : CaptionSourceType.MANUAL
 }
 
-/** 位置（毫秒）所在的句子；兩句時間重疊時取較晚開始的一句，不在任何句子內時回傳 undefined。 */
-export function sentenceAt<
-  T extends { readonly startMs: number; readonly endMs: number },
->(
-  sentences: readonly T[],
+/** 開始時間不晚於 `positionMs` 的最後一句的順序；還沒有任何一句開始時為 -1。 */
+export function lastStartedBy(
+  sentences: readonly { readonly startMs: number }[],
   positionMs: number,
-): { readonly index: number; readonly sentence: T } | undefined {
+): number {
   let low = 0
   let high = sentences.length - 1
   let last = -1
@@ -76,6 +79,17 @@ export function sentenceAt<
       high = middle - 1
     }
   }
+  return last
+}
+
+/** 位置（毫秒）所在的句子；兩句時間重疊時取較晚開始的一句，不在任何句子內時回傳 undefined。 */
+export function sentenceAt<
+  T extends { readonly startMs: number; readonly endMs: number },
+>(
+  sentences: readonly T[],
+  positionMs: number,
+): { readonly index: number; readonly sentence: T } | undefined {
+  const last = lastStartedBy(sentences, positionMs)
   // 較晚開始的句子可能比較早開始的先結束，往前找仍涵蓋這個位置的句子
   for (
     let index = last;

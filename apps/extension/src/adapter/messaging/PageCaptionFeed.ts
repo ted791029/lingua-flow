@@ -10,6 +10,7 @@ import {
   sourceTypeOf,
   trackKeyOf,
 } from '../../domain/captionTrack'
+import type { JapanesePhraseSplitter } from '../../domain/JapanesePhraseSplitter'
 import { SubtitleTrack } from '../../domain/SubtitleTrack'
 import { YouTube } from '../youtube/YouTube'
 
@@ -21,7 +22,7 @@ export class PageCaptionFeed implements CaptionFeed {
   private state: PlayerState = { captionsOn: false, adShowing: false }
   private readonly tracks = new Map<string, SubtitleTrack>()
 
-  constructor(source: SubtitleSource) {
+  constructor(source: SubtitleSource, phrases: JapanesePhraseSplitter) {
     source.onCaptions((data: CaptionData) => {
       this.tracks.set(
         trackKeyOf(data.track),
@@ -29,6 +30,7 @@ export class PageCaptionFeed implements CaptionFeed {
           data.segments,
           displayLanguageOf(data.track),
           sourceTypeOf(data.track),
+          phrases,
         ),
       )
     })

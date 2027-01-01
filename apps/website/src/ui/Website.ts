@@ -7,6 +7,7 @@ import {
   remainingCount,
   Selection,
   Settings,
+  SpeakerChangeMark,
   type VocabularyType,
   type AiExplanation,
   type DictionaryExplanation,
@@ -694,6 +695,13 @@ export class Website implements PanelDisplay, ExplanationDisplay {
     return { title: { code: title }, detail: { code: failureDetail(reason) } }
   }
 
+  // 例句
+
+  /** 例句的文字：去掉以前存下的換人說話符號，不修改存的內容（20261230-233539/FR-019）。 */
+  showExample(original: string): string {
+    return new SpeakerChangeMark().removeFrom(original)
+  }
+
   // 解釋區
 
   /** 展開單字庫一筆內容的解釋：同一時間只展開一筆，先前展開的收起，它的結果捨棄。 */
@@ -714,7 +722,7 @@ export class Website implements PanelDisplay, ExplanationDisplay {
         text: entry.text,
         type: entry.type,
         language: entry.language,
-        sentence: entry.examples[0]?.original ?? '',
+        sentence: this.showExample(entry.examples[0]?.original ?? ''),
       }),
     )
   }

@@ -1,6 +1,5 @@
 import { Language } from 'core'
 import type { DisplaySentence } from './DisplaySentence'
-import type { SubtitleSentence } from './SubtitleSentence'
 
 /** 只有這麼多個詞以下的顯示句併入下一句（FR-036）。 */
 const SHORT_WORDS = 2
@@ -58,25 +57,28 @@ export class ShadowingSentence {
     }
   }
 
-  /** 每個所屬字幕句已準備好的整句翻譯，依句子順序，同一句只列一次。 */
+  /** 各條已準備好的翻譯，依順序，共用同一段的只列一次。 */
   translations(): string[] {
-    return this.subtitleSentences()
-      .map((sentence) => sentence.getTranslation())
+    return this.displaysByTranslation()
+      .map((display) => display.getTranslation())
       .filter((translation) => translation !== null)
   }
 
-  /** 所屬字幕句的翻譯是否都準備好。 */
+  /** 各條的翻譯是否都準備好。 */
   isTranslationReady(): boolean {
-    return this.subtitleSentences().every((sentence) =>
-      sentence.isTranslationReady(),
+    return this.displays.every((display) =>
+      display.getTranslationUnit().isTranslationReady(),
     )
   }
 
-  /** 所屬的字幕句，依順序，同一句只列一次。 */
-  private subtitleSentences(): SubtitleSentence[] {
-    return [
-      ...new Set(this.displays.map((display) => display.getSubtitleSentence())),
-    ]
+  /** 每一段翻譯的第一條顯示句，依順序，共用同一段的只列一次。 */
+  displaysByTranslation(): readonly DisplaySentence[] {
+    return this.displays.filter(
+      (display, index) =>
+        !this.displays
+          .slice(0, index)
+          .some((earlier) => display.sharesTranslationWith(earlier)),
+    )
   }
 
   getDisplaySentences(): readonly DisplaySentence[] {

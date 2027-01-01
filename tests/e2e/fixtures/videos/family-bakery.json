@@ -1,0 +1,109 @@
+{
+  "id": "family-bakery",
+  "videoId": "family-bakery",
+  "title": "Family Bakery",
+  "durationMs": 20000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English (auto-generated)",
+      "kind": "asr"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 6800,
+        "text": "This is the street where my father opened his first small bakery more than thirty years ago with his brother.",
+        "words": [
+          {
+            "offsetMs": 0,
+            "text": "This"
+          },
+          {
+            "offsetMs": 300,
+            "text": " is"
+          },
+          {
+            "offsetMs": 600,
+            "text": " the"
+          },
+          {
+            "offsetMs": 900,
+            "text": " street"
+          },
+          {
+            "offsetMs": 1200,
+            "text": " where"
+          },
+          {
+            "offsetMs": 1500,
+            "text": " my"
+          },
+          {
+            "offsetMs": 1800,
+            "text": " father"
+          },
+          {
+            "offsetMs": 2100,
+            "text": " opened"
+          },
+          {
+            "offsetMs": 2400,
+            "text": " his"
+          },
+          {
+            "offsetMs": 2700,
+            "text": " first"
+          },
+          {
+            "offsetMs": 3000,
+            "text": " small"
+          },
+          {
+            "offsetMs": 3300,
+            "text": " bakery"
+          },
+          {
+            "offsetMs": 4400,
+            "text": " more"
+          },
+          {
+            "offsetMs": 4700,
+            "text": " than"
+          },
+          {
+            "offsetMs": 5000,
+            "text": " thirty"
+          },
+          {
+            "offsetMs": 5300,
+            "text": " years"
+          },
+          {
+            "offsetMs": 5600,
+            "text": " ago"
+          },
+          {
+            "offsetMs": 5900,
+            "text": " with"
+          },
+          {
+            "offsetMs": 6200,
+            "text": " his"
+          },
+          {
+            "offsetMs": 6500,
+            "text": " brother."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -52,3 +52,6 @@ Thumbs.db
 
 # 量測用的合成語音（由 tests/e2e/perf/speech/make.ps1 產生）
 /tests/e2e/perf/speech/*.wav
+
+# 量測字幕切句用的真實字幕（YouTube 影片的字幕，只在本機使用，影片編號見 tests/e2e/perf/README.md）
+/tests/e2e/perf/captions/

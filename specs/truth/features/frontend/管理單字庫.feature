@@ -148,6 +148,49 @@ Feature: 管理單字庫
       When 在單字庫依例句 "I ate an apple this morning." 請 AI 解釋
       Then 單字庫顯示 AI 依例句寫的 "繁體中文" 解釋
 
+  Rule: 單字庫顯示的例句不能有換人說話的符號
+
+    Example: store 的例句存有換人說話的符號時開啟網站的單字庫
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 單字庫另有下列項目：
+        | 語言 | 原文  | 翻譯 | 狀態   | 例句                       |
+        | 英文 | store | 商店 | 記憶中 | >> We walked to the store. |
+      When 開啟網站的單字庫
+      Then 單字庫項目 "store" 顯示下列內容：
+        | 原文  | 翻譯 | 狀態   | 例句                    |
+        | store | 商店 | 記憶中 | We walked to the store. |
+
+  Rule: 單字庫隱藏例句中換人說話的符號時，不能修改存的例句
+
+    Example: store 的例句存有換人說話的符號時開啟網站的單字庫
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 單字庫另有下列項目：
+        | 語言 | 原文  | 翻譯 | 狀態   | 例句                       |
+        | 英文 | store | 商店 | 記憶中 | >> We walked to the store. |
+      When 開啟網站的單字庫
+      Then 單字庫中 "store" 存的例句是 ">> We walked to the store."
+
+  Rule: 在單字庫請 AI 解釋時，送出的例句不能有換人說話的符號
+
+    Example: store 的例句存有換人說話的符號時依這句例句請 AI 解釋
+      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
+      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
+      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "已有單字"
+      And 單字庫另有下列項目：
+        | 語言 | 原文  | 翻譯 | 狀態   | 例句                       |
+        | 英文 | store | 商店 | 記憶中 | >> We walked to the store. |
+      And 開啟網站的單字庫
+      And 在單字庫查看 "store" 的解釋
+      When 在單字庫依例句 "We walked to the store." 請 AI 解釋
+      Then AI 收到的內容沒有換人說話的符號
+
   Rule: 單字的翻譯不能改成空白
 
     Example: 把 apple 的翻譯改成空白

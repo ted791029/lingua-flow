@@ -634,7 +634,7 @@ export async function assertButtonsReachable(
 }
 
 /** 假 Claude API 最近一次收到的全部文字。 */
-async function lastClaudePrompt(): Promise<string> {
+export async function lastClaudePrompt(): Promise<string> {
   const calls = await control.claudeCalls()
   const last = calls[calls.length - 1]
   if (last === undefined) {
@@ -654,16 +654,28 @@ async function lastClaudePrompt(): Promise<string> {
   return strings.join('\n')
 }
 
-/** 目前字幕軌依句末標點切出的字幕句（測試資料中不含縮寫與小數點的影片）。 */
-async function fixtureSentences(world: World): Promise<string[]> {
+/**
+ * 目前字幕軌的字幕句：fixture 明寫 `sentences` 時照它；沒有明寫時依句末標點分開
+ * （只適用於有標點、不含縮寫、小數點與換人說話符號的影片）。
+ */
+export async function fixtureSentences(world: World): Promise<string[]> {
   const video = world.currentVideo
   if (video === undefined) {
     throw new Error('還沒有開啟影片')
   }
   const { language } = await captionState(videoPageOf(world))
+  const declared = video.sentences?.[language]
+  if (declared !== undefined) {
+    return [...declared]
+  }
   const text = (video.captions[language] ?? [])
     .map((event) => event.text)
     .join(' ')
+  if (/>>|＞＞/.test(text) || !/[.!?。！？\]]$/.test(text.trim())) {
+    throw new Error(
+      `影片 ${video.title} 的 fixture 沒有明寫 ${language} 的字幕句`,
+    )
+  }
   return text.split(/(?<=[.!?。！？])\s+/u).filter((item) => item !== '')
 }
 

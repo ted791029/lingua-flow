@@ -1,7 +1,11 @@
 import { expect, type Page } from '@playwright/test'
 import { loadVideoByTitle, type FakeVideo } from '../../support/fakeYoutube'
 import { languageTag } from './languages'
-import { makeTranslatorUnavailable, setPluginClock } from './PluginControl'
+import {
+  makeTranslatorFail,
+  makeTranslatorUnavailable,
+  setPluginClock,
+} from './PluginControl'
 import { startSwitchRecord } from './SwitchRecord'
 import type { World } from './World'
 
@@ -44,9 +48,15 @@ async function playFromStart(page: Page): Promise<void> {
 }
 
 /** 重新載入頁面後，插件測試版的假模組回到預設，要把已注入的故障再通知一次。 */
-async function applyInjectedFaults(world: World, page: Page): Promise<void> {
+export async function applyInjectedFaults(
+  world: World,
+  page: Page,
+): Promise<void> {
   if (world.translatorUnavailable) {
     await makeTranslatorUnavailable(page)
+  }
+  for (const text of world.failingTexts) {
+    await makeTranslatorFail(page, text)
   }
 }
 
@@ -188,7 +198,8 @@ function timeOfCharacter(event: CaptionEvent, charIndex: number): number {
         return event.startMs + word.offsetMs
       }
     }
-    return event.startMs
+    // 超過最後一個字（事件最後一條顯示句的結尾）
+    return event.startMs + event.durationMs
   }
   return (
     event.startMs +
@@ -240,7 +251,27 @@ function locateText(
 /** 聲音標示與音樂符號：不算說話的內容。 */
 const SOUND_TAGS = /\[[^\]]*\]|\([^)]*\)|[♪♫]/g
 
-/** 一句顯示句從第一個說出的字開始、到最後一段字幕結束的時間（秒）。 */
+/** 顯示句只是字幕段的一部分、後面還有說話內容時，這一條自己的結束時間（毫秒）。 */
+function pieceEndTime(
+  video: FakeVideo,
+  language: string,
+  sentence: string,
+  translationLanguage?: string,
+): number | undefined {
+  const event = eventsOf(video, language, translationLanguage).find(
+    (candidate) => candidate.text.includes(sentence),
+  )
+  if (event === undefined) {
+    return undefined
+  }
+  const after = event.text.indexOf(sentence) + sentence.length
+  const rest = event.text.slice(after).replace(SOUND_TAGS, '')
+  return rest.replace(/[>＞\s]/g, '') === ''
+    ? undefined
+    : timeOfCharacter(event, after)
+}
+
+/** 一句顯示句從第一個說出的字開始、到最後一段字幕結束的時間（秒）；切開的分條取它自己的結束時間。 */
 export function spokenRange(
   video: FakeVideo,
   language: string,
@@ -264,7 +295,9 @@ export function spokenRange(
   }
   return {
     start: startMs / 1000,
-    end: (last.startMs + last.durationMs) / 1000,
+    end:
+      (pieceEndTime(video, language, sentence, translationLanguage) ??
+        last.startMs + last.durationMs) / 1000,
   }
 }
 
@@ -433,6 +466,8 @@ export async function playToSentence(
     captions.translationLanguage,
   )
   await setPosition(page, startMs / 1000 + SETTLE_AFTER_START_S)
+  world.lastSentence = sentence
+  world.playedToSecond = undefined
   if (await switchIsOn(page)) {
     await expect(page.getByTestId('ext-subtitle-original')).toHaveText(
       sentence,
@@ -453,6 +488,30 @@ export async function playToSentence(
       { timeout: UI_TIMEOUT_MS },
     )
   }
+}
+
+/** 依序播放到每一條顯示句，每一條都等它出現才做下一條。 */
+export async function playToSentences(
+  world: World,
+  sentences: readonly string[],
+): Promise<void> {
+  for (const sentence of sentences) {
+    await playToSentence(world, sentence)
+  }
+}
+
+/** 把影片位置設為該秒數，維持原本的播放或暫停；這個時間可能沒有字幕，不等字幕。 */
+export async function playToSecond(
+  world: World,
+  seconds: number,
+): Promise<void> {
+  const page = videoPageOf(world)
+  await setPosition(page, seconds)
+  world.playedToSecond = seconds
+  await expect
+    .poll(() => currentPosition(page), { timeout: UI_TIMEOUT_MS })
+    .toBeGreaterThanOrEqual(seconds)
+  await settleFrames(page)
 }
 
 /** 影片位置設在字開始說出的時間之後多少秒：讓插件依該字的時間決定出現的字幕，又不會跨到下一個字。 */
@@ -537,6 +596,12 @@ export async function isPaused(page: Page): Promise<boolean> {
       document.querySelector<HTMLVideoElement>(selector)?.paused ?? true,
     MAIN_VIDEO,
   )
+}
+
+export function pauseVideo(page: Page): Promise<void> {
+  return page.evaluate((selector) => {
+    document.querySelector<HTMLVideoElement>(selector)?.pause()
+  }, MAIN_VIDEO)
 }
 
 /** 影片暫停在目前位置時執行 `check`，之後恢復原本的播放狀態：字幕剩下的時間很短時，檢查期間不會播完。 */
@@ -667,8 +732,20 @@ export async function playForMinutes(
     await userPlaysVideo(world)
   }
   const start = await currentPosition(page)
-  await tickSeconds(page, minutes * 60, start)
+  // 插件實際上每 30 秒補送一次；整段一口氣推進會讓暫存堆積成一大批，所以每推進一段就等它送完
+  for (let done = 0; done < minutes * 60; done += PLAY_CHUNK_S) {
+    const seconds = Math.min(PLAY_CHUNK_S, minutes * 60 - done)
+    await tickSeconds(page, seconds, start + done)
+    await waitForResend(page)
+  }
+  await flushLastRecords(page)
 }
+
+/** 播放時每次連續推進的秒數：這段時間的紀錄少於一次補送的上限（100 筆）。 */
+const PLAY_CHUNK_S = 300
+
+/** 插件補送暫存紀錄的間隔（秒）。 */
+const RESEND_INTERVAL_S = 30
 
 /** 不操作畫面，以插件測試版的時鐘每次推進 1 秒、共推進該分鐘數，等插件完成進行中的補送。 */
 export async function advanceClockForMinutes(
@@ -676,12 +753,27 @@ export async function advanceClockForMinutes(
   minutes: number,
 ): Promise<void> {
   const page = videoPageOf(world)
-  await tickSeconds(page, minutes * 60)
+  // 補送的逾時以真實時間計算：每過一個補送間隔就等這次送完，下一次補送才不會和它重疊
+  for (let done = 0; done < minutes * 60; done += RESEND_INTERVAL_S) {
+    await tickSeconds(page, RESEND_INTERVAL_S)
+    await waitForResend(page)
+  }
+}
+
+/** 等插件完成進行中的補送。 */
+async function waitForResend(page: Page): Promise<void> {
+  await page.waitForTimeout(PLUGIN_STATE_SETTLE_MS)
   await expect(page.locator('html')).not.toHaveAttribute(
     'data-linguaflow-flushing',
     'true',
     { timeout: FLUSH_TIMEOUT_MS },
   )
+}
+
+/** 影片位置不動的 30 秒不計時，只讓補送的間隔到期，把最後暫存的紀錄送出。 */
+async function flushLastRecords(page: Page): Promise<void> {
+  await tickSeconds(page, RESEND_INTERVAL_S)
+  await waitForResend(page)
 }
 
 /** 等插件補送完暫存的紀錄：長時間播放（例如 70 分鐘）的暫存紀錄多，依序寫入與送出需要較久。 */
@@ -721,29 +813,6 @@ export async function tickSeconds(
     },
     [MAIN_VIDEO, seconds, videoStartSeconds ?? null] as const,
   )
-  if (videoStartSeconds !== undefined) {
-    // 影片位置不動的 30 秒不計時，只讓補送的間隔到期，把最後暫存的紀錄送出
-    await page.waitForTimeout(PLUGIN_STATE_SETTLE_MS)
-    await page.evaluate(() => {
-      for (let second = 0; second < 30; second += 1) {
-        document.dispatchEvent(
-          new CustomEvent('linguaflow-test', {
-            detail: JSON.stringify({
-              target: 'clock',
-              action: 'advance',
-              ms: 1000,
-            }),
-          }),
-        )
-      }
-    })
-    await page.waitForTimeout(PLUGIN_STATE_SETTLE_MS)
-    await expect(page.locator('html')).not.toHaveAttribute(
-      'data-linguaflow-flushing',
-      'true',
-      { timeout: FLUSH_TIMEOUT_MS },
-    )
-  }
 }
 
 /** 等插件處理完一次操作：兩個畫面更新（dsl.md 的擬定）。 */

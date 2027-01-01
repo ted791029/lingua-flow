@@ -191,28 +191,31 @@ export function VocabularyRow({
           <Text code="website.vocabulary.cell.examples" />
         </span>
         <ul className={styles.examples}>
-          {entry.examples.map((example) => (
-            <li key={example.id} data-testid="web-example-item">
-              <span data-testid="web-example-original" lang={language}>
-                {example.original}
-              </span>
-              {explanation?.canAskAi === true && (
-                <div className={styles.askAi}>
-                  <button
-                    type="button"
-                    data-testid="web-explain-ai-request"
-                    aria-label={t('website.vocabulary.explain.askAiName', {
-                      sentence: example.original,
-                    })}
-                    disabled={explanation.ai.kind === 'loading'}
-                    onClick={() => onAskAi(example.original)}
-                  >
-                    <Text code="website.vocabulary.explain.askAi" />
-                  </button>
-                </div>
-              )}
-            </li>
-          ))}
+          {entry.examples.map((example) => {
+            const original = website.showExample(example.original)
+            return (
+              <li key={example.id} data-testid="web-example-item">
+                <span data-testid="web-example-original" lang={language}>
+                  {original}
+                </span>
+                {explanation?.canAskAi === true && (
+                  <div className={styles.askAi}>
+                    <button
+                      type="button"
+                      data-testid="web-explain-ai-request"
+                      aria-label={t('website.vocabulary.explain.askAiName', {
+                        sentence: original,
+                      })}
+                      disabled={explanation.ai.kind === 'loading'}
+                      onClick={() => onAskAi(original)}
+                    >
+                      <Text code="website.vocabulary.explain.askAi" />
+                    </button>
+                  </div>
+                )}
+              </li>
+            )
+          })}
         </ul>
         <div className={`${shared.row} ${styles.actions}`}>
           <button

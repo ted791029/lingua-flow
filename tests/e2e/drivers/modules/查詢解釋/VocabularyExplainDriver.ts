@@ -40,7 +40,11 @@ export async function requestAiBySentence(
       .getByTestId('web-example-original')
       .getByText(sentence, { exact: true }),
   })
+  await expect(example, `畫面上的例句「${sentence}」`).toHaveCount(1, {
+    timeout: UI_TIMEOUT_MS,
+  })
   await example.getByTestId('web-explain-ai-request').click()
+  world.aiRequestedOn = 'website'
   await expect(page.getByTestId('web-explain-ai-loading')).toHaveCount(0, {
     timeout: UI_TIMEOUT_MS,
   })

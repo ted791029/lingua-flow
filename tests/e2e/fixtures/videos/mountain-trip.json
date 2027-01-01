@@ -1,0 +1,26 @@
+{
+  "id": "mountain-trip",
+  "videoId": "mountain-trip",
+  "title": "Mountain Trip",
+  "durationMs": 22000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 12000,
+        "text": "After we finished our dinner at the small restaurant near the station, my sister showed me the beautiful photos that she took during her long trip through the mountains with her best friends from school."
+      }
+    ]
+  }
+}
