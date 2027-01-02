@@ -154,3 +154,24 @@
 `captionsBeforeNavigate.spec.ts` 不量時間，檢查字幕以影片區分：直接開啟、重新整理與站內換影片時字幕回應比 `yt-navigate-finish` 早到仍顯示原文；上一部影片晚到的字幕、以及新影片字幕還沒到之前，都不顯示上一部影片的字幕。假 YouTube 頁面以 `captionsBeforeNavigate` 選項模擬早到（預設關閉）。
 
 - 執行：`npx playwright test -c tests/e2e/playwright.perf.config.ts captionsBeforeNavigate`。
+
+## 解釋與單字面板（20261230-233556，2027-01-02，本機 Chromium headless）
+
+| 項目                                                   | 對照    | 門檻                            | 量到                                 | 腳本                      |
+| ------------------------------------------------------ | ------- | ------------------------------- | ------------------------------------ | ------------------------- |
+| AI 解釋等 3 秒、滑鼠在面板與字幕以外（10 次）          | SC-001  | 提早關閉 0 次，看得到解釋 10 次 | 提早關閉 0 次，看得到 10 次          | `panelWaiting.spec.ts`    |
+| 單字卡片按下發音到開始念（假的本機語音，20 次）        | SC-002  | 95% 以上在 1 秒內               | p95 65 毫秒，20/20                   | `review.spec.ts`          |
+| 解釋面板按下發音到開始念（假的本機語音，20 次）        | SC-002  | 95% 以上在 1 秒內               | p95 102 毫秒，20/20                  | `review.spec.ts`          |
+| 最常用的 3,000 個英文單字中有 KK 音標的比例            | SC-003  | 95% 以上                        | 99.3%                                | `transcription.spec.ts`   |
+| 語音的選擇較早的取得較晚回來之後使用的語音             | SC-004  | 使用較新的語音                  | 使用較新的語音                       | `panelRefresh.spec.ts`    |
+| 取得標音時連到本機以外的連線（取樣 549 次）            | SC-005  | 0                               | 0                                    | `transcription.spec.ts`   |
+| 後端第一次啟動（建立標音）；第二次啟動                 | —       | —                               | 21.7 秒；11.2 秒                     | `transcription.spec.ts`   |
+| 網站的介面文字（5 種語言各 24 個畫面）                 | NFR-005 | 0 項                            | 0 項                                 | `interfaceLayout.spec.ts` |
+| 插件的介面文字（5 種語言各 33 個畫面）                 | NFR-005 | 0 項                            | 0 項                                 | `interfaceLayout.spec.ts` |
+| 窄視窗（720 與 390 像素）的操作可見且能按（18 個畫面） | NFR-005 | 0 項                            | 0 項                                 | `reviewNarrow.spec.ts`    |
+| 發音與標音的畫面完整顯示（5 種語言）                   | NFR-005 | 0 項                            | 0 項（收合的語音選單見下方已知限制） | `interfaceLayout.spec.ts` |
+
+- 執行：`npx playwright test -c tests/e2e/playwright.perf.config.ts panelWaiting.spec.ts panelRefresh.spec.ts review.spec.ts transcription.spec.ts interfaceLayout.spec.ts reviewNarrow.spec.ts`。
+- 假的發音只量呼叫 `speak()` 之前花的時間，不含實際語音引擎開始出聲的時間。
+- 查不到標音的常用詞多是縮寫切開的片段與感嘆詞（例如 ll、didn、mmm、aah）。
+- 已知限制：語音選單是原生下拉選單，窄視窗時收合的選單放不下選中項目的全部文字（例如寬 390 像素的線上語音），展開的清單看得到全名；版面檢查不比這個寬度。

@@ -81,13 +81,13 @@ public class DictionaryImporter {
         }
 
         @Override
-        public void entry(String headword, String phonetic, String reading, String partOfSpeech, String definition) {
+        public void entry(String headword, String reading, String partOfSpeech, String definition) {
             if (definition == null || definition.isBlank()) {
                 return;
             }
             String key = MatchKey.of(headword).value();
             writtenKeys.add(key);
-            entries.add(new Object[] {language, key, headword, phonetic, reading, partOfSpeech, definition});
+            entries.add(new Object[] {language, key, headword, reading, partOfSpeech, definition});
             entryCount++;
             if (entries.size() >= BATCH_SIZE) {
                 flushEntries();
@@ -121,8 +121,8 @@ public class DictionaryImporter {
                 }
                 jdbc.update(
                         "INSERT INTO " + schema + ".dictionary_entries"
-                                + " (language, match_key, headword, phonetic, reading, part_of_speech, definition)"
-                                + " SELECT language, ?, ?, phonetic, reading, part_of_speech, definition FROM "
+                                + " (language, match_key, headword, reading, part_of_speech, definition)"
+                                + " SELECT language, ?, ?, reading, part_of_speech, definition FROM "
                                 + schema + ".dictionary_entries WHERE language = ? AND match_key = ? ORDER BY id",
                         key, headword, language, targetKey);
                 writtenKeys.add(key);
@@ -135,8 +135,8 @@ public class DictionaryImporter {
                 return;
             }
             jdbc.batchUpdate("INSERT INTO " + schema + ".dictionary_entries"
-                    + " (language, match_key, headword, phonetic, reading, part_of_speech, definition)"
-                    + " VALUES (?, ?, ?, ?, ?, ?, ?)", entries);
+                    + " (language, match_key, headword, reading, part_of_speech, definition)"
+                    + " VALUES (?, ?, ?, ?, ?, ?)", entries);
             entries.clear();
         }
 

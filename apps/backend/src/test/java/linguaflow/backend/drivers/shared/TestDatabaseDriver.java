@@ -68,12 +68,13 @@ public class TestDatabaseDriver {
         this.release = release;
     }
 
-    /** 清空單字庫、學習時間與跟讀紀錄，並把設定唯一一列的母語與當前學習語言都改為空。 */
+    /** 清空單字庫、學習時間、跟讀紀錄與語音選擇，並把設定唯一一列的母語與當前學習語言都改為空。 */
     public void resetUserData() {
         jdbc.update("DELETE FROM " + userSchema + ".example_sentences");
         jdbc.update("DELETE FROM " + userSchema + ".vocabulary_entries");
         jdbc.update("DELETE FROM " + userSchema + ".study_time_records");
         jdbc.update("DELETE FROM " + userSchema + ".shadowing_records");
+        jdbc.update("DELETE FROM " + userSchema + ".voice_choices");
         jdbc.update("UPDATE " + userSchema + ".settings SET native_language = NULL, learning_language = NULL WHERE id = 1");
     }
 
@@ -313,6 +314,52 @@ public class TestDatabaseDriver {
     /** 以新的資料庫連線讀 {@code settings} 唯一一列的當前學習語言；為空時回傳 null。 */
     public String freshLearningLanguage() {
         return freshSettingsColumn("learning_language");
+    }
+
+    /** {@code voice_choices} 中的一列。 */
+    public record StoredVoice(String id, String name) {
+    }
+
+    /** 以新的資料庫連線讀某語言的語音選擇。 */
+    public List<StoredVoice> freshVoiceChoices(String language) {
+        String sql = "SELECT voice_id, voice_name FROM " + userSchema + ".voice_choices WHERE language = ?";
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, language);
+            try (ResultSet rows = statement.executeQuery()) {
+                var choices = new java.util.ArrayList<StoredVoice>();
+                while (rows.next()) {
+                    choices.add(new StoredVoice(rows.getString(1), rows.getString(2)));
+                }
+                return choices;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("讀取語音選擇失敗", e);
+        }
+    }
+
+    /** {@code transcriptions} 中的一列。 */
+    public record StoredReading(int position, String reading, String label) {
+    }
+
+    /** 以新的資料庫連線讀某段文字的標音列，依 position 由小到大。 */
+    public List<StoredReading> freshTranscriptions(String language, String matchKey) {
+        return freshRows("SELECT position, reading, label FROM " + dictSchema
+                + ".transcriptions WHERE language = ? AND match_key = ? ORDER BY position",
+                rows -> new StoredReading(rows.getInt("position"), rows.getString("reading"), rows.getString("label")),
+                language, matchKey);
+    }
+
+    public long freshTranscriptionCount(String language) {
+        return freshRows("SELECT COUNT(*) FROM " + dictSchema + ".transcriptions WHERE language = ?",
+                rows -> rows.getLong(1), language).get(0);
+    }
+
+    /** 以新的資料庫連線讀單字庫中某段文字的排列鍵。 */
+    public List<String> freshSortKeys(String language, String text) {
+        return freshRows(
+                "SELECT sort_key FROM " + userSchema + ".vocabulary_entries WHERE language = ? AND text = ?",
+                rows -> rows.getString("sort_key"), language, text);
     }
 
     /** 資料庫中的一筆單字庫項目與它的例句（依 id 由小到大）。 */

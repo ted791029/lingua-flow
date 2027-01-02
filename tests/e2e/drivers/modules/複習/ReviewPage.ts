@@ -15,7 +15,6 @@ export interface ReviewNextBody {
       readonly text: string
       readonly translation: string | null
     }
-    readonly reading: string | null
     readonly answerCount: number
   } | null
 }

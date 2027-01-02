@@ -1,0 +1,50 @@
+classDiagram
+  %% Level 0 核心概念模組：學習時間（C-DREQ-01-7）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_學習時間 {
+    class StudyTimeSink["«interface»<br>StudyTimeSink"] {
+      +add(record: StudyTimeRecord)
+    }
+    class StudyTimeStore["«interface»<br>StudyTimeStore"] {
+      +save(record: StudyTimeRecord) bool
+    }
+    class UnsentStudyTime {
+      +add(record: StudyTimeRecord)
+      +resend()
+    }
+    class StudyTimeRecord {
+      -date: date
+      -duration: number
+    }
+    class StudyTimeHistory {
+      +totalMinutes(language: Language) int
+    }
+    class StatisticsPeriod {
+      -unit: PeriodUnit
+      -startDate: date
+      +totalMinutes(records: StudyTimeRecord[], language: Language) int
+      +previous() StatisticsPeriod
+      +contains(date: date) bool
+    }
+    class PeriodUnit["«enumeration»<br>PeriodUnit"] {
+      DAY
+      WEEK
+      MONTH
+    }
+  }
+  class Language
+  StudyTimeSink <|.. UnsentStudyTime
+  StudyTimeRecord "*" --> "1" Language
+  StudyTimeHistory "1" --> "*" StudyTimeRecord : 全部計入的時間
+  UnsentStudyTime "1" --> "*" StudyTimeRecord : 尚未送出
+  StatisticsPeriod "*" --> "1" PeriodUnit : unit
+  UnsentStudyTime ..> StudyTimeStore : 補送
+  StatisticsPeriod ..> StudyTimeRecord : 加總期間的時間
+  style StudyTimeSink fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style StudyTimeStore fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style UnsentStudyTime fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimeRecord fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StudyTimeHistory fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style StatisticsPeriod fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style PeriodUnit fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827

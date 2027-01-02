@@ -4,7 +4,7 @@ package linguaflow.lookup.adapter.dictionaryimport;
 public interface DictionarySink {
 
     /** 一項解釋；同一個詞的多項解釋依辭典的順序呼叫。 */
-    void entry(String headword, String phonetic, String reading, String partOfSpeech, String definition);
+    void entry(String headword, String reading, String partOfSpeech, String definition);
 
     /** 一個詞形變化與它的原形。 */
     void inflection(String inflected, String lemma);

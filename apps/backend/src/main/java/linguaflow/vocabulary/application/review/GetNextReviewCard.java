@@ -5,6 +5,7 @@ import java.time.OffsetDateTime;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import linguaflow.lookup.application.Transcriptions;
 import linguaflow.settings.application.GetLanguages;
 import linguaflow.shared.domain.Language;
 import linguaflow.vocabulary.domain.review.ReviewCard;
@@ -15,14 +16,21 @@ import linguaflow.vocabulary.domain.review.ReviewStatus;
 @Service
 public class GetNextReviewCard {
 
-    /** {@code language} 為當前學習語言的主語言子標籤，尚未選擇時為 null；沒有卡片時 {@code nextCard} 為 null。 */
-    public record Result(String language, ReviewStatus status, ReviewCard nextCard) {
+    /**
+     * {@code language} 為當前學習語言的主語言子標籤，尚未選擇時為 null；沒有卡片時 {@code nextCard} 為 null。
+     * {@code transcription} 是卡片上的文字的標音，沒有卡片或沒有標音時為 null。
+     */
+    public record Result(String language, ReviewStatus status, ReviewCard nextCard,
+            Transcriptions.Found transcription) {
     }
 
     private final ReviewDeck deck;
     private final GetLanguages getLanguages;
 
-    public GetNextReviewCard(ReviewDeck deck, GetLanguages getLanguages) {
+    private final Transcriptions transcriptions;
+
+    public GetNextReviewCard(ReviewDeck deck, GetLanguages getLanguages, Transcriptions transcriptions) {
+        this.transcriptions = transcriptions;
         this.deck = deck;
         this.getLanguages = getLanguages;
     }
@@ -31,8 +39,16 @@ public class GetNextReviewCard {
     public Result execute(OffsetDateTime now) {
         Language language = getLanguages.execute().learningLanguage().orElse(null);
         if (language == null) {
-            return new Result(null, ReviewStatus.EMPTY, null);
+            return new Result(null, ReviewStatus.EMPTY, null, null);
         }
-        return new Result(language.primary(), deck.status(language, now), deck.nextCard(language, now));
+        ReviewCard card = deck.nextCard(language, now);
+        return new Result(language.primary(), deck.status(language, now), card,
+                transcriptionOf(card, transcriptions));
+    }
+
+    /** 卡片上的文字本身的標音；沒有卡片或沒有標音時為 null。 */
+    static Transcriptions.Found transcriptionOf(ReviewCard card, Transcriptions transcriptions) {
+        return card == null ? null
+                : transcriptions.lookUp(card.getEntry().text(), card.getEntry().language()).orElse(null);
     }
 }

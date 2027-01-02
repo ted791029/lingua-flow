@@ -5,6 +5,8 @@ import {
   VocabularyCollector,
   type AiExplainer,
   type DictionaryLookup,
+  type LanguageSettings,
+  type Pronunciation,
   type ExplanationDisplay,
   type MachineTranslator,
   type PanelDisplay,
@@ -123,6 +125,8 @@ export interface BilingualSubtitlePorts {
   readonly shadowing: ShadowingStatus
   readonly settingsSync: SettingsSync
   readonly dictionary: DictionaryLookup
+  /** 解釋面板的發音。 */
+  readonly pronunciation: Pronunciation
   readonly aiExplainer: AiExplainer
   readonly tokenizer: JapaneseTokenizer
   readonly vocabularyService: VocabularyService
@@ -192,6 +196,10 @@ export class BilingualSubtitle implements ShadowingSubtitles {
   /** 設定載入完成、聽力干擾的選項或插件開關改變時通知。 */
   private blurListener: (() => void) | undefined
 
+  /** 取得設定的次序。 */
+  private settingsTurn = 0
+  private voiceChoices: LanguageSettings['voiceChoices']
+
   constructor(private readonly ports: BilingualSubtitlePorts) {
     this.translation = new SubtitleTranslation(ports.translator)
     this.collector = new VocabularyCollector(
@@ -227,6 +235,11 @@ export class BilingualSubtitle implements ShadowingSubtitles {
         dictionary: {
           lookUp: async (request) =>
             this.serviceAnswered(await ports.dictionary.lookUp(request)),
+          // 標音取不到時什麼都不顯示，也不改變服務的提示
+          findTranscription: async (request) =>
+            (await ports.dictionary.findTranscription?.(request)) ?? {
+              status: 'unreachable',
+            },
         },
         translator: ports.translator,
         aiExplainer: {
@@ -236,6 +249,7 @@ export class BilingualSubtitle implements ShadowingSubtitles {
       }),
       display: ports.screen,
       preference: ports.preference,
+      pronunciation: ports.pronunciation,
       onOpenChange: (open) => this.panelOpenChanged(open),
       onLookedUp: (explanation) => this.addArea.lookedUp(explanation),
       shadowing: ports.shadowing,
@@ -682,23 +696,55 @@ export class BilingualSubtitle implements ShadowingSubtitles {
 
   /** 取得設定與單字庫；連不上時提示服務未啟動，並使用上次的內容。 */
   async syncSettings(): Promise<void> {
-    let result: SettingsResult
-    try {
-      result = await this.ports.settingsSync.sync()
-    } catch {
-      result = { status: 'unreachable' }
-    }
+    const result = await this.fetchSettings()
     this.serviceNotice =
       result.status === 'ok'
         ? null
         : (await this.ports.serviceStatus.isReachable())
           ? 'error'
           : 'unreachable'
-    this.ports.preference.apply(result.settings)
+    this.ports.preference.apply(
+      result.settings === undefined
+        ? undefined
+        : { ...result.settings, voiceChoices: this.voiceChoices },
+    )
     this.applyVocabulary(result.vocabulary ?? [])
     this.refresh()
     this.explanation.settingsChanged()
     this.addArea.offer()
+  }
+
+  /** 分頁重新顯示：只換語音的選擇，失敗時沿用（20261230-233556/data-correctness 動作 5）。 */
+  async refreshVoiceChoices(): Promise<void> {
+    await this.fetchSettings()
+    const { preference } = this.ports
+    if (preference.isAvailable()) {
+      preference.apply({
+        nativeLanguage: preference.getNativeLanguage(),
+        learningLanguage: preference.getLearningLanguage(),
+        voiceChoices: this.voiceChoices,
+      })
+    }
+  }
+
+  /** 取得設定；語音的選擇只採用最後一次開始取得的結果。 */
+  private async fetchSettings(): Promise<SettingsResult> {
+    this.settingsTurn += 1
+    const turn = this.settingsTurn
+    let result: SettingsResult
+    try {
+      result = await this.ports.settingsSync.sync()
+    } catch {
+      result = { status: 'unreachable' }
+    }
+    if (
+      turn === this.settingsTurn &&
+      result.settings !== undefined &&
+      (result.status === 'ok' || this.voiceChoices === undefined)
+    ) {
+      this.voiceChoices = result.settings.voiceChoices
+    }
+    return result
   }
 
   /** 換單字庫：字幕的標示改用新的單字庫。 */

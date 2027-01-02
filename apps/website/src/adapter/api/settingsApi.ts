@@ -1,9 +1,20 @@
 import { failureReason, UNREACHABLE, type ServiceError } from './failureReason'
 
+/** 一個語音的識別與名稱（契約的 Voice）。 */
+export interface VoiceSetting {
+  readonly id: string
+  readonly name: string
+}
+
 /** 設定（契約的 Settings）：母語與當前學習語言，尚未設定或選擇時為 null。 */
 export interface Settings {
   readonly nativeLanguage: string | null
   readonly learningLanguage: string | null
+  /** 各學習語言選的語音；沒有該語言的項目就是「自動」。 */
+  readonly voiceChoices?: ReadonlyArray<{
+    readonly language: string
+    readonly voice: VoiceSetting
+  }>
 }
 
 /** 網站呼叫服務的等待上限：10 秒沒有結果視為無法連線（UI 共用約定）。 */
@@ -55,4 +66,7 @@ export const settingsApi = {
     call('PUT', '/api/settings/native-language', { nativeLanguage }),
   setLearningLanguage: (learningLanguage: string) =>
     call('PUT', '/api/settings/learning-language', { learningLanguage }),
+  /** `voice` 為 null 表示改回「自動」。 */
+  setVoice: (language: string, voice: VoiceSetting | null) =>
+    call('PUT', '/api/settings/voice', { language, voice }),
 }

@@ -1,9 +1,10 @@
 import { Link } from 'react-router'
-import type { TranslationState } from 'core'
+import { TranscriptionKind, type TranslationState } from 'core'
 import type { VocabularyEntry } from '../../adapter/api/vocabularyApi'
 import { Text, useText } from '../interfaceTexts'
 import { failureDetail } from '../failures'
 import type { ExplanationArea } from '../Website'
+import { Sound } from './Sound'
 import shared from '../styles/shared.module.css'
 import styles from './EntryExplanation.module.css'
 
@@ -65,15 +66,29 @@ export function EntryExplanation({
   explanation,
   onRetryLookUp,
   onRetryAi,
+  withoutSound = false,
 }: {
   readonly entry: VocabularyEntry
   readonly explanation: ExplanationArea
   readonly onRetryLookUp: () => void
   readonly onRetryAi: (sentence: string) => void
+  /** 複習卡片的單字下方已有標音，卡片內展開的解釋不再顯示。 */
+  readonly withoutSound?: boolean
 }) {
   const t = useText()
   const { ai, baseForm, lookup, nativeLanguage, translation } = explanation
   const dictionary = lookup.kind === 'done' ? lookup.dictionary : null
+  const hasDictionaryTitle =
+    dictionary !== null && dictionary.result !== 'no_dictionary'
+  // 日文項目展開的解釋不顯示讀音（UI-03）
+  const sound = !withoutSound &&
+    explanation.transcription?.getKind() === TranscriptionKind.KK && (
+      <Sound
+        transcription={explanation.transcription}
+        testIdPrefix="web-explain"
+        className={styles.sound}
+      />
+    )
   return (
     <div
       className={styles.explain}
@@ -81,6 +96,7 @@ export function EntryExplanation({
       role="group"
       aria-label={t('website.vocabulary.explain.name', { text: entry.text })}
     >
+      {!hasDictionaryTitle && sound}
       {lookup.kind === 'noNative' && (
         <div>
           <p className={styles.title} data-testid="web-explain-no-native">
@@ -133,6 +149,7 @@ export function EntryExplanation({
           >
             <Text code="common.dictionary.title" />
           </h3>
+          {sound}
           {dictionary.result === 'not_found' ? (
             <div data-testid="web-explain-dictionary-missing">
               <Text code="common.dictionary.missing" />
@@ -155,9 +172,6 @@ export function EntryExplanation({
                     }}
                   />
                 </p>
-              )}
-              {dictionary.phonetic !== null && (
-                <p className={styles.muted}>{dictionary.phonetic}</p>
               )}
               <ul className={styles.senses}>
                 {dictionary.senses.map((sense, index) => (

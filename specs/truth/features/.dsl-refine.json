@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:34:46+00:00",
+  "generated_at": "2027-01-01T19:11:16+00:00",
   "examples": {
     "backend/加入單字庫.feature::加入前，查詢辭典必須回傳加入時將存的翻譯::在英文句子點選單字 apple": {
       "file": "backend/加入單字庫.feature",
@@ -493,6 +493,66 @@
       "title": "母語改為<母語>後在英文句子點選單字 apple",
       "hash": "a8565ade5b1caa31f387f31fb19a4c9ccffa4684c83c988b7ef71befb6ccdc7c"
     },
+    "backend/標音.feature::英文的標音必須是 KK 音標::取得英文 <文字> 的標音": {
+      "file": "backend/標音.feature",
+      "rule": "英文的標音必須是 KK 音標",
+      "title": "取得英文 <文字> 的標音",
+      "hash": "1bafab1f031cc77b6fc69fcf53667a35e6c11a3d5d1c0d33511e77b38adb0849"
+    },
+    "backend/標音.feature::日文的標音必須是平假名讀音::取得日文行きました的標音": {
+      "file": "backend/標音.feature",
+      "rule": "日文的標音必須是平假名讀音",
+      "title": "取得日文行きました的標音",
+      "hash": "1006e47f669d34a9b94a3d404c3d952b9c47c4dec45740b0fc7a11cdeae835dd"
+    },
+    "backend/標音.feature::變化後的單字必須以它自己的念法標音::取得英文 apples 的標音": {
+      "file": "backend/標音.feature",
+      "rule": "變化後的單字必須以它自己的念法標音",
+      "title": "取得英文 apples 的標音",
+      "hash": "83945dfc8a48b4b2f0377cbc7561f1facdacd974cfdb61c6dbccc99f3d04cfd8"
+    },
+    "backend/標音.feature::一個單字的多種念法分得出時態或詞性時，每種念法必須標示::取得英文 <文字> 的標音": {
+      "file": "backend/標音.feature",
+      "rule": "一個單字的多種念法分得出時態或詞性時，每種念法必須標示",
+      "title": "取得英文 <文字> 的標音",
+      "hash": "03b03a8b4deff2deecf9e62225b3223e5f5436666cbd8536962406d035bfbe1e"
+    },
+    "backend/標音.feature::一個單字的多種念法分不出時態或詞性時，不能標示::取得英文 either 的標音": {
+      "file": "backend/標音.feature",
+      "rule": "一個單字的多種念法分不出時態或詞性時，不能標示",
+      "title": "取得英文 either 的標音",
+      "hash": "f9dd3ad16892d75419638e643c292ad9fb2d650a1a3f43fdceaeb8bf7e27898b"
+    },
+    "backend/標音.feature::內容本身已全是假名時，不能提供標音::取得日文はい的標音": {
+      "file": "backend/標音.feature",
+      "rule": "內容本身已全是假名時，不能提供標音",
+      "title": "取得日文はい的標音",
+      "hash": "54615d355e58c522396eb144e63a6e814d6168dbcee60fab9fd5223c03c099cb"
+    },
+    "backend/標音.feature::查不到標音時，不能提供標音::取得<語言> <文字> 的標音": {
+      "file": "backend/標音.feature",
+      "rule": "查不到標音時，不能提供標音",
+      "title": "取得<語言> <文字> 的標音",
+      "hash": "3b5eef6d678ca2d57c4f98d3611193d722c353e6d455df878967421afdd8f135"
+    },
+    "backend/標音.feature::單字卡片必須附上標音::進入複習看到 call it a day": {
+      "file": "backend/標音.feature",
+      "rule": "單字卡片必須附上標音",
+      "title": "進入複習看到 call it a day",
+      "hash": "c87b3bb6575c44542b31f21bd21b4accd03bf3bdc1ecfddc15be76ec0b9dbef9"
+    },
+    "backend/標音.feature::單字卡片必須附上標音::把當前學習語言切換為日文後進入複習": {
+      "file": "backend/標音.feature",
+      "rule": "單字卡片必須附上標音",
+      "title": "把當前學習語言切換為日文後進入複習",
+      "hash": "3a931c2d9cf0a2202bb7d38936476ebeba762cda25361889be5cdb239a1457d6"
+    },
+    "backend/標音.feature::單字庫的解釋必須附上項目本身的標音::在單字庫查看 home 的解釋": {
+      "file": "backend/標音.feature",
+      "rule": "單字庫的解釋必須附上項目本身的標音",
+      "title": "在單字庫查看 home 的解釋",
+      "hash": "14ecbd529daa1b7552df534b01af233e82fc58556d8d6885413013346ac12264"
+    },
     "backend/管理單字庫.feature::以狀態篩選時，必須只列出符合的項目::篩選記憶中": {
       "file": "backend/管理單字庫.feature",
       "rule": "以狀態篩選時，必須只列出符合的項目",
@@ -690,12 +750,6 @@
       "rule": "複習的卡片必須附上翻譯與全部例句",
       "title": "apple 有 2 句例句時進入複習",
       "hash": "fedabb55001cef8915c8f17d47c9bf68ae22eb5b8e2e9a221e82c1c20dc646a0"
-    },
-    "backend/翻卡複習.feature::日文卡片有讀音時，必須提供讀音::把當前學習語言切換為日文後進入複習": {
-      "file": "backend/翻卡複習.feature",
-      "rule": "日文卡片有讀音時，必須提供讀音",
-      "title": "把當前學習語言切換為日文後進入複習",
-      "hash": "4407c58fbb019a8d149e216fb3b3d7e80245360c4f955ddbc8177bb0f65f8e29"
     },
     "backend/翻卡複習.feature::複習只能包含當前學習語言中記憶中的單字與片語::當前學習語言是英文時看完 call it a day 與 apple": {
       "file": "backend/翻卡複習.feature",
@@ -991,6 +1045,12 @@
       "title": "尚未設定母語時插件重新取得設定",
       "hash": "3bac7a959537a75df7043a6aa086e5a3803186ff79bd8a98c1eee916106feb4c"
     },
+    "backend/設定.feature::尚未設定母語時，標音必須照常提供::尚未設定母語時取得英文 apple 的標音": {
+      "file": "backend/設定.feature",
+      "rule": "尚未設定母語時，標音必須照常提供",
+      "title": "尚未設定母語時取得英文 apple 的標音",
+      "hash": "e762fc905f0afb5d34b58eb1ac3e1f0e344bd130957ffc1dca7f4c2f2fcdc3ae"
+    },
     "backend/詞彙量.feature::詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數::查看英文的詞彙量": {
       "file": "backend/詞彙量.feature",
       "rule": "詞彙量必須列出當前學習語言的總數、已熟練數與記憶中數",
@@ -1075,6 +1135,36 @@
       "title": "插件送出今天英文 2 句的紀錄後重送其中的紀錄一",
       "hash": "792bf5477dc172ef52e3974c5b8b254f13aa19c776bfc6449bf2696ef004516f"
     },
+    "backend/選擇語音.feature::沒有選過語音時，選擇的語音必須是自動::還沒有為英文選過語音時查看設定": {
+      "file": "backend/選擇語音.feature",
+      "rule": "沒有選過語音時，選擇的語音必須是自動",
+      "title": "還沒有為英文選過語音時查看設定",
+      "hash": "d7e795aad1a4592becfdcf3b1d6b325c336944c476166afcaf98f18f75d2768e"
+    },
+    "backend/選擇語音.feature::選擇的語音必須保存::為英文選擇語音 Hazel": {
+      "file": "backend/選擇語音.feature",
+      "rule": "選擇的語音必須保存",
+      "title": "為英文選擇語音 Hazel",
+      "hash": "252c88aeee38e9503f5339a895c3cf3c8c1f034348de8d692ade95b8af4622d9"
+    },
+    "backend/選擇語音.feature::每種學習語言必須各自保存選擇的語音::英文已選 Hazel 時為日文選擇 Ayumi": {
+      "file": "backend/選擇語音.feature",
+      "rule": "每種學習語言必須各自保存選擇的語音",
+      "title": "英文已選 Hazel 時為日文選擇 Ayumi",
+      "hash": "7a95ae1c64a72fc47c244121c41cafdebbbceced65cf03eaa08babcc85a9d0f5"
+    },
+    "backend/選擇語音.feature::選擇的語音必須能改回自動::英文已選 Hazel 時把語音改回自動": {
+      "file": "backend/選擇語音.feature",
+      "rule": "選擇的語音必須能改回自動",
+      "title": "英文已選 Hazel 時把語音改回自動",
+      "hash": "1788406948a64e0b3e4a0e86aba396ba68707800d65f518d11dcd56e6e3ad8d3"
+    },
+    "backend/選擇語音.feature::不正確的語音不能保存::英文已選 Hazel 時選擇沒有名稱的語音": {
+      "file": "backend/選擇語音.feature",
+      "rule": "不正確的語音不能保存",
+      "title": "英文已選 Hazel 時選擇沒有名稱的語音",
+      "hash": "9a0598c396835fae39618590027e03d761ef17d04e25e2931ca9c1213c1957d0"
+    },
     "backend/雙語字幕.feature::插件取得的母語必須是網站上最新設定的母語::在網站把母語改為韓文後插件重新取得設定": {
       "file": "backend/雙語字幕.feature",
       "rule": "插件取得的母語必須是網站上最新設定的母語",
@@ -1152,6 +1242,12 @@
       "rule": "同一筆跟讀紀錄只能存一次",
       "title": "再寫入一次跟讀紀錄 紀錄一",
       "hash": "b42164a17bc8e2ec9b92572b5c921b26a3de6f492331568e9fb1b30b1b25ad15"
+    },
+    "database/選擇語音.feature::每種學習語言只能有一個選擇的語音::英文已選擇 Hazel 時再寫入 Zira": {
+      "file": "database/選擇語音.feature",
+      "rule": "每種學習語言只能有一個選擇的語音",
+      "title": "英文已選擇 Hazel 時再寫入 Zira",
+      "hash": "7eed436bf39d553b6a086e626305ec2e07286bf0ba0168d9a1097b3c64fc7e30"
     },
     "frontend/加入單字庫.feature::加入前，解釋面板必須在加入的操作旁顯示將存的翻譯::點選 apple": {
       "file": "frontend/加入單字庫.feature",
@@ -2509,12 +2605,6 @@
       "title": "選取 call it a day 後把滑鼠移到字幕與面板以外",
       "hash": "e66b1c2ccbfbd54a7d23c97953ac0478375ddd74da0a48d7e2e62da9c63ee276"
     },
-    "frontend/查詢解釋.feature::滑鼠離開選取的內容與解釋面板一段時間後，解釋面板必須自動關閉::請 AI 解釋 morning 後在解釋回來之前把滑鼠移到字幕與面板以外": {
-      "file": "frontend/查詢解釋.feature",
-      "rule": "滑鼠離開選取的內容與解釋面板一段時間後，解釋面板必須自動關閉",
-      "title": "請 AI 解釋 morning 後在解釋回來之前把滑鼠移到字幕與面板以外",
-      "hash": "df9447352890fd3fc631fa13cd0282958b8458aaa5600af04e2eb38ca3b11b6a"
-    },
     "frontend/查詢解釋.feature::解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放::選取 call it a day 後把滑鼠移到字幕與面板以外": {
       "file": "frontend/查詢解釋.feature",
       "rule": "解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放",
@@ -2533,11 +2623,113 @@
       "title": "滑鼠移出 morning 的解釋面板 0.1 秒後再移進面板",
       "hash": "02495ceb7417f67a5ec2724b77242e02dbfed768c7806c5979aea595458388df"
     },
-    "frontend/查詢解釋.feature::解釋面板自動關閉時，必須捨棄等待中的 AI 解釋::morning 的解釋面板自動關閉後等到 AI 解釋回來的時間": {
+    "frontend/查詢解釋.feature::等待 AI 解釋時，滑鼠離開後解釋面板不能自動關閉::請 AI 解釋 morning 後把滑鼠移到字幕與面板以外": {
       "file": "frontend/查詢解釋.feature",
-      "rule": "解釋面板自動關閉時，必須捨棄等待中的 AI 解釋",
-      "title": "morning 的解釋面板自動關閉後等到 AI 解釋回來的時間",
-      "hash": "30b2f692a0c04f50cdab52b73e108e5fda006db5e43d50d6fdb158c3961b68ea"
+      "rule": "等待 AI 解釋時，滑鼠離開後解釋面板不能自動關閉",
+      "title": "請 AI 解釋 morning 後把滑鼠移到字幕與面板以外",
+      "hash": "985c24b9541788866465ee4804245d1ebfb40dff2cc9c7457e6f3f2cd623ba90"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時，由插件暫停的影片必須維持暫停::請 AI 解釋 morning 後把滑鼠移到字幕與面板以外": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時，由插件暫停的影片必須維持暫停",
+      "title": "請 AI 解釋 morning 後把滑鼠移到字幕與面板以外",
+      "hash": "ae13b0585b311d3069ed65d31c951cc38b704e3556c02bad7ab3ee1d906d502c"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時滑鼠離開後，解釋回來時解釋面板必須顯示這份解釋::滑鼠一直在字幕與面板以外，等到 morning 的 AI 解釋回來": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時滑鼠離開後，解釋回來時解釋面板必須顯示這份解釋",
+      "title": "滑鼠一直在字幕與面板以外，等到 morning 的 AI 解釋回來",
+      "hash": "a3e23de3288451dce4f088e44865319069a224d5ffc641d8285452b27729f1d3"
+    },
+    "frontend/查詢解釋.feature::AI 解釋回來後，滑鼠離開解釋面板必須恢復自動關閉::morning 的 AI 解釋回來後，滑鼠移進面板再移到字幕與面板以外": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "AI 解釋回來後，滑鼠離開解釋面板必須恢復自動關閉",
+      "title": "morning 的 AI 解釋回來後，滑鼠移進面板再移到字幕與面板以外",
+      "hash": "cb79e36f7eb937a0221e742f17d0def012bf204e3963ecdd3fd050c2eaabbb25"
+    },
+    "frontend/查詢解釋.feature::AI 解釋失敗後，滑鼠離開解釋面板必須恢復自動關閉::apple 的 AI 解釋失敗後把滑鼠移到字幕與面板以外": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "AI 解釋失敗後，滑鼠離開解釋面板必須恢復自動關閉",
+      "title": "apple 的 AI 解釋失敗後把滑鼠移到字幕與面板以外",
+      "hash": "30348c2876ba9ecb1b0ce2ecbbbd4ea1d8399d596ae5a2aad4e125b6964ec79b"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時，滑鼠停在其他單字上不能改變解釋面板的對象::請 AI 解釋 apple 後滑鼠停在 morning 上": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時，滑鼠停在其他單字上不能改變解釋面板的對象",
+      "title": "請 AI 解釋 apple 後滑鼠停在 morning 上",
+      "hash": "ac0a70393d1049bab1934c3550960bd17a58c76aa947ebeae036d2bb720a6f45"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時，選取其他內容不能改變解釋面板的對象::請 AI 解釋 apple 後點選 morning": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時，選取其他內容不能改變解釋面板的對象",
+      "title": "請 AI 解釋 apple 後點選 morning",
+      "hash": "b13333c99e348f0908a84abfd5501594ae5e729098f94daab648db456bbaed12"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時，選取其他內容不能改變解釋面板的對象::請 AI 解釋 day 後從 call 拖曳到 it": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時，選取其他內容不能改變解釋面板的對象",
+      "title": "請 AI 解釋 day 後從 call 拖曳到 it",
+      "hash": "b21d6aa4d829c646135743efef45c7ef2a3bcd5d7c3d1bda3f79bc0e2c809263"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時選取其他內容後，解釋面板仍必須顯示原本對象的解釋::等待 apple 的 AI 解釋時點選 morning，再等到解釋回來": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時選取其他內容後，解釋面板仍必須顯示原本對象的解釋",
+      "title": "等待 apple 的 AI 解釋時點選 morning，再等到解釋回來",
+      "hash": "2d1f414a189d91b5df2a8a2f0dbfbce57deb87409f49e366e34ec61187e75d83"
+    },
+    "frontend/查詢解釋.feature::AI 解釋回來時滑鼠正停在其他單字上，解釋面板不能立即改變對象::滑鼠停在 morning 上等到 apple 的 AI 解釋回來": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "AI 解釋回來時滑鼠正停在其他單字上，解釋面板不能立即改變對象",
+      "title": "滑鼠停在 morning 上等到 apple 的 AI 解釋回來",
+      "hash": "2b56695be2ffb30ba31abfe53463041515c8911fb0fc99cad55561994be65909"
+    },
+    "frontend/查詢解釋.feature::AI 解釋回來後，滑鼠停在其他單字上必須恢復改以該單字為對象::apple 的 AI 解釋回來後，滑鼠回到 apple 再停到 morning 上": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "AI 解釋回來後，滑鼠停在其他單字上必須恢復改以該單字為對象",
+      "title": "apple 的 AI 解釋回來後，滑鼠回到 apple 再停到 morning 上",
+      "hash": "3d08623a6d17b601b6ba4f7bc6e69b89e3d21fedb33a9d4e3df413ab1f602769"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時按關閉，解釋面板必須立即關閉::請 AI 解釋 apple 後關閉解釋面板": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時按關閉，解釋面板必須立即關閉",
+      "title": "請 AI 解釋 apple 後關閉解釋面板",
+      "hash": "f2bdce2fac88a56db650e70625866504e666bafa22f802c6f4626ffacf857786"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時關閉解釋面板後，解釋面板不能再次開啟::關閉 apple 的解釋面板後等到 AI 解釋回來的時間": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時關閉解釋面板後，解釋面板不能再次開啟",
+      "title": "關閉 apple 的解釋面板後等到 AI 解釋回來的時間",
+      "hash": "83e89354326011839c9aa2f7a3ff03aa9ba28c620e4d25a9b52cfb1fbf0f20fa"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時關閉解釋面板後，解釋面板不能再次開啟::請 AI 解釋 apple 後自己播放影片，等到 AI 解釋回來的時間": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時關閉解釋面板後，解釋面板不能再次開啟",
+      "title": "請 AI 解釋 apple 後自己播放影片，等到 AI 解釋回來的時間",
+      "hash": "dbc14fa3527b570f56491ff1154a6784b62b3b9b3ffac1e38bc3716f2998c71b"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板::請 AI 解釋 apple 後自己播放影片": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板",
+      "title": "請 AI 解釋 apple 後自己播放影片",
+      "hash": "ecdf1f0278926c535a8243796900202da8f0b3972d68318f895afb3cd11e97a6"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板::請 AI 解釋 apple 後換到影片 Tokyo Walk": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板",
+      "title": "請 AI 解釋 apple 後換到影片 Tokyo Walk",
+      "hash": "71ca1a2b7df1f71576a755851a7e89ce51776df0879649b684e5daa014e39478"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板::請 AI 解釋 apple 後關閉插件開關": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板",
+      "title": "請 AI 解釋 apple 後關閉插件開關",
+      "hash": "6ec5dc09d0a66a911651c616053f2c5c290261452d2304944c7794fd726359ec"
+    },
+    "frontend/查詢解釋.feature::等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板::請 AI 解釋 apple 後打開跟讀": {
+      "file": "frontend/查詢解釋.feature",
+      "rule": "等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板",
+      "title": "請 AI 解釋 apple 後打開跟讀",
+      "hash": "7a9734e56cd75bab9b2bf5270a27a9c0754231154edacad1defbdee214e36f2f"
     },
     "frontend/查詢解釋.feature::解釋面板的原句必須是選取內容所在的顯示句::點選跨兩段字幕的句子中的 store": {
       "file": "frontend/查詢解釋.feature",
@@ -2635,12 +2827,6 @@
       "title": "apple 的面板開啟後滑鼠停到 morning 上",
       "hash": "032f5520b4009dc8dd5ca02c6b17823de000102ee6795e20994561b04ee85ac9"
     },
-    "frontend/查詢解釋.feature::解釋面板改以另一個單字為對象時，必須捨棄等待中的 AI 解釋::apple 的 AI 解釋回來之前滑鼠停到 morning 上，再等到解釋回來的時間": {
-      "file": "frontend/查詢解釋.feature",
-      "rule": "解釋面板改以另一個單字為對象時，必須捨棄等待中的 AI 解釋",
-      "title": "apple 的 AI 解釋回來之前滑鼠停到 morning 上，再等到解釋回來的時間",
-      "hash": "c7465fb2fc827a4e970afc3d814fc732889dc72ba815686cedce4bc38a26aa70"
-    },
     "frontend/查詢解釋.feature::滑鼠停在選取片語中的單字上時，選取的內容不能改變::選取 call it a day 後滑鼠經過 it 再停在 day 上": {
       "file": "frontend/查詢解釋.feature",
       "rule": "滑鼠停在選取片語中的單字上時，選取的內容不能改變",
@@ -2694,6 +2880,102 @@
       "rule": "解釋面板的內容放不下時，加入單字庫的按鈕必須不必捲動就能按到",
       "title": "播放器寬 640 像素時點選有 12 個意思的 great",
       "hash": "f35375d4c8463b1e9fa578a13615017373fc0c5f26e3b12862b999cf1ac7460a"
+    },
+    "frontend/標音.feature::解釋面板必須在選取的內容旁顯示標音::在 Morning Talk 點選 apple": {
+      "file": "frontend/標音.feature",
+      "rule": "解釋面板必須在選取的內容旁顯示標音",
+      "title": "在 Morning Talk 點選 apple",
+      "hash": "8fd5865112cc8d2cff32bad68caece7198aa47e0dd634c303d7a3a9f0bb3ee3c"
+    },
+    "frontend/標音.feature::單字卡片的正面必須顯示標音::進入複習看到 call it a day 的卡片": {
+      "file": "frontend/標音.feature",
+      "rule": "單字卡片的正面必須顯示標音",
+      "title": "進入複習看到 call it a day 的卡片",
+      "hash": "9fe4869a13f7282ea750c4154ba8e7cde122ceb130d37f6b736f0ea4155e1a06"
+    },
+    "frontend/標音.feature::單字卡片的正面必須顯示標音::當前學習語言改成日文後看到行きました的卡片": {
+      "file": "frontend/標音.feature",
+      "rule": "單字卡片的正面必須顯示標音",
+      "title": "當前學習語言改成日文後看到行きました的卡片",
+      "hash": "bbc0753a9e0f7031af527f06c231b5490894ad259f8ff23337e7120f46ad4fa1"
+    },
+    "frontend/標音.feature::單字卡片的背面必須顯示標音::把 call it a day 翻面": {
+      "file": "frontend/標音.feature",
+      "rule": "單字卡片的背面必須顯示標音",
+      "title": "把 call it a day 翻面",
+      "hash": "6d4ba8f4a74777b138cc02b8b3563c61a1fc1b271c6c616eb48eaa8e5680c0fc"
+    },
+    "frontend/標音.feature::單字卡片的背面必須顯示標音::當前學習語言改成日文後把行きました翻面": {
+      "file": "frontend/標音.feature",
+      "rule": "單字卡片的背面必須顯示標音",
+      "title": "當前學習語言改成日文後把行きました翻面",
+      "hash": "9bae5b6d65e6b8b7920cf266344f74010002ea04268595a5f9469b5415415406"
+    },
+    "frontend/標音.feature::變化後的單字必須以它自己的念法標音::在日文影片 Tokyo Walk 點選動詞行きました": {
+      "file": "frontend/標音.feature",
+      "rule": "變化後的單字必須以它自己的念法標音",
+      "title": "在日文影片 Tokyo Walk 點選動詞行きました",
+      "hash": "a8a9ceff1be040af03a89ed62fdad29667386773ef6a3426e003412b47a03ec3"
+    },
+    "frontend/標音.feature::一個單字的多種念法分得出時態或詞性時，每種念法必須標示::複習到有兩種念法的 read": {
+      "file": "frontend/標音.feature",
+      "rule": "一個單字的多種念法分得出時態或詞性時，每種念法必須標示",
+      "title": "複習到有兩種念法的 read",
+      "hash": "0c741d215d8619cb0c199759b8459a35b5c14d0df0a6ec9f3054e3388e03a2df"
+    },
+    "frontend/標音.feature::一個單字的多種念法分得出時態或詞性時，每種念法必須標示::在影片 World Record 點選名詞與動詞念法不同的 record": {
+      "file": "frontend/標音.feature",
+      "rule": "一個單字的多種念法分得出時態或詞性時，每種念法必須標示",
+      "title": "在影片 World Record 點選名詞與動詞念法不同的 record",
+      "hash": "b1fe2cd1f1d7ec7ae8514e3416956a837d0a4228d25a27edde7d771cc7335f98"
+    },
+    "frontend/標音.feature::一個單字的多種念法分得出時態或詞性時，每種念法必須標示::在單字庫查看動詞另有相近念法的 present": {
+      "file": "frontend/標音.feature",
+      "rule": "一個單字的多種念法分得出時態或詞性時，每種念法必須標示",
+      "title": "在單字庫查看動詞另有相近念法的 present",
+      "hash": "8e92de63a5cf1c9bf65b72c9d17ea441e4e442a4a3e25669badedddc63970761"
+    },
+    "frontend/標音.feature::一個單字的多種念法分不出時態或詞性時，不能標示::在單字庫查看 either 的解釋": {
+      "file": "frontend/標音.feature",
+      "rule": "一個單字的多種念法分不出時態或詞性時，不能標示",
+      "title": "在單字庫查看 either 的解釋",
+      "hash": "04205a9c2133cb4127fdc11ff51d9f0c201de456de2c48536246151cc3564dca"
+    },
+    "frontend/標音.feature::查不到標音時，不能提供標音::在法文影片 Bonjour Paris 點選 café": {
+      "file": "frontend/標音.feature",
+      "rule": "查不到標音時，不能提供標音",
+      "title": "在法文影片 Bonjour Paris 點選 café",
+      "hash": "361c9751d1a336cdb9f13e624333c449f810671f274409c8d5cc898a88bb71b5"
+    },
+    "frontend/標音.feature::查不到標音時，不能提供標音::複習到日文的 YouTube": {
+      "file": "frontend/標音.feature",
+      "rule": "查不到標音時，不能提供標音",
+      "title": "複習到日文的 YouTube",
+      "hash": "dcde39d5e00778d49d81a87064c861bce6a06660adcab3ec199c13eb4d1b6c46"
+    },
+    "frontend/標音.feature::查不到標音時，發音必須照常::在法文影片 Bonjour Paris 點選 café 後按下發音": {
+      "file": "frontend/標音.feature",
+      "rule": "查不到標音時，發音必須照常",
+      "title": "在法文影片 Bonjour Paris 點選 café 後按下發音",
+      "hash": "b89bf97198572669ca25c063176d1080fa087dd39603b9b0225b424a2116273a"
+    },
+    "frontend/標音.feature::單字庫的解釋必須附上項目本身的標音::在單字庫查看 apple 的解釋": {
+      "file": "frontend/標音.feature",
+      "rule": "單字庫的解釋必須附上項目本身的標音",
+      "title": "在單字庫查看 apple 的解釋",
+      "hash": "c9ae9650222f96d00ae939f171df1e23c12cd303cfa2ba8cd15c11d6999b7c36"
+    },
+    "frontend/標音.feature::取得標音時，不能把單字或片語傳送給外部服務::在 Morning Talk 點選 apple": {
+      "file": "frontend/標音.feature",
+      "rule": "取得標音時，不能把單字或片語傳送給外部服務",
+      "title": "在 Morning Talk 點選 apple",
+      "hash": "667145b248c6f74f15ebd56c978dc9500677e2370249709b39dea3cb32cf9e57"
+    },
+    "frontend/標音.feature::無法取得標音時，解釋面板的其他內容必須照常::無法取得標音時點選 apple": {
+      "file": "frontend/標音.feature",
+      "rule": "無法取得標音時，解釋面板的其他內容必須照常",
+      "title": "無法取得標音時點選 apple",
+      "hash": "c52598253e7f3d4925c8e311d3ae0173a96da0172f84e973f55b5278302ff69e"
     },
     "frontend/滑鼠暫停.feature::滑鼠移到插件字幕上時，播放中的影片必須暫停::播放到 I ate an apple this morning. 時滑鼠移到字幕上": {
       "file": "frontend/滑鼠暫停.feature",
@@ -3241,9 +3523,9 @@
       "title": "apple 到期、call it a day 是新卡",
       "hash": "8d7689d4cc237382955440f76f5f015038dcc21113cb00534b7bb8db4cdec1b8"
     },
-    "frontend/翻卡複習.feature::翻面前，卡片只能顯示單字或片語::進入複習看到第一張新卡": {
+    "frontend/翻卡複習.feature::翻面前，卡片不能顯示翻譯與例句::進入複習看到第一張新卡": {
       "file": "frontend/翻卡複習.feature",
-      "rule": "翻面前，卡片只能顯示單字或片語",
+      "rule": "翻面前，卡片不能顯示翻譯與例句",
       "title": "進入複習看到第一張新卡",
       "hash": "20a697096e5634cecb8a09fd0927939660b3e45de2c82cc2f7d42921e0710820"
     },
@@ -3450,18 +3732,6 @@
       "rule": "取得卡片失敗時，必須說明原因並提供重試",
       "title": "無法載入複習，恢復連線後重試",
       "hash": "3408f38ed0bf81c777722ede194e96b22248c4f76b513bdbdeed62bb18c40523"
-    },
-    "frontend/翻卡複習.feature::日文卡片有讀音時，必須提供讀音::把行きました翻面": {
-      "file": "frontend/翻卡複習.feature",
-      "rule": "日文卡片有讀音時，必須提供讀音",
-      "title": "把行きました翻面",
-      "hash": "696fac24994d6ed6f22c85af93235d3b2d1beaf09955de723f146551e915e809"
-    },
-    "frontend/翻卡複習.feature::日文卡片沒有讀音時，不能顯示讀音::把 YouTube 翻面": {
-      "file": "frontend/翻卡複習.feature",
-      "rule": "日文卡片沒有讀音時，不能顯示讀音",
-      "title": "把 YouTube 翻面",
-      "hash": "374acaf440678cd47e74d431032772263d76356316baf6c6b2c77f26c9658842"
     },
     "frontend/翻卡複習.feature::卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張::call it a day 已在另一個瀏覽器選過忘記，這裡再選擇記得": {
       "file": "frontend/翻卡複習.feature",
@@ -4345,6 +4615,84 @@
       "title": "行きました到期 3 天後才記得，再過 6 天進入複習",
       "hash": "80d5417d86231d28336b2137b40c2c1a0cbdf51930f47d7d1c10f51349e99584"
     },
+    "frontend/解釋面板發音.feature::沒有按下發音時，解釋面板不能念出任何內容::選取 call it a day": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "沒有按下發音時，解釋面板不能念出任何內容",
+      "title": "選取 call it a day",
+      "hash": "f12d92375deabadfec4ea66d1cd28f9ab8ac8b1248be27d13cef9cd3b0a9ce99"
+    },
+    "frontend/解釋面板發音.feature::按下解釋面板的發音後，必須以設定選的語音念出選取的內容::設定選了 Hazel（英國）時，在 call it a day 的解釋面板按下發音": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "按下解釋面板的發音後，必須以設定選的語音念出選取的內容",
+      "title": "設定選了 Hazel（英國）時，在 call it a day 的解釋面板按下發音",
+      "hash": "dc616ac15f46efe92bcec01a67bd299797f8b0a0bca5fbb763c2165df102834c"
+    },
+    "frontend/解釋面板發音.feature::解釋面板念的途中再按一次發音時，必須停下並從頭念::call it a day 還沒念完就再按一次": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "解釋面板念的途中再按一次發音時，必須停下並從頭念",
+      "title": "call it a day 還沒念完就再按一次",
+      "hash": "5088e008c2deb1a6a212abd724a76297a0d2ff5e2dc14ac0e28527173e1bf310"
+    },
+    "frontend/解釋面板發音.feature::解釋面板關閉時，必須停止發音::call it a day 還沒念完就關閉解釋面板": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "解釋面板關閉時，必須停止發音",
+      "title": "call it a day 還沒念完就關閉解釋面板",
+      "hash": "a996c218f0da0d459a41884dd2cadb241b8f037cbccc9b92f38ccd7fb02cf68e"
+    },
+    "frontend/解釋面板發音.feature::解釋面板改以其他內容為對象時，必須停止發音::apple 還沒念完就點選 morning": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "解釋面板改以其他內容為對象時，必須停止發音",
+      "title": "apple 還沒念完就點選 morning",
+      "hash": "79520102696c842e6431b788cf150d9df87ef5f9bffa8437d1731934e717ff92"
+    },
+    "frontend/解釋面板發音.feature::沒有可用的語音時，解釋面板的發音必須標示為不能按並說明原因::電腦沒有英文的語音時點選 apple": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "沒有可用的語音時，解釋面板的發音必須標示為不能按並說明原因",
+      "title": "電腦沒有英文的語音時點選 apple",
+      "hash": "a89cfd38f25bc5832e36e2e9a91be9d1b679e666a2a02f7e7e6a504efed74956"
+    },
+    "frontend/解釋面板發音.feature::沒有可用的語音時，解釋面板的其他操作必須照常::電腦沒有英文的語音時點選 apple": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "沒有可用的語音時，解釋面板的其他操作必須照常",
+      "title": "電腦沒有英文的語音時點選 apple",
+      "hash": "d3ad02730bc9ce63780aa1f5ba82b799b54678309b4621bfcad0ec38bf90fe09"
+    },
+    "frontend/解釋面板發音.feature::沒有可用的語音時，解釋面板的其他操作必須照常::電腦沒有英文的語音時以記憶中加入 apple": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "沒有可用的語音時，解釋面板的其他操作必須照常",
+      "title": "電腦沒有英文的語音時以記憶中加入 apple",
+      "hash": "bdcb38be5b0ee8c430a307913c59e158aa1b0019cce23ce59c97b5697cc5ba1e"
+    },
+    "frontend/解釋面板發音.feature::解釋面板的發音不能受辭典與 AI 解釋的結果影響::在辭典沒有收錄的 long story short 按下發音": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "解釋面板的發音不能受辭典與 AI 解釋的結果影響",
+      "title": "在辭典沒有收錄的 long story short 按下發音",
+      "hash": "61085137e11b6f6536b2a7a39ff649e91b3d5522fe9505bd27f9910c601a5e8d"
+    },
+    "frontend/解釋面板發音.feature::解釋面板的發音不能受辭典與 AI 解釋的結果影響::等待 apple 的 AI 解釋時按下發音": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "解釋面板的發音不能受辭典與 AI 解釋的結果影響",
+      "title": "等待 apple 的 AI 解釋時按下發音",
+      "hash": "c61b375807a77ad2437bff4bc6d176d674e0a9795b52f4aa7e5a9220758bee7b"
+    },
+    "frontend/解釋面板發音.feature::解釋面板發音失敗時，必須說明原因並可以再按一次::只有線上語音而且電腦沒有網路時在 apple 按下發音": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "解釋面板發音失敗時，必須說明原因並可以再按一次",
+      "title": "只有線上語音而且電腦沒有網路時在 apple 按下發音",
+      "hash": "5be04a895402ed424984ad5fc4b8149485a98815c833c86278f4d00373c97d93"
+    },
+    "frontend/解釋面板發音.feature::解釋面板使用本機語音時，必須在時限內開始念::在 apple 按下發音": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "解釋面板使用本機語音時，必須在時限內開始念",
+      "title": "在 apple 按下發音",
+      "hash": "c7585350ac08076531037539472c253ea0b18cfe59c12279e3a6ae9176f59220"
+    },
+    "frontend/解釋面板發音.feature::解釋面板使用線上語音時，只能送出選取的內容與它的語言::在 call it a day 按下發音": {
+      "file": "frontend/解釋面板發音.feature",
+      "rule": "解釋面板使用線上語音時，只能送出選取的內容與它的語言",
+      "title": "在 call it a day 按下發音",
+      "hash": "d8609f83b1a1015ddd0adee3aa113575dc4e1ce1ed8d7844f3b7ab2813e38c3b"
+    },
     "frontend/設定.feature::尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋::尚未選擇學習語言時點選 apple": {
       "file": "frontend/設定.feature",
       "rule": "尚未選擇學習語言時，解釋面板必須照常顯示選取的內容、原句與辭典解釋",
@@ -4374,6 +4722,12 @@
       "rule": "尚未選擇學習語言時，首頁的學習時間與詞彙量必須提示先選擇學習語言並提供前往設定的操作",
       "title": "尚未選擇學習語言時打開網站中不存在的網址後從首頁的提示前往設定",
       "hash": "efef8da6827f06b51737c14aaa2341e9a792e1c26e217fd9b57841791128e9f7"
+    },
+    "frontend/設定.feature::尚未選擇學習語言時，設定頁不能顯示語音的選擇::尚未選擇學習語言時開啟設定": {
+      "file": "frontend/設定.feature",
+      "rule": "尚未選擇學習語言時，設定頁不能顯示語音的選擇",
+      "title": "尚未選擇學習語言時開啟設定",
+      "hash": "16a1b0e427f7c01767fdbec31d69887ceeabc38d2570256d64cc76075c84e00e"
     },
     "frontend/設定.feature::學習語言不能與母語相同::尚未選擇學習語言時從首頁的提示前往設定並選擇中文": {
       "file": "frontend/設定.feature",
@@ -4440,6 +4794,12 @@
       "rule": "尚未設定母語時不能請 AI 解釋",
       "title": "尚未設定母語時點選英文單字 apple",
       "hash": "a0e14ea43b7637958fc387959ac3896e53b90ff5acaff68cf0a622c6f169fb50"
+    },
+    "frontend/設定.feature::尚未設定母語時，單字庫必須照常顯示標音::尚未設定母語時在單字庫查看 apple 的解釋": {
+      "file": "frontend/設定.feature",
+      "rule": "尚未設定母語時，單字庫必須照常顯示標音",
+      "title": "尚未設定母語時在單字庫查看 apple 的解釋",
+      "hash": "551149ca653a9a9f47a5256a9282ccabb19253b375feab1ad8723a28f4e75ff0"
     },
     "frontend/設定.feature::學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子::在 Tokyo Walk 以日文跟讀並播完 はい。": {
       "file": "frontend/設定.feature",
@@ -5274,6 +5634,156 @@
       "rule": "錄音的開始與停止必須能由螢幕閱讀器得知",
       "title": "念出 I ate an apple this morning 後停止錄音",
       "hash": "61e7474b017994d2644a5d8ee5e621f96900999a15f48885dde696837ab1d62c"
+    },
+    "frontend/選擇語音.feature::選擇是自動時，英文必須優先用美國的語音::英國的 Hazel 排在美國的 Zira 前面時按下卡片的發音": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "選擇是自動時，英文必須優先用美國的語音",
+      "title": "英國的 Hazel 排在美國的 Zira 前面時按下卡片的發音",
+      "hash": "d0008490c66fc7edf129bdb9f57431b6a21670d4247235f2e22e327ed6ac9b4e"
+    },
+    "frontend/選擇語音.feature::沒有選過語音時，選擇的語音必須是自動::第一次開啟設定": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "沒有選過語音時，選擇的語音必須是自動",
+      "title": "第一次開啟設定",
+      "hash": "11fce8562cdfad2894a0415b075467d3988c0a4bd22a496eea797e646a160680"
+    },
+    "frontend/選擇語音.feature::設定頁必須只列出自動與能念當前學習語言的語音::電腦另有日文的 Ayumi 時開啟設定": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "設定頁必須只列出自動與能念當前學習語言的語音",
+      "title": "電腦另有日文的 Ayumi 時開啟設定",
+      "hash": "776cc463c0f08771f792a8c902f61c56d9cddb71c7ef006395486c2755294274"
+    },
+    "frontend/選擇語音.feature::按下試聽後，必須以目前選的語音念出一段當前學習語言的內容::選擇 Hazel（英國）後按下試聽": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "按下試聽後，必須以目前選的語音念出一段當前學習語言的內容",
+      "title": "選擇 Hazel（英國）後按下試聽",
+      "hash": "d5be29a35fae9c25a33884dc899d11fe56a80b65ecd4d1fab836fbad3ccac69c"
+    },
+    "frontend/選擇語音.feature::沒有按下試聽時，不能念出任何內容::開啟設定後選擇 Hazel（英國）": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "沒有按下試聽時，不能念出任何內容",
+      "title": "開啟設定後選擇 Hazel（英國）",
+      "hash": "cd6fc7000918df8a655a2a92f110c2800880cb818c9b688a42d4cf609c624671"
+    },
+    "frontend/選擇語音.feature::試聽時換選語音或離開設定頁，必須停止試聽::試聽還沒念完就改選 Hazel（英國）": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "試聽時換選語音或離開設定頁，必須停止試聽",
+      "title": "試聽還沒念完就改選 Hazel（英國）",
+      "hash": "401d3740aeb4632fdfa35b4b0a769da03cd6fe395fa5dda90277f5b4654b4366"
+    },
+    "frontend/選擇語音.feature::試聽時換選語音或離開設定頁，必須停止試聽::試聽還沒念完就切換到單字庫": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "試聽時換選語音或離開設定頁，必須停止試聽",
+      "title": "試聽還沒念完就切換到單字庫",
+      "hash": "cb57b3c4f4356d286cfe7b8a8725d3fb5041048ca4e0754c5ee63bf9b6a41bfe"
+    },
+    "frontend/選擇語音.feature::選擇語音後，單字卡片必須以選的語音念出::選擇 Hazel（英國）後在 call it a day 按下發音": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "選擇語音後，單字卡片必須以選的語音念出",
+      "title": "選擇 Hazel（英國）後在 call it a day 按下發音",
+      "hash": "e0fa148a47a033eb605643144dd9e431cee622051589346542566df3f8b2fec2"
+    },
+    "frontend/選擇語音.feature::選擇語音後，解釋面板必須以選的語音念出::選擇 Hazel（英國）後在 apple 的解釋面板按下發音": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "選擇語音後，解釋面板必須以選的語音念出",
+      "title": "選擇 Hazel（英國）後在 apple 的解釋面板按下發音",
+      "hash": "6e4159bca57b8e0edeed544ed89593961ff92e7054ad26284c5dde7f1ddab8d1"
+    },
+    "frontend/選擇語音.feature::每種學習語言必須各自保存選擇的語音::英文選 Hazel、日文選 Ayumi 後切換回英文": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "每種學習語言必須各自保存選擇的語音",
+      "title": "英文選 Hazel、日文選 Ayumi 後切換回英文",
+      "hash": "f2c9e3a933f2cd6a30f04487735deaf1c557c1a20ab81e2eb5898ed978cd0bcc"
+    },
+    "frontend/選擇語音.feature::重新開啟瀏覽器後，選擇的語音必須維持不變::選擇 Hazel（英國）後重新開啟瀏覽器": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "重新開啟瀏覽器後，選擇的語音必須維持不變",
+      "title": "選擇 Hazel（英國）後重新開啟瀏覽器",
+      "hash": "62a4517f2b2721049f1dda5e02471dae2d718eabcb1b2e896381b21a0f6a2734"
+    },
+    "frontend/選擇語音.feature::選的語音已不在電腦上時，必須改用自動挑選的語音::選擇 Hazel（英國）後從電腦移除，再按下卡片的發音": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "選的語音已不在電腦上時，必須改用自動挑選的語音",
+      "title": "選擇 Hazel（英國）後從電腦移除，再按下卡片的發音",
+      "hash": "98e7fec6ea22168694342f95301d5fb390f86a9db26146d6b374bdab7c6b6a53"
+    },
+    "frontend/選擇語音.feature::選的語音已不在電腦上時，設定頁必須說明找不到::選擇 Hazel（英國）後從電腦移除，再開啟設定": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "選的語音已不在電腦上時，設定頁必須說明找不到",
+      "title": "選擇 Hazel（英國）後從電腦移除，再開啟設定",
+      "hash": "f8b02fd7dbbaae0f3bcaa44a63e32d8233f2d5ab3cc029ff6d30f7add1e31cd0"
+    },
+    "frontend/選擇語音.feature::儲存語音失敗時，必須說明失敗並可以重試::網站連不上服務時改選 Hazel（英國）": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "儲存語音失敗時，必須說明失敗並可以重試",
+      "title": "網站連不上服務時改選 Hazel（英國）",
+      "hash": "73bfd5c1f337bac2c011b6d9ef8f9531f502808f75b1de0f63ed855f9808fb04"
+    },
+    "frontend/選擇語音.feature::儲存語音失敗時，選擇的語音不能改變::網站連不上服務時改選 Hazel（英國）": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "儲存語音失敗時，選擇的語音不能改變",
+      "title": "網站連不上服務時改選 Hazel（英國）",
+      "hash": "09f48f13ef0e9fa0bc2bad81173fc019e347fbc9c4e35096b6ea359751a7fa16"
+    },
+    "frontend/選擇語音.feature::選的線上語音連不上網路時，必須說明無法發音，不能改用其他語音::選了需要網路的 Google US English 後，在沒有網路時按下卡片的發音": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "選的線上語音連不上網路時，必須說明無法發音，不能改用其他語音",
+      "title": "選了需要網路的 Google US English 後，在沒有網路時按下卡片的發音",
+      "hash": "f02cd425754463827d76756a997f105beb58e39cfd131d3ff977e18a888ddfda"
+    },
+    "frontend/選擇語音.feature::選擇線上語音時，必須說明需要網路與會傳出的內容::選擇 Google US English": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "選擇線上語音時，必須說明需要網路與會傳出的內容",
+      "title": "選擇 Google US English",
+      "hash": "a887108c00da7d52180c9e30f06162e6e1615014abd82d78f93350c82170e035"
+    },
+    "frontend/選擇語音.feature::沒有可用的語音時，設定頁必須說明沒有::電腦沒有日文的語音時開啟設定": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "沒有可用的語音時，設定頁必須說明沒有",
+      "title": "電腦沒有日文的語音時開啟設定",
+      "hash": "06f8960d787b0349f7b3a21b61565fd37b5d6fc59deba5d908cf91570b2b343c"
+    },
+    "frontend/選擇語音.feature::沒有可用的語音時，新增語音的提問必須自動展開並列出步驟::電腦沒有日文的語音時開啟設定": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "沒有可用的語音時，新增語音的提問必須自動展開並列出步驟",
+      "title": "電腦沒有日文的語音時開啟設定",
+      "hash": "6f319b16309f689dc1cf812e5269a875dd19acd153794d52d13bff047f49bf1e"
+    },
+    "frontend/選擇語音.feature::有可用的語音時，新增語音的提問必須點開後才顯示步驟::還沒點開提問": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "有可用的語音時，新增語音的提問必須點開後才顯示步驟",
+      "title": "還沒點開提問",
+      "hash": "cf914fabcc9c3e592bcd22b31b9289ced5a1380375df70aadb0eceae1a825984"
+    },
+    "frontend/選擇語音.feature::有可用的語音時，新增語音的提問必須點開後才顯示步驟::點開提問": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "有可用的語音時，新增語音的提問必須點開後才顯示步驟",
+      "title": "點開提問",
+      "hash": "4d2788691fbabfa481ca294bdc1a4e28e6b77689a21cc6a3988653e0ce58801a"
+    },
+    "frontend/選擇語音.feature::按下新增語音後，必須打開 Windows 的語音設定::電腦沒有日文的語音時按下新增語音": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "按下新增語音後，必須打開 Windows 的語音設定",
+      "title": "電腦沒有日文的語音時按下新增語音",
+      "hash": "07c9ae0455d2cd7b13d60d9a83d69eff1583b146a2f538eb86ae02159dbeb27a"
+    },
+    "frontend/選擇語音.feature::加裝語音並重新開啟瀏覽器後，必須能選擇新的語音::加裝日文的四個語音後重新開啟瀏覽器": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "加裝語音並重新開啟瀏覽器後，必須能選擇新的語音",
+      "title": "加裝日文的四個語音後重新開啟瀏覽器",
+      "hash": "1160780ee8d50ed09d5cef8d673ccb8c6c8a0f6f394027045d3d9adce92e2de1"
+    },
+    "frontend/選擇語音.feature::不是 Windows 時，不能顯示新增語音的按鈕與步驟::電腦不是 Windows 時點開提問": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "不是 Windows 時，不能顯示新增語音的按鈕與步驟",
+      "title": "電腦不是 Windows 時點開提問",
+      "hash": "76f4f22af7884d61f13d32d1b54bb5fb3d6f94c90cb93d8cd1d2b629213901d0"
+    },
+    "frontend/選擇語音.feature::設定頁必須說明裝好後找不到語音時怎麼辦::點開裝好後找不到語音的問答": {
+      "file": "frontend/選擇語音.feature",
+      "rule": "設定頁必須說明裝好後找不到語音時怎麼辦",
+      "title": "點開裝好後找不到語音的問答",
+      "hash": "1e47212201efbd87472ffa3d7606d605cc6278ca48e16c296ccf4b7ad50108d3"
     },
     "frontend/雙語字幕.feature::使用者從未操作過時，插件開關必須為關閉::第一次使用時開啟影片 Morning Talk": {
       "file": "frontend/雙語字幕.feature",

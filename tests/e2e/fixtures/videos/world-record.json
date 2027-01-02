@@ -1,0 +1,26 @@
+{
+  "id": "world-record",
+  "videoId": "world-record",
+  "title": "World Record",
+  "durationMs": 40000,
+  "audioTrack": {
+    "id": "en.4",
+    "languageCode": "en",
+    "isAutoDubbed": false
+  },
+  "captionTracks": [
+    {
+      "languageCode": "en",
+      "name": "English"
+    }
+  ],
+  "captions": {
+    "en": [
+      {
+        "startMs": 0,
+        "durationMs": 3000,
+        "text": "She broke the world record."
+      }
+    ]
+  }
+}

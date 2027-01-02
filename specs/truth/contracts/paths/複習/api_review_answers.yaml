@@ -17,6 +17,10 @@ post:
         access: write
       - name: settings
         access: read
+      - name: transcriptions
+        access: read
+      - name: dictionary_entries
+        access: read
     files: []
   requestBody:
     required: true

@@ -1,17 +1,28 @@
 package linguaflow.settings.domain;
 
+import java.util.Collections;
+import java.util.Map;
 import java.util.Optional;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
 import linguaflow.shared.domain.Language;
 import linguaflow.shared.domain.LanguagePreference;
 
-/** 使用者的設定：母語與當前學習語言，只有一份。學習語言只保存主語言子標籤。 */
+/** 使用者的設定：母語、當前學習語言與每種學習語言選的語音，只有一份。學習語言只保存主語言子標籤。 */
 public final class Settings implements LanguagePreference {
 
     private Language nativeLanguage;
     private Language learningLanguage;
+    /** 以主語言子標籤為鍵；沒有列出的語言是「自動」。 */
+    private final SortedMap<String, VoiceChoice> voiceChoices = new TreeMap<>();
 
     public Settings(Language nativeLanguage, Language learningLanguage) {
+        this(nativeLanguage, learningLanguage, Map.of());
+    }
+
+    public Settings(Language nativeLanguage, Language learningLanguage, Map<String, VoiceChoice> voiceChoices) {
+        this.voiceChoices.putAll(voiceChoices);
         this.nativeLanguage = nativeLanguage;
         this.learningLanguage = learningLanguage == null ? null : Language.of(learningLanguage.primary());
     }
@@ -32,6 +43,25 @@ public final class Settings implements LanguagePreference {
         }
         learningLanguage = Language.of(language.primary());
         return true;
+    }
+
+    /** 一種語言選的語音；地區不同視為同一種語言。 */
+    public VoiceChoice voiceChoiceFor(Language language) {
+        return voiceChoices.getOrDefault(language.primary(), VoiceChoice.automatic());
+    }
+
+    /** 選擇一種語言的語音；選「自動」就是不留選擇，其他語言不變。 */
+    public void chooseVoice(Language language, VoiceChoice choice) {
+        if (choice.isAutomatic()) {
+            voiceChoices.remove(language.primary());
+        } else {
+            voiceChoices.put(language.primary(), choice);
+        }
+    }
+
+    /** 有選語音的語言（主語言子標籤）與它的語音，依語言排序。 */
+    public SortedMap<String, VoiceChoice> voiceChoices() {
+        return Collections.unmodifiableSortedMap(voiceChoices);
     }
 
     @Override

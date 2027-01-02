@@ -8,6 +8,8 @@ put:
     data:
       - name: settings
         access: write
+      - name: voice_choices
+        access: read
     files: []
   requestBody:
     required: true

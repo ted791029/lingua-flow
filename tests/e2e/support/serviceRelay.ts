@@ -20,6 +20,9 @@ export const INTERFACE_TEXTS_ERROR = {
   message: '服務發生錯誤',
 }
 
+/** 服務發生錯誤時的回應（specs/truth/contracts/components/schemas/Error.yaml）。 */
+const INTERNAL_ERROR = { code: 'internal_error', message: '服務發生錯誤' }
+
 const INTERFACE_TEXTS_PATH = '/api/interface-texts'
 
 /**
@@ -35,6 +38,9 @@ export class ServiceRelay {
   private received: RelayedRequest[] = []
   private interfaceTextsFault: InterfaceTextsFault = { kind: 'none' }
   private repliedAt: number[] = []
+  private transcriptionFault = false
+  private dictionaryFault = false
+  private settingsHoldMs = 0
 
   /** 最近一次清除之後收到的請求。 */
   get requests(): readonly RelayedRequest[] {
@@ -68,7 +74,26 @@ export class ServiceRelay {
     this.interfaceTextsFault = fault
   }
 
-  private async settle(): Promise<void> {
+  /** 之後的 `GET /api/transcription` 回覆 500、不轉送，其他路徑照常。 */
+  async setTranscriptionFault(fail: boolean): Promise<void> {
+    await this.settle()
+    this.transcriptionFault = fail
+  }
+
+  /** 之後的 `GET /api/dictionary` 回覆 500、不轉送，其他路徑照常。 */
+  async setDictionaryFault(fail: boolean): Promise<void> {
+    await this.settle()
+    this.dictionaryFault = fail
+  }
+
+  /** 下一個 `GET /api/settings` 立即轉送，回覆扣住這麼久才送回：內容是收到當下的設定。 */
+  async holdNextSettingsReply(ms: number): Promise<void> {
+    await this.settle()
+    this.settingsHoldMs = ms
+  }
+
+  /** 等進行中的轉送都回覆完。 */
+  async settle(): Promise<void> {
     while (this.inFlight > 0) {
       await new Promise((resolve) => setTimeout(resolve, 20))
     }
@@ -93,7 +118,7 @@ export class ServiceRelay {
       outgoing.on('close', () => {
         this.inFlight -= 1
       })
-      const forward = (body: Buffer) => {
+      const forward = (body: Buffer, holdReplyMs = 0) => {
         const upstream = httpRequest(
           {
             host: '127.0.0.1',
@@ -106,8 +131,15 @@ export class ServiceRelay {
             },
           },
           (reply) => {
-            outgoing.writeHead(reply.statusCode ?? 502, reply.headers)
-            reply.pipe(outgoing)
+            const send = () => {
+              outgoing.writeHead(reply.statusCode ?? 502, reply.headers)
+              reply.pipe(outgoing)
+            }
+            if (holdReplyMs > 0) {
+              setTimeout(send, holdReplyMs)
+            } else {
+              send()
+            }
           },
         )
         upstream.on('error', () => {
@@ -144,11 +176,34 @@ export class ServiceRelay {
           outgoing.end(JSON.stringify(INTERFACE_TEXTS_ERROR))
           return
         }
+        if (
+          this.transcriptionFault &&
+          incoming.method === 'GET' &&
+          incoming.url?.startsWith('/api/transcription?') === true
+        ) {
+          outgoing.writeHead(500, { 'content-type': 'application/json' })
+          outgoing.end(JSON.stringify(INTERNAL_ERROR))
+          return
+        }
+        if (
+          this.dictionaryFault &&
+          incoming.method === 'GET' &&
+          incoming.url?.startsWith('/api/dictionary?') === true
+        ) {
+          outgoing.writeHead(500, { 'content-type': 'application/json' })
+          outgoing.end(JSON.stringify(INTERNAL_ERROR))
+          return
+        }
+        let holdReplyMs = 0
+        if (incoming.method === 'GET' && incoming.url === '/api/settings') {
+          holdReplyMs = this.settingsHoldMs
+          this.settingsHoldMs = 0
+        }
         const delayMs = this.delayMs + (fault.kind === 'delay' ? fault.ms : 0)
         if (delayMs > 0) {
-          setTimeout(() => forward(body), delayMs)
+          setTimeout(() => forward(body, holdReplyMs), delayMs)
         } else {
-          forward(body)
+          forward(body, holdReplyMs)
         }
       })
     })

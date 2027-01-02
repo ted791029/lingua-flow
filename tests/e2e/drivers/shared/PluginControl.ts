@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import type { FakeSpeechConfig, SpeechRecord } from '../../support/fakeSpeech'
 
 /** 插件測試版的時鐘，在最近一次載入的頁面中重置為這個固定的時間（擬定，讓「今天」「本週」每次執行都相同）。 */
 export const FIXED_NOW = new Date('2026-12-16T10:00:00+08:00').getTime()
@@ -90,4 +91,34 @@ export function saySpeech(page: Page, text: string): Promise<void> {
 export async function resetShadowingFakes(page: Page): Promise<void> {
   await controlMicrophone(page, 'reset')
   await controlSpeech(page, 'reset')
+}
+
+/** 設定插件的假的發音（adapter/platform-test/fakeSpeech.ts）；重新載入的頁面要再設定一次。 */
+export function configurePluginSpeech(
+  page: Page,
+  config: FakeSpeechConfig,
+): Promise<void> {
+  return sendTestCommand(page, {
+    target: 'voice',
+    action: 'configure',
+    config,
+  })
+}
+
+/** 這個影片分頁載入以來的發音紀錄。 */
+export function pluginSpeechRecords(page: Page): Promise<SpeechRecord[]> {
+  return page.evaluate(
+    () =>
+      JSON.parse(
+        document.documentElement.getAttribute('data-linguaflow-speech') ?? '[]',
+      ) as SpeechRecord[],
+  )
+}
+
+/** 和插件發音紀錄同一個基準的真實時間。 */
+export async function pluginSpeechNow(page: Page): Promise<number> {
+  await sendTestCommand(page, { target: 'voice', action: 'now' })
+  return page.evaluate(() =>
+    Number(document.documentElement.getAttribute('data-linguaflow-speech-now')),
+  )
 }

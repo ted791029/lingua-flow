@@ -3,10 +3,14 @@ import {
   assertMachineTranslationKept,
   assertNoDictionary,
   assertPanelClosed,
+  assertPanelClosedAtOnce,
+  assertPanelStaysClosed,
+  assertPanelStillTargets,
   assertPanelContent,
   assertPanelNotice,
   assertPanelStillOpen,
   clickWord,
+  clickWordWithoutWaiting,
   closePanel,
   dragPhrase,
   makeMachineTranslationFail,
@@ -59,3 +63,22 @@ Then('解釋面板仍顯示機器翻譯 {string}', async ({ world }, 機器翻�
 Then('解釋面板已關閉', async ({ world }) => {
   await assertPanelClosed(world)
 })
+
+Step('點選單字 {string}，不等解釋面板改變', async ({ world }, 文字: string) => {
+  await clickWordWithoutWaiting(world, 文字)
+})
+
+Then('解釋面板仍以 {string} 為對象', async ({ world }, 文字: string) => {
+  await assertPanelStillTargets(world, 文字)
+})
+
+Then('解釋面板立刻關閉', async ({ world }) => {
+  await assertPanelClosedAtOnce(world)
+})
+
+Then(
+  '等待 {float} 秒，AI 解釋回來後，解釋面板還是關著，沒有再打開',
+  async ({ world }, 秒數: number) => {
+    await assertPanelStaysClosed(world, 秒數)
+  },
+)

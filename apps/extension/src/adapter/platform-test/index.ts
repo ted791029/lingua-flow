@@ -3,9 +3,11 @@ import type { Clock } from '../../application/port/Clock'
 import type { MediaSampler } from '../../application/port/MediaSampler'
 import type { Microphone } from '../../application/port/Microphone'
 import type { SpeechRecognizer } from '../../application/port/SpeechRecognizer'
+import type { SpeechSynthesizer } from 'core'
 import type { ServiceEndpoint } from '../../application/port/ServiceEndpoint'
 import { fakeClock } from './fakeClock'
 import { fakeMicrophone } from './fakeMicrophone'
+import { fakeSpeech } from './fakeSpeech'
 import { fakeSpeechRecognizer } from './fakeSpeechRecognizer'
 import { VideoMediaSampler } from '../platform/videoMediaSampler'
 import { relayEndpoint } from './relayEndpoint'
@@ -45,6 +47,10 @@ export function createMicrophone(): Microphone {
 
 export function createSpeechRecognizer(): SpeechRecognizer {
   return fakeSpeechRecognizer
+}
+
+export function createSpeechSynthesizer(): SpeechSynthesizer {
+  return fakeSpeech
 }
 
 /** 補送進行中時在 `html` 元素標示 `data-linguaflow-flushing`，讓測試知道插件是否完成補送（測試版專用）。 */

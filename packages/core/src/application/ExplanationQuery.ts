@@ -2,6 +2,7 @@ import { AiExplanation, DictionaryExplanation } from '../domain/explanation'
 import type { ExplanationContext } from '../domain/ExplanationContext'
 import { Language } from '../domain/Language'
 import type { Selection } from '../domain/selection'
+import { Transcription } from '../domain/Transcription'
 import type { AiExplainer } from './port/AiExplainer'
 import type { DictionaryLookup } from './port/DictionaryLookup'
 import type { ExplanationDisplay } from './port/ExplanationDisplay'
@@ -60,6 +61,10 @@ export class ExplanationQuery {
       return { kind: 'failed' }
     }
     const explanation = new DictionaryExplanation(outcome.value)
+    const transcription = outcome.value.transcription
+    if (transcription !== undefined && transcription !== null) {
+      display.showTranscription(Transcription.from(transcription))
+    }
     if (outcome.value.result === 'found') {
       display.showDictionaryExplanation(explanation)
       const baseForm = explanation.getHeadword()
@@ -71,6 +76,31 @@ export class ExplanationQuery {
     display.showNotInDictionary(explanation)
     void this.translate(selection, nativeLanguage, display, isCurrent)
     return { kind: 'explained', explanation }
+  }
+
+  /**
+   * 取得選取內容的標音並顯示，不需要母語；沒有標音或取得失敗時什麼都不顯示。
+   * 取得失敗時回傳 false；沒有標音，或這一端不另外取得標音，都算取得。
+   */
+  async findTranscription(
+    selection: Selection,
+    display: ExplanationDisplay,
+    isCurrent: () => boolean,
+  ): Promise<boolean> {
+    const outcome = await this.ports.dictionary.findTranscription?.({
+      text: selection.text,
+      language: selection.language,
+    })
+    if (outcome === undefined) {
+      return true
+    }
+    if (outcome.status !== 'ok') {
+      return false
+    }
+    if (outcome.value.transcription !== null && isCurrent()) {
+      display.showTranscription(Transcription.from(outcome.value.transcription))
+    }
+    return true
   }
 
   /** 沒有辭典解釋時以機器翻譯代替。 */

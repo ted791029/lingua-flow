@@ -1,4 +1,8 @@
-import type { AiExplanationRequest, DictionaryResult } from 'core'
+import type {
+  AiExplanationRequest,
+  DictionaryResult,
+  TranscriptionData,
+} from 'core'
 import type { Settings } from './settingsApi'
 import { failureReason, UNREACHABLE, type ServiceError } from './failureReason'
 
@@ -107,6 +111,11 @@ export const vocabularyApi = {
     call<DictionaryResult>(
       'GET',
       `/api/vocabulary/${id}/dictionary?nativeLanguage=${encodeURIComponent(nativeLanguage)}`,
+    ),
+  transcription: (text: string, language: string) =>
+    call<{ transcription: TranscriptionData | null }>(
+      'GET',
+      `/api/transcription?${new URLSearchParams({ text, language }).toString()}`,
     ),
   explain: (request: AiExplanationRequest) =>
     call<{ explanation: string }>('POST', '/api/explanations', {

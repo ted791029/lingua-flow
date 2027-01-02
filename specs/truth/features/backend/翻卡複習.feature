@@ -52,18 +52,6 @@ Feature: 翻卡複習
         | apple | 蘋果 | I ate an apple this morning. |
         |       |      | Apple pie is great.          |
 
-  Rule: 日文卡片有讀音時，必須提供讀音
-
-    Example: 把當前學習語言切換為日文後進入複習
-      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
-      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
-      # 預設值：所有「記憶中」的項目都還沒複習過
-      Given 系統處於 "已有單字"
-      And 在網站選擇當前學習語言 "日文"
-      When 進入複習
-      Then 下一張卡片的讀音是 "いきました"
-
   Rule: 複習只能包含當前學習語言中記憶中的單字與片語
 
     Example: 當前學習語言是英文時看完 call it a day 與 apple

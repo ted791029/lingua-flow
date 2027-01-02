@@ -4,6 +4,11 @@ import type { BrowserContext, Page } from '@playwright/test'
 import { BACKEND_URL } from './env'
 
 export interface FakeVoice {
+  /** 畫面上顯示的名稱；沒有指定時是語言標籤加上 `local` 或 `online`。 */
+  readonly name?: string
+  /** 識別（`voiceURI`），要和名稱不同；沒有指定時由名稱組成。 */
+  readonly voiceURI?: string
+  /** 含地區的語言標籤。 */
   readonly lang: string
   readonly local: boolean
   readonly isDefault: boolean
@@ -23,7 +28,12 @@ export interface FakeSpeechConfig {
 export interface SpeechRecord {
   readonly text: string
   readonly lang: string
-  readonly voice: { readonly lang: string; readonly local: boolean } | null
+  readonly voice: {
+    readonly name: string
+    readonly voiceURI: string
+    readonly lang: string
+    readonly local: boolean
+  } | null
   readonly calledAt: number
   readonly startedAt: number | null
   readonly endedAt: number | null
@@ -79,7 +89,12 @@ function install({ origin, config: initial }: InstallOptions): void {
   let active: Active[] = []
 
   class FakeUtterance {
-    voice: { lang: string; localService: boolean } | null = null
+    voice: {
+      name: string
+      voiceURI: string
+      lang: string
+      localService: boolean
+    } | null = null
     lang = ''
     onstart: ((event: unknown) => void) | null = null
     onend: ((event: unknown) => void) | null = null
@@ -88,13 +103,17 @@ function install({ origin, config: initial }: InstallOptions): void {
   }
 
   const voices = () =>
-    config.voices.map((voice) => ({
-      lang: voice.lang,
-      localService: voice.local,
-      default: voice.isDefault,
-      name: `${voice.lang} ${voice.local ? 'local' : 'online'}`,
-      voiceURI: `${voice.lang}-${voice.local ? 'local' : 'online'}`,
-    }))
+    config.voices.map((voice) => {
+      const name =
+        voice.name ?? `${voice.lang} ${voice.local ? 'local' : 'online'}`
+      return {
+        lang: voice.lang,
+        localService: voice.local,
+        default: voice.isDefault,
+        name,
+        voiceURI: voice.voiceURI ?? `fake-voice:${name}`,
+      }
+    })
 
   const changed = () => {
     target.dispatchEvent(new Event('voiceschanged'))
@@ -112,7 +131,12 @@ function install({ origin, config: initial }: InstallOptions): void {
         voice:
           voice === null
             ? null
-            : { lang: voice.lang, local: voice.localService },
+            : {
+                name: voice.name,
+                voiceURI: voice.voiceURI,
+                lang: voice.lang,
+                local: voice.localService,
+              },
         calledAt: realNow(),
         startedAt: null as number | null,
         endedAt: null as number | null,

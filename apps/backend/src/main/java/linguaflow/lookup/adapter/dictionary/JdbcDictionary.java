@@ -52,10 +52,9 @@ public abstract class JdbcDictionary implements Dictionary {
     @Override
     public List<DictionaryEntry> find(String text) {
         return jdbc.query(
-                "SELECT headword, phonetic, reading, part_of_speech, definition FROM " + schema
+                "SELECT headword, reading, part_of_speech, definition FROM " + schema
                         + ".dictionary_entries WHERE language = ? AND match_key = ? ORDER BY id",
-                (rows, index) -> new DictionaryEntry(rows.getString("headword"), rows.getString("phonetic"),
-                        rows.getString("reading"), rows.getString("part_of_speech"), rows.getString("definition")),
+                (rows, index) -> new DictionaryEntry(rows.getString("headword"), rows.getString("reading"), rows.getString("part_of_speech"), rows.getString("definition")),
                 language, MatchKey.of(text).value());
     }
 

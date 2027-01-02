@@ -3,13 +3,19 @@ import {
   createMediaSampler,
   createMicrophone,
   createSpeechRecognizer,
+  createSpeechSynthesizer,
   prepareVideoSoundOutput,
   reportFlushing,
   scheduleResend,
 } from '#platform'
 import { createTranslator } from '#translator'
 import { createRoot } from 'react-dom/client'
-import { InterfaceTextKeeper, Settings, type ShadowingStatus } from 'core'
+import {
+  InterfaceTextKeeper,
+  Pronunciation,
+  Settings,
+  type ShadowingStatus,
+} from 'core'
 import {
   BackgroundAiExplainer,
   BackgroundDictionaryLookup,
@@ -110,6 +116,9 @@ export default defineContentScript({
     const shadowingStatus: ShadowingStatus = {
       isActive: () => shadowing?.isActive() === true,
     }
+    const aiExplainer = new BackgroundAiExplainer()
+    // 送出請 AI 解釋時影片是否正在播放：判斷廣告後的播放是不是使用者按的
+    let playingAtAsk = false
     const hover = new HoverPause(youtube, pluginSwitch, shadowingStatus)
     const marker = new VocabularyMarker(
       pluginSwitch,
@@ -137,7 +146,14 @@ export default defineContentScript({
       shadowing: shadowingStatus,
       settingsSync,
       dictionary: new BackgroundDictionaryLookup(),
-      aiExplainer: new BackgroundAiExplainer(),
+      pronunciation: new Pronunciation(createSpeechSynthesizer(), preference),
+      aiExplainer: {
+        // 每次送出（含重試）時記下影片是否正在播放
+        explain: (request) => {
+          playingAtAsk = youtube.isPlaying()
+          return aiExplainer.explain(request)
+        },
+      },
       tokenizer: new BackgroundTokenizer(),
       vocabularyService,
       vocabularyElsewhere: vocabularyService,
@@ -205,6 +221,55 @@ export default defineContentScript({
       quickSwitchKeys,
     )
     youtube.onPlay(() => practice.userPlayed())
+    // 面板開啟時影片是暫停的，這時開始播放的就是使用者（廣告與廣告後自己接著播放除外，20261230-233556/R-05）
+    let adShowing = youtube.isAdPlaying()
+    // 剛結束廣告：到正片第一次播放，或正片已經有進度為止
+    let adJustEnded = false
+    let positionAfterAd: number | null = null
+    const watchAdEnd = () => {
+      const showing = youtube.isAdPlaying()
+      if (showing !== adShowing) {
+        adShowing = showing
+        adJustEnded = !showing
+        positionAfterAd = null
+      }
+    }
+    youtube.watchPlayback(watchAdEnd)
+    youtube.onProgress(() => {
+      if (!adJustEnded || youtube.isAdPlaying() || youtube.isPaused()) {
+        return
+      }
+      const position = youtube.position()
+      // 跳到廣告前的位置也會回報一次位置：位置繼續往前才算有進度
+      if (positionAfterAd === null) {
+        positionAfterAd = position
+      } else if (position > positionAfterAd) {
+        adJustEnded = false
+      }
+    })
+    youtube.onPlay(() => {
+      watchAdEnd()
+      if (youtube.isAdPlaying()) {
+        return
+      }
+      const resumedByItself = playingAtAsk && adJustEnded
+      adJustEnded = false
+      if (!resumedByItself) {
+        session.explanation.playbackStarted()
+      }
+    })
+    const refreshVoiceChoicesWhenVisible = () => {
+      if (document.visibilityState === 'visible') {
+        void session.refreshVoiceChoices()
+      }
+    }
+    ctx.addEventListener(
+      document,
+      'visibilitychange',
+      refreshVoiceChoicesWhenVisible,
+    )
+    // 設定頁與影片並排在兩個視窗時分頁一直看得到：視窗重新取得焦點時也重新取得
+    ctx.addEventListener(window, 'focus', refreshVoiceChoicesWhenVisible)
     youtube.onSeek((position) => practice.userSeeked(position))
     youtube.onEnded(() => practice.videoEnded())
     youtube.onProgress(() => practice.tick())

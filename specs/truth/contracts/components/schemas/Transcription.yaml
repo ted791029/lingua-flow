@@ -1,0 +1,56 @@
+type: object
+description: 一個單字或片語的標音
+required:
+  - kind
+  - readings
+properties:
+  kind:
+    type: string
+    enum:
+      - kk
+      - hiragana
+    description: 標音的種類，由內容的語言決定，kk 為英文的 KK 音標、hiragana 為日文的平假名讀音
+  readings:
+    type: array
+    minItems: 1
+    description: 每種念法一項，依顯示的順序排列；有標示時依現在式、過去式、名詞、動詞、形容詞、副詞的順序
+    items:
+      type: object
+      required:
+        - text
+        - label
+      properties:
+        text:
+          type: string
+          minLength: 1
+          description: 這一種念法的標音，不含方括號
+        label:
+          type:
+            - string
+            - 'null'
+          enum:
+            - present
+            - past
+            - noun
+            - verb
+            - adjective
+            - adverb
+            - null
+          description: 這一種念法的時態或詞性，present 為現在式、past 為過去式、noun 為名詞、verb 為動詞、adjective 為形容詞、adverb 為副詞；只有一種念法、分不出來、片語與日文時為 null，同一段文字的念法全部有標示或全部為 null
+examples:
+  - kind: kk
+    readings:
+      - text: rid
+        label: present
+      - text: rɛd
+        label: past
+  - kind: kk
+    readings:
+      - text: ˋiðɚ
+        label: null
+      - text: ˋaɪðɚ
+        label: null
+  - kind: hiragana
+    readings:
+      - text: いきました
+        label: null

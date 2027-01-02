@@ -4,6 +4,7 @@ import {
   type AiExplanationRequest,
   type DictionaryLookup,
   type DictionaryLookupRequest,
+  type TranscriptionData,
   type DictionaryResult,
   type ServiceOutcome,
   type VocabularyItem,
@@ -19,6 +20,7 @@ import type { TextSegment } from '../../domain/textSegment'
 
 /** 內容腳本請背景服務代為呼叫服務與分詞的訊息類型；請求由背景服務發出，不受 YouTube 頁面的 CORS 與 CSP 影響（R-14）。 */
 export const LOOKUP_MESSAGE = 'linguaflow:lookup'
+export const TRANSCRIPTION_MESSAGE = 'linguaflow:transcription'
 export const EXPLAIN_MESSAGE = 'linguaflow:explain'
 export const SEGMENT_MESSAGE = 'linguaflow:segment'
 export const TOKENIZE_MESSAGE = 'linguaflow:tokenize'
@@ -44,6 +46,18 @@ export class BackgroundDictionaryLookup implements DictionaryLookup {
     request: DictionaryLookupRequest,
   ): Promise<ServiceOutcome<DictionaryResult>> {
     return ask({ type: LOOKUP_MESSAGE, request }, { status: 'unreachable' })
+  }
+
+  findTranscription(request: {
+    readonly text: string
+    readonly language: string
+  }): Promise<
+    ServiceOutcome<{ readonly transcription: TranscriptionData | null }>
+  > {
+    return ask(
+      { type: TRANSCRIPTION_MESSAGE, request },
+      { status: 'unreachable' },
+    )
   }
 }
 

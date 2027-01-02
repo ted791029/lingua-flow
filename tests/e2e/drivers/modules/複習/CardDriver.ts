@@ -12,7 +12,6 @@ const BACKSIDE_ONLY = [
   'web-review-translation',
   'web-review-no-translation',
   'web-review-examples',
-  'web-review-reading',
   'web-review-explain',
   'web-review-forgot',
   'web-review-remembered',
@@ -214,24 +213,6 @@ export async function assertOnlyAction(
   expect(label).toBe(name)
   await expect(page.getByTestId('web-review-forgot')).toHaveCount(0)
   await expect(page.getByTestId('web-review-remembered')).toHaveCount(0)
-}
-
-export async function assertReading(
-  world: World,
-  text: string,
-  reading: string | null,
-): Promise<void> {
-  const page = await expectCard(world, 'back', text)
-  const shown = page.getByTestId('web-review-reading')
-  if (reading === null) {
-    await expect(shown).toHaveCount(0)
-  } else {
-    await expect(shown).toBeVisible()
-    await expect(shown).toHaveText(reading)
-  }
-  const { nextCard } = await reviewNext(world)
-  expect(nextCard?.entry.text).toBe(text)
-  expect(nextCard?.reading).toBe(reading)
 }
 
 export function assertFlippedWithin(world: World, limitMs: number): void {

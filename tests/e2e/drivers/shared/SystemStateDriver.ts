@@ -39,6 +39,7 @@ async function prepareService(setup: ServiceSetup = {}): Promise<void> {
   await control.startService()
   await control.setServiceDelay(0)
   await control.setInterfaceTextsFault({ kind: 'none' })
+  await control.setTranscriptionFault(false)
   await control.clearRelayRequests()
   if (setup.native !== false) {
     await putOk('/api/settings/native-language', {

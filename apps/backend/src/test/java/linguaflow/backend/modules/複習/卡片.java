@@ -74,13 +74,6 @@ public class 卡片 {
         assertThat(database.freshExamples(entry.path("id").asLong())).containsExactlyElementsOf(examples);
     }
 
-    @Then("下一張卡片的讀音是 {string}")
-    public void 下一張卡片的讀音是(String 讀音) {
-        JsonNode card = ok().path("nextCard");
-        assertThat(card.path("reading").asText(null)).isEqualTo(讀音);
-        assertThat(database.freshCardEntry(card.path("entry").path("id").asLong()).sortKey()).isEqualTo(讀音);
-    }
-
     @Then("複習回覆尚未選擇學習語言")
     public void 複習回覆尚未選擇學習語言() {
         JsonNode body = assertNothing();

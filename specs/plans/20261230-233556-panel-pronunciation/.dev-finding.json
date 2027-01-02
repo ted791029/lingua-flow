@@ -1,0 +1,14 @@
+{
+ "confirmed": {
+  "AC-12": {
+   "digest": "63a71bf1662772f6",
+   "replaces": [],
+   "confirmed_at": "2027-01-01T00:43:35+00:00"
+  },
+  "AC-13": {
+   "digest": "7f7dfd0d72b4e2a2",
+   "replaces": [],
+   "confirmed_at": "2027-01-01T00:43:35+00:00"
+  }
+ }
+}

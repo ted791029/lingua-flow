@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test'
 import { gotoWebsite, openSettingsPage } from '../drivers/shared/WebsiteDriver'
+import { walkReadingScreens, walkVoiceScreens } from './voiceScreens'
 import { walkReviewScreens, walkTranslationScreen } from './reviewScreens'
 import { expect, report, startFrom, test } from './support'
 
@@ -19,11 +20,15 @@ async function problemsOf(page: Page): Promise<string[]> {
       problems.push('頁面有水平捲軸')
     }
     for (const element of document.querySelectorAll<HTMLElement>(
-      'a, button, input, select',
+      'a, button, input, select, summary',
     )) {
       const name =
         element.getAttribute('data-testid') ??
         `${element.tagName}「${element.textContent?.trim()}」`
+      // 收合的 details 內容不顯示，但仍量得到大小
+      if (!element.checkVisibility()) {
+        continue
+      }
       element.scrollIntoView({ block: 'center' })
       const box = element.getBoundingClientRect()
       if (box.width === 0 || box.height === 0) {
@@ -72,5 +77,23 @@ test('窄視窗時網站的操作都能使用', async ({ world }) => {
     await walkTranslationScreen(world, check)
   }
   report('20261225-153844/NFR-007', { screens, problems: problems.length })
+  expect(problems).toEqual([])
+})
+
+test('窄視窗時語音設定與多種標音的操作都能使用', async ({ world }) => {
+  await startFrom(world, '已有單字')
+  const problems: string[] = []
+  let screens = 0
+  for (const width of WIDTHS) {
+    const check = async (page: Page, screen: string) => {
+      await page.setViewportSize({ width, height: 720 })
+      screens += 1
+      const found = await problemsOf(page)
+      problems.push(...found.map((one) => `${width}px ${screen}：${one}`))
+    }
+    await walkVoiceScreens(world, check)
+    await walkReadingScreens(world, check)
+  }
+  report('20261230-233556/NFR-005', { screens, problems: problems.length })
   expect(problems).toEqual([])
 })

@@ -9,6 +9,10 @@ export interface ApiResult {
 export interface Settings {
   readonly nativeLanguage: string | null
   readonly learningLanguage: string | null
+  readonly voiceChoices?: readonly {
+    readonly language: string
+    readonly voice: { readonly id: string; readonly name: string }
+  }[]
 }
 
 async function call(

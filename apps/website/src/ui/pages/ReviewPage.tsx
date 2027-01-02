@@ -7,12 +7,13 @@ import {
   type MouseEvent,
 } from 'react'
 import { Link, useLocation } from 'react-router'
-import { PronunciationResult, type ReviewCard } from 'core'
+import { PronunciationResult, Transcription, type ReviewCard } from 'core'
 import { EntryExplanation } from '../components/EntryExplanation'
 import { TranslationEditor } from '../components/TranslationEditor'
 import { failureDetail } from '../failures'
 import { Text, useInterfaceTexts, useText } from '../interfaceTexts'
 import { usePronunciation } from '../pronunciation'
+import { Sound } from '../components/Sound'
 import { useWebsite, useWebsiteView, type Website } from '../Website'
 import type { ReviewSave, ReviewView, WebsiteView } from '../Website'
 import { useReview, type ReviewActions } from './useReview'
@@ -322,8 +323,8 @@ function Speak({
   )
   const errorCode =
     error === PronunciationResult.OFFLINE
-      ? 'website.review.speech.offline'
-      : 'website.review.speech.failed'
+      ? 'common.speech.offline'
+      : 'common.speech.failed'
   return (
     <>
       <button
@@ -337,7 +338,7 @@ function Speak({
       >
         <VolumeIcon />
         <span>
-          <Text code="website.review.speak" />
+          <Text code="common.speech.speak" />
         </span>
         <Key>P</Key>
       </button>
@@ -348,11 +349,11 @@ function Speak({
           data-testid="web-review-speak-unavailable"
         >
           <Text
-            code="website.review.speech.unavailable"
+            code="common.speech.unavailable"
             values={{
               language: texts.languageName(
                 language,
-                'website.review.speech.unavailable',
+                'common.speech.unavailable',
               ),
             }}
           />
@@ -452,10 +453,12 @@ function Card({
             <h2 data-testid="web-review-text" lang={entry.language}>
               {entry.text}
             </h2>
-            {back && card.reading !== null && (
-              <p className={styles.reading} lang="ja">
-                <span data-testid="web-review-reading">{card.reading}</span>
-              </p>
+            {card.transcription !== null && (
+              <Sound
+                transcription={Transcription.from(card.transcription)}
+                testIdPrefix="web-review"
+                className={styles.sound}
+              />
             )}
           </div>
           <Speak
@@ -665,6 +668,7 @@ function Backside({
           explanation={explanation}
           onRetryLookUp={() => website.retryLookUp()}
           onRetryAi={(sentence) => website.askAi(sentence)}
+          withoutSound
         />
       )}
     </div>

@@ -60,7 +60,7 @@ public final class WiktionaryReader implements DictionaryReader {
         for (JsonNode sense : node.path("senses")) {
             String definition = definitionOf(sense);
             if (definition != null) {
-                sink.entry(word, null, reading, partOfSpeech, TraditionalChinese.of(definition));
+                sink.entry(word, reading, partOfSpeech, TraditionalChinese.of(definition));
                 hasDefinition = true;
             }
         }

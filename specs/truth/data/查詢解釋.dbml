@@ -3,7 +3,7 @@ Table dictionary_entries {
   language varchar(3) [not null, note: '詞的語言，主語言子標籤']
   match_key varchar(512) [not null, note: '詞正規化後的文字，規則與單字庫的比對鍵相同']
   headword varchar(512) [not null, note: '詞條原本的寫法，大小寫照辭典']
-  phonetic varchar(512) [null, note: '詞的音標；辭典沒有標示時為空']
+  phonetic varchar(512) [null, note: '已停用的辭典音標，只供退回先前版本的程式讀取；停用後匯入的列為空']
   reading varchar(512) [null, note: '日文詞條的平假名讀音；取不到讀音或不是日文時為空']
   part_of_speech varchar(255) [null, note: '這一項解釋的詞性；辭典沒有標示時為空']
   definition text [not null, note: '這一項解釋，臺灣繁體中文，不含詞性與音標']
@@ -21,4 +21,28 @@ Table dictionary_inflections {
   lemma varchar(512) [not null, note: '原形']
 
   Note: '辭典收錄的詞形變化與它的原形；位於 schema linguaflow_dict。'
+}
+
+Table transcriptions {
+  language varchar(3) [pk, note: '文字的語言，主語言子標籤']
+  match_key varchar(512) [pk, note: '文字正規化後的內容，規則與單字庫的比對鍵相同']
+  position smallint [pk, note: '同一段文字的念法順序，第一種為 1；有標示時依 label 列出的順序，沒有時依來源的順序']
+  reading varchar(512) [not null, note: '這一種念法的標音，不含方括號']
+  label varchar(16) [null, note: '這一種念法的時態或詞性：present、past、noun、verb、adjective、adverb；只有一種念法或分不出來時為空']
+
+  Note: '''
+    查表取得的標音，一段文字的一種念法一列，不分語言共用；沒有列的文字就是查不到標音。位於 schema linguaflow_dict。
+    標音的種類由語言決定，不另存；日文的標音由辭典讀音與斷詞取得，沒有列。
+    CHECK ck_transcriptions_position：position 至少為 1。
+    CHECK ck_transcriptions_reading：reading 不能是空字串，也不能只有空格。
+    CHECK ck_transcriptions_label：label 為空，或是 present、past、noun、verb、adjective、adverb 其中之一。
+    同一段文字的各列全部有 label 且互不相同，或全部為空，由寫入標音資料的程式保證。
+  '''
+}
+
+Table transcription_releases {
+  language varchar(3) [pk, note: '標音的語言，主語言子標籤']
+  imported_release varchar(255) [not null, note: '已寫入的標音資料的識別，由來源檔、時態與詞性的標示檔、更正清單及轉換規則的版本決定；更新的交易先占住這一列時為空字串，提交前改為實際的識別']
+
+  Note: '每種語言目前寫入 transcriptions 的是哪一份標音資料；從未寫入的語言沒有列。位於 schema linguaflow_dict。'
 }

@@ -1,4 +1,4 @@
-import { createBdd } from 'playwright-bdd'
+import { createBdd, type DataTable } from 'playwright-bdd'
 import {
   assertNothingMoreSpoken,
   assertNothingSpoken,
@@ -8,20 +8,38 @@ import {
   assertSpeechUnavailable,
   assertSpoken,
   assertSpokenByLocal,
+  assertSpokenWithVoice,
   assertStartedWithin,
   assertStopped,
   cutOnlineSpeech,
   pressSpeak,
+  removeVoice,
   setSpeechDuration,
   silenceOnlineSpeech,
   useBothVoices,
   useLocalVoice,
   useNoVoice,
   useOnlineVoice,
+  useVoices,
 } from '../../../drivers/modules/發音/SpeechDriver'
 import { test } from '../../fixtures'
 
 const { Step, Then } = createBdd(test)
+
+Step('電腦有下列語音：', async ({ world }, dataTable: DataTable) => {
+  await useVoices(
+    world,
+    dataTable.hashes().map((row) => ({
+      name: row['名稱'] as string,
+      language: row['語言'] as string,
+      kind: row['種類'] as string,
+    })),
+  )
+})
+
+Step('從電腦移除語音 {string}', async ({ world }, 語音: string) => {
+  await removeVoice(world, 語音)
+})
 
 Step('電腦有 {string} 的本機語音', async ({ world }, 語言: string) => {
   await useLocalVoice(world, 語言)
@@ -110,5 +128,12 @@ Then(
   '線上語音只收到 {string} 與語言 {string}',
   async ({ world }, 文字: string, 語言: string) => {
     await assertOnlineReceivedOnly(world, 文字, 語言)
+  },
+)
+
+Then(
+  '以語音 {string} 念出 {string}',
+  async ({ world }, 語音: string, 文字: string) => {
+    await assertSpokenWithVoice(world, 語音, 文字)
   },
 )

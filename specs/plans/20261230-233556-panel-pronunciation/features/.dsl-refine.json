@@ -1,0 +1,435 @@
+{
+  "generated_at": "2027-01-01T19:11:16+00:00",
+  "acceptance": {
+    "AC-01": {
+      "hash": "9b6c60e5cab74b98e1e556ccd5a4f66925d295c9cd88efd6d8cf6de6815d7c9d",
+      "text": "    Example: AC-01 AI 解釋要 3 秒才回來時，對 morning 請 AI 解釋後把滑鼠移到字幕與面板以外\n      Given AI 解釋要 3 秒才回來\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"morning\"\n      And 請 AI 解釋，不等解釋回來\n      And 滑鼠移到插件字幕與解釋面板以外\n      And 等待 1 秒\n      Then 解釋面板維持開啟\n      And 影片為 \"暫停中\"\n      When 等待 3 秒\n      Then 解釋面板顯示 \"morning\" 的 AI 解釋\n      When 滑鼠移進解釋面板\n      And 滑鼠移到插件字幕與解釋面板以外\n      And 等待 0.3 秒\n      Then 解釋面板已關閉\n      And 影片為 \"播放中\"\n",
+      "groups": 3
+    },
+    "AC-02": {
+      "hash": "1fef48415c8969be056543afa514d87af660a2ea537611ce57a8957b3b7e8991",
+      "text": "    Example: AC-02 等待 apple 的 AI 解釋時停在並點選 morning，解釋回來後再停到 morning 上\n      Given AI 解釋要 3 秒才回來\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 請 AI 解釋，不等解釋回來\n      And 滑鼠移到單字 \"morning\" 上\n      And 等待 1 秒\n      Then 解釋面板仍以 \"apple\" 為對象\n      When 點選單字 \"morning\"\n      Then 解釋面板仍以 \"apple\" 為對象\n      When 等待 3 秒\n      Then 解釋面板顯示 \"apple\" 的 AI 解釋\n      When 滑鼠移到單字 \"apple\" 上\n      And 滑鼠移到單字 \"morning\" 上\n      And 等待 0.3 秒\n      Then 解釋面板改以 \"morning\" 為對象\n",
+      "groups": 4
+    },
+    "AC-11": {
+      "hash": "e124dce849ed7036f41301791478e8983614190d95cd62a17effa2f2ae813036",
+      "text": "    Example: AC-11 AI 解釋要 3 秒才回來時，對 apple 請 AI 解釋後按關閉\n      Given AI 解釋要 3 秒才回來\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 請 AI 解釋，不等解釋回來\n      And 關閉解釋面板\n      Then 解釋面板已關閉\n      When 等待 3 秒\n      Then 解釋面板已關閉",
+      "groups": 2
+    },
+    "AC-05": {
+      "hash": "6e702bba688274fd0c9659a168b0b44ef335f4d2e8a7280c49657bb1492590f5",
+      "text": "    Example: AC-05 在解釋面板看 apple，再到複習看 call it a day 的卡片\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      # 預設值：英文的標音是 KK 音標，畫面上沒有其他音標\n      Then 解釋面板在 \"apple\" 旁顯示標音 \"[ˋæpḷ]\"\n      When 開啟網站的複習\n      Then 卡片正面只顯示 \"call it a day\"、標音 \"[kɔl ɪt ə de]\" 與發音按鈕\n      When 點一下 \"call it a day\" 的卡片，翻到背面\n      Then 卡片背面在 \"call it a day\" 旁顯示標音 \"[kɔl ɪt ə de]\"\n\n    # 涵蓋：US3、FR-010、FR-011",
+      "groups": 3
+    },
+    "AC-06": {
+      "hash": "796f0e5b054397286544966216b76adcf319502d23b74bb9d484e6cb79fbd271",
+      "text": "    Example: AC-06 當前學習語言改成日文後複習行きました\n      Given 在網站選擇當前學習語言 \"日文\"\n      When 開啟網站的複習\n      # 預設值：日文的標音是平假名讀音\n      Then 卡片正面只顯示 \"行きました\"、標音 \"いきました\" 與發音按鈕\n      When 點一下 \"行きました\" 的卡片，翻到背面\n      Then 卡片背面在 \"行きました\" 旁顯示標音 \"いきました\"\n",
+      "groups": 2
+    },
+    "AC-08": {
+      "hash": "bf87ff3f5906fb57b3389f57790eca24f88f9e0b975af997f48d36197b2d7ea9",
+      "text": "    Example: AC-08 在法文影片點選還沒有標音資料的 café 後按發音\n      Given 電腦有 \"法文\" 的本機語音\n      # 預設值：影片 \"Bonjour Paris\" 的 YouTube 字幕已打開並選擇法文，其中一句是 \"J'aime ce café.\"；法文還沒有標音資料\n      When 開啟影片 \"Bonjour Paris\"\n      And 影片播放到句子 \"J'aime ce café.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"café\"\n      Then 解釋面板沒有標音\n      When 按下解釋面板的發音\n      Then 以 \"法文\" 念出 \"café\"",
+      "groups": 2
+    },
+    "AC-03": {
+      "hash": "cbadd463f3bea09e4fadc86ce54d07950157f4b7a068bee6aff4edc04acdf860",
+      "text": "    Example: AC-03 設定選了 Hazel（英國）時，在 call it a day 的解釋面板按發音\n      Given 電腦有美國英文的語音 \"Zira\" 與英國英文的語音 \"Hazel\"\n      And 在網站的設定選擇語音 \"Hazel（英國）\"\n      # 預設值：念 call it a day 要 2 秒\n      When 影片播放到句子 \"Let's call it a day.\"\n      And 選取片語 \"call it a day\"\n      Then 沒有念出任何內容\n      When 按下解釋面板的發音\n      Then 以語音 \"Hazel\" 念出 \"call it a day\"\n      When 還沒念完就再按一次解釋面板的發音\n      Then 停下前一次，從頭念出 \"call it a day\"\n      When 還沒念完就關閉解釋面板\n      Then 已停止念 \"call it a day\"\n",
+      "groups": 4
+    },
+    "AC-04": {
+      "hash": "054947c0c6390a55ac6f281a7a4f55e3ae5afedbe0e8ffe3a8fa120a3fcbfd28",
+      "text": "    Example: AC-04 電腦沒有英文的語音時，點選 apple 後加入單字庫\n      Given 電腦沒有 \"英文\" 的語音\n      When 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      Then 解釋面板的發音不能按，並說明原因\n      And 解釋面板顯示辭典解釋 \"蘋果\"\n      When 以 \"記憶中\" 加入單字庫\n      Then 解釋面板顯示 \"apple\" 的狀態為 \"記憶中\"",
+      "groups": 2
+    },
+    "AC-09": {
+      "hash": "be56e118365cfde60facf690cc795098cc46bf40e93e05084bae757f9b853206",
+      "text": "    Example: AC-09 語音是自動時在卡片按發音，再到設定頁改選 Hazel（英國）\n      # 預設值：Zira 與 Hazel 都裝在電腦上；自動挑選英文語音時優先用美國的\n      Given 電腦有美國英文的語音 \"Zira\" 與英國英文的語音 \"Hazel\"\n      When 開啟網站的複習\n      And 按下卡片的發音\n      Then 以語音 \"Zira\" 念出 \"call it a day\"\n      When 開啟網站的設定\n      Then 選擇的語音是 \"自動\"\n      And 可以選擇的語音依序為 \"自動、Zira（美國）、Hazel（英國）\"\n      When 選擇語音 \"Hazel（英國）\"\n      And 按下試聽\n      Then 以語音 \"Hazel\" 念出一段英文\n      When 開啟網站的複習\n      And 按下卡片的發音\n      Then 以語音 \"Hazel\" 念出 \"call it a day\"\n      When 開啟影片 \"Morning Talk\"\n      And 影片播放到句子 \"I ate an apple this morning.\"\n      And 滑鼠移到插件字幕上\n      And 點選單字 \"apple\"\n      And 按下解釋面板的發音\n      Then 以語音 \"Hazel\" 念出 \"apple\"\n",
+      "groups": 5
+    },
+    "AC-10": {
+      "hash": "0072aa296bec59c890f1fec7fa46216c6acc252b793981941a146ec50ffa9232",
+      "text": "    Example: AC-10 電腦沒有日文的語音時按下新增語音，照步驟加裝後再開啟設定頁\n      Given 在網站選擇當前學習語言 \"日文\"\n      And 電腦沒有 \"日文\" 的語音\n      When 開啟網站的設定\n      Then 設定頁說明沒有 \"日文\" 的語音\n      And 新增語音的提問已經展開，步驟依序為 \"在 Windows 的語音設定按新增語音、勾選語言並新增、重新開啟瀏覽器後回來選擇\"\n      When 按下新增語音\n      Then 打開 Windows 的語音設定\n      # 預設值：Windows 的日文語音一次會裝好四個\n      When 在 Windows 的語音設定加裝 \"日文\" 的語音\n      And 重新開啟瀏覽器\n      And 開啟網站的設定\n      Then 可以選擇的語音依序為 \"自動、Ayumi（日本）、Haruka（日本）、Ichiro（日本）、Sayaka（日本）\"\n",
+      "groups": 3
+    },
+    "AC-12": {
+      "hash": "4aa6061e2f6baf0e34ad19e01fb47ce34cadf19c849187efb26be2da6aa3dab5",
+      "text": "    Example: AC-12 服務無法使用時，在設定頁改選 Hazel（英國）\n      Given 電腦有美國英文的語音 \"Zira\" 與英國英文的語音 \"Hazel\"\n      When 開啟網站的設定\n      And LinguaFlow 服務停止\n      And 選擇語音 \"Hazel（英國）\"\n      Then 設定頁提示 \"儲存失敗\"，並可以重試\n      And 目前的語音仍是 \"自動\"\n",
+      "groups": 1
+    },
+    "AC-13": {
+      "hash": "9692e57d7e1ef95532fbee21e69ca68d711997d49686cc46508cd76236bc11b8",
+      "text": "    Example: AC-13 選了需要網路的語音後，在沒有網路時按卡片的發音\n      Given 電腦有美國英文的本機語音 \"Zira\" 與線上語音 \"Google US English\"\n      And 在網站的設定選擇語音 \"Google US English（美國，需要網路）\"\n      And 電腦沒有連上網路\n      When 開啟網站的複習\n      And 按下卡片的發音\n      Then 卡片說明無法發音是因為 \"英文的語音沒有回應\"，並且可以再按一次",
+      "groups": 1
+    }
+  },
+  "coverage": [
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "等待 AI 解釋時，滑鼠離開後解釋面板不能自動關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "等待 AI 解釋時，由插件暫停的影片必須維持暫停",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "等待 AI 解釋時滑鼠離開後，解釋回來時解釋面板必須顯示這份解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "AI 解釋回來後，滑鼠離開解釋面板必須恢復自動關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-01",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放",
+      "change": "無"
+    },
+    {
+      "ac": "AC-02",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "等待 AI 解釋時，滑鼠停在其他單字上不能改變解釋面板的對象",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "等待 AI 解釋時，選取其他內容不能改變解釋面板的對象",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "等待 AI 解釋時選取其他內容後，解釋面板仍必須顯示原本對象的解釋",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-02",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "AI 解釋回來後，滑鼠停在其他單字上必須恢復改以該單字為對象",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "解釋面板發音.feature",
+      "rule": "沒有按下發音時，解釋面板不能念出任何內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "解釋面板發音.feature",
+      "rule": "按下解釋面板的發音後，必須以設定選的語音念出選取的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "解釋面板發音.feature",
+      "rule": "解釋面板念的途中再按一次發音時，必須停下並從頭念",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-03",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "解釋面板發音.feature",
+      "rule": "解釋面板關閉時，必須停止發音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "解釋面板發音.feature",
+      "rule": "沒有可用的語音時，解釋面板的發音必須標示為不能按並說明原因",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "解釋面板發音.feature",
+      "rule": "沒有可用的語音時，解釋面板的其他操作必須照常",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-04",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "解釋面板發音.feature",
+      "rule": "沒有可用的語音時，解釋面板的其他操作必須照常",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "標音.feature",
+      "rule": "解釋面板必須在選取的內容旁顯示標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "標音.feature",
+      "rule": "英文的標音必須是 KK 音標",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "標音.feature",
+      "rule": "單字卡片的正面必須顯示標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "標音.feature",
+      "rule": "單字卡片必須附上標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "標音.feature",
+      "rule": "英文的標音必須是 KK 音標",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-05",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "標音.feature",
+      "rule": "單字卡片的背面必須顯示標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "標音.feature",
+      "rule": "單字卡片的正面必須顯示標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "標音.feature",
+      "rule": "單字卡片必須附上標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "標音.feature",
+      "rule": "日文的標音必須是平假名讀音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-06",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "標音.feature",
+      "rule": "單字卡片的背面必須顯示標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "標音.feature",
+      "rule": "查不到標音時，不能提供標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "1",
+      "endpoint": "backend",
+      "feature": "標音.feature",
+      "rule": "查不到標音時，不能提供標音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-08",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "標音.feature",
+      "rule": "查不到標音時，發音必須照常",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "選擇是自動時，英文必須優先用美國的語音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "沒有選過語音時，選擇的語音必須是自動",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "設定頁必須只列出自動與能念當前學習語言的語音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "2",
+      "endpoint": "backend",
+      "feature": "選擇語音.feature",
+      "rule": "沒有選過語音時，選擇的語音必須是自動",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "按下試聽後，必須以目前選的語音念出一段當前學習語言的內容",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "3",
+      "endpoint": "backend",
+      "feature": "選擇語音.feature",
+      "rule": "選擇的語音必須保存",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "4",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "選擇語音後，單字卡片必須以選的語音念出",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-09",
+      "group": "5",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "選擇語音後，解釋面板必須以選的語音念出",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "沒有可用的語音時，設定頁必須說明沒有",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "沒有可用的語音時，新增語音的提問必須自動展開並列出步驟",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "按下新增語音後，必須打開 Windows 的語音設定",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-10",
+      "group": "3",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "加裝語音並重新開啟瀏覽器後，必須能選擇新的語音",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "等待 AI 解釋時按關閉，解釋面板必須立即關閉",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-11",
+      "group": "2",
+      "endpoint": "frontend",
+      "feature": "查詢解釋.feature",
+      "rule": "等待 AI 解釋時關閉解釋面板後，解釋面板不能再次開啟",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "儲存語音失敗時，必須說明失敗並可以重試",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-12",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "儲存語音失敗時，選擇的語音不能改變",
+      "change": "ADD"
+    },
+    {
+      "ac": "AC-13",
+      "group": "1",
+      "endpoint": "frontend",
+      "feature": "選擇語音.feature",
+      "rule": "選的線上語音連不上網路時，必須說明無法發音，不能改用其他語音",
+      "change": "ADD"
+    }
+  ]
+}

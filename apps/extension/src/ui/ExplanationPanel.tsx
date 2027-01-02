@@ -2,23 +2,27 @@ import {
   forwardRef,
   useLayoutEffect,
   useRef,
+  useSyncExternalStore,
   type CSSProperties,
   type ReactNode,
 } from 'react'
-import type {
-  AddUnavailableReason,
-  InterfaceTextCode,
-  InterfaceTexts,
-  LookupState,
-  Phrase,
-  SaveCompletion,
-  TranslationState,
-  VocabularyStatus,
+import {
+  Language,
+  PronunciationResult,
+  type AddUnavailableReason,
+  type InterfaceTextCode,
+  type InterfaceTexts,
+  type LookupState,
+  type Phrase,
+  type SaveCompletion,
+  type TranslationState,
+  type VocabularyStatus,
 } from 'core'
 import { failureDetail } from './failures'
 import { Text, useInterfaceTexts, useText } from './interfaceTexts'
 import type { PanelView } from './PluginUi'
 import { setScrollable } from './scrollable'
+import { Sound } from './Sound'
 import { phraseWithLanguages, SETTINGS_URL, STATUS_NAMES } from './texts'
 
 /** 面板上的按鈕轉達給流程的操作。 */
@@ -28,6 +32,10 @@ export interface PanelActions {
   askAi(): void
   chooseStatus(status: VocabularyStatus): void
   retrySaving(): void
+  pronounce(): void
+  canPronounce(): boolean
+  /** 語音清單改變時通知。 */
+  readonly subscribeVoices: (listener: () => void) => () => void
 }
 
 /** 一則標題與說明；`error` 為失敗（標題用錯誤的顏色），其餘為一般的提示。 */
@@ -152,7 +160,6 @@ function Lookup({
           <h3 className="lf-panel-title">
             <Text code="common.dictionary.title" />
           </h3>
-          {dictionary.phonetic !== null && <span>{dictionary.phonetic}</span>}
           {dictionary.senses.map((sense, index) => (
             <p key={index}>
               {sense.partOfSpeech !== null && (
@@ -503,6 +510,91 @@ function AddArea({
   )
 }
 
+/** 發音按鈕與標音，以及下方不能發音、發音失敗的說明。 */
+function Speak({
+  view,
+  actions,
+}: {
+  readonly view: PanelView
+  readonly actions: PanelActions
+}) {
+  const texts = useInterfaceTexts()
+  const available = useSyncExternalStore(actions.subscribeVoices, () =>
+    actions.canPronounce(),
+  )
+  const language = new Language(view.selection.language).getCode()
+  const errorCode =
+    view.speechError === PronunciationResult.OFFLINE
+      ? 'common.speech.offline'
+      : 'common.speech.failed'
+  return (
+    <>
+      <div className="lf-panel-say">
+        <button
+          type="button"
+          className="lf-panel-button lf-panel-speak"
+          data-testid="ext-panel-speak"
+          aria-disabled={available ? undefined : true}
+          aria-describedby={available ? undefined : SPEAK_WHY_ID}
+          onClick={() => actions.pronounce()}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+            <path d="M16 9a5 5 0 0 1 0 6" />
+            <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+          </svg>
+          <span>
+            <Text code="common.speech.speak" />
+          </span>
+        </button>
+        {view.transcription !== null && (
+          <Sound transcription={view.transcription} />
+        )}
+      </div>
+      {!available && (
+        <p
+          className="lf-speak-note"
+          id={SPEAK_WHY_ID}
+          data-testid="ext-panel-speak-unavailable"
+        >
+          <Text
+            code="common.speech.unavailable"
+            values={{
+              language: texts.languageName(
+                language,
+                'common.speech.unavailable',
+              ),
+            }}
+          />
+        </p>
+      )}
+      {available && view.speechError !== null && (
+        <p
+          className="lf-speak-note lf-speak-fail"
+          role="alert"
+          data-testid="ext-panel-speak-error"
+        >
+          <Text
+            code={errorCode}
+            values={{ language: texts.languageName(language, errorCode) }}
+          />
+        </p>
+      )}
+    </>
+  )
+}
+
+const SPEAK_WHY_ID = 'lf-speak-why'
+
 /**
  * 內容超過最大高度時只捲動中間；中間不到一行高時改為除了關閉鈕以外一起捲動，剛失敗時捲到失敗的標題
  * （20261218-234241/UI-03「內容超過最大高度」）。同一個選取的內容更新時保留捲動的位置，換成另一個詞時回到頂端。
@@ -530,13 +622,23 @@ function useFittedCard(view: PanelView) {
         : { all: 0, content: 0 }
     selectionRef.current = view.selection
 
-    card.classList.remove('lf-tight')
+    card.classList.remove('lf-tight', 'lf-snug')
     const line = Number.parseFloat(getComputedStyle(content).lineHeight)
     const overflowing = [content, all].some(
       (element) => element.scrollHeight > element.clientHeight + 1,
     )
     const tight = overflowing && content.clientHeight < line
     card.classList.toggle('lf-tight', tight)
+    // 一起捲動而高度放得下操作列與兩行時，操作列黏在底部
+    const foot = card.querySelector<HTMLElement>(
+      '[data-testid="ext-panel-add-area"]',
+    )
+    card.classList.toggle(
+      'lf-snug',
+      tight &&
+        foot !== null &&
+        all.clientHeight >= foot.offsetHeight + 2 * line,
+    )
     setScrollable(
       content,
       overflowing && !tight ? t('extension.panel.contentName') : null,
@@ -633,6 +735,7 @@ export const ExplanationPanel = forwardRef<
             >
               {selection.text}
             </h2>
+            <Speak view={view} actions={actions} />
             {baseForm !== null && (
               <p className="lf-panel-lemma">
                 <Text

@@ -13,6 +13,7 @@ import { addBulkEntries } from '../drivers/modules/單字庫/VocabularyPageDrive
 import { api } from '../drivers/shared/ApiClient'
 import { entryOf } from '../drivers/shared/entries'
 import {
+  configurePluginSpeech,
   controlMicrophone,
   saySpeech,
   sendTestCommand,
@@ -23,10 +24,14 @@ import {
   openVideo,
   playToSentence,
   reloadVideoPageAsUser,
+  seekTo,
   videoPageOf,
 } from '../drivers/shared/VideoDriver'
 import { gotoWebsite, openSettingsPage } from '../drivers/shared/WebsiteDriver'
 import type { World } from '../drivers/shared/World'
+import { setViewportWidth } from '../drivers/modules/查詢解釋/HoverDriver'
+import { DEFAULT_SPEECH, type FakeSpeechConfig } from '../support/fakeSpeech'
+import { walkReadingScreens, walkVoiceScreens } from './voiceScreens'
 import { walkReviewScreens, walkTranslationScreen } from './reviewScreens'
 import { expect, installDeepQuery, report, startFrom, test } from './support'
 
@@ -69,7 +74,9 @@ function layoutProblems(page: Page, selector: string): Promise<string[]> {
     const isShown = (element: Element) => {
       const box = element.getBoundingClientRect()
       // 只給螢幕閱讀器讀的文字縮成 1 像素
+      // 收合的 details 內容不顯示，但仍量得到大小
       return (
+        element.checkVisibility() &&
         box.width > 1 &&
         box.height > 1 &&
         getComputedStyle(element).visibility !== 'hidden'
@@ -123,7 +130,20 @@ function layoutProblems(page: Page, selector: string): Promise<string[]> {
       if (!(element instanceof HTMLSelectElement)) {
         continue
       }
-      const width = element.getBoundingClientRect().width
+      const box = element.getBoundingClientRect()
+      // 語音選單是原生下拉選單，選項是電腦與瀏覽器給的語音名稱，窄視窗時收合的選單放不下選中的那一項；
+      // 展開的清單看得到全名（T189），所以不比它的文字寬度，只確認選單本身沒有超出畫面
+      if (element.getAttribute('data-testid') === 'web-voice-select') {
+        const area = root.getBoundingClientRect()
+        if (
+          box.left < area.left - tolerance ||
+          box.right > area.right + tolerance
+        ) {
+          problems.push(`web-voice-select 左右超出 ${target}`)
+        }
+        continue
+      }
+      const width = box.width
       for (const option of element.options) {
         const probe = element.cloneNode(false) as HTMLSelectElement
         probe.removeAttribute('data-testid')
@@ -210,6 +230,55 @@ async function changeNativeLanguage(tag: string): Promise<void> {
     nativeLanguage: tag,
   })
   expect(result.status).toBe(200)
+}
+
+for (const { tag, native } of LANGUAGES) {
+  test(`發音與標音的畫面完整顯示：${tag}`, async ({ world }) => {
+    test.setTimeout(420_000)
+    await startFrom(world, '已有單字')
+    await changeNativeLanguage(native)
+    const problems: string[] = []
+    const check = async (page: Page, screen: string, selector = 'body') => {
+      await installDeepQuery(page)
+      const found = await layoutProblems(page, selector)
+      problems.push(...found.map((one) => `${tag} ${screen}：${one}`))
+    }
+    for (const width of [...WEBSITE_WIDTHS, 720, 390]) {
+      const atWidth = async (page: Page, screen: string) => {
+        await page.setViewportSize({ width, height: 720 })
+        await check(page, `${screen} ${width}px`)
+      }
+      await walkVoiceScreens(world, atWidth)
+      await walkReadingScreens(world, atWidth)
+    }
+
+    await openPlugin(world, 'World Record')
+    const page = videoPageOf(world)
+    await page.locator('video.html5-main-video').evaluate((media) => {
+      ;(media as HTMLVideoElement).pause()
+    })
+    await seekTo(page, 0.2)
+    await clickWord(world, 'record')
+    await expect(page.getByTestId('ext-panel-reading')).toHaveCount(2)
+    await expect(page.getByTestId('ext-panel-lookup-loading')).toHaveCount(0)
+    await check(page, '多種標音的解釋面板', '[data-testid="ext-panel"]')
+    for (const { screen, testId, config } of SPEECH_NOTES) {
+      await configurePluginSpeech(page, { ...DEFAULT_SPEECH, ...config })
+      // 沒有語音時按鈕是 aria-disabled，仍然按下去
+      await page.getByTestId('ext-panel-speak').click({ force: true })
+      await expect(page.getByTestId(testId)).toBeVisible({ timeout: 8_000 })
+      await check(page, screen, '[data-testid="ext-panel"]')
+    }
+    await setViewportWidth(world, 480)
+    await check(page, '縮小的播放器', '[data-testid="ext-panel"]')
+    const unreachable = await unreachableInPanel(page)
+    problems.push(...unreachable.map((one) => `${tag} 縮小的播放器：${one}`))
+    report('20261230-233556/NFR-005 發音與標音', {
+      language: tag,
+      problems: problems.length,
+    })
+    expect(problems).toEqual([])
+  })
 }
 
 for (const { tag, native, fonts } of LANGUAGES) {
@@ -380,6 +449,65 @@ for (const { tag, native, fonts } of LANGUAGES) {
     finish('插件的介面文字')
   })
 }
+
+/** 播放器縮小時，解釋面板上捲不到或被蓋住的項目。 */
+function unreachableInPanel(page: Page): Promise<string[]> {
+  return page.getByTestId('ext-panel').evaluate((panel) => {
+    const root = panel.getRootNode() as ShadowRoot
+    const problems: string[] = []
+    for (const element of panel.querySelectorAll<HTMLElement>(
+      'button, [data-testid]',
+    )) {
+      element.scrollIntoView({ block: 'center' })
+      const box = element.getBoundingClientRect()
+      if (box.width <= 1 || box.height <= 1) {
+        continue
+      }
+      const top = root.elementFromPoint(
+        box.x + box.width / 2,
+        box.y + box.height / 2,
+      )
+      if (top === null || !(element.contains(top) || top.contains(element))) {
+        problems.push(
+          `${element.getAttribute('data-testid') ?? element.tagName} 捲不到`,
+        )
+      }
+    }
+    return problems
+  })
+}
+
+/** 解釋面板的三種發音說明：沒有語音、發音失敗、線上語音連不上網路。 */
+const SPEECH_NOTES: readonly {
+  readonly screen: string
+  readonly testId: string
+  readonly config: Partial<FakeSpeechConfig>
+}[] = [
+  {
+    screen: '沒有語音的說明',
+    testId: 'ext-panel-speak-unavailable',
+    config: {
+      voices: DEFAULT_SPEECH.voices.filter((voice) => voice.lang === 'ja-JP'),
+    },
+  },
+  {
+    screen: '發音失敗的說明',
+    testId: 'ext-panel-speak-error',
+    config: {
+      voices: [{ lang: 'en-US', local: false, isDefault: false }],
+      onlineSilent: true,
+    },
+  },
+  {
+    screen: '連不上網路的說明',
+    testId: 'ext-panel-speak-error',
+    config: {
+      voices: [{ lang: 'en-US', local: false, isDefault: false }],
+      onlineSilent: true,
+      offline: true,
+    },
+  },
+]
 
 /** 重新載入影片頁：離開劇院與全螢幕模式，插件換成目前的介面語言。 */
 async function openPlugin(world: World, video: string): Promise<void> {

@@ -23,6 +23,8 @@ import {
   type VocabularyActionDisplay,
   type VocabularyCollector,
   type VocabularyStatus,
+  PronunciationResult,
+  type Transcription,
 } from 'core'
 import type { BilingualSubtitle } from '../application/BilingualSubtitle'
 import type { BackgroundNoise } from '../application/BackgroundNoise'
@@ -113,6 +115,11 @@ export interface PanelView {
   readonly baseForm: string | null
   readonly translation: TranslationState
   readonly ai: AiState
+  /** 選取內容的標音；還沒取得或沒有時為 null。 */
+  readonly transcription: Transcription | null
+  /** 沒有念成而要說明的結果；沒有時為 null。 */
+  readonly speechError:
+    PronunciationResult.OFFLINE | PronunciationResult.FAILED | null
   /** 是否提供「請 AI 解釋」：尚未設定母語或從未取得過設定時不提供。 */
   readonly canAskAi: boolean
   readonly add: AddAreaView
@@ -720,6 +727,10 @@ export class PluginUi
     from: Word,
     to: Word,
   ): void {
+    // 等 AI 解釋時面板固定，拖曳也不出現新的選取（20261230-233556/R-05）
+    if (this.controls?.explanation.isWaitingForAi() === true) {
+      return
+    }
     const words = displaySentence.wordsBetween(from, to)
     const first = words.at(0)
     const last = words.at(-1)
@@ -859,6 +870,8 @@ export class PluginUi
               baseForm: null,
               translation: { kind: 'none' },
               ai: { kind: 'idle' },
+              transcription: null,
+              speechError: null,
               canAskAi: false,
               add: EMPTY_ADD_AREA,
               save: { kind: 'idle' },
@@ -892,6 +905,32 @@ export class PluginUi
     } else {
       void subtitle.syncSettings()
     }
+  }
+
+  /** 按發音按鈕。 */
+  pronounce(): void {
+    this.controls?.explanation.pronounce()
+  }
+
+  canPronounce(): boolean {
+    return this.controls?.explanation.canPronounce() ?? false
+  }
+
+  readonly subscribeVoices = (listener: () => void): (() => void) =>
+    this.controls?.explanation.subscribeVoices(listener) ?? (() => {})
+
+  showPronunciation(result: PronunciationResult | null): void {
+    this.updatePanel({
+      speechError:
+        result === PronunciationResult.OFFLINE ||
+        result === PronunciationResult.FAILED
+          ? result
+          : null,
+    })
+  }
+
+  showTranscription(transcription: Transcription): void {
+    this.updatePanel({ transcription })
   }
 
   /** 按「請 AI 解釋」或「重試」。 */

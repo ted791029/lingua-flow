@@ -1,0 +1,10 @@
+type: object
+description: 使用者為一種學習語言選的語音
+required:
+  - language
+  - voice
+properties:
+  language:
+    $ref: ./LanguageCode.yaml
+  voice:
+    $ref: ./ChosenVoice.yaml

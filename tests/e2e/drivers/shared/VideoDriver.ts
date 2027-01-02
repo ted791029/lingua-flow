@@ -2,10 +2,12 @@ import { expect, type Page } from '@playwright/test'
 import { loadVideoByTitle, type FakeVideo } from '../../support/fakeYoutube'
 import { languageTag } from './languages'
 import {
+  configurePluginSpeech,
   makeTranslatorFail,
   makeTranslatorUnavailable,
   setPluginClock,
 } from './PluginControl'
+import { DEFAULT_SPEECH } from '../../support/fakeSpeech'
 import { startSwitchRecord } from './SwitchRecord'
 import type { World } from './World'
 
@@ -57,6 +59,10 @@ export async function applyInjectedFaults(
   }
   for (const text of world.failingTexts) {
     await makeTranslatorFail(page, text)
+  }
+  // 假的發音的設定不跨頁保存
+  if (world.speech !== DEFAULT_SPEECH) {
+    await configurePluginSpeech(page, world.speech)
   }
 }
 

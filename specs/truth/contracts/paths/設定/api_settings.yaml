@@ -3,10 +3,12 @@ get:
     - 設定
   summary: 取得設定
   operationId: getSettings
-  description: 取得目前的母語與當前學習語言，供網站與插件使用。
+  description: 取得目前的母語、當前學習語言與每種學習語言選的語音，供網站與插件使用。
   x-inner-needs:
     data:
       - name: settings
+        access: read
+      - name: voice_choices
         access: read
     files: []
   responses:

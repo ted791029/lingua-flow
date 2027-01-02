@@ -62,6 +62,15 @@ Feature: 設定
       When 從 "請先選擇學習語言" 的提示前往設定
       Then 網站顯示 "設定"
 
+  Rule: 尚未選擇學習語言時，設定頁不能顯示語音的選擇
+
+    Example: 尚未選擇學習語言時開啟設定
+      # 預設值：母語是繁體中文，尚未選擇學習語言，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文；英文依序為 "I ate an apple this morning."、"Apple pie is great."、"Let's call it a day."，另有日文 "映画を見に行きました。"
+      Given 系統處於 "尚未選擇學習語言"
+      When 點選側邊選單的 "設定"
+      Then 設定頁沒有選擇語音的選單，並提示先選擇學習語言
+
   Rule: 學習語言不能與母語相同
 
     Example: 尚未選擇學習語言時從首頁的提示前往設定並選擇中文
@@ -214,6 +223,19 @@ Feature: 設定
       And 滑鼠移到插件字幕上
       And 點選單字 "apple"
       Then 解釋面板不能請 AI 解釋
+
+  Rule: 尚未設定母語時，單字庫必須照常顯示標音
+
+    Example: 尚未設定母語時在單字庫查看 apple 的解釋
+      # 預設值：尚未設定母語，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "尚未設定母語"
+      And 單字庫另有下列項目：
+        | 語言 | 原文  | 翻譯 | 狀態   | 例句                         |
+        | 英文 | apple |      | 記憶中 | I ate an apple this morning. |
+      And 點選側邊選單的 "單字庫"
+      When 在單字庫查看 "apple" 的解釋
+      Then 單字庫在 "apple" 的解釋顯示標音 "[ˋæpḷ]"
 
   Rule: 學習語言不以空格分隔單字時，跟讀必須以詞判斷太短的句子
 

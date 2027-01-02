@@ -29,8 +29,11 @@ public class ExplanationQuery {
     }
 
     /** 查詢結果，供其他上下文使用。{@code result} 為 found、not_found 或 no_dictionary。 */
-    public record DictionaryLookup(String result, String lemma, String phonetic, List<Sense> senses,
-            String translationToSave) {
+    public record DictionaryLookup(String result, String lemma, List<Sense> senses, String translationToSave) {
+    }
+
+    /** 單字庫項目的查詢結果：辭典解釋與項目文字本身的標音；沒有標音時 {@code transcription} 為 null。 */
+    public record RecordedLookup(DictionaryLookup dictionary, Transcriptions.Found transcription) {
     }
 
     /** 辭典對文字本身的詞條：詞條的寫法與讀音。 */
@@ -41,7 +44,11 @@ public class ExplanationQuery {
     private final JapaneseTokenizer tokenizer;
     private final AiService aiService;
 
-    public ExplanationQuery(List<Dictionary> dictionaries, JapaneseTokenizer tokenizer, AiService aiService) {
+    private final Transcriptions transcriptions;
+
+    public ExplanationQuery(List<Dictionary> dictionaries, JapaneseTokenizer tokenizer, AiService aiService,
+            Transcriptions transcriptions) {
+        this.transcriptions = transcriptions;
         this.dictionaries = dictionaries;
         this.tokenizer = tokenizer;
         this.aiService = aiService;
@@ -64,9 +71,18 @@ public class ExplanationQuery {
         return toLookup(explanation);
     }
 
-    /** 查詢單字庫項目：項目記有原形時查原形，否則只查項目的文字，不另外推算原形；不帶將存的翻譯。 */
+    /**
+     * 查詢單字庫項目：項目記有原形時查原形，否則只查項目的文字，不另外推算原形；不帶將存的翻譯。
+     * 標音是項目文字本身的，和有沒有辭典解釋無關。
+     */
     @Transactional(readOnly = true)
-    public DictionaryLookup lookUpRecorded(String text, String recordedLemma, String language, String nativeLanguage) {
+    public RecordedLookup lookUpRecorded(String text, String recordedLemma, String language, String nativeLanguage) {
+        return new RecordedLookup(explainRecorded(text, recordedLemma, language, nativeLanguage),
+                transcriptions.lookUp(text, language).orElse(null));
+    }
+
+    private DictionaryLookup explainRecorded(String text, String recordedLemma, String language,
+            String nativeLanguage) {
         Optional<Dictionary> dictionary = dictionaryFor(language, nativeLanguage);
         if (dictionary.isEmpty()) {
             return toLookup(DictionaryExplanation.noDictionary());
@@ -82,7 +98,7 @@ public class ExplanationQuery {
             explanation = explainText(dictionary.get(), text);
         }
         DictionaryLookup lookup = toLookup(explanation);
-        return new DictionaryLookup(lookup.result(), lookup.lemma(), lookup.phonetic(), lookup.senses(), null);
+        return new DictionaryLookup(lookup.result(), lookup.lemma(), lookup.senses(), null);
     }
 
     /** 辭典對文字本身的詞條（詞條的寫法與讀音）；沒有辭典或沒有收錄時為空。 */
@@ -159,7 +175,6 @@ public class ExplanationQuery {
         String translation = explanation.result() == Result.FOUND
                 ? explanation.translationToSave().orElse(null)
                 : null;
-        return new DictionaryLookup(result, explanation.lemma(), explanation.phonetic().orElse(null), senses,
-                translation);
+        return new DictionaryLookup(result, explanation.lemma(), senses, translation);
     }
 }

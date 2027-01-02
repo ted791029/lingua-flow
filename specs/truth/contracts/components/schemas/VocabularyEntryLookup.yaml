@@ -1,0 +1,12 @@
+description: 查詢一筆單字庫項目的辭典解釋與標音的結果
+allOf:
+  - $ref: ./DictionaryLookup.yaml
+  - type: object
+    required:
+      - transcription
+    properties:
+      transcription:
+        description: 項目的文字本身的標音，不是原形的，與 result 無關；沒有標音或查標音失敗時為 null
+        oneOf:
+          - $ref: ./Transcription.yaml
+          - type: 'null'

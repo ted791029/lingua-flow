@@ -13,7 +13,7 @@ import { InterfaceTextProvider } from './ui/interfaceTexts'
 import { Layout } from './ui/Layout'
 import { HomePage } from './ui/pages/HomePage'
 import { ReviewPage } from './ui/pages/ReviewPage'
-import { PronunciationProvider } from './ui/pronunciation'
+import { PronunciationProvider, voicePreference } from './ui/pronunciation'
 import { SettingsPage } from './ui/pages/SettingsPage'
 import { VocabularyPage } from './ui/pages/VocabularyPage'
 import './ui/styles/tokens.css'
@@ -41,7 +41,10 @@ const interfaceTexts = new InterfaceTextKeeper(
 // 取得介面文字後才繪製，不先顯示另一種語言；取不到時用這個瀏覽器上次取得的，從未取得過時用繁體中文
 await interfaceTexts.refresh()
 
-const pronunciation = new Pronunciation(new BrowserSpeechSynthesizer())
+const pronunciation = new Pronunciation(
+  new BrowserSpeechSynthesizer(),
+  voicePreference,
+)
 
 const root = document.getElementById('root')
 if (root !== null) {

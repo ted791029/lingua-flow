@@ -15,7 +15,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import linguaflow.lookup.application.ExplanationQuery.DictionaryLookup;
+import linguaflow.lookup.application.ExplanationQuery.RecordedLookup;
 import linguaflow.lookup.application.ExplanationQuery.Sense;
+import linguaflow.lookup.application.Transcriptions;
 import linguaflow.vocabulary.application.AddVocabularyEntry;
 import linguaflow.vocabulary.application.ChangeStatus;
 import linguaflow.vocabulary.application.ChangeTranslation;
@@ -66,8 +68,9 @@ class VocabularyController {
     record PageResponse(List<EntryDetailResponse> items, long total, int page, int pageSize) {
     }
 
-    record DictionaryLookupResponse(String result, String lemma, String phonetic, List<Sense> senses,
-            String translationToSave) {
+    /** 單字庫項目的辭典解釋與標音（VocabularyEntryLookup.yaml）。 */
+    record EntryLookupResponse(String result, String lemma, List<Sense> senses, String translationToSave,
+            Transcriptions.Found transcription) {
     }
 
     private final AddVocabularyEntry addVocabularyEntry;
@@ -138,9 +141,10 @@ class VocabularyController {
     }
 
     @GetMapping("/{entryId}/dictionary")
-    DictionaryLookupResponse dictionary(@PathVariable long entryId, @RequestParam String nativeLanguage) {
-        DictionaryLookup lookup = lookUpVocabularyEntry.execute(entryId, nativeLanguage);
-        return new DictionaryLookupResponse(lookup.result(), lookup.lemma(), lookup.phonetic(), lookup.senses(),
-                lookup.translationToSave());
+    EntryLookupResponse dictionary(@PathVariable long entryId, @RequestParam String nativeLanguage) {
+        RecordedLookup recorded = lookUpVocabularyEntry.execute(entryId, nativeLanguage);
+        DictionaryLookup lookup = recorded.dictionary();
+        return new EntryLookupResponse(lookup.result(), lookup.lemma(), lookup.senses(), lookup.translationToSave(),
+                recorded.transcription());
     }
 }

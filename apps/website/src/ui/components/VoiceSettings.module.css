@@ -1,0 +1,379 @@
+/* 設定頁的語音（20261230-233556 原型 settings.html） */
+.icon {
+  flex: none;
+}
+
+.try,
+.add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.try .icon {
+  width: 16px;
+  height: 16px;
+  vertical-align: 0;
+}
+
+.warn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 70ch;
+}
+
+.warn .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 5px;
+}
+
+.note {
+  max-width: 45ch;
+  margin: 0;
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+}
+
+.bad {
+  color: var(--color-danger);
+}
+
+.ask {
+  margin-top: var(--space-6);
+  border-radius: var(--radius-surface);
+  background: var(--color-paper);
+}
+
+.ask summary {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-surface);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ask summary::-webkit-details-marker {
+  display: none;
+}
+
+.ask summary > .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.ask summary > .chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--color-ink-muted);
+  transition: rotate var(--duration-feedback) var(--ease-out);
+}
+
+.ask summary:hover > .chevron {
+  color: var(--color-ink);
+}
+
+.ask[open] summary > .chevron,
+.faq [open] > summary > .chevron {
+  rotate: 180deg;
+}
+
+.ask summary b {
+  display: block;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.ask p {
+  margin: 0;
+}
+
+.body {
+  padding: var(--space-1) var(--space-4) var(--space-6);
+}
+
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.add {
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: inherit;
+  font-family: var(--text-label-font-family);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  text-decoration: none;
+  transition: background-color var(--duration-feedback) var(--ease-out);
+}
+
+.add .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.add:hover {
+  background: transparent;
+}
+
+/* 沒有語音時是這一塊的主要動作 */
+.ask .addMain {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.guide {
+  container-type: inline-size;
+  margin-top: var(--space-6);
+}
+
+.guide h3 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-ink);
+  font-family: var(--text-section-font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+}
+
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  counter-increment: n;
+}
+
+.steps b {
+  display: block;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.steps b::before {
+  content: counter(n) '. ';
+  font-family: 'Courier Prime', monospace;
+}
+
+/* 以下的顏色與字型是 Windows 畫面的示意，不隨網站的主題 */
+.shot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-height: 168px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: #f3f3f3;
+  color: #1b1b1b;
+  font:
+    14px/1.35 'Segoe UI',
+    'Microsoft JhengHei UI',
+    system-ui,
+    sans-serif;
+}
+
+.heading {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* 示意裡的文字放不下時換行，不截斷 */
+.line > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.plus,
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.plus {
+  width: 36px;
+  height: 36px;
+  background: #d9d9d9;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #0067c0;
+  border-radius: 4px;
+  background: #0067c0;
+  color: #fff;
+}
+
+.check .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+.confirm {
+  align-self: start;
+  margin-top: 12px;
+  padding: 4px 28px;
+  border: 1px solid #bdbdbd;
+  background: #fff;
+}
+
+.hit {
+  border-radius: 4px;
+  outline: 3px solid #d6451b;
+  outline-offset: 3px;
+}
+
+.line.hit {
+  align-self: start;
+  max-width: 100%;
+  padding-right: 10px;
+}
+
+.list {
+  margin-inline: -6px;
+  border: 1px solid #767676;
+  border-radius: 3px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.list span {
+  display: block;
+  padding: 4px 10px;
+  overflow-wrap: anywhere;
+}
+
+.list .now {
+  background: #0067c0;
+  color: #fff;
+}
+
+@container (max-width: 600px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .shot {
+    min-height: 144px;
+  }
+}
+
+/* 問答 */
+.faq {
+  margin-top: var(--space-6);
+}
+
+.faq details {
+  border-top: 1px dashed var(--color-line);
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.faq summary,
+.answer {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 20px;
+  gap: 0 var(--space-3);
+}
+
+.faq summary {
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color var(--duration-feedback) var(--ease-out);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover {
+  background: var(--color-paper);
+}
+
+.faq summary .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-ink-muted);
+  transition: rotate var(--duration-feedback) var(--ease-out);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  font:
+    700 0.875rem/1 'Courier Prime',
+    monospace;
+}
+
+.answer {
+  padding: var(--space-1) var(--space-2) var(--space-6);
+}
+
+.answer .mark {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.answer > div {
+  max-width: 44em;
+}
+
+.answer p {
+  margin: 0 0 var(--space-2);
+}
+
+.answer p:last-child {
+  margin: 0;
+}
+
+.steps p {
+  margin: 0;
+}

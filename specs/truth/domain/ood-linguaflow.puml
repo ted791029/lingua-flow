@@ -109,6 +109,7 @@ skinparam classAttributeIconSize 0
 ' [S#] 沿用各 plan 的 OOA 紀錄：S131–S180 是 20261221-205519-shadowing-mode，S181–S224 是 20261223-190509-playback-controls；S225 起有三個 plan 各自編號，介面語言的類別是 20261225-153802-multilingual-ui（快速畫圖，S# 在 domain/需求.md），聽力干擾的類別是 20261225-154448-listening-interference
 ' S274–S317 是 20261230-233539-subtitle-segmentation，以快速畫圖加入（S# 在 domain/需求.md）
 ' S225–S273 是 20261225-153844-vocabulary-review，以快速畫圖加入；只有把瀏覽器語音轉接成 SpeechSynthesizer 用 Adapter（C14，S273）
+' S274–S317 是 20261230-233556-panel-pronunciation，以快速畫圖加入；標音每種語言一個來源，做法同 Dictionary，只以 TranscriptionSource 這個介面隔開之後會增加的語言（S292、S317）
 ' «C# 角色» 標出類別在模式卡上的角色；顏色比照模式卡：Context 黃、抽象角色（目標）藍、具體角色（Adapter）綠、第三方依賴（Adaptee）灰，Client 沒有顏色
 
 class Website {
@@ -264,6 +265,7 @@ interface PanelDisplay {
   +showPanel(content: string, sentence: string)
   +showSetNativeLanguagePrompt()
   +closePanel()
+  +showPronunciation(result: PronunciationResult)
 }
 interface PointerPosition {
   +isPointerOnSelectionOrPanel(selection: Selection): bool
@@ -280,6 +282,7 @@ interface ExplanationDisplay {
   +showAiExplanation(explanation: AiExplanation)
   +showAiFailure()
   +showLookUpFailure()
+  +showTranscription(transcription: Transcription)
 }
 
 interface LanguagePreference {
@@ -289,6 +292,7 @@ interface LanguagePreference {
   +hasLearningLanguage(): bool
   +getNativeLanguage(): Language
   +getLearningLanguage(): Language
+  +voiceChoiceFor(language: Language): VoiceChoice
 }
 interface ShadowingStatus {
   +isActive(): bool
@@ -302,6 +306,8 @@ class Settings {
   +hasLearningLanguage(): bool
   +getNativeLanguage(): Language
   +getLearningLanguage(): Language
+  +voiceChoiceFor(language: Language): VoiceChoice
+  +chooseVoice(language: Language, choice: VoiceChoice)
 }
 class Language {
   -spaceSeparated: bool
@@ -315,6 +321,13 @@ class Language {
   +isNativeSelectable(): bool
 }
 
+class VoiceChoice {
+  -voiceId: string
+  -voiceName: string
+  +isAutomatic(): bool
+  +getVoiceId(): string
+  +getVoiceName(): string
+}
 interface MachineTranslator <<interface>> <<C7 目標>> #CCFFFF {
   {abstract} +translate(text: string, source: Language, target: Language): string
   {abstract} +canTranslate(source: Language, target: Language): bool
@@ -368,6 +381,7 @@ class AnthropicClient <<C6 Adaptee>> #E6E6E6 {
 
 class ExplanationView {
   -open: bool
+  -waitingForAi: bool
   +lookUp(content: string, sentence: string, language: Language, baseForm: string)
   +askAi(content: string, sentence: string, context: ExplanationContext)
   +close()
@@ -376,6 +390,11 @@ class ExplanationView {
   -openDwelledWord(displaySentence: DisplaySentence, word: Word)
   +autoClose()
   +isOpen(): bool
+  +pronounce()
+  +canPronounce(): bool
+  +playbackStarted()
+  +isWaitingForAi(): bool
+  -aiFinished()
 }
 class ExplanationQuery <<C6、C7 Client>> {
   +lookUp(content: string, language: Language, nativeLanguage: Language, baseForm: string): DictionaryExplanation
@@ -925,20 +944,72 @@ class ReviewSession {
   +reviewedCount(): int
   +forgottenCount(): int
 }
+class Transcriptions {
+  +find(text: string, language: Language): Transcription
+}
+class Transcription {
+  -readings: TranscriptionReading[1..*]
+  -kind: TranscriptionKind
+  +getReadings(): TranscriptionReading[1..*]
+  +getKind(): TranscriptionKind
+}
+class TranscriptionReading {
+  -text: string
+  -label: TranscriptionLabel[0..1]
+  +getText(): string
+  +getLabel(): TranscriptionLabel[0..1]
+}
+enum TranscriptionLabel {
+  PRESENT
+  PAST
+  NOUN
+  VERB
+  ADJECTIVE
+  ADVERB
+}
+enum TranscriptionKind {
+  KK
+  HIRAGANA
+}
+interface TranscriptionSource {
+  {abstract} +language(): Language
+  {abstract} +find(text: string): Transcription
+}
+class KkTranscriptionSource {
+  +language(): Language
+  +find(text: string): Transcription
+  +updateIfChanged()
+  -toKk(arpabet: string): string
+}
+class HiraganaTranscriptionSource {
+  +language(): Language
+  +find(text: string): Transcription
+}
 class Pronunciation {
   +isAvailable(language: Language): bool
   +pronounce(text: string, language: Language): PronunciationResult
   +stop()
   -chooseVoice(language: Language): Voice
+  +voicesFor(language: Language): Voice[*]
+  +isChosenVoiceMissing(language: Language): bool
+  +tryOut(text: string, language: Language, choice: VoiceChoice): PronunciationResult
+  +automaticVoice(language: Language): Voice
 }
 class Voice {
   -languageTag: string
+  -id: string
+  -name: string
   -local: bool
   -preferred: bool
   +canSpeak(language: Language): bool
   +hasTagOf(language: Language): bool
   +isLocal(): bool
   +isPreferred(): bool
+  +isChosenBy(choice: VoiceChoice): bool
+  +isAmericanEnglish(): bool
+  +getId(): string
+  +getName(): string
+  +regionIn(displayLanguage: Language): string
 }
 interface SpeechSynthesizer <<interface>> <<C14 目標>> #CCFFFF {
   {abstract} +voices(): Voice[*]
@@ -1174,7 +1245,7 @@ StatisticsPeriod ..> StudyTimeRecord : 加總期間的時間 [S55-L1]
 PluginUi ..> PluginSwitch : 顯示、開啟或關閉開關 [S2-L2]
 PluginUi ..> BilingualSubtitle : 轉達開關、播放與設定改變，取得上下文 [R3、S105、R27、S103、R23]
 PluginUi ..> HoverPause : 轉達滑鼠與面板事件，含自動關閉 [S13、R3、S99-L1、R26]
-PluginUi ..> ExplanationView : 查詢、轉達滑鼠下的詞與拖曳、關閉面板 [S18-L3、R3、S126、R29]
+PluginUi ..> ExplanationView : 查詢、轉達滑鼠下的詞、拖曳與影片開始播放、關閉面板 [S18-L3、R3、S126、R29、S279]
 PluginUi ..> VocabularyCollector : 加入與切換狀態 [S3-L2、R3]
 PluginUi ..> VocabularyMarker : 加入或切換後更新標示 [S36、R3]
 Website ..> Settings : 設定母語與學習語言 [S1-L2、S28-L2、R7]
@@ -1305,6 +1376,31 @@ Website ..> ReviewStatus : 顯示張數與沒有卡片的原因 [S225、S226]
 Website ..> ReviewSession : 這次的結果 [S238]
 Website ..> PronunciationResult : 說明沒有念成的原因 [S242、S246]
 LinguaFlowService "1" --> "*" ReviewProgress : [S235]
+Settings "1" --> "*" VoiceChoice : 每種學習語言最多一個 [S295、S305、S306]
+LinguaFlowService "1" --> "*" VoiceChoice : [S295]
+Pronunciation ..> LanguagePreference : 讀使用者選的語音 [S294]
+Pronunciation ..> VoiceChoice : 試聽目前選的語音 [S297]
+Voice ..> VoiceChoice : 是不是選的語音 [S294]
+Website ..> Pronunciation : 列出語音、試聽 [S295、S297]
+Website ..> Voice : 顯示語音、地區與需要網路 [S295、S298]
+Website ..> VoiceChoice : 選擇語音 [S295]
+ExplanationView --> Pronunciation : 發音與停止 [S280、S282]
+PanelDisplay ..> PronunciationResult : 說明沒有念成的原因 [S284]
+Transcriptions "1" --> "*" TranscriptionSource : 每種語言最多一個 [S292、S317]
+TranscriptionSource <|.. KkTranscriptionSource : [S289]
+TranscriptionSource <|.. HiraganaTranscriptionSource : [S290]
+Transcriptions ..> Transcription : [S286]
+Transcriptions ..> Language : 依內容的語言選來源 [S286、S315]
+TranscriptionSource ..> Transcription : [S302]
+Transcription "*" --> "1" TranscriptionKind : kind [S303]
+Transcription "1" *-- "1..*" TranscriptionReading : readings，依顯示的順序 [S289、S303]
+TranscriptionReading "*" --> "0..1" TranscriptionLabel : 分不出來時沒有 [S289、S303]
+HiraganaTranscriptionSource --> Dictionary : 先取辭典中這個詞的讀音 [S290、S313]
+HiraganaTranscriptionSource --> JapaneseTokenizer : 辭典沒有時推算讀音 [S290]
+ExplanationQuery --> Transcriptions : 查詢時一併取得標音 [S286]
+ExplanationDisplay ..> Transcription : 顯示標音 [S286、S293]
+ReviewDeck --> Transcriptions : 取得卡片時即時查出 [S287、S314]
+ReviewCard "*" --> "0..1" Transcription : 查不到時沒有 [S287、S291]
 
 note left of Website::showEntries
   每筆顯示單字或片語、翻譯、狀態與例句原文，每句例句分行（S40）
@@ -1709,22 +1805,29 @@ note left of ExplanationView::lookUp
   IF 未設定母語 → 面板提示到網站設定母語，不查詢（S27、AC-30）
   不因字幕語言或自動翻譯拒絕（S27）
   IF shadowingStatus.isActive() → 不開啟解釋面板（S141、R43）
+  IF waitingForAi → 不換對象，等待中的解釋不捨棄（S275）
+  換成其他內容時先 pronunciation.stop()（S282）
 end note
 note right of ExplanationView::askAi
   使用者要求時才執行；單字庫依使用者選的例句（S20、S45、R2）
   插件附上 context；網站單字庫沒有上下文（S103、R23）
   IF 面板已自動關閉，或已改以另一個詞為對象 → 捨棄等待中的結果，不顯示（S98、S126、R29）
   面板因快速切換而關閉 → 捨棄等待中的結果（S187）
+  送出後 waitingForAi 為真，並取消停留與自動關閉的計時；重試時相同（S274、S309）
+  回來、失敗或超過等待時限 → aiFinished()（S276、S309）
 end note
 note left of ExplanationView::close
   使用者按關閉按鈕、換影片或開啟跟讀時關閉；有自動關閉後仍保留關閉按鈕（S18、S97、S141）
   快速切換改變影片前也執行，由這裡 panelDisplay.closePanel()；不改變影片時面板維持開啟（S187、R77）
+  等待 AI 解釋時也立即關閉，捨棄等待中的解釋；關閉插件開關時也執行（S278、S279）
+  pronunciation.stop()（S282）
 end note
 note left of ExplanationView::selectPhrase
   放開滑鼠左鍵時把 displaySentence.wordsBetween(from, to) 選為片語並開啟面板（S96、S125、R22）
   兩個詞在同一條顯示句；由左往右或由右往左都可以（S96、Q16）
   起點與終點是同一個詞 → 視為點選該詞（S96）
   IF shadowingStatus.isActive() → 不開啟解釋面板（S141、R43）
+  IF waitingForAi → 不換對象（S275）
 end note
 note left of ExplanationView::pointerMoved
   插件畫面在每次滑鼠移動與按下左鍵時轉達滑鼠下的詞，不在詞上時沒有 word（S126、R29）
@@ -1734,6 +1837,7 @@ note left of ExplanationView::pointerMoved
   字幕換成下一條而滑鼠沒有移動 → 不執行，滑鼠移動後才重新計時（S128）
   IF shadowingStatus.isActive() → 不開啟解釋面板（S141、R43）
   面板因快速切換而關閉後滑鼠仍停在原本的詞上 → 不再開啟，離開該詞再停留才開啟（S207）
+  IF waitingForAi → 不計時，仍記錄滑鼠所在的詞與是否在面板內（S275）
 end note
 note left of ExplanationView::openDwelledWord
   IF pointerPosition.isPointerOnWord(word) → 以 word 與所在的顯示句 lookUp(…)；不到 0.3 秒就離開 → 不開啟（S126、R29）
@@ -1746,6 +1850,8 @@ note left of ExplanationView::autoClose
   IF 計時結束時停在另一個詞上 → 不關閉，由停留改為該詞；在該詞沒停滿 0.3 秒就移到選取的內容與面板以外 → 關閉（S97、S126、R29）
   等待中的 AI 結果捨棄；已送出的加入或切換照常完成（S98）
   關閉 → panelDisplay.closePanel()（S97、R26）
+  IF waitingForAi → 不關閉；影片原本就在播放而字幕換成下一條時也不關閉（S274、S307）
+  解除等待時滑鼠已在外面 → 不計時，滑鼠回到選取的內容或面板再離開後才計時（S277）
 end note
 note left of ExplanationQuery::lookUp
   有詞形變化 → 查原形並標出原形；以母語顯示（S20、S45、R2）
@@ -3031,8 +3137,9 @@ note left of Website::showReviewFront
   過程中隨時可選「今天先到這裡」（S237）
 end note
 note left of Website::showReviewBack
-  翻譯、全部例句與日文讀音；沒有翻譯時顯示「還沒有翻譯」，可以直接填寫，儲存後停在同一張（S248、S257）
+  翻譯、全部例句與標音；沒有翻譯時顯示「還沒有翻譯」，可以直接填寫，儲存後停在同一張（S248、S257）
   可以查看解釋，不改變複習進度，關閉後回到這張的背面（S249）
+  標音和正面相同（S287）
 end note
 note left of Website::showNothingToReview
   IF 尚未選擇學習語言 → showChooseLanguagePrompt（S239）
@@ -3131,12 +3238,14 @@ end note
 note right of Pronunciation::pronounce
   先 stop() 再念，不會同時念兩次；只念單字或片語，不改變卡片（S242、S243）
   chooseVoice 找不到 → NO_VOICE（S246）
+  只有這裡與 tryOut 會把內容交給語音服務，而且只交出要念的內容與語音（S281、S299）
 end note
 note right of Pronunciation::chooseVoice
-  能念這個語言的本機語音優先，沒有才用線上語音；同一類中優先用電腦預設的（S245）
+  languagePreference.voiceChoiceFor(language) 選的語音還在清單中 → 用它，線上語音也可以（S294、S299）
+  ELSE automaticVoice(language)（S245、S296）
 end note
 note right of Pronunciation::stop
-  換下一張或離開複習時呼叫（S244）
+  換下一張、離開複習、解釋面板關閉或換成其他內容、換選語音或離開設定頁時呼叫（S244、S282、S316）
 end note
 note left of Voice::canSpeak
   主語言相同（S245）
@@ -3150,7 +3259,90 @@ end note
 note top of ReviewDeck : 只有一個實例；複習的規則在服務端，網站以 API 取得卡片與保存選擇；複習的時間不計入學習時間（S234、S256）
 note top of ReviewProgress : 每個單字庫項目最多一份；沒有就是新卡（S259、S261）
 note top of ReviewSession : 只計這次進入複習後的，重新進入時重新計算；在網站，不保存（S238）
-note top of Pronunciation : 選擇語音的規則；語音服務由外部在建立時給定（S245、S273）
+note top of Pronunciation : 選擇語音的規則，插件與網站共用；語音服務由外部在建立時給定（S245、S273、S284）
 note top of BrowserSpeechSynthesizer : 把瀏覽器的語音轉接成 SpeechSynthesizer（S273）
 note bottom of ReviewDeck : 預設假設：間隔與順序照規格固定，不預留擴充（C-DREQ-01-9 以外沒有其他擴充需求）
+note left of ExplanationView::aiFinished
+  waitingForAi 改為否，恢復自動關閉與換詞（S276）
+  滑鼠正停在另一個詞上 → 先離開那個詞，再停到選取內容以外的詞才換（S308）
+end note
+note left of ExplanationView::playbackStarted
+  影片由暫停變成播放時，由插件畫面轉達（S279、S307）
+  IF waitingForAi → close()，不再自己開啟；等待期間插件不會自己繼續播放，所以播放一定是使用者按的（S279、S307）
+  廣告期間的播放，以及請 AI 解釋時正在播放、廣告結束後正片自己接著播放，插件畫面不轉達（S279）
+  沒有在等待 AI 解釋 → 不執行
+end note
+note left of ExplanationView::pronounce
+  使用者按下發音才執行：pronunciation.pronounce(選取的內容, 顯示句的字幕語言)（S280、S281、S315）
+  不看辭典、翻譯或 AI 解釋的結果，等待 AI 解釋時也照常念（S283、S310）
+  不改變面板的對象與其他操作（S285）
+end note
+note left of ExplanationView::canPronounce
+  pronunciation.isAvailable(字幕語言)；為否 → 發音標示為不能按並說明原因（S284）
+end note
+note left of PanelDisplay::showPronunciation
+  IF NO_VOICE → 發音不能按並說明原因；OFFLINE、FAILED → 說明原因，可以再按一次，和單字卡片相同（S284）
+end note
+note left of ExplanationDisplay::showTranscription
+  在選取的內容旁顯示標音，不論辭典有沒有收錄；沒有標音時不顯示（S286、S291）
+  英文放在方括號內，不顯示辭典原本的音標（S289、S293）
+  念法有標示 → 以介面語言把標示顯示在它的念法之前（S289）
+end note
+note left of LanguagePreference::voiceChoiceFor
+  沒有選過 → 自動（S306）
+end note
+note left of Settings::chooseVoice
+  只記下該學習語言的選擇，其他語言的不變（S295）
+end note
+note left of VoiceChoice::getVoiceName
+  選的語音已不在電腦上時，用來說明是哪一個（S294）
+end note
+note left of Voice::isChosenBy
+  識別和選擇的相同（S294）
+end note
+note left of Voice::regionIn
+  語言標籤中的地區，以介面語言顯示（S295）
+end note
+note right of Pronunciation::voicesFor
+  canSpeak(language) 的語音；不包含「自動」，由畫面放在第一項（S295）
+end note
+note right of Pronunciation::isChosenVoiceMissing
+  有選擇、但清單中沒有那個語音；選擇仍保留，裝回來後恢復使用（S294）
+end note
+note right of Pronunciation::tryOut
+  以畫面上目前選的語音念，不必先儲存；自動時同 automaticVoice（S297）
+  先 stop() 再念；換選語音或離開設定頁時由畫面呼叫 stop()（S316）
+end note
+note right of Pronunciation::automaticVoice
+  能念這個語言的本機語音優先，沒有才用線上語音（S245、S296）
+  同一類中，英文先取美國的，再取標籤相同的、電腦預設的、第一個（S296）
+end note
+note right of Transcriptions::find
+  取語言相同的來源查出；沒有這個語言的來源、查不到或查詢失敗 → 沒有標音，不以其他標音代替（S291、S292、S301）
+  每次即時查出，不存進單字庫項目，以前加入的單字也有（S314）
+end note
+note left of TranscriptionSource::find
+  只用自己這邊的資料，不把內容傳給外部服務（S300）
+  查不到 → 沒有標音（S291）
+end note
+note left of KkTranscriptionSource::find
+  查畫面上的字本身，不查原形（S288）
+  先試補回切詞時拿掉的句點與撇號，再查原樣，最後才去掉頭尾標點；單獨的標點略過，& 這類符號視為查不到（S289、S291）
+  一個字 → 保存的全部念法與各自的標示；片語 → 每個字的第一種念法依序接起，不標示，任何一個字查不到就沒有標音（S289、S291、S312）
+end note
+note left of KkTranscriptionSource::updateIfChanged
+  服務啟動時執行；發音資料、標示檔、更正清單或轉換規則和已保存的不同才整批取代，失敗時保留原本的（S289、S301）
+  IF 標示檔有這個字 → 只採用標示檔寫的念法，每個標示一種、各帶標示，依 TranscriptionLabel 的順序排列（S289、S318）
+  ELSE IF 更正清單有這個字 → 只採用清單寫的念法，不標示，依清單的順序排列（S289）
+  否則 → 採用發音資料的全部念法，不標示，依發音資料的順序排列（S289）
+end note
+note left of HiraganaTranscriptionSource::find
+  全是假名 → 沒有標音（S290）
+  辭典詞條就是這個詞 → 用詞條的讀音，否則 tokenizer.readingOf(text)；不看前後文（S290、S313）
+end note
+note top of TranscriptionSource : 每種有標音資料的語言一個實作；之後增加語言只多一個實作，不套模式，做法同 Dictionary（S292、S317）
+note top of KkTranscriptionSource : 英文；資料來自隨產品附上的發音資料、標示檔與更正清單，轉成 KK 音標後保存（S289、S300）
+note top of Transcription : 不屬於使用者的資料，使用者不能編輯（S304）
+note top of TranscriptionLabel : 現在式、過去式、名詞、動詞、形容詞、副詞，這個順序就是顯示的順序（S289）
+note top of VoiceChoice : 沒有紀錄就是自動（S306）
 @enduml

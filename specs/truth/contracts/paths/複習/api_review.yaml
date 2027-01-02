@@ -14,6 +14,10 @@ get:
         access: read
       - name: settings
         access: read
+      - name: transcriptions
+        access: read
+      - name: dictionary_entries
+        access: read
     files: []
   parameters:
     - $ref: ../../components/parameters/now.yaml

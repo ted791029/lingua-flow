@@ -112,7 +112,15 @@ export {
   type ReviewOutcome,
   type ReviewStatus,
 } from './domain/review'
-export { Voice } from './domain/Voice'
+export { Voice, voiceDisplayName } from './domain/Voice'
+export { VoiceChoice } from './domain/VoiceChoice'
+export {
+  Transcription,
+  TranscriptionKind,
+  TranscriptionLabel,
+  TranscriptionReading,
+  type TranscriptionData,
+} from './domain/Transcription'
 export { PronunciationResult } from './domain/PronunciationResult'
 export type { SpeechSynthesizer } from './application/port/SpeechSynthesizer'
 export { Pronunciation } from './application/Pronunciation'

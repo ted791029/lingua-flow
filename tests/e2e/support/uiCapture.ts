@@ -5,7 +5,7 @@ import { CAPTURE_IDLE_TIMEOUT_MS } from './timeouts'
 
 /**
  * 最後一個 Then 通過時，網站分頁停在原型某個狀態的 Example → 量測檔名（`<原型頁名>@<狀態>`）。
- * 對應 ui-contract.md 狀態表的「原型」與「驗收 AC」；鍵是 Feature 名稱與 Example 名稱。
+ * 對應 ui-contract.md 狀態表的「原型」與「驗收 AC」；鍵是 Feature 或 Rule 名稱與 Example 名稱。
  */
 const STATES: Readonly<Record<string, string>> = {
   '學習時間／看英文原音影片 70 分鐘後打開網站': 'home@default',
@@ -40,11 +40,16 @@ const STATES: Readonly<Record<string, string>> = {
   '翻卡複習／call it a day 與 apple 都到期時進入複習': 'review@due',
   '卡片發音／只有日文的線上語音時在行きました按下發音': 'review@front-ja',
   '卡片發音／在正面按過一次發音後翻面': 'review@back',
+  '標音／當前學習語言改成日文後把行きました翻面': 'review@back-ja',
   '卡片的翻譯與解釋／在 apple 查看解釋時按下記得的按鍵': 'review@explain',
   '改成已熟練／已連續記得 6 次的 apple 到期時再記得一次': 'review@ask-again',
   '卡片發音／沒有日文的語音時，對行きました選擇記得': 'review@result',
   '翻卡複習／對 call it a day 選擇記得後停下': 'review@result-remaining',
   '翻卡複習／網站連不上服務時，對 call it a day 選擇記得': 'review@save-error',
+  '加裝語音並重新開啟瀏覽器後，必須能選擇新的語音／加裝日文的四個語音後重新開啟瀏覽器':
+    'settings@voice-installed',
+  '儲存語音失敗時，選擇的語音不能改變／網站連不上服務時改選 Hazel（英國）':
+    'settings@voice-save-error',
 }
 
 /** 這個測試停住的原型狀態；`titlePath` 是 Playwright 的標題路徑（檔案、Feature、Rule、Example）。 */

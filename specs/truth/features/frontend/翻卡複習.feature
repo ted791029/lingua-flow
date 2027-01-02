@@ -57,7 +57,7 @@ Feature: 翻卡複習
       When 點選側邊選單的 "複習"
       Then 複習顯示到期 1 張、新卡 1 張
 
-  Rule: 翻面前，卡片只能顯示單字或片語
+  Rule: 翻面前，卡片不能顯示翻譯與例句
 
     Example: 進入複習看到第一張新卡
       # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
@@ -577,39 +577,6 @@ Feature: 翻卡複習
       And 網站恢復連上 LinguaFlow 服務
       When 重試載入複習
       Then 卡片正面只顯示 "call it a day"
-
-  Rule: 日文卡片有讀音時，必須提供讀音
-
-    Example: 把行きました翻面
-      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
-      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
-      # 預設值：所有「記憶中」的項目都還沒複習過
-      Given 系統處於 "已有單字"
-      And 在網站選擇當前學習語言 "日文"
-      And 點選側邊選單的 "複習"
-      When 點一下 "行きました" 的卡片，翻到背面
-      Then "行きました" 的背面顯示讀音 "いきました"
-
-  Rule: 日文卡片沒有讀音時，不能顯示讀音
-
-    Example: 把 YouTube 翻面
-      # 預設值：母語是繁體中文，當前學習語言是英文，沒有學習紀錄，插件開關已打開
-      # 預設值：單字庫有英文 "home"（已熟練，翻譯「家」，例句 "So long story short, we stayed home."）、英文片語 "call it a day"（記憶中，翻譯「今天到此為止」，例句 "Let's call it a day."）、英文 "apple"（記憶中，翻譯「蘋果」，例句 "I ate an apple this morning."）、日文 "行きました"（記憶中，翻譯「去」，例句 "映画を見に行きました。"）
-      # 預設值：影片 "Morning Talk" 的 YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
-      # 預設值：所有「記憶中」的項目都還沒複習過
-      Given 系統處於 "已有單字"
-      # 預設值：日文辭典沒有收錄 "YouTube"，也無法依字面推得它的讀音
-      And 單字庫另有下列項目：
-        | 語言 | 原文    | 翻譯 | 狀態   | 例句                |
-        | 日文 | YouTube |      | 記憶中 | YouTubeを見ました。 |
-      And 在網站選擇當前學習語言 "日文"
-      And 點選側邊選單的 "複習"
-      And 點一下 "行きました" 的卡片，翻到背面
-      # 預設值：先出現較早加入的行きました，下一張是 YouTube
-      And 對 "行きました" 選擇 "記得"
-      When 點一下 "YouTube" 的卡片，翻到背面
-      Then "YouTube" 的背面沒有顯示讀音
 
   Rule: 卡片已在別處選過、刪除或改成已熟練時，不能計入這次選擇並必須換下一張
 

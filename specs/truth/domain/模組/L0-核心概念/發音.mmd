@@ -1,4 +1,6 @@
 classDiagram
+%% domain-design 標色：{"plan": "20261230-233556-panel-pronunciation", "classes": ["VoiceChoice"], "members": [["Pronunciation", "methods", "voicesFor"], ["Pronunciation", "methods", "isChosenVoiceMissing"], ["Pronunciation", "methods", "tryOut"], ["Pronunciation", "methods", "automaticVoice"], ["Voice", "members", "id"], ["Voice", "members", "name"], ["Voice", "methods", "isChosenBy"], ["Voice", "methods", "isAmericanEnglish"], ["Voice", "methods", "regionIn"]]}
+  note "<b>20261230-233556-panel-pronunciation 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 0 核心概念模組：發音（C-DREQ-01-9）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_0_核心概念模組_發音 {
@@ -7,15 +9,24 @@ classDiagram
       +pronounce(text: string, language: Language) PronunciationResult
       +stop()
       -chooseVoice(language: Language) Voice
+      +🔵voicesFor(language: Language) Voice[]
+      +🔵isChosenVoiceMissing(language: Language) bool
+      +🔵tryOut(text: string, language: Language, choice: VoiceChoice) PronunciationResult
+      +🔵automaticVoice(language: Language) Voice
     }
     class Voice {
       -languageTag: string
+      -🔵id: string
+      -🔵name: string
       -local: bool
       -preferred: bool
       +canSpeak(language: Language) bool
       +hasTagOf(language: Language) bool
       +isLocal() bool
       +isPreferred() bool
+      +🔵isChosenBy(choice: VoiceChoice) bool
+      +🔵isAmericanEnglish() bool
+      +🔵regionIn(displayLanguage: Language) string
     }
     class SpeechSynthesizer["«interface»<br>SpeechSynthesizer"] {
       +voices()* Voice[]
@@ -33,12 +44,20 @@ classDiagram
     }
   }
   class Language
+  class LanguagePreference["«interface»<br>LanguagePreference"]
+  class VoiceChoice
   Pronunciation --> SpeechSynthesizer : 發音
   Pronunciation ..> Voice : 先本機、沒有才線上
   Voice ..> Language : 能不能念
   SpeechSynthesizer ..> PronunciationResult
+  Pronunciation ..> LanguagePreference : 讀使用者選的語音
+  Pronunciation ..> VoiceChoice : 試聽目前選的語音
+  Voice ..> VoiceChoice : 是不是選的語音
   style Pronunciation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style Voice fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style SpeechSynthesizer fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
   style PronunciationResult fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style LanguagePreference fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style VoiceChoice fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VoiceChoice stroke:#2563eb,stroke-width:4px

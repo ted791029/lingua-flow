@@ -16,6 +16,7 @@ import org.springframework.test.context.ActiveProfiles;
 @Import({DatabaseDriver.class, VocabularyTableDriver.class, StudyTimeTableDriver.class,
         linguaflow.database.drivers.modules.跟讀句數.ShadowingTableDriver.class,
         linguaflow.database.drivers.modules.介面語言.InterfaceTextTableDriver.class,
-        linguaflow.database.drivers.modules.複習.ReviewTableDriver.class})
+        linguaflow.database.drivers.modules.複習.ReviewTableDriver.class,
+        linguaflow.database.drivers.modules.發音.VoiceChoiceTableDriver.class})
 public class CucumberSpringConfiguration {
 }

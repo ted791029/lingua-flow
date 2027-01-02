@@ -6,6 +6,7 @@ import io.cucumber.java.en.Given;
 import linguaflow.database.drivers.modules.介面語言.InterfaceTextTableDriver;
 import linguaflow.database.drivers.modules.介面語言.InterfaceTextTableDriver.TextKey;
 import linguaflow.database.drivers.modules.單字庫.VocabularyTableDriver;
+import linguaflow.database.drivers.modules.發音.VoiceChoiceTableDriver;
 import linguaflow.database.drivers.modules.學習時間.StudyTimeTableDriver;
 import linguaflow.database.drivers.modules.跟讀句數.ShadowingTableDriver;
 import linguaflow.database.drivers.modules.複習.ReviewTableDriver;
@@ -20,9 +21,12 @@ public class 系統狀態 {
     private final ShadowingTableDriver shadowing;
     private final InterfaceTextTableDriver interfaceTexts;
     private final ReviewTableDriver review;
+    private final VoiceChoiceTableDriver voiceChoices;
 
     public 系統狀態(DatabaseDriver database, VocabularyTableDriver vocabulary, StudyTimeTableDriver studyTime,
-            ShadowingTableDriver shadowing, InterfaceTextTableDriver interfaceTexts, ReviewTableDriver review) {
+            ShadowingTableDriver shadowing, InterfaceTextTableDriver interfaceTexts, ReviewTableDriver review,
+            VoiceChoiceTableDriver voiceChoices) {
+        this.voiceChoices = voiceChoices;
         this.review = review;
         this.interfaceTexts = interfaceTexts;
         this.shadowing = shadowing;
@@ -63,6 +67,11 @@ public class 系統狀態 {
                 database.clearUserData();
                 vocabulary.writeEntry("en", "apple");
                 review.writeProgress("apple");
+            }
+            // 英文已選擇語音 "Hazel"（database/選擇語音.feature 起點句上方的 `# 預設值：` 註解）
+            case "已有一筆語音選擇" -> {
+                database.clearUserData();
+                voiceChoices.writeChoice("en", "Hazel");
             }
             default -> throw new IllegalArgumentException("尚未支援的前置狀態：" + 前置狀態);
         }
