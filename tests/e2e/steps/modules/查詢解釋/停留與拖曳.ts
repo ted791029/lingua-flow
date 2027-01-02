@@ -67,8 +67,8 @@ Step('等待 {float} 秒', async ({ world }, 秒數: number) => {
   await waitSeconds(world, 秒數)
 })
 
-Step('AI 解釋要 {float} 秒才回來', async ({}, 秒數: number) => {
-  await setAiDelay(秒數)
+Step('AI 解釋要 {float} 秒才回來', async ({ world }, 秒數: number) => {
+  await setAiDelay(world, 秒數)
 })
 
 Step('請 AI 解釋，不等解釋回來', async ({ world }) => {

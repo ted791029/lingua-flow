@@ -8,3 +8,15 @@ Table settings {
     CHECK ck_settings_single_row：id 只能為 1。
   '''
 }
+
+Table voice_choices {
+  language varchar(3) [pk, note: '選擇語音的學習語言，主語言子標籤']
+  voice_id varchar(512) [not null, note: '語音的識別，照瀏覽器提供的內容']
+  voice_name varchar(512) [not null, note: '語音的完整名稱，照瀏覽器提供的內容']
+
+  Note: '''
+    使用者為每種學習語言選的語音，一種語言一列；沒有列的語言是「自動」。
+    CHECK ck_voice_choices_voice_id：voice_id 不能是空字串，也不能只有空格。
+    CHECK ck_voice_choices_voice_name：voice_name 不能是空字串，也不能只有空格。
+  '''
+}

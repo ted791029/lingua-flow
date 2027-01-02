@@ -18,6 +18,8 @@ const restrictedGlobals = [
   'navigator',
   'SpeechRecognition',
   'webkitSpeechRecognition',
+  'speechSynthesis',
+  'SpeechSynthesisUtterance',
 ].map((name) => ({
   name,
   message: '領域層與應用層不得使用瀏覽器全域物件，請改由 port 取得',

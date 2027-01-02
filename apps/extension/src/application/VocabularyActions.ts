@@ -87,7 +87,6 @@ export class VocabularyActions {
             ? null
             : (this.explanation?.getResult().translationToSave ?? ''),
         headword: this.explanation?.getHeadword(),
-        dictionaryReading: this.explanation?.getReading(),
       }),
       area.reasons,
     )

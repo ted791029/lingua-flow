@@ -130,3 +130,12 @@ Feature: 設定
       Given 系統處於 "尚未設定母語"
       When 插件重新取得設定與單字庫
       Then 插件取得的母語尚未設定
+
+  Rule: 尚未設定母語時，標音必須照常提供
+
+    Example: 尚未設定母語時取得英文 apple 的標音
+      # 預設值：尚未設定母語，當前學習語言是英文，單字庫與學習紀錄都是空的，插件開關已打開
+      # 預設值：正在播放影片 "Morning Talk"，YouTube 字幕已打開並選擇英文，其中一句是 "I ate an apple this morning."
+      Given 系統處於 "尚未設定母語"
+      When 取得 "英文" "apple" 的標音
+      Then 標音為 "ˋæpḷ"

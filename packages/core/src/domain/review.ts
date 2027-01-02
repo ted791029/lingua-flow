@@ -1,3 +1,4 @@
+import type { TranscriptionData } from './Transcription'
 import type { VocabularyItem } from './vocabulary'
 
 /** 單字庫項目與它的翻譯、例句（契約的 VocabularyEntryDetail）。 */
@@ -14,8 +15,8 @@ export interface ReviewEntry extends VocabularyItem {
 /** 一張複習卡片，含正面與背面的全部內容（契約的 ReviewCard）。 */
 export interface ReviewCard {
   readonly entry: ReviewEntry
-  /** 日文項目的平假名讀音；沒有讀音或不是日文時為 null。 */
-  readonly reading: string | null
+  /** 單字或片語本身的標音；查不到時為 null。 */
+  readonly transcription: TranscriptionData | null
   /** 取得卡片時已選擇過的次數；送出選擇時原樣帶回。 */
   readonly answerCount: number
 }

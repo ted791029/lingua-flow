@@ -1,0 +1,8 @@
+# 測試用的固定標示資料：取自正式的 apps/backend/src/main/resources/transcription/heteronyms.txt，只有 present、read 與 record
+# 依 Wiktionary 整理，CC BY-SA 4.0；每列是單字、標示、ARPAbet 念法，以 Tab 分隔
+present	noun	P R EH1 Z AH0 N T
+present	verb	P R IY0 Z EH1 N T
+read	present	R IY1 D
+read	past	R EH1 D
+record	noun	R EH1 K ER0 D
+record	verb	R IH0 K AO1 R D

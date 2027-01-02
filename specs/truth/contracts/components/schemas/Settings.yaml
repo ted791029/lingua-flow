@@ -3,6 +3,7 @@ description: 目前的設定
 required:
   - nativeLanguage
   - learningLanguage
+  - voiceChoices
 properties:
   nativeLanguage:
     type:
@@ -15,3 +16,8 @@ properties:
       - 'null'
     pattern: '^[a-z]{2,3}$'
     description: 當前學習語言，BCP 47 的主語言子標籤；尚未選擇時為 null
+  voiceChoices:
+    type: array
+    description: 每種學習語言選的語音，一種語言最多一項，不限當前學習語言；沒有列出的語言為「自動」
+    items:
+      $ref: ./VoiceChoice.yaml

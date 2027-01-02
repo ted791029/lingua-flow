@@ -24,11 +24,6 @@ public record DictionaryExplanation(Result result, String lemma, List<Dictionary
         return new DictionaryExplanation(Result.NO_DICTIONARY, null, List.of());
     }
 
-    /** 解釋所屬的詞的音標；沒有音標或沒有解釋時為空。 */
-    public Optional<String> phonetic() {
-        return entries.stream().map(DictionaryEntry::phonetic).filter(p -> p != null && !p.isBlank()).findFirst();
-    }
-
     /** 第一項解釋的意思；沒有可存的意思時為 null。 */
     public String getFirstMeaning() {
         return translationToSave().orElse(null);

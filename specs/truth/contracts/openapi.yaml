@@ -25,6 +25,8 @@ paths:
     $ref: paths/設定/api_settings_native-language.yaml
   /api/settings/learning-language:
     $ref: paths/設定/api_settings_learning-language.yaml
+  /api/settings/voice:
+    $ref: paths/設定/api_settings_voice.yaml
   /api/vocabulary:
     $ref: paths/單字庫/api_vocabulary.yaml
   /api/vocabulary/all:
@@ -39,6 +41,8 @@ paths:
     $ref: paths/單字庫/api_vocabulary_{entryId}_dictionary.yaml
   /api/dictionary:
     $ref: paths/查詢解釋/api_dictionary.yaml
+  /api/transcription:
+    $ref: paths/查詢解釋/api_transcription.yaml
   /api/explanations:
     $ref: paths/查詢解釋/api_explanations.yaml
   /api/study-time:
@@ -66,6 +70,8 @@ components:
     now:
       $ref: components/parameters/now.yaml
   schemas:
+    ChosenVoice:
+      $ref: components/schemas/ChosenVoice.yaml
     DictionaryLookup:
       $ref: components/schemas/DictionaryLookup.yaml
     DictionarySense:
@@ -112,6 +118,8 @@ components:
       $ref: components/schemas/StudyTimeRecord.yaml
     StudyTimeSummary:
       $ref: components/schemas/StudyTimeSummary.yaml
+    Transcription:
+      $ref: components/schemas/Transcription.yaml
     VocabularyAdded:
       $ref: components/schemas/VocabularyAdded.yaml
     VocabularyAddRequest:
@@ -122,6 +130,8 @@ components:
       $ref: components/schemas/VocabularyEntry.yaml
     VocabularyEntryDetail:
       $ref: components/schemas/VocabularyEntryDetail.yaml
+    VocabularyEntryLookup:
+      $ref: components/schemas/VocabularyEntryLookup.yaml
     VocabularyList:
       $ref: components/schemas/VocabularyList.yaml
     VocabularyPage:
@@ -130,3 +140,5 @@ components:
       $ref: components/schemas/VocabularyStatus.yaml
     VocabularyType:
       $ref: components/schemas/VocabularyType.yaml
+    VoiceChoice:
+      $ref: components/schemas/VoiceChoice.yaml

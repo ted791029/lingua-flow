@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import type { InterfaceTextCode, Phrase } from 'core'
 import { settingsApi, type Settings } from '../../adapter/api/settingsApi'
 import { ResourceState } from '../components/ResourceState'
+import { VoiceSettings } from '../components/VoiceSettings'
 import { useApiResource } from '../hooks/useApiResource'
 import {
   LANGUAGES,
@@ -255,6 +256,18 @@ export function SettingsPage() {
           error={learningError}
           onChoose={setLearningChoice}
           onSave={(language) => void saveLearning(language)}
+        />
+      )}
+      {load.kind === 'ready' && (
+        <VoiceSettings
+          website={website}
+          settings={load.value}
+          onSaving={() => setMessage(null)}
+          onSaved={(settings, saved) => {
+            website.applySettings(settings)
+            setSettings(settings)
+            setMessage(saved)
+          }}
         />
       )}
     </main>

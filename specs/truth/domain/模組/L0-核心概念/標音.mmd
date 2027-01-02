@@ -1,0 +1,55 @@
+classDiagram
+%% domain-design 標色：{"plan": "20261230-233556-panel-pronunciation", "classes": ["Transcriptions", "Transcription", "TranscriptionReading", "TranscriptionKind", "TranscriptionLabel", "TranscriptionSource"], "members": []}
+  note "<b>20261230-233556-panel-pronunciation 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
+  %% Level 0 核心概念模組：標音（C-DREQ-01-10）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
+  note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
+  namespace Level_0_核心概念模組_標音 {
+    class Transcriptions {
+      +find(text: string, language: Language) Transcription
+    }
+    class Transcription {
+      -readings: TranscriptionReading[1..*]
+      -kind: TranscriptionKind
+    }
+    class TranscriptionReading {
+      -text: string
+      -label: TranscriptionLabel[0..1]
+    }
+    class TranscriptionKind["«enumeration»<br>TranscriptionKind"] {
+      KK
+      HIRAGANA
+    }
+    class TranscriptionLabel["«enumeration»<br>TranscriptionLabel"] {
+      PRESENT
+      PAST
+      NOUN
+      VERB
+      ADJECTIVE
+      ADVERB
+    }
+    class TranscriptionSource["«interface»<br>TranscriptionSource"] {
+      +language()* Language
+      +find(text: string)* Transcription
+    }
+  }
+  class Language
+  Transcriptions "1" --> "*" TranscriptionSource : 每種語言最多一個
+  Transcriptions ..> Transcription
+  Transcriptions ..> Language : 依內容的語言選來源
+  TranscriptionSource ..> Transcription
+  Transcription "*" --> "1" TranscriptionKind : kind
+  Transcription "1" *-- "1..*" TranscriptionReading : readings，依顯示的順序
+  TranscriptionReading "*" --> "0..1" TranscriptionLabel : 分不出來時沒有
+  style Transcriptions fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Transcription fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style TranscriptionReading fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style TranscriptionKind fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style TranscriptionLabel fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style TranscriptionSource fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+  style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Transcriptions stroke:#2563eb,stroke-width:4px
+  style Transcription stroke:#2563eb,stroke-width:4px
+  style TranscriptionReading stroke:#2563eb,stroke-width:4px
+  style TranscriptionKind stroke:#2563eb,stroke-width:4px
+  style TranscriptionLabel stroke:#2563eb,stroke-width:4px
+  style TranscriptionSource stroke:#2563eb,stroke-width:4px

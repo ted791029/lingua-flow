@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
+import linguaflow.lookup.application.Transcriptions;
 import linguaflow.settings.application.GetLanguages;
 import linguaflow.shared.domain.Language;
 import linguaflow.vocabulary.domain.review.ReviewAnswer;
@@ -16,14 +17,20 @@ import linguaflow.vocabulary.domain.review.ReviewOutcome;
 @Service
 public class SubmitReviewAnswer {
 
-    /** {@code language} 為當前學習語言的主語言子標籤，尚未選擇時為 null。 */
-    public record Result(String language, ReviewOutcome outcome) {
+    /**
+     * {@code language} 為當前學習語言的主語言子標籤，尚未選擇時為 null。{@code transcription} 是下一張卡片的標音，
+     * 沒有卡片或沒有標音時為 null。
+     */
+    public record Result(String language, ReviewOutcome outcome, Transcriptions.Found transcription) {
     }
 
     private final ReviewDeck deck;
     private final GetLanguages getLanguages;
 
-    public SubmitReviewAnswer(ReviewDeck deck, GetLanguages getLanguages) {
+    private final Transcriptions transcriptions;
+
+    public SubmitReviewAnswer(ReviewDeck deck, GetLanguages getLanguages, Transcriptions transcriptions) {
+        this.transcriptions = transcriptions;
         this.deck = deck;
         this.getLanguages = getLanguages;
     }
@@ -35,6 +42,8 @@ public class SubmitReviewAnswer {
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Result execute(ReviewAnswer answer, OffsetDateTime now) {
         Language language = getLanguages.execute().learningLanguage().orElse(null);
-        return new Result(language == null ? null : language.primary(), deck.answer(answer, language, now));
+        ReviewOutcome outcome = deck.answer(answer, language, now);
+        return new Result(language == null ? null : language.primary(), outcome,
+                GetNextReviewCard.transcriptionOf(outcome.nextCard(), transcriptions));
     }
 }

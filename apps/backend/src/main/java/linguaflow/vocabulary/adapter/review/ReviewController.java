@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import linguaflow.lookup.application.Transcriptions;
 import linguaflow.vocabulary.adapter.EntryDetailResponse;
 import linguaflow.vocabulary.adapter.RequestTime;
 import linguaflow.vocabulary.application.review.GetNextReviewCard;
@@ -36,11 +37,11 @@ class ReviewController {
         }
     }
 
-    record CardResponse(EntryDetailResponse entry, String reading, int answerCount) {
+    record CardResponse(EntryDetailResponse entry, Transcriptions.Found transcription, int answerCount) {
 
-        static CardResponse of(ReviewCard card) {
-            return card == null ? null : new CardResponse(EntryDetailResponse.of(card.getEntry()),
-                    card.getEntry().getReading(), card.getAnswerCount());
+        static CardResponse of(ReviewCard card, Transcriptions.Found transcription) {
+            return card == null ? null : new CardResponse(EntryDetailResponse.of(card.getEntry()), transcription,
+                    card.getAnswerCount());
         }
     }
 
@@ -66,7 +67,7 @@ class ReviewController {
     NextResponse next(@RequestParam String now) {
         var result = getNextReviewCard.execute(RequestTime.parse(now));
         return new NextResponse(StatusResponse.of(result.language(), result.status()),
-                CardResponse.of(result.nextCard()));
+                CardResponse.of(result.nextCard(), result.transcription()));
     }
 
     @GetMapping("/status")
@@ -86,6 +87,6 @@ class ReviewController {
         var result = submitReviewAnswer.execute(answer, RequestTime.parse(request.now()));
         ReviewOutcome outcome = result.outcome();
         return new OutcomeResponse(outcome.isCounted(), outcome.streak(), outcome.isWorthMastering(),
-                StatusResponse.of(result.language(), outcome.status()), CardResponse.of(outcome.nextCard()));
+                StatusResponse.of(result.language(), outcome.status()), CardResponse.of(outcome.nextCard(), result.transcription()));
     }
 }

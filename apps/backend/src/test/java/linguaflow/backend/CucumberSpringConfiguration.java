@@ -30,6 +30,7 @@ import org.springframework.test.context.ActiveProfiles;
         linguaflow.backend.drivers.modules.介面語言.ProductUpdateDriver.class,
         linguaflow.backend.drivers.shared.PeriodViews.class,
         linguaflow.backend.drivers.shared.TestClock.class,
-        linguaflow.backend.drivers.modules.複習.ReviewDriver.class})
+        linguaflow.backend.drivers.modules.複習.ReviewDriver.class,
+        linguaflow.backend.drivers.modules.標音.TranscriptionDriver.class})
 public class CucumberSpringConfiguration {
 }

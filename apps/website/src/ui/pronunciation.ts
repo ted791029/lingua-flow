@@ -1,5 +1,8 @@
 import { createContext, useContext } from 'react'
-import type { Pronunciation } from 'core'
+import { Settings, type Pronunciation } from 'core'
+
+/** 發音使用的語音選擇；各頁取得設定時套用。 */
+export const voicePreference = new Settings()
 
 const PronunciationContext = createContext<Pronunciation | null>(null)
 

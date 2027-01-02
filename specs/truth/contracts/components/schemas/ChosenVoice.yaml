@@ -1,0 +1,21 @@
+type: object
+description: 使用者選的一個語音，內容照瀏覽器提供的
+required:
+  - id
+  - name
+properties:
+  id:
+    type: string
+    minLength: 1
+    maxLength: 512
+    pattern: '\S'
+    description: 語音的識別（瀏覽器的 voiceURI）
+  name:
+    type: string
+    minLength: 1
+    maxLength: 512
+    pattern: '\S'
+    description: 語音的完整名稱（瀏覽器的 name）
+examples:
+  - id: Microsoft Hazel - English (United Kingdom)
+    name: Microsoft Hazel - English (United Kingdom)

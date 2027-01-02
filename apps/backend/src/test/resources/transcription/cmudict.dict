@@ -1,0 +1,19 @@
+a AH0
+a(2) EY1
+apple AE1 P AH0 L
+apples AE1 P AH0 L Z
+call K AO1 L
+day D EY1
+either IY1 DH ER0
+either(2) AY1 DH ER0
+home HH OW1 M
+it IH1 T
+it(2) IH0 T
+present P R EH1 Z AH0 N T
+present(2) P R IY0 Z EH1 N T
+present(3) P ER0 Z EH1 N T
+read R EH1 D
+read(2) R IY1 D
+record R AH0 K AO1 R D
+record(2) R EH1 K ER0 D
+record(3) R IH0 K AO1 R D

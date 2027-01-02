@@ -2,17 +2,16 @@ type: object
 description: 一張複習卡片，含正面與背面的全部內容
 required:
   - entry
-  - reading
+  - transcription
   - answerCount
 properties:
   entry:
     $ref: ./VocabularyEntryDetail.yaml
-  reading:
-    type:
-      - string
-      - 'null'
-    minLength: 1
-    description: 日文項目的平假名讀音；沒有讀音或不是日文時為 null
+  transcription:
+    description: 項目的文字本身的標音；沒有標音或查標音失敗時為 null
+    oneOf:
+      - $ref: ./Transcription.yaml
+      - type: 'null'
   answerCount:
     type: integer
     minimum: 0

@@ -13,7 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 串流讀取 ECDICT 的 {@code ecdict.csv}（R-05）：只取單字、音標、中文解釋與詞形變化，略過沒有中文解釋的列。
+ * 串流讀取 ECDICT 的 {@code ecdict.csv}（R-05）：只取單字、中文解釋與詞形變化，略過沒有中文解釋的列。
  * 中文解釋每一行是一個詞性的解釋，一行匯入成一項；詞形變化取類型 {@code 0} 的原形（R-06）。
  */
 public final class EcdictReader implements DictionaryReader {
@@ -30,7 +30,6 @@ public final class EcdictReader implements DictionaryReader {
             }
             Map<String, Integer> columns = indexOf(header);
             int word = column(columns, "word");
-            int phonetic = column(columns, "phonetic");
             int translation = column(columns, "translation");
             int exchange = column(columns, "exchange");
             for (List<String> row = records.next(); row != null; row = records.next()) {
@@ -39,7 +38,6 @@ public final class EcdictReader implements DictionaryReader {
                 if (headword.isEmpty() || lines.isEmpty()) {
                     continue;
                 }
-                String soundmark = blankToNull(field(row, phonetic));
                 for (String line : lines) {
                     Matcher matcher = PART_OF_SPEECH.matcher(line);
                     String partOfSpeech = null;
@@ -48,7 +46,7 @@ public final class EcdictReader implements DictionaryReader {
                         partOfSpeech = matcher.group(1);
                         definition = line.substring(matcher.end());
                     }
-                    sink.entry(headword, soundmark, null, partOfSpeech, TraditionalChinese.of(definition.strip()));
+                    sink.entry(headword, null, partOfSpeech, TraditionalChinese.of(definition.strip()));
                 }
                 String lemma = lemmaOf(field(row, exchange));
                 if (lemma != null && !lemma.equals(headword)) {
@@ -96,11 +94,6 @@ public final class EcdictReader implements DictionaryReader {
 
     private static String field(List<String> row, int index) {
         return index < row.size() ? row.get(index) : "";
-    }
-
-    private static String blankToNull(String value) {
-        String stripped = value.strip();
-        return stripped.isEmpty() ? null : stripped;
     }
 
     /** RFC 4180 的 CSV：欄位可用雙引號包住，引號內的逗號、換行與成對的雙引號都屬於欄位內容。 */

@@ -1,10 +1,12 @@
 // 以別名 `#platform` 取用；建置模式 `test` 時換成 adapter/platform-test/index.ts（R-17、R-20）
+import type { SpeechSynthesizer } from 'core'
 import type { Clock } from '../../application/port/Clock'
 import type { MediaSampler } from '../../application/port/MediaSampler'
 import type { Microphone } from '../../application/port/Microphone'
 import type { SpeechRecognizer } from '../../application/port/SpeechRecognizer'
 import type { ServiceEndpoint } from '../../application/port/ServiceEndpoint'
 import { BrowserMicrophone } from '../microphone/BrowserMicrophone'
+import { BrowserSpeechSynthesizer } from '../speech/browser/BrowserSpeechSynthesizer'
 import { WebSpeechRecognizer } from '../speech/webspeech/WebSpeechRecognizer'
 import { FixedServiceEndpoint } from './serviceEndpoint'
 import { SystemClock } from './systemClock'
@@ -46,6 +48,10 @@ export function reportFlushing(busy: boolean): void {
 
 export function createMicrophone(): Microphone {
   return new BrowserMicrophone()
+}
+
+export function createSpeechSynthesizer(): SpeechSynthesizer {
+  return new BrowserSpeechSynthesizer()
 }
 
 export function createSpeechRecognizer(): SpeechRecognizer {

@@ -50,3 +50,7 @@
 .muted {
   color: var(--color-ink-muted);
 }
+
+.explain .sound {
+  margin: var(--space-1) 0;
+}

@@ -303,24 +303,6 @@ Feature: 查詢解釋
       And 等待 0.3 秒
       Then 解釋面板已關閉
 
-    Example: 請 AI 解釋 morning 後在解釋回來之前把滑鼠移到字幕與面板以外
-      Given AI 解釋要 3 秒才回來
-      And 影片播放到句子 "I ate an apple this morning."
-      And 滑鼠移到單字 "apple" 上
-      And 等待 0.1 秒
-      And 等待 0.3 秒
-      And 滑鼠移到單字 "morning" 上
-      And 等待 0.3 秒
-      And 滑鼠從 "morning" 往上移進解釋面板
-      And 滑鼠移到插件字幕與解釋面板以外
-      And 等待 0.1 秒
-      And 滑鼠移進解釋面板
-      And 等待 0.3 秒
-      When 請 AI 解釋，不等解釋回來
-      And 滑鼠移到插件字幕與解釋面板以外
-      And 等待 0.3 秒
-      Then 解釋面板已關閉
-
   Rule: 解釋面板自動關閉且滑鼠不在字幕上時，影片必須繼續播放
 
     Example: 選取 call it a day 後把滑鼠移到字幕與面板以外
@@ -361,25 +343,223 @@ Feature: 查詢解釋
       And 等待 0.3 秒
       Then 解釋面板維持開啟
 
-  Rule: 解釋面板自動關閉時，必須捨棄等待中的 AI 解釋
+  Rule: 等待 AI 解釋時，滑鼠離開後解釋面板不能自動關閉
 
-    Example: morning 的解釋面板自動關閉後等到 AI 解釋回來的時間
+    Example: 請 AI 解釋 morning 後把滑鼠移到字幕與面板以外
       Given AI 解釋要 3 秒才回來
       And 影片播放到句子 "I ate an apple this morning."
-      And 滑鼠移到單字 "apple" 上
-      And 等待 0.1 秒
-      And 等待 0.3 秒
-      And 滑鼠移到單字 "morning" 上
-      And 等待 0.3 秒
-      And 滑鼠從 "morning" 往上移進解釋面板
+      And 滑鼠移到插件字幕上
+      And 點選單字 "morning"
+      When 請 AI 解釋，不等解釋回來
       And 滑鼠移到插件字幕與解釋面板以外
-      And 等待 0.1 秒
-      And 滑鼠移進解釋面板
-      And 等待 0.3 秒
+      And 等待 1 秒
+      Then 解釋面板維持開啟
+
+  Rule: 等待 AI 解釋時，由插件暫停的影片必須維持暫停
+
+    Example: 請 AI 解釋 morning 後把滑鼠移到字幕與面板以外
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "morning"
+      When 請 AI 解釋，不等解釋回來
+      And 滑鼠移到插件字幕與解釋面板以外
+      And 等待 1 秒
+      Then 影片為 "暫停中"
+
+  Rule: 等待 AI 解釋時滑鼠離開後，解釋回來時解釋面板必須顯示這份解釋
+
+    Example: 滑鼠一直在字幕與面板以外，等到 morning 的 AI 解釋回來
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "morning"
       And 請 AI 解釋，不等解釋回來
       And 滑鼠移到插件字幕與解釋面板以外
-      And 等待 0.3 秒
+      And 等待 1 秒
       When 等待 3 秒
+      Then 解釋面板顯示 AI 依原句寫的 "繁體中文" 解釋
+
+  Rule: AI 解釋回來後，滑鼠離開解釋面板必須恢復自動關閉
+
+    Example: morning 的 AI 解釋回來後，滑鼠移進面板再移到字幕與面板以外
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "morning"
+      And 請 AI 解釋，不等解釋回來
+      And 滑鼠移到插件字幕與解釋面板以外
+      And 等待 1 秒
+      And 等待 3 秒
+      When 滑鼠移進解釋面板
+      And 滑鼠移到插件字幕與解釋面板以外
+      And 等待 0.3 秒
+      Then 解釋面板已關閉
+
+  Rule: AI 解釋失敗後，滑鼠離開解釋面板必須恢復自動關閉
+
+    Example: apple 的 AI 解釋失敗後把滑鼠移到字幕與面板以外
+      Given AI 解釋暫時無法使用
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      # 預設值：按下請 AI 解釋後，滑鼠停在解釋面板上
+      And 請 AI 解釋
+      When 滑鼠移到插件字幕與解釋面板以外
+      And 等待 0.3 秒
+      Then 解釋面板已關閉
+
+  Rule: 等待 AI 解釋時，滑鼠停在其他單字上不能改變解釋面板的對象
+
+    Example: 請 AI 解釋 apple 後滑鼠停在 morning 上
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      When 滑鼠移到單字 "morning" 上
+      And 等待 1 秒
+      Then 解釋面板仍以 "apple" 為對象
+
+  Rule: 等待 AI 解釋時，選取其他內容不能改變解釋面板的對象
+
+    Example: 請 AI 解釋 apple 後點選 morning
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      When 點選單字 "morning"，不等解釋面板改變
+      Then 解釋面板仍以 "apple" 為對象
+
+    Example: 請 AI 解釋 day 後從 call 拖曳到 it
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "Let's call it a day."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "day"
+      And 請 AI 解釋，不等解釋回來
+      When 按住滑鼠左鍵從 "call" 拖曳到 "it"
+      And 放開滑鼠左鍵
+      Then 解釋面板仍以 "day" 為對象
+
+  Rule: 等待 AI 解釋時選取其他內容後，解釋面板仍必須顯示原本對象的解釋
+
+    Example: 等待 apple 的 AI 解釋時點選 morning，再等到解釋回來
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      And 滑鼠移到單字 "morning" 上
+      And 等待 1 秒
+      And 點選單字 "morning"，不等解釋面板改變
+      When 等待 3 秒
+      Then 解釋面板顯示 AI 依原句寫的 "繁體中文" 解釋
+      And 解釋面板仍以 "apple" 為對象
+
+  Rule: AI 解釋回來時滑鼠正停在其他單字上，解釋面板不能立即改變對象
+
+    Example: 滑鼠停在 morning 上等到 apple 的 AI 解釋回來
+      Given AI 解釋要 2 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      And 滑鼠移到單字 "morning" 上
+      When 等待 3 秒
+      And 等待 0.3 秒
+      Then 解釋面板顯示 AI 依原句寫的 "繁體中文" 解釋
+      And 解釋面板仍以 "apple" 為對象
+
+  Rule: AI 解釋回來後，滑鼠停在其他單字上必須恢復改以該單字為對象
+
+    Example: apple 的 AI 解釋回來後，滑鼠回到 apple 再停到 morning 上
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      And 滑鼠移到單字 "morning" 上
+      And 等待 1 秒
+      And 點選單字 "morning"，不等解釋面板改變
+      And 等待 3 秒
+      When 滑鼠移到單字 "apple" 上
+      And 滑鼠移到單字 "morning" 上
+      And 等待 0.3 秒
+      Then 解釋面板顯示下列內容：
+        | 項目       | 內容                         |
+        | 選取的內容 | morning                      |
+        | 原句       | I ate an apple this morning. |
+
+  Rule: 等待 AI 解釋時按關閉，解釋面板必須立即關閉
+
+    Example: 請 AI 解釋 apple 後關閉解釋面板
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      When 關閉解釋面板
+      Then 解釋面板已關閉
+
+  Rule: 等待 AI 解釋時關閉解釋面板後，解釋面板不能再次開啟
+
+    Example: 關閉 apple 的解釋面板後等到 AI 解釋回來的時間
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      And 關閉解釋面板
+      When 等待 3 秒
+      Then 解釋面板已關閉
+
+    Example: 請 AI 解釋 apple 後自己播放影片，等到 AI 解釋回來的時間
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      When 使用者播放影片
+      Then 解釋面板立刻關閉
+      And 等待 3 秒，AI 解釋回來後，解釋面板還是關著，沒有再打開
+
+  Rule: 等待 AI 解釋時，自己播放影片、換影片、關閉插件開關或開啟跟讀必須關閉解釋面板
+
+    Example: 請 AI 解釋 apple 後自己播放影片
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      When 使用者播放影片
+      Then 解釋面板已關閉
+
+    Example: 請 AI 解釋 apple 後換到影片 Tokyo Walk
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      When 開啟影片 "Tokyo Walk"
+      Then 解釋面板已關閉
+
+    Example: 請 AI 解釋 apple 後關閉插件開關
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      When 關閉插件開關
+      Then 解釋面板已關閉
+
+    Example: 請 AI 解釋 apple 後打開跟讀
+      Given AI 解釋要 3 秒才回來
+      And 影片播放到句子 "I ate an apple this morning."
+      And 滑鼠移到插件字幕上
+      And 點選單字 "apple"
+      And 請 AI 解釋，不等解釋回來
+      When 打開跟讀
       Then 解釋面板已關閉
 
   Rule: 解釋面板的原句必須是選取內容所在的顯示句
@@ -581,19 +761,6 @@ Feature: 查詢解釋
         | 項目       | 內容                         |
         | 選取的內容 | morning                      |
         | 原句       | I ate an apple this morning. |
-
-  Rule: 解釋面板改以另一個單字為對象時，必須捨棄等待中的 AI 解釋
-
-    Example: apple 的 AI 解釋回來之前滑鼠停到 morning 上，再等到解釋回來的時間
-      Given AI 解釋要 3 秒才回來
-      And 影片播放到句子 "I ate an apple this morning."
-      And 滑鼠移到單字 "apple" 上
-      And 等待 0.3 秒
-      And 請 AI 解釋，不等解釋回來
-      When 滑鼠移到單字 "morning" 上
-      And 等待 0.3 秒
-      And 等待 3 秒
-      Then 解釋面板沒有 AI 解釋
 
   Rule: 滑鼠停在選取片語中的單字上時，選取的內容不能改變
 

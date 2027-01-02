@@ -9,6 +9,7 @@ import {
   SEGMENT_MESSAGE,
   SET_STATUS_MESSAGE,
   TOKENIZE_MESSAGE,
+  TRANSCRIPTION_MESSAGE,
   VOCABULARY_SAVED_MESSAGE,
 } from '../adapter/messaging/backgroundService'
 import {
@@ -160,6 +161,11 @@ export default defineBackground(() => {
           return true
         case LOOKUP_MESSAGE:
           void api.lookUpDictionary(request.request as never).then(sendResponse)
+          return true
+        case TRANSCRIPTION_MESSAGE:
+          void api
+            .findTranscription(request.request as never)
+            .then(sendResponse)
           return true
         case EXPLAIN_MESSAGE:
           void api.explain(request.request as never).then(sendResponse)

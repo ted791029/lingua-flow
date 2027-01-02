@@ -27,6 +27,7 @@ const USER_TABLES = [
   'study_time_records',
   'shadowing_records',
   'review_progress',
+  'voice_choices',
 ]
 
 export async function clearUserData(): Promise<void> {

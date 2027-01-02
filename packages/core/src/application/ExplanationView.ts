@@ -8,6 +8,7 @@ import type { ExplanationContext } from '../domain/ExplanationContext'
 import { Selection } from '../domain/selection'
 import type { Word } from '../domain/Word'
 import type { ExplanationQuery } from './ExplanationQuery'
+import type { Pronunciation } from './Pronunciation'
 import type { ExplanationDisplay } from './port/ExplanationDisplay'
 import type { LanguagePreference } from './port/LanguagePreference'
 import type { ExplanationPanel } from './port/ExplanationPanel'
@@ -37,6 +38,8 @@ export interface ExplanationViewPorts {
   readonly display: PanelDisplay & ExplanationDisplay
   /** 以母語解釋：設定還在取得、從未取得過，或已取得（母語可能尚未設定）。 */
   readonly preference: LanguagePreference
+  /** 面板上的發音；沒有發音按鈕的畫面（網站的單字庫）省略。 */
+  readonly pronunciation?: Pronunciation
   /** 面板由關閉變成開啟，或由開啟變成關閉。 */
   readonly onOpenChange?: (open: boolean) => void
   /** 查到辭典的結果（沒有收錄也算）；不必查詢時為 null。 */
@@ -71,6 +74,7 @@ const AUTO_CLOSE_MS = 300
  * 解釋面板：以選取的內容開啟並查詢、請 AI 解釋、關閉，以及滑鼠的停留與離開：
  * 停在單字上達時限就開啟或換詞；離開選取的內容與面板達時限就自動關閉。
  * 改以其他內容為對象或關閉時，先前還沒回來的結果捨棄。
+ * 等待 AI 解釋時面板固定：滑鼠的停留、點選、拖曳與離開都不關閉也不換對象（20261230-233556/R-05）。
  */
 export class ExplanationView implements ExplanationPanel {
   private selection: Selection | null = null
@@ -92,11 +96,26 @@ export class ExplanationView implements ExplanationPanel {
   private cancelAutoClose: CancelTimer | undefined
   /** 離開選取的內容與面板已滿時限，但當時滑鼠停在另一個詞上而先不關閉：離開到沒有詞的地方就立即關閉。 */
   private autoCloseExpired = false
+  /** AI 解釋送出後還沒回來。 */
+  private waitingForAi = false
+  /** AI 解釋回來時滑鼠不在選取的內容與面板上：滑鼠回到上面或改開另一個詞之前不自動關閉。 */
+  private held = false
+  /** 每次取得標音、改以其他內容為對象或關閉時遞增，只採用最後一次取得的結果。 */
+  private transcriptionGeneration = 0
+  /** 目前內容的標音取得失敗：重新查詢時一併再取得（20261230-233556/R-02）。 */
+  private transcriptionFailed = false
+  /** 重新發音、換對象或關閉時遞增，先前那次發音的結果捨棄。 */
+  private speechGeneration = 0
 
   constructor(private readonly ports: ExplanationViewPorts) {}
 
   isOpen(): boolean {
     return this.selection !== null
+  }
+
+  /** 是否正在等 AI 解釋回來。 */
+  isWaitingForAi(): boolean {
+    return this.waitingForAi
   }
 
   /** 面板目前以哪個內容為對象；沒有開啟時為 null。 */
@@ -113,7 +132,9 @@ export class ExplanationView implements ExplanationPanel {
     this.cancelTimers()
     this.selection = selection
     this.context = context
+    this.held = false
     this.discardAiExplanation()
+    this.silence()
     this.ports.display.showPanel(
       selection,
       this.ports.preference.getNativeLanguage(),
@@ -121,18 +142,62 @@ export class ExplanationView implements ExplanationPanel {
     if (!wasOpen) {
       this.ports.onOpenChange?.(true)
     }
+    this.transcriptionFailed = false
+    this.findTranscription(selection)
     this.query()
+  }
+
+  /** 能不能念目前的內容。 */
+  canPronounce(): boolean {
+    return (
+      this.selection !== null &&
+      this.ports.pronunciation?.isAvailable(this.selection.language) === true
+    )
+  }
+
+  /** 語音清單改變時通知，重新判斷 `canPronounce`。 */
+  readonly subscribeVoices = (listener: () => void): (() => void) =>
+    this.ports.pronunciation?.subscribe(listener) ?? (() => {})
+
+  /** 按發音按鈕：念出目前的內容。 */
+  pronounce(): void {
+    const { selection } = this
+    const { pronunciation, display } = this.ports
+    if (
+      selection === null ||
+      pronunciation === undefined ||
+      !this.canPronounce()
+    ) {
+      return
+    }
+    this.speechGeneration += 1
+    const generation = this.speechGeneration
+    display.showPronunciation(null)
+    void pronunciation
+      .pronounce(selection.text, selection.language)
+      .then((result) => {
+        if (generation === this.speechGeneration) {
+          display.showPronunciation(result)
+        }
+      })
+  }
+
+  /** 使用者自己播放影片：正在等 AI 解釋時立刻關閉面板。 */
+  playbackStarted(): void {
+    if (this.waitingForAi) {
+      this.close()
+    }
   }
 
   /** 查詢失敗時按「重試」。 */
   retryLookUp(): void {
-    this.query()
+    this.queryAgain()
   }
 
   /** 設定取得完成（或重新取得）：還沒查到時，依新的設定查詢。 */
   settingsChanged(): void {
     if (this.lookingUp || this.settingsFailed) {
-      this.query()
+      this.queryAgain()
     }
   }
 
@@ -144,6 +209,9 @@ export class ExplanationView implements ExplanationPanel {
     }
     this.discardAiExplanation()
     const generation = this.aiGeneration
+    this.waitingForAi = true
+    this.held = false
+    this.cancelTimers()
     void this.ports.query
       .askAi(
         sentence === undefined
@@ -155,10 +223,14 @@ export class ExplanationView implements ExplanationPanel {
         this.context,
       )
       .then((explanation) => {
-        if (explanation !== null && generation === this.aiGeneration) {
+        if (generation !== this.aiGeneration) {
+          return
+        }
+        if (explanation !== null) {
           this.aiExplanation = explanation
           this.ports.display.showAiExplanation(this.aiExplanation)
         }
+        this.aiFinished()
       })
   }
 
@@ -171,7 +243,11 @@ export class ExplanationView implements ExplanationPanel {
     this.context = undefined
     this.lookingUp = false
     this.lookUpGeneration += 1
+    this.transcriptionGeneration += 1
+    this.transcriptionFailed = false
+    this.held = false
     this.discardAiExplanation()
+    this.silence()
     this.cancelTimers()
     this.ports.display.closePanel()
     this.ports.onOpenChange?.(false)
@@ -186,6 +262,7 @@ export class ExplanationView implements ExplanationPanel {
     const words = displaySentence.wordsBetween(from, to)
     if (
       pointer === undefined ||
+      this.waitingForAi ||
       words.length === 0 ||
       this.ports.shadowing?.isActive() === true
     ) {
@@ -217,7 +294,12 @@ export class ExplanationView implements ExplanationPanel {
   displayChanged(): void {
     this.cancelDwellTimer()
     this.hovered = null
-    if (this.isOpen() && !this.isPointerOnPanel()) {
+    if (
+      this.isOpen() &&
+      !this.waitingForAi &&
+      !this.held &&
+      !this.isPointerOnPanel()
+    ) {
       this.startAutoClose()
     }
   }
@@ -230,6 +312,9 @@ export class ExplanationView implements ExplanationPanel {
     const at = target.kind === 'word' ? target.word : target.kind
     const changed = moved && at !== this.hovered
     this.hovered = at
+    if (this.waitingForAi) {
+      return
+    }
     if (pressed) {
       // 按住左鍵（拖曳選取）時不計停留，也不自動關閉
       this.cancelTimers()
@@ -242,19 +327,23 @@ export class ExplanationView implements ExplanationPanel {
     if (target.kind === 'word') {
       if (this.isPointerOnPanel()) {
         // 在選取的內容上：不計時
+        this.held = false
         this.cancelAutoCloseTimer()
       } else {
         // 離開選取的內容與面板的計時照常進行；停在另一個詞上滿時限就改以該詞為對象
         this.startDwell(target.word)
-        this.startAutoClose()
+        if (!this.held) {
+          this.startAutoClose()
+        }
       }
     } else if (target.kind === 'panel') {
+      this.held = false
       this.cancelAutoCloseTimer()
     } else if (this.autoCloseExpired) {
       // 離開的時限已滿，只是當時停在另一個詞上：現在離開到沒有詞的地方，立即關閉
       this.cancelAutoCloseTimer()
       this.autoClose()
-    } else {
+    } else if (!this.held) {
       this.startAutoClose()
     }
   }
@@ -273,9 +362,31 @@ export class ExplanationView implements ExplanationPanel {
 
   /** 離開選取的內容與面板達時限：滑鼠仍不在選取的內容與面板上時自動關閉。 */
   autoClose(): void {
-    if (!this.isPointerOnPanel()) {
+    if (!this.waitingForAi && !this.isPointerOnPanel()) {
       this.close()
     }
+  }
+
+  /** 重新查詢；標音取得失敗過時也再取得一次，已經取得過（包括沒有標音）的不再取。 */
+  private queryAgain(): void {
+    if (this.selection !== null && this.transcriptionFailed) {
+      this.findTranscription(this.selection)
+    }
+    this.query()
+  }
+
+  /** 和辭典的查詢分開進行，失敗不影響辭典、翻譯與 AI 解釋。 */
+  private findTranscription(selection: Selection): void {
+    this.transcriptionGeneration += 1
+    const generation = this.transcriptionGeneration
+    const isCurrent = () => generation === this.transcriptionGeneration
+    void this.ports.query
+      .findTranscription(selection, this.ports.display, isCurrent)
+      .then((obtained) => {
+        if (isCurrent()) {
+          this.transcriptionFailed = !obtained
+        }
+      })
   }
 
   private query(): void {
@@ -330,6 +441,19 @@ export class ExplanationView implements ExplanationPanel {
   private discardAiExplanation(): void {
     this.aiGeneration += 1
     this.aiExplanation = null
+    this.waitingForAi = false
+  }
+
+  /** AI 回來、失敗或逾時：恢復原本的規則。 */
+  private aiFinished(): void {
+    this.waitingForAi = false
+    this.held = !this.isPointerOnPanel()
+  }
+
+  /** 換對象或關閉：停止念先前的內容。 */
+  private silence(): void {
+    this.speechGeneration += 1
+    this.ports.pronunciation?.stop()
   }
 
   private isPointerOnPanel(): boolean {

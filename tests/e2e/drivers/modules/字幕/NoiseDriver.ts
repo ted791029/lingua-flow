@@ -403,7 +403,7 @@ export async function assertVideoVolumeUnchanged(world: World): Promise<void> {
   })
 }
 
-function isLocalUrl(url: string): boolean {
+export function isLocalUrl(url: string): boolean {
   const { protocol, hostname } = new URL(url)
   return (
     protocol === 'chrome-extension:' ||

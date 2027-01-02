@@ -3,6 +3,7 @@ import type {
   DictionaryExplanation,
 } from '../../domain/explanation'
 import type { DictionaryResult } from '../../domain/explanation'
+import type { Transcription } from '../../domain/Transcription'
 
 /** 辭典區的狀態。 */
 export type LookupState =
@@ -46,4 +47,6 @@ export interface ExplanationDisplay {
   showAiFailure(): void
   /** 查詢失敗；`code` 為服務回覆的錯誤代碼（例如內容已不存在）。 */
   showLookUpFailure(reason: 'unreachable' | 'error', code?: string): void
+  /** 選取內容的標音；沒有標音或取得失敗時不呼叫。 */
+  showTranscription(transcription: Transcription): void
 }

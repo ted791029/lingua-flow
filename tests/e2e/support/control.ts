@@ -59,6 +59,9 @@ export async function startControlServer(
         case '/relay/stop':
           await relay.stop()
           return reply(response, {})
+        case '/relay/settle':
+          await relay.settle()
+          return reply(response, {})
         case '/relay/delay':
           await relay.setDelay(body.ms as number)
           return reply(response, {})
@@ -66,6 +69,15 @@ export async function startControlServer(
           await relay.setInterfaceTextsFault(
             body as unknown as InterfaceTextsFault,
           )
+          return reply(response, {})
+        case '/relay/transcription/fault':
+          await relay.setTranscriptionFault(body.fail as boolean)
+          return reply(response, {})
+        case '/relay/dictionary/fault':
+          await relay.setDictionaryFault(body.fail as boolean)
+          return reply(response, {})
+        case '/relay/settings/hold':
+          await relay.holdNextSettingsReply(body.ms as number)
           return reply(response, {})
         case '/relay/interface-texts/replies':
           return reply(response, relay.interfaceTextsReplies)
@@ -102,6 +114,9 @@ async function post(path: string, body: unknown = {}): Promise<unknown> {
 export const control = {
   setClaudeMode: (mode: ClaudeMode) => post('/claude/mode', { mode }),
   setClaudeDelay: (ms: number) => post('/claude/delay', { ms }),
+  setDictionaryFault: (fail: boolean) =>
+    post('/relay/dictionary/fault', { fail }),
+  holdNextSettingsReply: (ms: number) => post('/relay/settings/hold', { ms }),
   claudeCalls: async (): Promise<ClaudeCall[]> =>
     (await post('/claude/calls')) as ClaudeCall[],
   resetClaude: () => post('/claude/reset'),
@@ -119,9 +134,14 @@ export const control = {
   /** 只讓插件的 `GET /api/interface-texts` 失敗或延遲，其他路徑照常。 */
   setInterfaceTextsFault: (fault: InterfaceTextsFault) =>
     post('/relay/interface-texts/fault', fault),
+  /** 只讓插件的 `GET /api/transcription` 失敗。 */
+  setTranscriptionFault: (fail: boolean) =>
+    post('/relay/transcription/fault', { fail }),
   /** 服務轉送器最近一次清除之後回覆 `GET /api/interface-texts` 的真實時間（毫秒）。 */
   interfaceTextsReplies: async (): Promise<number[]> =>
     (await post('/relay/interface-texts/replies')) as number[],
+  /** 等服務轉送器進行中的轉送都回覆完。 */
+  settleService: () => post('/relay/settle'),
   /** 恢復服務連線。 */
   startService: () => post('/relay/start'),
 }

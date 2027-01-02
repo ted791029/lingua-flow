@@ -1,14 +1,16 @@
 get:
   tags:
     - 單字庫
-  summary: 查詢單字庫項目的辭典解釋
+  summary: 查詢單字庫項目的辭典解釋與標音
   operationId: lookUpVocabularyEntry
-  description: 查詢一筆單字庫項目的母語辭典解釋；項目記有原形時查原形並回傳原形，否則只查項目的文字，不另外推算原形；沒有收錄與沒有可用的辭典都回應 200，以 result 分辨。
+  description: 查詢一筆單字庫項目的母語辭典解釋，並附上項目的文字本身的標音；項目記有原形時查原形並回傳原形，否則只查項目的文字，不另外推算原形；沒有收錄與沒有可用的辭典都回應 200，以 result 分辨。
   x-inner-needs:
     data:
       - name: vocabulary_entries
         access: read
       - name: dictionary_entries
+        access: read
+      - name: transcriptions
         access: read
     files: []
   parameters:
@@ -25,7 +27,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/DictionaryLookup.yaml
+            $ref: ../../components/schemas/VocabularyEntryLookup.yaml
     '400':
       description: 送出的內容不合格（code 為 invalid_request）
       content:

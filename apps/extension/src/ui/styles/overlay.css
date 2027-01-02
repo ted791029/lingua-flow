@@ -412,6 +412,92 @@
   margin-top: var(--space-2, 8px);
 }
 
+/* 發音按鈕與標音（20261230-233556/UI-01） */
+.lf-panel-say {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1, 4px) var(--space-3, 12px);
+  margin: var(--space-1, 4px) 0;
+}
+
+.lf-panel-speak {
+  gap: var(--space-2, 8px);
+}
+
+.lf-panel-speak svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lf-panel-speak[aria-disabled='true'] {
+  border-style: dashed;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lf-panel-speak[aria-disabled='true']:hover:not(:disabled) {
+  background: transparent;
+}
+
+.lf-panel p.lf-speak-note {
+  margin: var(--space-1, 4px) 0;
+  color: var(--color-ink-muted, #555);
+  font-family: var(--text-panel-label-font-family);
+  font-size: var(--text-panel-label-font-size);
+  font-weight: var(--text-panel-label-font-weight);
+  line-height: var(--text-panel-label-line-height);
+}
+
+.lf-panel p.lf-speak-fail {
+  color: var(--color-danger, #a00);
+}
+
+.lf-panel p.lf-sound {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2, 8px);
+  margin: 0;
+  color: var(--color-ink-muted, #555);
+  font-family:
+    'LinguaFlow Source Sans 3', 'Segoe UI', 'Lucida Grande', 'Yu Gothic UI',
+    'Hiragino Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  overflow-wrap: normal;
+}
+
+.lf-panel p.lf-sound:has(.lf-rd-label) {
+  column-gap: var(--space-4, 16px);
+}
+
+.lf-rd {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1, 4px);
+  max-width: 100%;
+}
+
+.lf-rd-label {
+  flex: none;
+  font-family: var(--text-panel-label-font-family);
+  font-size: var(--text-panel-label-font-size);
+  font-weight: var(--text-panel-label-font-weight);
+  line-height: var(--text-panel-label-line-height);
+}
+
+.lf-panel-card.lf-tight.lf-snug .lf-panel-all {
+  padding-bottom: 0;
+}
+
+.lf-tight.lf-snug .lf-panel-add-area {
+  position: sticky;
+  bottom: 0;
+  margin-right: calc(var(--space-4, 16px) - 32px);
+  padding-bottom: var(--space-3, 12px);
+  background: var(--color-surface, #fff);
+}
+
 .lf-panel-save-line {
   align-self: center;
   color: var(--color-ink-muted, #555);

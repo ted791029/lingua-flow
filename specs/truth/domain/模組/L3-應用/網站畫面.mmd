@@ -1,6 +1,6 @@
 classDiagram
-%% domain-design 標色：{"plan": "20261230-233539-subtitle-segmentation", "classes": ["SpeakerChangeMark"], "members": []}
-  note "<b>20261230-233539-subtitle-segmentation 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
+%% domain-design 標色：{"plan": "20261230-233556-panel-pronunciation", "classes": ["VoiceChoice"], "members": []}
+  note "<b>20261230-233556-panel-pronunciation 新增</b><br>藍色粗框＝新類別<br>🔵＝新屬性、新方法"
   %% Level 3 網站畫面（C-DREQ-01-6：呈現方式會變）：本模組的類別（含成員）、本模組往外的依賴；其他模組的類別只畫名稱
   note "<b>圖例</b><br>黃底粗框＝抽象（«abstract» 抽象類別、«interface» 介面）<br>白底＝具體類別與列舉<br>框＝本模組（框名是層級與名稱），框外的類別屬於其他模組，只畫名稱<br>標「Ⓓ：附註裡的依賴」的線＝只寫在主圖附註裡的依賴"
   namespace Level_3_網站畫面 {
@@ -46,6 +46,9 @@ classDiagram
   class ReviewStatus
   class ReviewSession
   class PronunciationResult["«enumeration»<br>PronunciationResult"]
+  class Pronunciation
+  class Voice
+  class VoiceChoice
   Website --> "1" InterfaceTextKeeper : 顯示介面文字，儲存母語後更新
   Website ..> Language : 選單以各語言自己的文字顯示
   PanelDisplay <|.. Website
@@ -62,6 +65,9 @@ classDiagram
   Website ..> ReviewStatus : 顯示張數與沒有卡片的原因
   Website ..> ReviewSession : 這次的結果
   Website ..> PronunciationResult : 說明沒有念成的原因
+  Website ..> Pronunciation : 列出語音、試聽
+  Website ..> Voice : 顯示語音、地區與需要網路
+  Website ..> VoiceChoice : 選擇語音
   style Website fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style InterfaceTextKeeper fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style Language fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
@@ -79,4 +85,7 @@ classDiagram
   style ReviewStatus fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style ReviewSession fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
   style PronunciationResult fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
-  style SpeakerChangeMark stroke:#2563eb,stroke-width:4px
+  style Pronunciation fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style Voice fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VoiceChoice fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+  style VoiceChoice stroke:#2563eb,stroke-width:4px

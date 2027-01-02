@@ -1,0 +1,58 @@
+put:
+  tags:
+    - 設定
+  summary: 選擇一種學習語言的語音
+  operationId: setVoice
+  description: >-
+    保存一種學習語言的語音並回傳更改後的設定，其他語言的選擇不變；voice 為 null 表示改回「自動」；和目前的選擇相同，或本來就是「自動」時，同樣回應成功與更改後的設定。
+    語言不必是當前學習語言；服務不檢查語音是否在電腦上，識別與名稱照送出的內容保存。
+  x-inner-needs:
+    data:
+      - name: voice_choices
+        access: delete
+      - name: settings
+        access: read
+    files: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - language
+            - voice
+          properties:
+            language:
+              $ref: ../../components/schemas/LanguageTag.yaml
+              description: 要選擇語音的語言，地區不同視為同一種語言
+            voice:
+              description: 選的語音；選「自動」時為 null，不得省略
+              oneOf:
+                - $ref: ../../components/schemas/ChosenVoice.yaml
+                - type: 'null'
+  responses:
+    '200':
+      description: 更改後的設定
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Settings.yaml
+    '400':
+      description: 送出的內容不合格，包括語言標籤不正確、沒有帶 voice、識別或名稱空白或過長，選擇未更改（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤，資料維持操作前的內容（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

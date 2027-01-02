@@ -4,12 +4,15 @@ import {
   type ExtensionBrowser,
   type LaunchOptions,
 } from '../../support/browser'
+import { control } from '../../support/control'
 import { FakeYoutube, type FakeVideo } from '../../support/fakeYoutube'
 import {
   DEFAULT_SPEECH,
   installFakeSpeech,
   type FakeSpeechConfig,
+  type FakeVoice,
 } from '../../support/fakeSpeech'
+import { installFakeSystem } from '../../support/fakeSystem'
 import { FIXED_NOW } from './PluginControl'
 import { setBackgroundClock } from './testClock'
 import type { Settings } from './ApiClient'
@@ -94,10 +97,23 @@ export class World {
   /** 最近一次做選擇前卡片上的文字。 */
   chosenText: string | undefined
   /** 最近一次按下卡片的發音前已有的紀錄筆數與點按時間。 */
-  speakMark: { count: number; clickedAt: number } | undefined
+  speakMark: { count: number; clickedAt: number; tab?: 'video' } | undefined
+  /** 在 Windows 加裝、要到重新開啟瀏覽器才讀得到的語音。 */
+  pendingVoices: readonly FakeVoice[] = []
+  /** 最近一次在網站的設定選擇語音的選項文字。 */
+  chosenVoiceOption: string | undefined
+  /** 「AI 解釋要幾秒才回來」設定的秒數與送出請 AI 解釋的真實時間。 */
+  aiDelaySeconds: number | undefined
+  aiRequestedAt: number | undefined
+  /** 最近一次按下新增語音時攔截到的連結網址。 */
+  externalLinks: readonly string[] | undefined
 
   /** 這個情境中瀏覽器發出的所有請求網址。 */
   readonly requests: string[] = []
+  /** 送往假 YouTube 頁面的網址與內容。 */
+  readonly youtubeRequests: string[] = []
+  /** 這個 Example 讓插件取得標音失敗，結束時要還原。 */
+  transcriptionFault = false
 
   /** 這個情境改變了測試辭典；結束時要重新匯入原本的測試辭典。 */
   dictionaryChanged = false
@@ -117,12 +133,18 @@ export class World {
   private async prepareBrowser(): Promise<void> {
     this.recordRequests()
     await installFakeSpeech(this.browser.context, this.speech)
+    await installFakeSystem(this.browser.context, 'windows')
     await setBackgroundClock(this.browser.context, this.testNow)
   }
 
   private recordRequests(): void {
     this.browser.context.on('request', (request) => {
       this.requests.push(request.url())
+      if (request.url().startsWith('https://www.youtube.com/')) {
+        this.youtubeRequests.push(
+          `${request.url()}\n${request.postData() ?? ''}`,
+        )
+      }
     })
   }
 
@@ -134,6 +156,11 @@ export class World {
       previous.userDataDir,
       options,
     )
+    this.speech = {
+      ...this.speech,
+      voices: [...this.speech.voices, ...this.pendingVoices],
+    }
+    this.pendingVoices = []
     await this.prepareBrowser()
     this.youtube = new FakeYoutube()
     this.videoPage = undefined
@@ -142,6 +169,9 @@ export class World {
   }
 
   async dispose(): Promise<void> {
+    if (this.transcriptionFault) {
+      await control.setTranscriptionFault(false)
+    }
     await this.current?.close()
     this.current = undefined
   }

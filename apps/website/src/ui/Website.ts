@@ -4,6 +4,10 @@ import {
   ExplanationView,
   Language,
   PronunciationResult,
+  VoiceChoice,
+  type Pronunciation,
+  type Transcription,
+  type Voice,
   remainingCount,
   Selection,
   Settings,
@@ -41,6 +45,13 @@ import { showDueCount } from './dueCount'
 import { failureDetail } from './failures'
 import { useInterfaceTextKeeper } from './interfaceTexts'
 import { labelOf } from './period'
+import { voicePreference } from './pronunciation'
+
+/** 選單上的語音代表的選擇；null 是「自動」。 */
+const choiceOf = (voice: Voice | null): VoiceChoice =>
+  voice === null
+    ? VoiceChoice.automatic()
+    : new VoiceChoice(voice.getId(), voice.getName())
 
 /** 解釋區中辭典的狀態。 */
 export type EntryLookup =
@@ -61,6 +72,8 @@ export type EntryAi =
 
 /** 展開中的解釋區（UI-06）。 */
 export interface ExplanationArea {
+  /** 單字庫項目本身的標音；還沒取得或沒有時為 null。 */
+  readonly transcription: Transcription | null
   readonly selection: Selection
   readonly nativeLanguage: string | null
   readonly lookup: EntryLookup
@@ -560,6 +573,7 @@ export class Website implements PanelDisplay, ExplanationDisplay {
   /** 套用取得的設定：單字以其中的母語解釋。 */
   applySettings(settings: LanguageSettings): void {
     this.settings.apply(settings)
+    voicePreference.apply(settings)
   }
 
   /** 儲存母語並換上新的介面語言；和目前的學習語言相同時不更改。 */
@@ -646,6 +660,34 @@ export class Website implements PanelDisplay, ExplanationDisplay {
         language,
       ),
     }
+  }
+
+  // 設定頁：語音
+
+  /** 這種學習語言可以選的語音。 */
+  voicesFor(pronunciation: Pronunciation, language: string): readonly Voice[] {
+    return pronunciation.voicesFor(language)
+  }
+
+  /** 以選單上的語音試念，不改變已儲存的選擇。 */
+  tryVoice(
+    pronunciation: Pronunciation,
+    text: string,
+    language: string,
+    voice: Voice | null,
+  ): Promise<PronunciationResult> {
+    return pronunciation.tryOut(text, language, choiceOf(voice))
+  }
+
+  /** 儲存選的語音；選「自動」時清除。 */
+  saveVoice(language: string, voice: Voice | null): Promise<SettingsReply> {
+    const choice = choiceOf(voice)
+    const id = choice.getVoiceId()
+    const name = choice.getVoiceName()
+    return settingsApi.setVoice(
+      language,
+      id === null || name === null ? null : { id, name },
+    )
   }
 
   /** 儲存失敗：和 `conflicting` 是同一種語言時說明是哪一種，其他原因可以重試。 */
@@ -753,6 +795,7 @@ export class Website implements PanelDisplay, ExplanationDisplay {
           : {
               selection,
               nativeLanguage,
+              transcription: null,
               lookup: { kind: 'loading' },
               baseForm: null,
               translation: { kind: 'none' },
@@ -768,6 +811,10 @@ export class Website implements PanelDisplay, ExplanationDisplay {
 
   showSetNativeLanguagePrompt(): void {
     this.updateExplanation({ lookup: { kind: 'noNative' } })
+  }
+
+  showTranscription(transcription: Transcription): void {
+    this.updateExplanation({ transcription })
   }
 
   showAskAi(): void {

@@ -65,6 +65,17 @@ public class SettingsDriver {
         return tag.split("[-_]")[0].toLowerCase(java.util.Locale.ROOT);
     }
 
+    /** 選擇一種語言的語音：先取得現有設定，再送出，保存動作前的設定與這次的回應；voice 為 null 表示改回自動。 */
+    public ApiResponse chooseVoice(String tag, Map<String, String> voice) {
+        settingsBefore = api.get("/api/settings");
+        Map<String, Object> body = new HashMap<>();
+        body.put("language", tag);
+        body.put("voice", voice);
+        lastChange = api.put("/api/settings/voice", body);
+        lastSettings = lastChange;
+        return lastChange;
+    }
+
     /** 在網站把當前學習語言改回沒有學習語言：送出 learningLanguage 為 null。 */
     public void clearLearningLanguage() {
         settingsBefore = api.get("/api/settings");

@@ -3,24 +3,26 @@ Project linguaflow {
     # 資料模型
 
     資料模型依模組分成 設定.dbml、單字庫.dbml、複習.dbml、學習時間.dbml、跟讀句數.dbml、介面文字.dbml、查詢解釋.dbml 七個檔，由本檔匯入。
-    設定、單字庫、複習、學習時間與跟讀句數的資料表是使用者資料，介面文字的資料表是介面翻譯，包含使用者匯入的語言，都放在 schema linguaflow；查詢解釋的資料表是辭典，放在同一個 MySQL 的 schema linguaflow_dict，與使用者資料沒有關聯，可整批重新匯入。
+    設定、單字庫、複習、學習時間與跟讀句數的資料表是使用者資料，介面文字的資料表是介面翻譯，包含使用者匯入的語言，都放在 schema linguaflow；查詢解釋的資料表是辭典與標音，放在同一個 MySQL 的 schema linguaflow_dict，與使用者資料沒有關聯，可整批重新匯入。
     所有資料表的字元集為 utf8mb4、定序為 utf8mb4_bin。時間一律為 UTC，日期一律為使用者的當地日期。
 
     ## 交易邊界
 
-    | 交易 | 範圍 | 失敗處理 |
-    |---|---|---|
-    | 加入單字或片語 | 插入 vocabulary_entries（含 translation、translation_language、added_on）與 example_sentences，並讀取 vocabulary_entries 計算該語言當天加入的個數 | 整筆回滾；uk_vocabulary_entries_language_key 擋下同一語言的重複內容 |
-    | 切換狀態 | 更新 vocabulary_entries（status）；插入 example_sentences；超出句數上限時刪除該項目最舊的 example_sentences；改為已熟練時刪除該項目的 review_progress 列 | 整筆回滾，狀態、例句與複習進度都維持原內容；uk_example_sentences_entry_original 擋下重複的例句 |
-    | 刪除單字庫項目 | 刪除 vocabulary_entries 列與它的 example_sentences、review_progress | 整筆回滾，項目、例句與複習進度都保留 |
-    | 修改單字的翻譯 | 更新 vocabulary_entries（translation、translation_language） | 整筆回滾，翻譯維持原內容 |
-    | 保存一次複習的選擇 | 插入或更新該項目的 review_progress 列 | 整筆回滾，複習進度維持原內容；review_progress 的主鍵擋下同一項目的第二份進度 |
-    | 收下一批學習時間紀錄 | 插入多筆 study_time_records | 整批回滾；主鍵擋下已收下的紀錄 |
-    | 收下一批跟讀紀錄 | 插入多筆 shadowing_records | 整批回滾；主鍵擋下已收下的紀錄 |
-    | 匯入一種語言的辭典 | 刪除該語言的 dictionary_entries 與 dictionary_inflections，再插入匯入檔的內容 | 整批回滾，保留匯入前的辭典 |
-    | 匯入一種語言的介面翻譯 | 刪除該語言的 interface_texts，再插入翻譯檔的內容 | 整筆回滾，保留該語言匯入前的介面翻譯 |
-    | 更新內建翻譯 | 刪除 5 種內建語言的 interface_texts，再插入產品附上的內容；更新 builtin_translation_release（imported_release） | 整筆回滾，5 種語言的介面翻譯與版本識別都維持原內容 |
-    | 取得介面文字 | 只讀取 settings（native_language）與 interface_texts 中介面語言、英文、繁體中文的列，全部讀到同一個時間點的內容 | 沒有寫入，不需要回滾 |
+    | 交易 | 範圍 | 失敗處理 | 同時做時怎麼保護 |
+    |---|---|---|---|
+    | 加入單字或片語 | 插入 vocabulary_entries（含 translation、translation_language、added_on）與 example_sentences，並讀取 vocabulary_entries 計算該語言當天加入的個數 | 整筆回滾；uk_vocabulary_entries_language_key 擋下同一語言的重複內容 | 未檢查 |
+    | 切換狀態 | 更新 vocabulary_entries（status）；插入 example_sentences；超出句數上限時刪除該項目最舊的 example_sentences；改為已熟練時刪除該項目的 review_progress 列 | 整筆回滾，狀態、例句與複習進度都維持原內容；uk_example_sentences_entry_original 擋下重複的例句 | 未檢查 |
+    | 刪除單字庫項目 | 刪除 vocabulary_entries 列與它的 example_sentences、review_progress | 整筆回滾，項目、例句與複習進度都保留 | 未檢查 |
+    | 修改單字的翻譯 | 更新 vocabulary_entries（translation、translation_language） | 整筆回滾，翻譯維持原內容 | 未檢查 |
+    | 保存一次複習的選擇 | 插入或更新該項目的 review_progress 列 | 整筆回滾，複習進度維持原內容；review_progress 的主鍵擋下同一項目的第二份進度 | 未檢查 |
+    | 選擇語音 | 插入、更新或刪除該語言的 voice_choices 列 | 整筆回滾，選擇維持原內容 | 以 voice_choices 的主鍵 language，把沒有就插入、有就更新放在同一句 |
+    | 收下一批學習時間紀錄 | 插入多筆 study_time_records | 整批回滾；主鍵擋下已收下的紀錄 | 未檢查 |
+    | 收下一批跟讀紀錄 | 插入多筆 shadowing_records | 整批回滾；主鍵擋下已收下的紀錄 | 未檢查 |
+    | 匯入一種語言的辭典 | 刪除該語言的 dictionary_entries 與 dictionary_inflections，再插入匯入檔的內容 | 整批回滾，保留匯入前的辭典 | 未檢查 |
+    | 啟動時更新標音 | 刪除該語言的 transcriptions，再插入產品附上的內容；插入或更新該語言的 transcription_releases（imported_release） | 整筆回滾，該語言的標音與資料識別都維持原內容 | 先鎖該語言的 transcription_releases 那一列再比對 imported_release，沒有這一列時先插入 imported_release 為空字串的一列來占住 |
+    | 匯入一種語言的介面翻譯 | 刪除該語言的 interface_texts，再插入翻譯檔的內容 | 整筆回滾，保留該語言匯入前的介面翻譯 | 未檢查 |
+    | 更新內建翻譯 | 刪除 5 種內建語言的 interface_texts，再插入產品附上的內容；更新 builtin_translation_release（imported_release） | 整筆回滾，5 種語言的介面翻譯與版本識別都維持原內容 | 未檢查 |
+    | 取得介面文字 | 只讀取 settings（native_language）與 interface_texts 中介面語言、英文、繁體中文的列，全部讀到同一個時間點的內容 | 沒有寫入，不需要回滾 | 未檢查 |
   '''
 }
 

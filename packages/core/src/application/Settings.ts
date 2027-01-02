@@ -1,3 +1,5 @@
+import { Language } from '../domain/Language'
+import { VoiceChoice } from '../domain/VoiceChoice'
 import type {
   LanguagePreference,
   LanguageSettings,
@@ -45,5 +47,17 @@ export class Settings implements LanguagePreference {
     return this.state.kind === 'ready'
       ? this.state.settings.learningLanguage
       : null
+  }
+
+  voiceChoiceFor(language: Language): VoiceChoice {
+    const chosen =
+      this.state.kind === 'ready'
+        ? this.state.settings.voiceChoices?.find((choice) =>
+            new Language(choice.language).isSameAs(language),
+          )
+        : undefined
+    return chosen === undefined
+      ? VoiceChoice.automatic()
+      : new VoiceChoice(chosen.voice.id, chosen.voice.name)
   }
 }

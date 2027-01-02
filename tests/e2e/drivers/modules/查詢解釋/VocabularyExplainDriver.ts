@@ -23,10 +23,6 @@ export async function viewExplanation(
   await expect(page.getByTestId('web-explain-loading')).toHaveCount(0, {
     timeout: UI_TIMEOUT_MS,
   })
-  await expect(page.getByTestId('web-explain-translation-loading')).toHaveCount(
-    0,
-    { timeout: UI_TIMEOUT_MS },
-  )
 }
 
 /** 依某句例句請 AI 解釋，等 AI 解釋出現結果或錯誤。 */

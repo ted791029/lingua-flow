@@ -9,6 +9,7 @@ import type {
   VocabularyStatus,
   AiExplanationRequest,
   DictionaryLookupRequest,
+  TranscriptionData,
   DictionaryResult,
   ServiceOutcome,
 } from 'core'
@@ -99,6 +100,24 @@ export class LinguaFlowService
     return this.request<DictionaryResult>(
       'GET',
       `/api/dictionary?${query.toString()}`,
+      undefined,
+      REQUEST_TIMEOUT_MS,
+    )
+  }
+
+  findTranscription(request: {
+    readonly text: string
+    readonly language: string
+  }): Promise<
+    ServiceOutcome<{ readonly transcription: TranscriptionData | null }>
+  > {
+    const query = new URLSearchParams({
+      text: request.text,
+      language: request.language,
+    })
+    return this.request<{ readonly transcription: TranscriptionData | null }>(
+      'GET',
+      `/api/transcription?${query.toString()}`,
       undefined,
       REQUEST_TIMEOUT_MS,
     )

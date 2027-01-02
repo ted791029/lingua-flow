@@ -11,16 +11,16 @@ import org.springframework.web.bind.annotation.RestController;
 import linguaflow.lookup.application.ExplanationQuery;
 import linguaflow.lookup.application.ExplanationQuery.DictionaryLookup;
 import linguaflow.lookup.application.ExplanationQuery.Sense;
+import linguaflow.lookup.application.Transcriptions;
 import linguaflow.lookup.domain.ExplanationContext;
 
 @RestController
 class LookupController {
 
-    record DictionaryLookupResponse(String result, String lemma, String phonetic, List<Sense> senses,
-            String translationToSave) {
+    record DictionaryLookupResponse(String result, String lemma, List<Sense> senses, String translationToSave) {
 
         static DictionaryLookupResponse of(DictionaryLookup lookup) {
-            return new DictionaryLookupResponse(lookup.result(), lookup.lemma(), lookup.phonetic(), lookup.senses(),
+            return new DictionaryLookupResponse(lookup.result(), lookup.lemma(), lookup.senses(),
                     lookup.translationToSave());
         }
     }
@@ -35,10 +35,24 @@ class LookupController {
     record ExplanationResponse(String explanation) {
     }
 
-    private final ExplanationQuery explanationQuery;
+    /** 沒有標音時 {@code transcription} 為 null。 */
+    record TranscriptionResponse(Transcriptions.Found transcription) {
+    }
 
-    LookupController(ExplanationQuery explanationQuery) {
+    private final ExplanationQuery explanationQuery;
+    private final Transcriptions transcriptions;
+
+    LookupController(ExplanationQuery explanationQuery, Transcriptions transcriptions) {
         this.explanationQuery = explanationQuery;
+        this.transcriptions = transcriptions;
+    }
+
+    @GetMapping("/api/transcription")
+    TranscriptionResponse transcription(@RequestParam String text, @RequestParam String language) {
+        if (text.isBlank()) {
+            throw new IllegalArgumentException("取得標音的內容不合格");
+        }
+        return new TranscriptionResponse(transcriptions.lookUp(text, language).orElse(null));
     }
 
     @GetMapping("/api/dictionary")

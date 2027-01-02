@@ -1,0 +1,60 @@
+get:
+  tags:
+    - 查詢解釋
+  summary: 取得標音
+  operationId: findTranscription
+  description: 取得一個單字或片語本身的標音，只需要文字與它的語言，與查詢辭典互不等待；沒有標音時同樣回應 200，沒有取得 200 就是取得失敗。
+  x-inner-needs:
+    data:
+      - name: transcriptions
+        access: read
+      - name: dictionary_entries
+        access: read
+    files: []
+  parameters:
+    - name: text
+      in: query
+      required: true
+      description: 畫面上的文字
+      schema:
+        type: string
+        minLength: 1
+    - name: language
+      in: query
+      required: true
+      description: 文字的語言
+      schema:
+        $ref: ../../components/schemas/LanguageTag.yaml
+  responses:
+    '200':
+      description: 查詢結果
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - transcription
+            properties:
+              transcription:
+                description: 文字的標音；查不到、內容不需要標音、語言沒有標音資料或查標音失敗時為 null
+                oneOf:
+                  - $ref: ../../components/schemas/Transcription.yaml
+                  - type: 'null'
+    '400':
+      description: 送出的內容不合格（code 為 invalid_request）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '403':
+      description: 請求的主機或來源不在允許清單（code 為 forbidden_origin）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml
+    '500':
+      description: 服務發生錯誤（code 為 internal_error）
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Error.yaml

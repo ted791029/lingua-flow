@@ -1,12 +1,17 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import { api } from '../../shared/ApiClient'
-import { makeTranslatorFail, sendTestCommand } from '../../shared/PluginControl'
+import {
+  makeTranslatorFail,
+  pluginSpeechRecords,
+  sendTestCommand,
+} from '../../shared/PluginControl'
 import {
   captionState,
   UI_TIMEOUT_MS,
   videoPageOf,
 } from '../../shared/VideoDriver'
 import type { World } from '../../shared/World'
+import { waitSeconds } from './HoverDriver'
 import { RELAY_PORT } from '../../../support/env'
 import { REACHABILITY_TIMEOUT_MS } from '../../../support/timeouts'
 
@@ -50,6 +55,28 @@ export async function clickWord(world: World, text: string): Promise<void> {
   await waitForPanel(world, text)
 }
 
+/** 點該詞但不等面板改變，滑鼠留在詞上；面板的選取內容仍以原本的為準。 */
+export async function clickWordWithoutWaiting(
+  world: World,
+  text: string,
+): Promise<void> {
+  const page = videoPageOf(world)
+  const words = page.getByTestId('ext-subtitle-word')
+  await expect(words.first()).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  const texts = (await words.allTextContents()).map(cleaned)
+  const index = texts.indexOf(text)
+  if (index < 0) {
+    throw new Error(`字幕中沒有這個詞：${text}（現有：${texts.join(' | ')}）`)
+  }
+  await words.nth(index).click()
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      }),
+  )
+}
+
 /** 對組成該片語的第一個詞按下滑鼠、拖曳到最後一個詞後放開，等面板開啟。 */
 export async function dragPhrase(world: World, phrase: string): Promise<void> {
   const page = videoPageOf(world)
@@ -85,9 +112,28 @@ export async function dragPhrase(world: World, phrase: string): Promise<void> {
 /** 鍵盤聚焦關閉鈕後按 Enter，不移動滑鼠。 */
 export async function closePanel(world: World): Promise<void> {
   const page = videoPageOf(world)
+  // 按下發音不等開始念；正在等開始念時先等它開始，「已停止念」才驗得到念到一半被停下
+  await speechStarting(page)
   await page.getByTestId('ext-panel-close').focus()
   await page.keyboard.press('Enter')
   await expect(panel(page)).toHaveCount(0, { timeout: UI_TIMEOUT_MS })
+}
+
+/** 本機語音已叫用而還沒開始念時，等到開始念或被停下。 */
+async function speechStarting(page: Page): Promise<void> {
+  await expect
+    .poll(
+      async () => {
+        const last = (await pluginSpeechRecords(page)).at(-1)
+        return (
+          last?.voice?.local === true &&
+          last.startedAt === null &&
+          last.cancelledAt === null
+        )
+      },
+      { timeout: UI_TIMEOUT_MS },
+    )
+    .toBe(false)
 }
 
 async function waitForLookup(page: Page): Promise<void> {
@@ -241,6 +287,114 @@ export async function assertPanelStillOpen(world: World): Promise<void> {
   if (selected !== undefined) {
     await expect(page.getByTestId('ext-panel-selected')).toHaveText(selected)
   }
+}
+
+export async function assertPanelStillTargets(
+  world: World,
+  text: string,
+): Promise<void> {
+  const page = videoPageOf(world)
+  await expect(panel(page)).toBeVisible({ timeout: UI_TIMEOUT_MS })
+  await expect(page.getByTestId('ext-panel-selected')).toHaveText(text)
+  // 等待中的解釋沒有被捨棄
+  await expect(
+    page
+      .getByTestId('ext-panel-ai-loading')
+      .or(page.getByTestId('ext-panel-ai-result')),
+  ).toBeVisible()
+  // 還在等待時「請 AI 解釋」是停用的；同一次讀取判斷，避免解釋剛好在中間回來
+  await expect
+    .poll(
+      () =>
+        panel(page).evaluate((root) => {
+          if (
+            root.querySelector('[data-testid="ext-panel-ai-loading"]') === null
+          ) {
+            return true
+          }
+          const request = root.querySelector(
+            '[data-testid="ext-panel-ai-request"]',
+          )
+          return request instanceof HTMLButtonElement && request.disabled
+        }),
+      { timeout: UI_TIMEOUT_MS },
+    )
+    .toBe(true)
+  await expect(page.getByTestId('ext-panel-ai-error')).toHaveCount(0)
+  const words = page.getByTestId('ext-subtitle-word')
+  await expect(words.and(page.locator('[data-selecting="true"]'))).toHaveCount(
+    0,
+  )
+  const sentence = await page.getByTestId('ext-panel-sentence').textContent()
+  const subtitle = page.getByTestId('ext-subtitle-original')
+  if (
+    (await subtitle.count()) > 0 &&
+    (await subtitle.textContent())?.trim() === sentence?.trim()
+  ) {
+    const selected = await words
+      .and(page.locator('[data-selected="true"]'))
+      .allTextContents()
+    expect(selected.map(cleaned).join(' ')).toBe(text)
+  }
+}
+
+/** 前一個動作完成後在 1 秒內關閉，而且早於 AI 解釋回來的時間；不推進插件的時鐘。 */
+export async function assertPanelClosedAtOnce(world: World): Promise<void> {
+  await expect(panel(videoPageOf(world))).toHaveCount(0, { timeout: 1_000 })
+  const { aiRequestedAt, aiDelaySeconds } = world
+  if (aiRequestedAt === undefined || aiDelaySeconds === undefined) {
+    throw new Error('要先設定 AI 解釋的秒數並送出請 AI 解釋')
+  }
+  expect(Date.now() - aiRequestedAt).toBeLessThan(aiDelaySeconds * 1000)
+}
+
+interface ReopenWindow {
+  __panelReopened?: boolean
+}
+
+/** 等到 AI 解釋原本會回來之後，面板一直沒有再出現。 */
+export async function assertPanelStaysClosed(
+  world: World,
+  seconds: number,
+): Promise<void> {
+  const page = videoPageOf(world)
+  // 觀察文件與插件的 open Shadow DOM，期間出現過面板就記下
+  await page.evaluate(() => {
+    const scope = window as unknown as ReopenWindow
+    scope.__panelReopened = false
+    const watched = new Set<Node>()
+    const observer = new MutationObserver(() => check())
+    const watch = (root: Node) => {
+      if (!watched.has(root)) {
+        watched.add(root)
+        observer.observe(root, { subtree: true, childList: true })
+      }
+    }
+    const check = () => {
+      for (const element of document.querySelectorAll('*')) {
+        const root = element.shadowRoot
+        if (root !== null) {
+          watch(root)
+          if (root.querySelector('[data-testid="ext-panel"]') !== null) {
+            scope.__panelReopened = true
+          }
+        }
+      }
+    }
+    watch(document.documentElement)
+    check()
+  })
+  await waitSeconds(world, seconds)
+  expect(
+    await page.evaluate(
+      () => (window as unknown as ReopenWindow).__panelReopened,
+    ),
+  ).toBe(false)
+  await expect(panel(page)).toHaveCount(0)
+  // 等待涵蓋了解釋原本會回來的時間
+  expect(Date.now() - (world.aiRequestedAt ?? Infinity)).toBeGreaterThan(
+    (world.aiDelaySeconds ?? Infinity) * 1000,
+  )
 }
 
 export async function assertPanelClosed(world: World): Promise<void> {

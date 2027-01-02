@@ -404,8 +404,25 @@ export async function waitSeconds(
   await advancePluginClock(page, ms)
   if (!recording) {
     await page.waitForTimeout(ms)
+    await waitForAiReply(world, ms)
   }
   await nextFrames(page)
+}
+
+/** 假 Claude API 延遲之外，回覆經後端與插件背景服務到面板還要的時間上限。 */
+const AI_REPLY_MARGIN_MS = 1_500
+
+/** 等待的秒數涵蓋了 AI 解釋的秒數時，等到回覆也已經到了面板，之後的斷言才看得到回覆造成的結果。 */
+async function waitForAiReply(world: World, waitedMs: number): Promise<void> {
+  const { aiRequestedAt, aiDelaySeconds } = world
+  if (aiRequestedAt === undefined || aiDelaySeconds === undefined) {
+    return
+  }
+  const delayMs = aiDelaySeconds * 1000
+  const remaining = aiRequestedAt + delayMs + AI_REPLY_MARGIN_MS - Date.now()
+  if (waitedMs >= delayMs && remaining > 0) {
+    await videoPageOf(world).waitForTimeout(remaining)
+  }
 }
 
 export async function assertOpensWithin(
@@ -431,12 +448,14 @@ export async function assertOpensWithin(
   expect(elapsed).toBeLessThanOrEqual(limitMs)
 }
 
-export async function setAiDelay(seconds: number): Promise<void> {
+export async function setAiDelay(world: World, seconds: number): Promise<void> {
+  world.aiDelaySeconds = seconds
   await control.setClaudeDelay(Math.round(seconds * 1000))
 }
 
 export async function requestAiWithoutWaiting(world: World): Promise<void> {
   const page = videoPageOf(world)
+  world.aiRequestedAt = Date.now()
   await page.getByTestId('ext-panel-ai-request').click()
   await expect(page.getByTestId('ext-panel-ai-loading')).toBeVisible({
     timeout: UI_TIMEOUT_MS,

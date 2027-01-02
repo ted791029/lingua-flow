@@ -43,6 +43,7 @@ public class 拒絕 {
             case "翻譯不能是空白" -> assertTranslationRejected();
             case "只能從這台電腦使用" -> assertOriginRejected();
             case "時刻不正確" -> assertTimeRejected();
+            case "語音不正確" -> assertVoiceRejected();
             default -> throw new IllegalArgumentException("尚未支援的拒絕原因：" + 原因);
         }
     }
@@ -93,6 +94,16 @@ public class 拒絕 {
             }
         }
         assertThat(after).as("翻譯沒有改變").isEqualTo(attempt.before());
+    }
+
+    /** 回應斷言：400 與 invalid_request；查證斷言：再讀設定，語音的選擇與動作前相同。 */
+    private void assertVoiceRejected() {
+        assertInvalidRequest(settings.lastChange());
+        var after = settings.currentSettings();
+        assertThat(after.status()).isEqualTo(200);
+        assertThat(after.json().path("voiceChoices").isArray()).as("設定附上語音的選擇：%s", after.body()).isTrue();
+        assertThat(after.json().path("voiceChoices")).as("語音的選擇沒有改變")
+                .isEqualTo(settings.settingsBefore().path("voiceChoices"));
     }
 
     /** 回應斷言：狀態碼與 code；查證斷言：再讀設定，與動作前的設定相同。 */

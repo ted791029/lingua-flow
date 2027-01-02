@@ -1,0 +1,555 @@
+# 英文單字各念法的時態與詞性標示
+# 來源：Wiktionary「Category:English heteronyms」分類與各單字的字條（https://en.wiktionary.org/wiki/Category:English_heteronyms）
+# 授權：Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/）
+# 取得日期：2027-01-01
+# 修改：只取同時在 CMU Pronouncing Dictionary 有多種念法的單字；依字條各詞源的詞性與美式發音，人工為每種念法選定一個最常用的時態或詞性；
+#       同一個標示有好幾種發音變體時，只留美式最常用的一種；發音改用 CMU Pronouncing Dictionary 的 ARPAbet 寫法；
+#       分不出時態或詞性，或同一個詞性的不同念法是不同意思的單字不列入；未收錄字條的釋義與例句
+#       單字的規則變化（名詞複數、動詞第三人稱單數）由上述單字的念法加上規則字尾；兩種詞性的念法不同，而且 CMU Pronouncing Dictionary 有收錄該變化形才列入
+# 格式：單字、標示（present、past、noun、verb、adjective、adverb）、ARPAbet 念法，以 Tab 分隔
+# 更正來源：CMU Pronouncing Dictionary 的念法本身有錯時，以下列的念法代替。每筆一列，格式為「# 更正：單字、標示、原本的念法 → 更正後的念法；依據」
+# 更正：refuse、noun、R EH1 F Y UW2 Z → R EH1 F Y UW2 S；字尾應為 S（Wiktionary /ˈɹɛfjuːs/、AHD rĕf′yo͞os）
+# 更正：conduct、verb、K AA0 N D AH1 K T → K AH0 N D AH1 K T；第一個母音應弱讀（Wiktionary /kənˈdʌkt/、AHD kən-dŭkt′；CMUdict 的 conducts、conducted、conducting 也是 K AH0 N）
+# 更正：retake、noun、R IY1 T EY1 K → R IY1 T EY2 K；只有一個主重音（Wiktionary /ˈɹiːteɪk/、AHD rē′tāk′）
+# 更正：upgrade、noun、AH1 P G R EY1 D → AH1 P G R EY2 D；只有一個主重音（Wiktionary /ˈʌp.ɡɹeɪd/、AHD ŭp′grād′；CMUdict 的 upgrades 也是 AH1 P G R EY2 D Z）
+# 更正：underestimate、noun、AH1 N D ER0 EH1 S T AH0 M AH0 T → AH2 N D ER0 EH1 S T AH0 M AH0 T；只有一個主重音（Wiktionary /ʌndɚˈɛs.tɪ.mət/、AHD -ĕs′tə-mĭt；CMUdict 的 underestimates 也是 AH2）
+# 更正：underestimate、verb、AH1 N D ER0 EH1 S T AH0 M EY2 T → AH2 N D ER0 EH1 S T AH0 M EY2 T；只有一個主重音（Wiktionary /ʌndɚˈɛs.tɪ.meɪt/、AHD ŭn′dər-ĕs′tə-māt′；CMUdict 的 underestimates 也是 AH2）
+#       AHD 為 The American Heritage Dictionary of the English Language（https://ahdictionary.com），查閱日期 2027-01-02
+# 補上的變化形：CMU Pronouncing Dictionary 有收錄單字、但缺少這個詞性的念法，念法由規則變化得出。格式為「# 補上：單字、標示」
+# 補上：abstracts、verb
+# 補上：accents、verb
+# 補上：alternates、noun
+# 補上：combines、noun
+# 補上：conducts、noun
+# 補上：confederates、verb
+# 補上：conscripts、verb
+# 補上：consoles、noun
+# 補上：degenerates、verb
+# 補上：duplicates、noun
+# 補上：duplicates、verb
+# 補上：escorts、verb
+# 補上：exploits、verb
+# 補上：ferments、noun
+# 補上：intimates、verb
+# 補上：laminates、verb
+# 補上：mismatches、noun
+# 補上：offsets、verb
+# 補上：overflows、verb
+# 補上：progresses、verb
+# 補上：recaps、verb
+# 補上：rewrites、noun
+# 補上：separates、noun
+# 補上：sophisticates、verb
+# 補上：sows、noun
+# 補上：torments、verb
+# 補上：transforms、noun
+abstract	verb	AE0 B S T R AE1 K T
+abstract	adjective	AE1 B S T R AE2 K T
+abstracts	noun	AE1 B S T R AE2 K T S
+abstracts	verb	AE0 B S T R AE1 K T S
+abuse	noun	AH0 B Y UW1 S
+abuse	verb	AH0 B Y UW1 Z
+abuses	noun	AH0 B Y UW1 S IH0 Z
+abuses	verb	AH0 B Y UW1 Z IH0 Z
+accent	noun	AE1 K S EH2 N T
+accent	verb	AH0 K S EH1 N T
+accents	noun	AE1 K S EH2 N T S
+accents	verb	AH0 K S EH1 N T S
+addict	noun	AE1 D IH2 K T
+addict	verb	AH0 D IH1 K T
+addicts	noun	AE1 D IH2 K T S
+addicts	verb	AH0 D IH1 K T S
+advocate	noun	AE1 D V AH0 K AH0 T
+advocate	verb	AE1 D V AH0 K EY2 T
+advocates	noun	AE1 D V AH0 K AH0 T S
+advocates	verb	AE1 D V AH0 K EY2 T S
+affiliate	noun	AH0 F IH1 L IY0 AH0 T
+affiliate	verb	AH0 F IH1 L IY0 EY2 T
+affiliates	noun	AH0 F IH1 L IY0 AH0 T S
+affiliates	verb	AH0 F IH1 L IY0 EY2 T S
+affix	noun	AE1 F IH0 K S
+affix	verb	AH0 F IH1 K S
+affixes	noun	AE1 F IH0 K S IH0 Z
+affixes	verb	AH0 F IH1 K S IH0 Z
+aged	past	EY1 JH D
+aged	adjective	EY1 JH IH0 D
+aggregate	noun	AE1 G R AH0 G AH0 T
+aggregate	verb	AE1 G R AH0 G EY0 T
+aggregates	noun	AE1 G R AH0 G AH0 T S
+aggregates	verb	AE1 G R AH0 G EY0 T S
+allied	past	AH0 L AY1 D
+allied	adjective	AE1 L AY2 D
+allies	noun	AE1 L AY0 Z
+allies	verb	AH0 L AY1 Z
+ally	noun	AE1 L AY0
+ally	verb	AH0 L AY1
+alternate	verb	AO1 L T ER0 N EY2 T
+alternate	adjective	AO1 L T ER0 N AH0 T
+alternates	noun	AO1 L T ER0 N AH0 T S
+alternates	verb	AO1 L T ER0 N EY2 T S
+animate	verb	AE1 N AH0 M EY2 T
+animate	adjective	AE1 N AH0 M AH0 T
+appropriate	verb	AH0 P R OW1 P R IY0 EY2 T
+appropriate	adjective	AH0 P R OW1 P R IY0 AH0 T
+approximate	verb	AH0 P R AA1 K S AH0 M EY2 T
+approximate	adjective	AH0 P R AA1 K S AH0 M AH0 T
+arithmetic	noun	ER0 IH1 TH M AH0 T IH2 K
+arithmetic	adjective	EH2 R IH0 TH M EH1 T IH0 K
+articulate	verb	AA0 R T IH1 K Y AH0 L EY2 T
+articulate	adjective	AA0 R T IH1 K Y AH0 L AH0 T
+associate	noun	AH0 S OW1 SH IY0 AH0 T
+associate	verb	AH0 S OW1 SH IY0 EY2 T
+associates	noun	AH0 S OW1 SH IY0 AH0 T S
+associates	verb	AH0 S OW1 SH IY0 EY2 T S
+attribute	noun	AE1 T R AH0 B Y UW2 T
+attribute	verb	AH0 T R IH1 B Y UW2 T
+attributes	noun	AE1 T R AH0 B Y UW2 T S
+attributes	verb	AH0 T R IH1 B Y UW2 T S
+buffet	noun	B AH0 F EY1
+buffet	verb	B AH1 F AH0 T
+buffets	noun	B AH0 F EY1 Z
+buffets	verb	B AH1 F AH0 T S
+close	verb	K L OW1 Z
+close	adjective	K L OW1 S
+closer	noun	K L OW1 Z ER0
+closer	adjective	K L OW1 S ER0
+combine	noun	K AA1 M B AY0 N
+combine	verb	K AH0 M B AY1 N
+combines	noun	K AA1 M B AY0 N Z
+combines	verb	K AH0 M B AY1 N Z
+commune	noun	K AA1 M Y UW0 N
+commune	verb	K AH0 M Y UW1 N
+communes	noun	K AA1 M Y UW0 N Z
+communes	verb	K AH0 M Y UW1 N Z
+compact	noun	K AA1 M P AE0 K T
+compact	adjective	K AH0 M P AE1 K T
+compacts	noun	K AA1 M P AE0 K T S
+compacts	verb	K AH0 M P AE1 K T S
+complex	noun	K AA1 M P L EH0 K S
+complex	adjective	K AH0 M P L EH1 K S
+compound	noun	K AA1 M P AW0 N D
+compound	verb	K AH0 M P AW1 N D
+compounds	noun	K AA1 M P AW0 N D Z
+compounds	verb	K AH0 M P AW1 N D Z
+compress	noun	K AA1 M P R EH0 S
+compress	verb	K AH0 M P R EH1 S
+compresses	noun	K AA1 M P R EH0 S IH0 Z
+compresses	verb	K AH0 M P R EH1 S IH0 Z
+concert	noun	K AA1 N S ER0 T
+concert	verb	K AH0 N S ER1 T
+concerts	noun	K AA1 N S ER0 T S
+concerts	verb	K AH0 N S ER1 T S
+conduct	noun	K AA1 N D AH0 K T
+conduct	verb	K AH0 N D AH1 K T
+conducts	noun	K AA1 N D AH0 K T S
+conducts	verb	K AH0 N D AH1 K T S
+confederate	noun	K AH0 N F EH1 D ER0 AH0 T
+confederate	verb	K AH0 N F EH1 D ER0 EY2 T
+confederates	noun	K AH0 N F EH1 D ER0 AH0 T S
+confederates	verb	K AH0 N F EH1 D ER0 EY2 T S
+confines	noun	K AA1 N F AY2 N Z
+confines	verb	K AH0 N F AY1 N Z
+conflict	noun	K AA1 N F L IH0 K T
+conflict	verb	K AH0 N F L IH1 K T
+conflicts	noun	K AA1 N F L IH0 K T S
+conflicts	verb	K AH0 N F L IH1 K T S
+conscript	noun	K AA1 N S K R IH2 P T
+conscript	verb	K AH0 N S K R IH1 P T
+conscripts	noun	K AA1 N S K R IH2 P T S
+conscripts	verb	K AH0 N S K R IH1 P T S
+console	noun	K AA1 N S OW0 L
+console	verb	K AH0 N S OW1 L
+consoles	noun	K AA1 N S OW0 L Z
+consoles	verb	K AH0 N S OW1 L Z
+construct	noun	K AA1 N S T R AH0 K T
+construct	verb	K AH0 N S T R AH1 K T
+constructs	noun	K AA1 N S T R AH0 K T S
+constructs	verb	K AH0 N S T R AH1 K T S
+consummate	verb	K AA1 N S AH0 M EY2 T
+consummate	adjective	K AA1 N S AH0 M AH0 T
+content	noun	K AA1 N T EH0 N T
+content	adjective	K AH0 N T EH1 N T
+contents	noun	K AA1 N T EH0 N T S
+contents	verb	K AH0 N T EH1 N T S
+contest	noun	K AA1 N T EH0 S T
+contest	verb	K AH0 N T EH1 S T
+contests	noun	K AA1 N T EH0 S T S
+contests	verb	K AH0 N T EH1 S T S
+contract	noun	K AA1 N T R AE2 K T
+contract	verb	K AH0 N T R AE1 K T
+contracts	noun	K AA1 N T R AE2 K T S
+contracts	verb	K AH0 N T R AE1 K T S
+contrast	noun	K AA1 N T R AE0 S T
+contrast	verb	K AH0 N T R AE1 S T
+contrasts	noun	K AA1 N T R AE0 S T S
+contrasts	verb	K AH0 N T R AE1 S T S
+converse	noun	K AA1 N V ER0 S
+converse	verb	K AH0 N V ER1 S
+converses	noun	K AA1 N V ER0 S IH0 Z
+converses	verb	K AH0 N V ER1 S IH0 Z
+convert	noun	K AA1 N V ER0 T
+convert	verb	K AH0 N V ER1 T
+converts	noun	K AA1 N V ER0 T S
+converts	verb	K AH0 N V ER1 T S
+convict	noun	K AA1 N V IH0 K T
+convict	verb	K AH0 N V IH1 K T
+convicts	noun	K AA1 N V IH0 K T S
+convicts	verb	K AH0 N V IH1 K T S
+coordinate	noun	K OW0 AO1 R D AH0 N AH0 T
+coordinate	verb	K OW0 AO1 R D AH0 N EY2 T
+coordinates	noun	K OW0 AO1 R D AH0 N AH0 T S
+coordinates	verb	K OW0 AO1 R D AH0 N EY2 T S
+correlate	noun	K AO1 R AH0 L AH0 T
+correlate	verb	K AO1 R AH0 L EY2 T
+correlates	noun	K AO1 R AH0 L AH0 T S
+correlates	verb	K AO1 R AH0 L EY2 T S
+decrease	noun	D IY1 K R IY2 S
+decrease	verb	D IH0 K R IY1 S
+decreases	noun	D IY1 K R IY2 S IH0 Z
+decreases	verb	D IH0 K R IY1 S IH0 Z
+defect	noun	D IY1 F EH0 K T
+defect	verb	D IH0 F EH1 K T
+defects	noun	D IY1 F EH0 K T S
+defects	verb	D IH0 F EH1 K T S
+degenerate	verb	D IH0 JH EH1 N ER0 EY2 T
+degenerate	adjective	D IH0 JH EH1 N ER0 AH0 T
+degenerates	noun	D IH0 JH EH1 N ER0 AH0 T S
+degenerates	verb	D IH0 JH EH1 N ER0 EY2 T S
+delegate	noun	D EH1 L AH0 G AH0 T
+delegate	verb	D EH1 L AH0 G EY2 T
+delegates	noun	D EH1 L AH0 G AH0 T S
+delegates	verb	D EH1 L AH0 G EY2 T S
+deliberate	verb	D IH0 L IH1 B ER0 EY2 T
+deliberate	adjective	D IH0 L IH1 B ER0 AH0 T
+desert	noun	D EH1 Z ER0 T
+desert	verb	D IH0 Z ER1 T
+deserts	noun	D EH1 Z ER0 T S
+deserts	verb	D IH0 Z ER1 T S
+diffuse	verb	D IH0 F Y UW1 Z
+diffuse	adjective	D IH0 F Y UW1 S
+digest	noun	D AY1 JH EH0 S T
+digest	verb	D AY0 JH EH1 S T
+digests	noun	D AY1 JH EH0 S T S
+digests	verb	D AY0 JH EH1 S T S
+discharge	noun	D IH1 S CH AA2 R JH
+discharge	verb	D IH0 S CH AA1 R JH
+discharges	noun	D IH1 S CH AA2 R JH IH0 Z
+discharges	verb	D IH0 S CH AA1 R JH IH0 Z
+discount	noun	D IH1 S K AW0 N T
+discount	verb	D IH0 S K AW1 N T
+discounts	noun	D IH1 S K AW0 N T S
+discounts	verb	D IH0 S K AW1 N T S
+dove	past	D OW1 V
+dove	noun	D AH1 V
+duplicate	noun	D UW1 P L AH0 K AH0 T
+duplicate	verb	D UW1 P L AH0 K EY2 T
+duplicates	noun	D UW1 P L AH0 K AH0 T S
+duplicates	verb	D UW1 P L AH0 K EY2 T S
+elaborate	verb	IH0 L AE1 B ER0 EY2 T
+elaborate	adjective	IH0 L AE1 B R AH0 T
+emasculate	verb	AH0 M AE1 S K Y UW0 L EY2 T
+emasculate	adjective	AH0 M AE1 S K Y UW0 L IH0 T
+escort	noun	EH1 S K AO0 R T
+escort	verb	EH0 S K AO1 R T
+escorts	noun	EH1 S K AO0 R T S
+escorts	verb	EH0 S K AO1 R T S
+essay	noun	EH1 S EY2
+essay	verb	EH0 S EY1
+essays	noun	EH1 S EY2 Z
+essays	verb	EH0 S EY1 Z
+estimate	noun	EH1 S T AH0 M AH0 T
+estimate	verb	EH1 S T AH0 M EY2 T
+estimates	noun	EH1 S T AH0 M AH0 T S
+estimates	verb	EH1 S T AH0 M EY2 T S
+excuse	noun	IH0 K S K Y UW1 S
+excuse	verb	IH0 K S K Y UW1 Z
+excuses	noun	IH0 K S K Y UW1 S IH0 Z
+excuses	verb	IH0 K S K Y UW1 Z IH0 Z
+expatriate	noun	EH0 K S P EY1 T R IY0 AH0 T
+expatriate	verb	EH0 K S P EY1 T R IY0 EY2 T
+expatriates	noun	EH0 K S P EY1 T R IY0 AH0 T S
+expatriates	verb	EH0 K S P EY1 T R IY0 EY2 T S
+exploit	noun	EH1 K S P L OY2 T
+exploit	verb	EH2 K S P L OY1 T
+exploits	noun	EH1 K S P L OY2 T S
+exploits	verb	EH2 K S P L OY1 T S
+extract	noun	EH1 K S T R AE2 K T
+extract	verb	IH0 K S T R AE1 K T
+extracts	noun	EH1 K S T R AE2 K T S
+extracts	verb	IH0 K S T R AE1 K T S
+ferment	noun	F ER1 M EH0 N T
+ferment	verb	F ER0 M EH1 N T
+ferments	noun	F ER1 M EH0 N T S
+ferments	verb	F ER0 M EH1 N T S
+forearm	noun	F AO1 R AA2 R M
+forearm	verb	F AO0 R AA1 R M
+forearms	noun	F AO1 R AA2 R M Z
+forearms	verb	F AO0 R AA1 R M Z
+geminate	verb	JH EH1 M AH0 N EY2 T
+geminate	adjective	JH EH1 M AH0 N AH0 T
+graduate	noun	G R AE1 JH UW0 W AH0 T
+graduate	verb	G R AE1 JH UW0 EY2 T
+graduates	noun	G R AE1 JH UW0 W AH0 T S
+graduates	verb	G R AE1 JH UW0 EY2 T S
+guesstimate	noun	G EH1 S T IH0 M IH0 T
+guesstimate	verb	G EH1 S T IH0 M EY0 T
+guesstimates	noun	G EH1 S T IH0 M IH0 T S
+guesstimates	verb	G EH1 S T IH0 M EY0 T S
+impact	noun	IH1 M P AE0 K T
+impact	verb	IH2 M P AE1 K T
+impacts	noun	IH1 M P AE0 K T S
+impacts	verb	IH2 M P AE1 K T S
+implant	noun	IH1 M P L AE2 N T
+implant	verb	IH2 M P L AE1 N T
+implants	noun	IH1 M P L AE2 N T S
+implants	verb	IH2 M P L AE1 N T S
+import	noun	IH1 M P AO2 R T
+import	verb	IH2 M P AO1 R T
+imports	noun	IH1 M P AO2 R T S
+imports	verb	IH2 M P AO1 R T S
+impress	noun	IH1 M P R EH2 S
+impress	verb	IH2 M P R EH1 S
+incense	noun	IH1 N S EH2 N S
+incense	verb	IH2 N S EH1 N S
+incline	noun	IH1 N K L AY0 N
+incline	verb	IH2 N K L AY1 N
+inclines	noun	IH1 N K L AY0 N Z
+inclines	verb	IH2 N K L AY1 N Z
+increase	noun	IH1 N K R IY2 S
+increase	verb	IH2 N K R IY1 S
+increases	noun	IH1 N K R IY2 S IH0 Z
+increases	verb	IH2 N K R IY1 S IH0 Z
+insert	noun	IH1 N S ER2 T
+insert	verb	IH2 N S ER1 T
+inserts	noun	IH1 N S ER2 T S
+inserts	verb	IH2 N S ER1 T S
+insult	noun	IH1 N S AH2 L T
+insult	verb	IH2 N S AH1 L T
+insults	noun	IH1 N S AH2 L T S
+insults	verb	IH2 N S AH1 L T S
+intimate	verb	IH1 N T AH0 M EY2 T
+intimate	adjective	IH1 N T AH0 M AH0 T
+intimates	noun	IH1 N T AH0 M AH0 T S
+intimates	verb	IH1 N T AH0 M EY2 T S
+intrigue	noun	IH1 N T R IY0 G
+intrigue	verb	IH2 N T R IY1 G
+intrigues	noun	IH1 N T R IY0 G Z
+intrigues	verb	IH2 N T R IY1 G Z
+invalid	noun	IH1 N V AH0 L IH0 D
+invalid	adjective	IH2 N V AE1 L AH0 D
+laminate	noun	L AE1 M AH0 N AH0 T
+laminate	verb	L AE1 M AH0 N EY2 T
+laminates	noun	L AE1 M AH0 N AH0 T S
+laminates	verb	L AE1 M AH0 N EY2 T S
+learned	past	L ER1 N D
+learned	adjective	L ER1 N IH0 D
+live	verb	L IH1 V
+live	adjective	L AY1 V
+lived	past	L IH1 V D
+lived	adjective	L AY1 V D
+lives	noun	L AY1 V Z
+lives	verb	L IH1 V Z
+minute	noun	M IH1 N AH0 T
+minute	adjective	M AY0 N UW1 T
+mismatch	noun	M IH1 S M AE2 CH
+mismatch	verb	M IH0 S M AE1 CH
+mismatches	noun	M IH1 S M AE2 CH IH0 Z
+mismatches	verb	M IH0 S M AE1 CH IH0 Z
+misread	present	M IH0 S R IY1 D
+misread	past	M IH0 S R EH1 D
+misuse	noun	M IH0 S Y UW1 S
+misuse	verb	M IH0 S Y UW1 Z
+misuses	noun	M IH0 S Y UW1 S IH0 Z
+misuses	verb	M IH0 S Y UW1 Z IH0 Z
+moderate	verb	M AA1 D ER0 EY2 T
+moderate	adjective	M AA1 D ER0 AH0 T
+moderates	noun	M AA1 D ER0 AH0 T S
+moderates	verb	M AA1 D ER0 EY2 T S
+moped	past	M OW1 P T
+moped	noun	M OW1 P EH0 D
+nestling	noun	N EH1 S T L IH0 NG
+nestling	verb	N EH1 S L IH0 NG
+object	noun	AA1 B JH EH0 K T
+object	verb	AH0 B JH EH1 K T
+objects	noun	AA1 B JH EH0 K T S
+objects	verb	AH0 B JH EH1 K T S
+offset	noun	AO1 F S EH2 T
+offset	verb	AO0 F S EH1 T
+offsets	noun	AO1 F S EH2 T S
+offsets	verb	AO0 F S EH1 T S
+overflow	noun	OW1 V ER0 F L OW2
+overflow	verb	OW2 V ER0 F L OW1
+overflows	noun	OW1 V ER0 F L OW2 Z
+overflows	verb	OW2 V ER0 F L OW1 Z
+perfect	verb	P ER0 F EH1 K T
+perfect	adjective	P ER1 F IH2 K T
+permit	noun	P ER1 M IH2 T
+permit	verb	P ER0 M IH1 T
+permits	noun	P ER1 M IH2 T S
+permits	verb	P ER0 M IH1 T S
+pervert	noun	P ER1 V ER0 T
+pervert	verb	P ER0 V ER1 T
+perverts	noun	P ER1 V ER0 T S
+perverts	verb	P ER0 V ER1 T S
+polish	verb	P AA1 L IH0 SH
+polish	adjective	P OW1 L IH0 SH
+postulate	noun	P AA1 S CH AH0 L AH0 T
+postulate	verb	P AA1 S CH AH0 L EY2 T
+postulates	noun	P AA1 S CH AH0 L AH0 T S
+postulates	verb	P AA1 S CH AH0 L EY2 T S
+predicate	noun	P R EH1 D IH0 K AH0 T
+predicate	verb	P R EH1 D AH0 K EY2 T
+predicates	noun	P R EH1 D IH0 K AH0 T S
+predicates	verb	P R EH1 D AH0 K EY2 T S
+present	noun	P R EH1 Z AH0 N T
+present	verb	P R IY0 Z EH1 N T
+presents	noun	P R EH1 Z AH0 N T S
+presents	verb	P R IY0 Z EH1 N T S
+produce	noun	P R OW1 D UW0 S
+produce	verb	P R AH0 D UW1 S
+progress	noun	P R AA1 G R EH2 S
+progress	verb	P R AH0 G R EH1 S
+progresses	noun	P R AA1 G R EH2 S IH0 Z
+progresses	verb	P R AH0 G R EH1 S IH0 Z
+project	noun	P R AA1 JH EH0 K T
+project	verb	P R AH0 JH EH1 K T
+projects	noun	P R AA1 JH EH0 K T S
+projects	verb	P R AH0 JH EH1 K T S
+protest	noun	P R OW1 T EH2 S T
+protest	verb	P R AH0 T EH1 S T
+protests	noun	P R OW1 T EH2 S T S
+protests	verb	P R AH0 T EH1 S T S
+purport	noun	P ER1 P AO2 R T
+purport	verb	P ER0 P AO1 R T
+radiate	verb	R EY1 D IY0 EY2 T
+radiate	adjective	R EY1 D IY0 AH0 T
+read	present	R IY1 D
+read	past	R EH1 D
+rebel	noun	R EH1 B AH0 L
+rebel	verb	R IH0 B EH1 L
+rebels	noun	R EH1 B AH0 L Z
+rebels	verb	R IH0 B EH1 L Z
+recall	noun	R IY1 K AO2 L
+recall	verb	R IH0 K AO1 L
+recalls	noun	R IY1 K AO2 L Z
+recalls	verb	R IH0 K AO1 L Z
+recap	noun	R IY1 K AE2 P
+recap	verb	R IH0 K AE1 P
+recaps	noun	R IY1 K AE2 P S
+recaps	verb	R IH0 K AE1 P S
+record	noun	R EH1 K ER0 D
+record	verb	R IH0 K AO1 R D
+records	noun	R EH1 K ER0 D Z
+records	verb	R IH0 K AO1 R D Z
+refill	noun	R IY1 F IH0 L
+refill	verb	R IY0 F IH1 L
+refills	noun	R IY1 F IH0 L Z
+refills	verb	R IY0 F IH1 L Z
+refund	noun	R IY1 F AH2 N D
+refund	verb	R IH0 F AH1 N D
+refunds	noun	R IY1 F AH2 N D Z
+refunds	verb	R IH0 F AH1 N D Z
+refuse	noun	R EH1 F Y UW2 S
+refuse	verb	R IH0 F Y UW1 Z
+reject	noun	R IY1 JH EH0 K T
+reject	verb	R IH0 JH EH1 K T
+rejects	noun	R IY1 JH EH0 K T S
+rejects	verb	R IH0 JH EH1 K T S
+reset	noun	R IY1 S EH0 T
+reset	verb	R IY0 S EH1 T
+resets	noun	R IY1 S EH0 T S
+resets	verb	R IY0 S EH1 T S
+resume	noun	R EH1 Z AH0 M EY2
+resume	verb	R IH0 Z UW1 M
+resumes	noun	R EH1 Z AH0 M EY2 Z
+resumes	verb	R IH0 Z UW1 M Z
+retake	noun	R IY1 T EY2 K
+retake	verb	R IY0 T EY1 K
+reuse	noun	R IY0 Y UW1 S
+reuse	verb	R IY0 Y UW1 Z
+reverberate	verb	R IH0 V ER1 B ER0 EY0 T
+reverberate	adjective	R IH0 V ER1 B ER0 AH0 T
+rewrite	noun	R IY1 R AY2 T
+rewrite	verb	R IY0 R AY1 T
+rewrites	noun	R IY1 R AY2 T S
+rewrites	verb	R IY0 R AY1 T S
+segment	noun	S EH1 G M AH0 N T
+segment	verb	S EH2 G M EH1 N T
+segments	noun	S EH1 G M AH0 N T S
+segments	verb	S EH2 G M EH1 N T S
+separate	verb	S EH1 P ER0 EY2 T
+separate	adjective	S EH1 P R AH0 T
+separates	noun	S EH1 P R AH0 T S
+separates	verb	S EH1 P ER0 EY2 T S
+sophisticate	noun	S AH0 F IH1 S T AH0 K AH0 T
+sophisticate	verb	S AH0 F IH1 S T AH0 K EY2 T
+sophisticates	noun	S AH0 F IH1 S T AH0 K AH0 T S
+sophisticates	verb	S AH0 F IH1 S T AH0 K EY2 T S
+sow	noun	S AW1
+sow	verb	S OW1
+sows	noun	S AW1 Z
+sows	verb	S OW1 Z
+subject	noun	S AH1 B JH IH0 K T
+subject	verb	S AH0 B JH EH1 K T
+subjects	noun	S AH1 B JH IH0 K T S
+subjects	verb	S AH0 B JH EH1 K T S
+subordinate	verb	S AH0 B AO1 R D AH0 N EY2 T
+subordinate	adjective	S AH0 B AO1 R D AH0 N AH0 T
+subordinates	noun	S AH0 B AO1 R D AH0 N AH0 T S
+subordinates	verb	S AH0 B AO1 R D AH0 N EY2 T S
+survey	noun	S ER1 V EY2
+survey	verb	S ER0 V EY1
+surveys	noun	S ER1 V EY2 Z
+surveys	verb	S ER0 V EY1 Z
+suspect	noun	S AH1 S P EH2 K T
+suspect	verb	S AH0 S P EH1 K T
+suspects	noun	S AH1 S P EH2 K T S
+suspects	verb	S AH0 S P EH1 K T S
+syndicate	noun	S IH1 N D IH0 K AH0 T
+syndicate	verb	S IH1 N D AH0 K EY2 T
+syndicates	noun	S IH1 N D IH0 K AH0 T S
+syndicates	verb	S IH1 N D AH0 K EY2 T S
+torment	noun	T AO1 R M EH2 N T
+torment	verb	T AO0 R M EH1 N T
+torments	noun	T AO1 R M EH2 N T S
+torments	verb	T AO0 R M EH1 N T S
+transfer	noun	T R AE1 N S F ER0
+transfer	verb	T R AE0 N S F ER1
+transfers	noun	T R AE1 N S F ER0 Z
+transfers	verb	T R AE0 N S F ER1 Z
+transform	noun	T R AE1 N S F AO0 R M
+transform	verb	T R AE0 N S F AO1 R M
+transforms	noun	T R AE1 N S F AO0 R M Z
+transforms	verb	T R AE0 N S F AO1 R M Z
+transport	noun	T R AE1 N S P AO0 R T
+transport	verb	T R AE0 N S P AO1 R T
+transports	noun	T R AE1 N S P AO0 R T S
+transports	verb	T R AE0 N S P AO1 R T S
+underestimate	noun	AH2 N D ER0 EH1 S T AH0 M AH0 T
+underestimate	verb	AH2 N D ER0 EH1 S T AH0 M EY2 T
+underestimates	noun	AH2 N D ER0 EH1 S T AH0 M AH0 T S
+underestimates	verb	AH2 N D ER0 EH1 S T AH0 M EY2 T S
+update	noun	AH1 P D EY2 T
+update	verb	AH0 P D EY1 T
+updates	noun	AH1 P D EY2 T S
+updates	verb	AH0 P D EY1 T S
+upgrade	noun	AH1 P G R EY2 D
+upgrade	verb	AH0 P G R EY1 D
+upgrades	noun	AH1 P G R EY2 D Z
+upgrades	verb	AH0 P G R EY1 D Z
+upset	noun	AH1 P S EH2 T
+upset	adjective	AH0 P S EH1 T
+upsets	noun	AH1 P S EH2 T S
+upsets	verb	AH0 P S EH1 T S
+use	noun	Y UW1 S
+use	verb	Y UW1 Z
+uses	noun	Y UW1 S IH0 Z
+uses	verb	Y UW1 Z IH0 Z
+wind	noun	W IH1 N D
+wind	verb	W AY1 N D
+winds	noun	W IH1 N D Z
+winds	verb	W AY1 N D Z
+won	past	W AH1 N
+won	noun	W AA1 N
+wound	past	W AW1 N D
+wound	noun	W UW1 N D

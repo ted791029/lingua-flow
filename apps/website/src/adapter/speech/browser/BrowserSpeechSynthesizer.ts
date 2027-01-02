@@ -28,7 +28,13 @@ export class BrowserSpeechSynthesizer implements SpeechSynthesizer {
 
   voices(): readonly Voice[] {
     return this.synthesis.getVoices().map((native) => {
-      const voice = new Voice(native.lang, native.localService, native.default)
+      const voice = new Voice(
+        native.lang,
+        native.voiceURI,
+        native.name,
+        native.localService,
+        native.default,
+      )
       this.natives.set(voice, native)
       return voice
     })
